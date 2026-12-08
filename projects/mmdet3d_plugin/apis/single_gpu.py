@@ -24,7 +24,9 @@ class StudySampleTraceHook(Hook):
         self.timestamps = None
 
     def before_train_iter(self, runner):
-        runner.model.module.head.study_microstep = runner.iter
+        head = runner.model.module.head
+        head.study_microstep = runner.iter
+        head.study_successful_updates = runner.meta[STATE_KEY]['successful_updates']
 
     def after_train_iter(self, runner):
         if self.timestamps is None:
