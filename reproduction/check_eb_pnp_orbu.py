@@ -7,10 +7,33 @@ from pathlib import Path
 import torch
 from torch.nn import functional as F
 
+from projects.mmdet3d_plugin.models.belief.belief_losses import BeliefSupervision
 from projects.mmdet3d_plugin.models.belief.evidence_update import EvidenceUpdate, _gather
 from projects.mmdet3d_plugin.models.belief.orbu import ORBU
 from projects.mmdet3d_plugin.models.belief.orbu_interventions import observation_view, training_intervention
 from reproduction.check_eb_pnp_evidence import fixture
+
+
+def check_disturbed_labels(device):
+    supervision = BeliefSupervision({'association': 0.05, 'rejection': 0.1})
+    supervision.frames[0] = torch.tensor([[42, 42, 99, -1]], device=device)
+    history = dict(frame_index=torch.zeros(1, 4, dtype=torch.long, device=device),
+                   query_indices=torch.arange(4, device=device)[None],
+                   valid=torch.ones(1, 4, 1, dtype=torch.bool, device=device))
+    shape = (1, 1, 4, 1)
+    state = dict(indices=torch.arange(4, device=device).view(1, 1, 4),
+                 valid=torch.ones(shape, dtype=torch.bool, device=device),
+                 association=torch.full((1, 1, 5), 0.2, device=device),
+                 prior_position=torch.tensor([[[[[1., 0.]], [[2., 0.]], [[1., 0.]], [[0., 0.]]]]], device=device),
+                 reliability_logits=torch.tensor([[[-4., 4., 4., 4.]]], device=device, requires_grad=True))
+    state['reliability'] = state['reliability_logits'].sigmoid()
+    losses = {}
+    supervision.history_losses(losses, state, history, torch.tensor([[42]], device=device),
+                               torch.zeros(1, 1, 2, device=device), supervise_belief=False)
+    gradient = torch.autograd.grad(losses['loss_eb_rejection'], state['reliability_logits'])[0]
+    assert losses['eb_rejection_targets'].item() == 3
+    assert gradient.flatten()[0] < 0 and (gradient.flatten()[1:3] > 0).all() and gradient.flatten()[3] == 0
+    return gradient.flatten().tolist()
 
 
 def check(device):
@@ -78,6 +101,7 @@ def check(device):
     assert gradient.isfinite().all() and gradient.abs().amax().item() > 0
     return dict(device=str(device), passed=True, shared_initialization_tensors=len(v1.state_dict()),
                 gradient_max=gradient.abs().max().item(),
+                rejection_gradient_positive_two_wrong_one_unknown=check_disturbed_labels(device),
                 history_mass=dict(clean=clean['history_mass'].mean().item(), missing=missing['history_mass'].mean().item(),
                                   missing_uncapped=uncapped['history_mass'].mean().item()),
                 # This samples the intervention schedule without requiring cached identities.

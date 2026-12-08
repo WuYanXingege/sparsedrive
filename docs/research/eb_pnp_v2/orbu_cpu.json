@@ -1,0 +1,26 @@
+{
+  "device": "cpu",
+  "passed": true,
+  "shared_initialization_tensors": 32,
+  "gradient_max": 0.4716647267341614,
+  "rejection_gradient_positive_two_wrong_one_unknown": [
+    -0.032733794301748276,
+    0.032733794301748276,
+    0.032733794301748276,
+    0.0
+  ],
+  "history_mass": {
+    "clean": 0.2609069347381592,
+    "missing": 0.09614430367946625,
+    "missing_uncapped": 0.39860278367996216
+  },
+  "intervention_schedule": {
+    "clean": 1639,
+    "visual_missing": 544,
+    "geometry_missing": 500,
+    "missing": 606,
+    "conflict": 539,
+    "identity": 326,
+    "missing_conflict": 454
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "eligible_unselected_val_scenes": [
+    {
+      "scene": "scene-0554",
+      "frames": 41,
+      "near_S1": [
+        {
+          "scene": "scene-0555",
+          "gap_seconds": 0.10009,
+          "same_log": true
+        }
+      ]
+    },
+    {
+      "scene": "scene-0560",
+      "frames": 40,
+      "near_S1": [
+        {
+          "scene": "scene-0559",
+          "gap_seconds": 0.300257,
+          "same_log": true
+        }
+      ]
+    },
+    {
+      "scene": "scene-0564",
+      "frames": 40,
+      "near_S1": [
+        {
+          "scene": "scene-0565",
+          "gap_seconds": 0.449552,
+          "same_log": true
+        }
+      ]
+    },
+    {
+      "scene": "scene-0625",
+      "frames": 40,
+      "near_S1": [
+        {
+          "scene": "scene-0626",
+          "gap_seconds": 0.450649,
+          "same_log": true
+        }
+      ]
+    },
+    {
+      "scene": "scene-0634",
+      "frames": 40,
+      "near_S1": [
+        {
+          "scene": "scene-0633",
+          "gap_seconds": 0.450119,
+          "same_log": true
+        },
+        {
+          "scene": "scene-0635",
+          "gap_seconds": 0.450123,
+          "same_log": true
+        }
+      ]
+    },
+    {
+      "scene": "scene-0638",
+      "frames": 41,
+      "near_S1": [
+        {
+          "scene": "scene-0637",
+          "gap_seconds": 0.499881,
+          "same_log": true
+        }
+      ]
+    }
+  ],
+  "rule": "An independent scene must be separated by more than four seconds from every S1 interval in the same recording.",
+  "independent_candidates": []
+}
