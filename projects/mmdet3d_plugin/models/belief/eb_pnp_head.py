@@ -55,6 +55,9 @@ class EBPnPHead(SparseDriveHead):
                 state['endpoint_displacement'] = prior['endpoint_displacement'][batch, indices]
                 state['remaining_seconds'] = prior['remaining_seconds'][batch, indices]
             posterior.update(state)
+            if self.training:
+                delta = (refined_anchor[..., :2] - anchor[..., :2]).detach().float()
+                posterior['anchor_shift_m'] = torch.linalg.vector_norm(delta, dim=-1).mean()
             if self.capture_belief and not self.training:
                 self.belief_diagnostics = {
                     key: value.detach() for key, value in state.items() if torch.is_tensor(value)

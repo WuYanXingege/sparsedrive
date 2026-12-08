@@ -61,7 +61,16 @@ class BeliefSupervision:
             future[b, p] = data['gt_agent_fut_trajs'][b][g].float().cumsum(dim=-2)
             future_mask[b, p] = data['gt_agent_fut_masks'][b][g].bool()
 
-        losses = {}
+        future_targets = future_mask.any(dim=-1)
+        losses = dict(
+            eb_existence_positive_targets=matched.sum().float(),
+            eb_existence_negative_targets=(negatives & ~matched).sum().float(),
+            eb_uncertainty_targets=future_targets.sum().float(),
+            eb_mean_history_mass=aux['history_mass'].detach().float().mean(),
+            eb_mean_anchor_shift_m=aux['anchor_shift_m'],
+            eb_mean_history_reliability=masked_mean(aux['reliability'].detach().float(), aux['valid'].any(-1)),
+            eb_mean_motion_variance_m2=motion['variance'].detach().float().mean(),
+        )
         self.add(losses, 'existence', masked_mean(
             F.binary_cross_entropy_with_logits(logits, matched.float(), reduction='none'),
             matched | negatives,
@@ -74,7 +83,7 @@ class BeliefSupervision:
         nll = (step_nll * future_mask.unsqueeze(2)).sum(dim=-1)
         nll = -torch.logsumexp(motion['mode_probs'].float().clamp_min(1e-8).log() - nll, dim=-1)
         self.add(losses, 'uncertainty', masked_mean(
-            nll / future_mask.sum(-1).clamp_min(1), future_mask.any(dim=-1)
+            nll / future_mask.sum(-1).clamp_min(1), future_targets
         ))
 
         if calibrated and history is not None:
@@ -111,6 +120,7 @@ class BeliefSupervision:
         correct_mass = (probabilities[..., :-1] * same).sum(-1)
         correct_mass = torch.where(retrieved, correct_mass, probabilities[..., -1])
         self.add(losses, 'association', masked_mean(-correct_mass.clamp_min(1e-8).log(), eligible & has_known))
+        losses['eb_association_targets'] = (eligible & has_known).sum().float()
         monitored = eligible & available
         losses['eb_candidates_available'] = monitored.sum().float().detach()
         losses['eb_candidates_recalled'] = (monitored & retrieved).sum().float().detach()
@@ -119,6 +129,7 @@ class BeliefSupervision:
         probability = aux['mode_probs'].float().clamp_min(1e-8)
         mixture = (-evidence_nll + probability.log()).masked_fill(~valid, -1e6)
         self.add(losses, 'belief', masked_mean(-torch.logsumexp(mixture, dim=-1), same))
+        losses['eb_belief_targets'] = same.sum().float()
 
         prior_positions = aux['prior_position'][..., :2].float().detach()
         distance = torch.linalg.vector_norm(prior_positions - xy[:, :, None, None], dim=-1)
@@ -128,8 +139,8 @@ class BeliefSupervision:
         self.add(losses, 'rejection', masked_mean(
             F.binary_cross_entropy_with_logits(reliability, reliable.float(), reduction='none'), labeled
         ))
+        losses['eb_rejection_targets'] = labeled.sum().float()
         gate = aux['reliability'].float().detach()
         accepted = gate >= 0.5
         losses['eb_correct_history_rejected'] = masked_mean((~accepted).float(), labeled & reliable)
         losses['eb_wrong_history_accepted'] = masked_mean(accepted.float(), labeled & ~reliable)
-        losses['eb_mean_history_mass'] = aux['history_mass'].float().detach().mean()
