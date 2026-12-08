@@ -13,3 +13,26 @@
 首次工程短跑使用单独的 144 步、1 次有效更新的候选预热以及 2 次效用更新。按数据原顺序取两个训练场景、每场景前 8 帧。每个场景要求超过方向阈值的查询占可用查询至少 1%，并出现两个方向。如果短预热未产生足够残差，先按正式协议的 8 次候选更新重新检查，然后应用停止判据。
 
 正式机制回放沿用 V2 的 152 帧清单与 0.5、1.5、3、6 m 冲突、缺证据、缺证据加 6 m 错历史等条件。匹配覆盖、候选身份与 GT 配对量、实际反馈、局部效用及递归检测／轨迹误差分别报告，按场景 bootstrap。综合判断以两个 seed 的有害和有益反馈使用、原生指标、行人预测及干净性能共同为依据。如果主要收益跨 seed 反向或无法归因于 CTUF，封存结果并标注 `TASK_UTILITY_HYPOTHESIS_NOT_ESTABLISHED`。
+
+## 复跑与断点恢复
+
+从 SparseDrive 根目录执行以下命令。每个 train 使用独立目录，infer 先写预测与校验值，score 再调用原始指标实现。
+
+```bash
+export PYTHONPATH="$PWD" MPLCONFIGDIR="$PWD/.build/matplotlib"
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 OPENCV_FOR_THREADS_NUM=1
+for seed in 0 1; do
+  export EB_PNP_SEED="$seed"
+  study="work_dirs/eb_pnp_v3/seed$seed"
+  for model in f g; do
+    run="$study/${model}_long"
+    bash reproduction/run_eb_pnp_v3.sh train "$model" "$run"
+    bash reproduction/run_eb_pnp_v3.sh infer "$model" "$run"
+    bash reproduction/run_eb_pnp_v3.sh score "$model" "$run"
+  done
+  .venv/bin/python -m reproduction.eb_pnp_v3_mechanisms --study "$study" --out "$study" --seed "$seed"
+done
+.venv/bin/python -m reproduction.collect_eb_pnp_v3
+```
+
+运行中的优化器更新和跳步记录可用 `rg 'AMP micro_iter=' "$run"/train-*.log | tail` 检查。中断后使用原 seed、模型和目录，将已有检查点传给 `bash reproduction/run_eb_pnp_v3.sh train "$model" "$run" --resume-from "$run/iter_3840.pth"`。恢复后按真实 trace 比对完整采样顺序；实际路径和学习率的一致性决定恢复运行能否纳入同预算结论。
