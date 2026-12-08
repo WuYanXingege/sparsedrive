@@ -7,7 +7,6 @@ from itertools import islice
 import json
 from pathlib import Path
 import re
-import shutil
 
 from reproduction.checkpoints import sha256
 from reproduction.summarize_metrics import validated_subset
@@ -134,12 +133,15 @@ def main():
     parser.add_argument('--work-dir', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--source-commit', required=True)
+    parser.add_argument('--s1-belief-training-commit')
+    parser.add_argument('--mechanism-commit', action='append', nargs=2, default=[], metavar=('STAGE', 'SHA'))
     args = parser.parse_args()
     root = args.work_dir
     output = args.output
     dataset = output / 'dataset_manifest.json'
     resource_path = output / 'resource_profile.json'
     resources = read_json(resource_path)
+    mechanism_commits = dict(args.mechanism_commit)
     manifest = {
         'scope': 'DEVELOPMENT_SUBSET_RESULTS', 'source_commit': args.source_commit,
         'path_base': 'SparseDrive repository root', 'seed': 0,
@@ -161,6 +163,8 @@ def main():
             else:
                 record = export_training(path, variant, stop)
                 resources['training_runs'][directory] = record
+            record['source_commit'] = (args.s1_belief_training_commit or args.source_commit
+                                       if stage == 'S1' and variant != 'a' else args.source_commit)
             stage_runs[variant.upper()] = record
         export_metrics(root, output, stage, stage_runs, dataset)
         if stage_runs:
@@ -170,19 +174,21 @@ def main():
         if (mechanisms / 'mechanism_results.json').is_file():
             name = 'mechanism_results' if stage == 'S0' else 'mechanism_results_s1'
             for extension in ('json', 'csv'):
-                shutil.copyfile(mechanisms / f'mechanism_results.{extension}', output / f'{name}.{extension}')
-            manifest['mechanisms'][stage] = dict(local=str(mechanisms), exported=name)
+                (output / f'{name}.{extension}').write_text((mechanisms / f'mechanism_results.{extension}').read_text())
+            manifest['mechanisms'][stage] = dict(local=str(mechanisms), exported=name,
+                                                  source_commit=mechanism_commits.get(stage, args.source_commit))
     if manifest['runs']['S1']:
         resources['scope'] = 'S0 AND S1 DEVELOPMENT SUBSET RESULTS'
     strata = root / 'strata-s1'
     if (strata / 'mechanism_results.csv').is_file():
-        shutil.copyfile(strata / 'mechanism_results.csv', output / 'strata_results_s1.csv')
+        (output / 'strata_results_s1.csv').write_text((strata / 'mechanism_results.csv').read_text())
         report = read_json(strata / 'strata.json')
         for group in report['groups'].values():
             group.pop('members', None)
             group.pop('forecast_members', None)
         write_json(output / 'strata_manifest_s1.json', report)
-        manifest['mechanisms']['S1_strata'] = dict(local=str(strata), exported='strata_results_s1.csv')
+        manifest['mechanisms']['S1_strata'] = dict(local=str(strata), exported='strata_results_s1.csv',
+                                                    source_commit=mechanism_commits.get('S1', args.source_commit))
     resources['source_tree']['research_commit'] = args.source_commit
     write_json(resource_path, resources)
     write_json(output / 'experiment_manifest.json', manifest)

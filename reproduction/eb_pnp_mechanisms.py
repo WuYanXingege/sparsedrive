@@ -337,7 +337,7 @@ def main():
     (args.out / 'mechanism_results.json').write_text(json.dumps(payload, indent=2) + '\n')
     fields = sorted({key for row in payload['results'].values() for key in row})
     with (args.out / 'mechanism_results.csv').open('w', newline='') as file:
-        writer = csv.DictWriter(file, fieldnames=['condition_class', *fields])
+        writer = csv.DictWriter(file, fieldnames=['condition_class', *fields], lineterminator='\n')
         writer.writeheader()
         for key, row in payload['results'].items():
             writer.writerow(dict(condition_class=key, **row))

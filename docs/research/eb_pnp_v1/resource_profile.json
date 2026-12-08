@@ -5,7 +5,7 @@
     "research_commit": "6a0efdb2daddfe6af5b6b47c26795d60c95f8c23"
   },
   "path_base": "SparseDrive repository root",
-  "scope": "S0 ENGINEERING VALIDATION",
+  "scope": "S0 AND S1 DEVELOPMENT SUBSET RESULTS",
   "device": {
     "gpu": "NVIDIA GeForce RTX 5070 Ti",
     "gpu_total_mib": 16303,
@@ -559,6 +559,310 @@
         "resolved_config": "work_dirs/eb_pnp_v1/d_resume/d_full.py",
         "resolved_config_sha256": "7fdb1fb5ebf3da212b505fdb5d19d9f26953266537c9d513abfce2f8fb00714d"
       }
+    },
+    "s1_a": {
+      "variant": "A",
+      "seed": 0,
+      "training_log": "work_dirs/eb_pnp_v1/s1_a/train-20261208T160247.log",
+      "resolved_config": "work_dirs/eb_pnp_v1/s1_a/a_baseline.py",
+      "checkpoint": "work_dirs/eb_pnp_v1/s1_a/iter_384.pth",
+      "checkpoint_sha256": "1739e018d485c427ff450b03cbbf17eb170e694f8a3f8bda1406169a1abf75cc",
+      "final_training_state": {
+        "micro_iter": 384,
+        "optimizer_attempt": 8,
+        "successful_updates": 8,
+        "seen_samples": 384,
+        "lr": [
+          1.170665205318368e-06,
+          1.1706652053183682e-05
+        ],
+        "amp_scale": 1536.0,
+        "skipped": 0
+      },
+      "amp_optimizer_attempts_observed": [
+        {
+          "micro_iter": 48,
+          "optimizer_attempt": 1,
+          "successful_updates": 1,
+          "seen_samples": 48,
+          "lr": [
+            9.999999999999997e-06,
+            9.999999999999996e-05
+          ],
+          "amp_scale": 1536.0,
+          "skipped": 0
+        },
+        {
+          "micro_iter": 96,
+          "optimizer_attempt": 2,
+          "successful_updates": 2,
+          "seen_samples": 96,
+          "lr": [
+            1.9239556529787752e-05,
+            0.0001923955652978775
+          ],
+          "amp_scale": 1536.0,
+          "skipped": 0
+        },
+        {
+          "micro_iter": 144,
+          "optimizer_attempt": 3,
+          "successful_updates": 3,
+          "seen_samples": 144,
+          "lr": [
+            2.5610995116080413e-05,
+            0.0002561099511608041
+          ],
+          "amp_scale": 1536.0,
+          "skipped": 0
+        },
+        {
+          "micro_iter": 192,
+          "optimizer_attempt": 4,
+          "successful_updates": 4,
+          "seen_samples": 192,
+          "lr": [
+            2.0749511233990868e-05,
+            0.0002074951123399087
+          ],
+          "amp_scale": 1536.0,
+          "skipped": 0
+        },
+        {
+          "micro_iter": 240,
+          "optimizer_attempt": 5,
+          "successful_updates": 5,
+          "seen_samples": 240,
+          "lr": [
+            1.5014999999999998e-05,
+            0.00015015
+          ],
+          "amp_scale": 1536.0,
+          "skipped": 0
+        },
+        {
+          "micro_iter": 288,
+          "optimizer_attempt": 6,
+          "successful_updates": 6,
+          "seen_samples": 288,
+          "lr": [
+            9.280488766009129e-06,
+            9.280488766009129e-05
+          ],
+          "amp_scale": 1536.0,
+          "skipped": 0
+        },
+        {
+          "micro_iter": 336,
+          "optimizer_attempt": 7,
+          "successful_updates": 7,
+          "seen_samples": 336,
+          "lr": [
+            4.419004883919585e-06,
+            4.419004883919586e-05
+          ],
+          "amp_scale": 1536.0,
+          "skipped": 0
+        },
+        {
+          "micro_iter": 384,
+          "optimizer_attempt": 8,
+          "successful_updates": 8,
+          "seen_samples": 384,
+          "lr": [
+            1.170665205318368e-06,
+            1.1706652053183682e-05
+          ],
+          "amp_scale": 1536.0,
+          "skipped": 0
+        }
+      ],
+      "total_amp_skips": 0,
+      "parameter_audit": "work_dirs/eb_pnp_v1/s1_a/parameter_audit.json",
+      "total_trainable_parameters": 85910169,
+      "new_trainable_parameters": 0,
+      "changed_research_tensors": 0,
+      "research_tensors": 0,
+      "benchmark": {
+        "warmup_samples": 12,
+        "samples": 372,
+        "elapsed_s": 169.416,
+        "samples_per_s": 2.196,
+        "dataloader_wait_s": 10.823,
+        "peak_allocated_mib": 3669.23,
+        "peak_reserved_mib": 4260.0,
+        "gpu_used_mib_sampled": 5808.19,
+        "trainer_peak_rss_mib": 4645.95
+      },
+      "resolved_config_sha256": "1251bbedc846287eb708af879e2799e9ae31c41e11a6dbc05fc7dbee25c781c9",
+      "checkpoint_write_seconds": {
+        "192": 7.483,
+        "384": 4.766
+      },
+      "training_windows": "work_dirs/eb_pnp_v1/s1_a/20261208_160256.log.json",
+      "loss_curve": [
+        {
+          "iter": 12,
+          "loss_dense_depth": 0.57115,
+          "loss": 11.5143
+        },
+        {
+          "iter": 24,
+          "loss_dense_depth": 0.50809,
+          "loss": 15.11572
+        },
+        {
+          "iter": 36,
+          "loss_dense_depth": 0.35988,
+          "loss": 12.34409
+        },
+        {
+          "iter": 48,
+          "loss_dense_depth": 0.74419,
+          "loss": 14.54962
+        },
+        {
+          "iter": 60,
+          "loss_dense_depth": 0.71214,
+          "loss": 11.31151
+        },
+        {
+          "iter": 72,
+          "loss_dense_depth": 0.40722,
+          "loss": 9.75429
+        },
+        {
+          "iter": 84,
+          "loss_dense_depth": 0.51729,
+          "loss": 11.66962
+        },
+        {
+          "iter": 96,
+          "loss_dense_depth": 0.67549,
+          "loss": 13.2794
+        },
+        {
+          "iter": 108,
+          "loss_dense_depth": 0.47578,
+          "loss": 13.04008
+        },
+        {
+          "iter": 120,
+          "loss_dense_depth": 0.41743,
+          "loss": 10.93884
+        },
+        {
+          "iter": 132,
+          "loss_dense_depth": 0.44374,
+          "loss": 7.79637
+        },
+        {
+          "iter": 144,
+          "loss_dense_depth": 0.46956,
+          "loss": 8.93403
+        },
+        {
+          "iter": 156,
+          "loss_dense_depth": 0.60516,
+          "loss": 11.3646
+        },
+        {
+          "iter": 168,
+          "loss_dense_depth": 0.50279,
+          "loss": 11.2526
+        },
+        {
+          "iter": 180,
+          "loss_dense_depth": 0.3729,
+          "loss": 10.213
+        },
+        {
+          "iter": 192,
+          "loss_dense_depth": 0.68837,
+          "loss": 14.84887
+        },
+        {
+          "iter": 204,
+          "loss_dense_depth": 0.56311,
+          "loss": 14.85218
+        },
+        {
+          "iter": 216,
+          "loss_dense_depth": 0.79329,
+          "loss": 14.76838
+        },
+        {
+          "iter": 228,
+          "loss_dense_depth": 0.58798,
+          "loss": 13.93903
+        },
+        {
+          "iter": 240,
+          "loss_dense_depth": 0.55618,
+          "loss": 13.69091
+        },
+        {
+          "iter": 252,
+          "loss_dense_depth": 0.54452,
+          "loss": 14.22131
+        },
+        {
+          "iter": 264,
+          "loss_dense_depth": 0.53524,
+          "loss": 12.76989
+        },
+        {
+          "iter": 276,
+          "loss_dense_depth": 0.50689,
+          "loss": 16.47056
+        },
+        {
+          "iter": 288,
+          "loss_dense_depth": 0.43848,
+          "loss": 13.61444
+        },
+        {
+          "iter": 300,
+          "loss_dense_depth": 0.42762,
+          "loss": 8.89826
+        },
+        {
+          "iter": 312,
+          "loss_dense_depth": 0.43995,
+          "loss": 10.46097
+        },
+        {
+          "iter": 324,
+          "loss_dense_depth": 0.40857,
+          "loss": 12.25625
+        },
+        {
+          "iter": 336,
+          "loss_dense_depth": 0.46817,
+          "loss": 11.75661
+        },
+        {
+          "iter": 348,
+          "loss_dense_depth": 0.45914,
+          "loss": 12.07566
+        },
+        {
+          "iter": 360,
+          "loss_dense_depth": 0.46781,
+          "loss": 13.91829
+        },
+        {
+          "iter": 372,
+          "loss_dense_depth": 0.49454,
+          "loss": 13.82509
+        },
+        {
+          "iter": 384,
+          "loss_dense_depth": 0.60702,
+          "loss": 14.61862
+        }
+      ],
+      "source_commit": "6a0efdb2daddfe6af5b6b47c26795d60c95f8c23"
     }
   },
   "excluded_initial_d_attempt": {

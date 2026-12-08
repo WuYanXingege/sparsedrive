@@ -74,7 +74,7 @@ def main():
     parser.add_argument("--val-infos", type=Path, required=True)
     parser.add_argument("--work-dir", type=Path, required=True)
     parser.add_argument("--seed", type=int, default=0)
-    parser.add_argument("--workers", type=int, default=1)
+    parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--trusted-checkpoint-sha256")
     parser.add_argument("--strict-checkpoint", action="store_true")
     mode = parser.add_mutually_exclusive_group()
@@ -104,7 +104,8 @@ def main():
     config = args.config.resolve(strict=True)
     work_dir = args.work_dir.resolve()
     work_dir.mkdir(parents=True, exist_ok=False)
-    provenance.update(checkpoint=str(checkpoint), checkpoint_sha256=digest, config=str(config), seed=args.seed)
+    provenance.update(checkpoint=str(checkpoint), checkpoint_sha256=digest, config=str(config),
+                      seed=args.seed, loader_workers=args.workers)
     (work_dir / "subset_provenance.json").write_text(json.dumps(provenance, indent=2) + "\n")
     metrics = work_dir / "metrics.json"
     command = [sys.executable, "-u"]
@@ -141,6 +142,7 @@ def main():
     env["PYTHONPATH"] = os.pathsep.join(filter(None, (str(repo), env.get("PYTHONPATH"))))
     for name in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
         env.setdefault(name, "1")
+    env.setdefault("OPENCV_FOR_THREADS_NUM", "1")
     env.setdefault("MPLCONFIGDIR", str(repo / ".build/matplotlib"))
     print(f"Evaluation log is written to {work_dir / 'eval.log'}", flush=True)
     with (work_dir / "eval.log").open("w") as log:
