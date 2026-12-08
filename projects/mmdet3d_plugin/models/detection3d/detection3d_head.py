@@ -173,6 +173,7 @@ class Sparse4DHead(BaseModule):
         feature_maps: Union[torch.Tensor, List],
         metas: dict,
         feedback=None,
+        feedback_time=False,
     ):
         if isinstance(feature_maps, torch.Tensor):
             feature_maps = [feature_maps]
@@ -300,9 +301,11 @@ class Sparse4DHead(BaseModule):
                 if feedback is not None and i == self.final_refinement:
                     # Only ordinary queries carry predicted state into the stream.
                     n = self.instance_bank.num_anchor
-                    refined_feature, refined_anchor = feedback(
-                        instance_feature[:, :n], anchor[:, :n], classification[-1][:, :n]
-                    )
+                    args = (instance_feature[:, :n], anchor[:, :n], classification[-1][:, :n])
+                    if feedback_time:
+                        refined_feature, refined_anchor = feedback(*args, time_interval)
+                    else:
+                        refined_feature, refined_anchor = feedback(*args)
                     instance_feature = torch.cat((refined_feature, instance_feature[:, n:]), dim=1)
                     anchor = torch.cat((refined_anchor, anchor[:, n:]), dim=1)
                     anchor_embed = self.anchor_encoder(anchor)

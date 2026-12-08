@@ -38,6 +38,7 @@ class SparseBox3DLoss(nn.Module):
         suffix="",
         quality=None,
         cls_target=None,
+        reduction_override=None,
         **kwargs,
     ):
         # Some categories do not distinguish between positive and negative
@@ -64,8 +65,9 @@ class SparseBox3DLoss(nn.Module):
             )
 
         output = {}
+        reduction = {} if reduction_override is None else dict(reduction_override=reduction_override)
         box_loss = self.loss_box(
-            box, box_target, weight=weight, avg_factor=avg_factor
+            box, box_target, weight=weight, avg_factor=avg_factor, **reduction
         )
         output[f"{prefix}loss_box{suffix}"] = box_loss
 
@@ -76,7 +78,7 @@ class SparseBox3DLoss(nn.Module):
                 box_target[..., [X, Y, Z]] - box[..., [X, Y, Z]], p=2, dim=-1
             )
             cns_target = torch.exp(-cns_target)
-            cns_loss = self.loss_cns(cns, cns_target, avg_factor=avg_factor)
+            cns_loss = self.loss_cns(cns, cns_target, avg_factor=avg_factor, **reduction)
             output[f"{prefix}loss_cns{suffix}"] = cns_loss
 
             yns_target = (
@@ -88,6 +90,6 @@ class SparseBox3DLoss(nn.Module):
                 > 0
             )
             yns_target = yns_target.float()
-            yns_loss = self.loss_yns(yns, yns_target, avg_factor=avg_factor)
+            yns_loss = self.loss_yns(yns, yns_target, avg_factor=avg_factor, **reduction)
             output[f"{prefix}loss_yns{suffix}"] = yns_loss
         return output
