@@ -1,0 +1,138 @@
+{
+  "source_tree": {
+    "base_commit": "1976a0fe797aa5a47212b3bd90103078f7039312",
+    "study_changes_present_at_run": true
+  },
+  "path_base": "SparseDrive repository root",
+  "scope": "S0 ENGINEERING VALIDATION",
+  "seed": 0,
+  "device": "NVIDIA GeForce RTX 5070 Ti",
+  "torch_version": "2.8.0+cu128",
+  "checkpoint": "ckpt/sparsedrive_stage2.pth",
+  "checkpoint_sha256": "a9786bd3398907666ef436b287b465d6de8c424467413648e4614e0b884db7ad",
+  "official_tensors_strictly_loaded": 1324,
+  "configs": {
+    "a": "projects/configs/eb_pnp_v1/a_baseline.py",
+    "d": "projects/configs/eb_pnp_v1/d_full.py"
+  },
+  "dataset": "../reproduction_assets/trainval_interface/infos/nuscenes_infos_train.pkl",
+  "consecutive_frames": [
+    {
+      "dataset_index": 0,
+      "scene_token": "7b4a37ecca84421fbc22ad15e8b00ed8",
+      "sample_token": "707ee671c47a443a839ae6d33954612c",
+      "timestamp_us": 1535659227049117
+    },
+    {
+      "dataset_index": 1,
+      "scene_token": "7b4a37ecca84421fbc22ad15e8b00ed8",
+      "sample_token": "97020f95e6f74c2dba9a5ada2fbfb334",
+      "timestamp_us": 1535659227548440
+    },
+    {
+      "dataset_index": 2,
+      "scene_token": "7b4a37ecca84421fbc22ad15e8b00ed8",
+      "sample_token": "3bc8df46fb17479b9711eedc8e293e64",
+      "timestamp_us": 1535659228047789
+    },
+    {
+      "dataset_index": 41,
+      "scene_token": "58af378ff68b49c99aabf320dca1ee25",
+      "sample_token": "2f78c87a92c540bcabec15760024bc20",
+      "timestamp_us": 1537290666298485
+    }
+  ],
+  "rtol": 0.0001,
+  "atol": 0.0003,
+  "interventions": {
+    "future_gt_invariance": {
+      "changed_inputs": [
+        "gt_agent_fut_trajs",
+        "gt_ego_fut_trajs",
+        "gt_agent_fut_masks",
+        "gt_ego_fut_masks"
+      ],
+      "trajectory_transform": "-label + 37",
+      "mask_transform": "logical_not",
+      "ego_route_command": "original native routing input"
+    },
+    "mode_permutation": {
+      "history_mode_order": "reversed consistently across mode-indexed tensors"
+    }
+  },
+  "reference_result": {
+    "aggregation": "grid_sample",
+    "deterministic_algorithms": true,
+    "future_gt_invariance": {
+      "passed": true,
+      "bitwise_equal": true,
+      "worst_abs_error": {
+        "detection": 0,
+        "mapping": 0,
+        "motion": 0,
+        "planning": 0,
+        "decoded": 0
+      },
+      "violating": []
+    },
+    "mode_permutation": {
+      "passed": true,
+      "bitwise_equal": false,
+      "worst_abs_error": {
+        "detection": 0,
+        "mapping": 0,
+        "motion": 9.5367431640625e-07,
+        "planning": 0,
+        "decoded": 0
+      },
+      "violating": []
+    },
+    "sources": [
+      "work_dirs/eb_pnp_v1/engineering/engineering_validation.json",
+      "work_dirs/eb_pnp_v1/engineering/real_frames_grid.log"
+    ]
+  },
+  "initial_packed_cuda_comparison": {
+    "aggregation": "cuda_ext",
+    "future_gt_invariance": {
+      "passed": false,
+      "bitwise_equal": false,
+      "worst_abs_error": {
+        "detection": 122,
+        "mapping": 0.11464548110961914,
+        "motion": 5.294957637786865,
+        "planning": 0.014246821403503418,
+        "decoded": 240
+      },
+      "violating_tensor_count": 111,
+      "first_violation": {
+        "frame": 0,
+        "field": "detection.classification.2",
+        "error": 0.0016231536865234375
+      }
+    },
+    "mode_permutation": {
+      "passed": false,
+      "bitwise_equal": false,
+      "worst_abs_error": {
+        "detection": 118,
+        "mapping": 0.11679410934448242,
+        "motion": 7.004495620727539,
+        "planning": 0.039114415645599365,
+        "decoded": 223
+      },
+      "violating_tensor_count": 110,
+      "first_violation": {
+        "frame": 0,
+        "field": "detection.classification.2",
+        "error": 0.0009679794311523438
+      }
+    },
+    "sources": [
+      "work_dirs/eb_pnp_v1/engineering/engineering_validation_cuda_ext_initial.json",
+      "work_dirs/eb_pnp_v1/engineering/real_frames.log"
+    ],
+    "caveat": "The first production packed CUDA comparison exceeded tolerance. The deformation CUDA kernel uses atomicAdd in forward accumulation, which can vary the floating-point sum order. The initial comparison did not measure a fresh native-to-native control, so the observed differences cannot be attributed exclusively to this source. The shared deterministic grid_sample reference verifies the reported parity and causal checks for its own backend."
+  },
+  "passed_under_reference_backend": true
+}

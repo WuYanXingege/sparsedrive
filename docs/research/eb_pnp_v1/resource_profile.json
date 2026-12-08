@@ -1,0 +1,568 @@
+{
+  "source_tree": {
+    "base_commit": "1976a0fe797aa5a47212b3bd90103078f7039312",
+    "study_changes_present_at_run": true,
+    "research_commit": "6a0efdb2daddfe6af5b6b47c26795d60c95f8c23"
+  },
+  "path_base": "SparseDrive repository root",
+  "scope": "S0 ENGINEERING VALIDATION",
+  "device": {
+    "gpu": "NVIDIA GeForce RTX 5070 Ti",
+    "gpu_total_mib": 16303,
+    "gpu_compute_capability": "12.0",
+    "nvidia_driver": "570.133.07",
+    "torch": "2.8.0+cu128",
+    "cpu": "Intel Core i9-10900K",
+    "cpu_cores": 10,
+    "cpu_threads": 20,
+    "ram_gib_reported_by_free_h": 31,
+    "operating_system": "Ubuntu 20.04.6",
+    "kernel": "5.15.0-139-generic",
+    "workspace_available_bytes_at_storage_audit": 89732915200,
+    "hardware_storage_audit_source": "docs/research/eb_pnp_v1/dataset_storage_report.md"
+  },
+  "initialization": {
+    "checkpoint": "ckpt/sparsedrive_stage2.pth",
+    "checkpoint_sha256": "a9786bd3398907666ef436b287b465d6de8c424467413648e4614e0b884db7ad"
+  },
+  "benchmark_method": {
+    "source": "projects/mmdet3d_plugin/apis/single_gpu.py",
+    "log_line": "Benchmark warmup=",
+    "time_window": "After the warmup microstep through the last training iteration including checkpoint I/O.",
+    "memory_units": "MiB",
+    "gpu_used_mib_sampled_meaning": "Peak sampled total device usage (total minus free).",
+    "trainer_peak_rss_mib_meaning": "Process maximum resident memory for the trainer.",
+    "resume_benchmark": "The benchmark hook starts at global microstep 12. The resumed run starts at 49 and has MMCV logged step windows only."
+  },
+  "training_runs": {
+    "s0_a": {
+      "variant": "A",
+      "seed": 0,
+      "split": "S0",
+      "initial_training_state": {
+        "micro_iters": 0,
+        "seen_samples": 0,
+        "optimizer_attempts": 0,
+        "successful_updates": 0,
+        "cumulative_iters": 48,
+        "max_iters": 96,
+        "sampler_skip": 0,
+        "seed": 0
+      },
+      "final_training_state": {
+        "micro_iter": 96,
+        "optimizer_attempt": 2,
+        "successful_updates": 2,
+        "seen_samples": 96,
+        "lr": [
+          1.5014999999999998e-05,
+          0.00015015
+        ],
+        "amp_scale": 1536.0,
+        "skipped": 0
+      },
+      "resume": null,
+      "amp_optimizer_attempts_observed": [
+        {
+          "micro_iter": 48,
+          "optimizer_attempt": 1,
+          "successful_updates": 1,
+          "seen_samples": 48,
+          "lr": [
+            9.999999999999997e-06,
+            9.999999999999996e-05
+          ],
+          "amp_scale": 1536.0,
+          "skipped": 0
+        },
+        {
+          "micro_iter": 96,
+          "optimizer_attempt": 2,
+          "successful_updates": 2,
+          "seen_samples": 96,
+          "lr": [
+            1.5014999999999998e-05,
+            0.00015015
+          ],
+          "amp_scale": 1536.0,
+          "skipped": 0
+        }
+      ],
+      "motion_gradient_audit": {
+        "micro_iter": 1,
+        "motion_regression_loss": 0.436263,
+        "current_detection_feature_gradient_l2": 0.306433,
+        "detector_parameter": "head.det_head.layers.37.weight",
+        "detector_parameter_gradient_l2": 0.284015
+      },
+      "temporal_audit": {
+        "continued_intervals": 92,
+        "discontinuities": 3,
+        "cross_scene": 3,
+        "motion_gradient_probed": true,
+        "time_breaks": [
+          {
+            "micro_iter": 22,
+            "timestamp_gap_s": 1945.15,
+            "ego_period": 1
+          },
+          {
+            "micro_iter": 42,
+            "timestamp_gap_s": -1954.15,
+            "ego_period": 1
+          },
+          {
+            "micro_iter": 62,
+            "timestamp_gap_s": -1631460.0,
+            "ego_period": 1
+          }
+        ]
+      },
+      "benchmark": {
+        "warmup_samples": 12,
+        "samples": 84,
+        "elapsed_s": 42.659,
+        "samples_per_s": 1.969,
+        "dataloader_wait_s": 0.763,
+        "peak_allocated_mib": 3669.1,
+        "peak_reserved_mib": 4260.0,
+        "gpu_used_mib_sampled": 5784.19,
+        "trainer_peak_rss_mib": 4681.82
+      },
+      "logged_training_windows": [
+        {
+          "micro_iter": 12,
+          "peak_allocated_mib_mmcv": 3006,
+          "step_time_s_logged": 0.53768,
+          "data_time_s_logged": 0.05115,
+          "total_loss": 11.01658,
+          "motion_regression_loss": 0.28098,
+          "gradient_norm_logged": null
+        },
+        {
+          "micro_iter": 24,
+          "peak_allocated_mib_mmcv": 3006,
+          "step_time_s_logged": 0.37906,
+          "data_time_s_logged": 0.00898,
+          "total_loss": 11.754,
+          "motion_regression_loss": 0.23261,
+          "gradient_norm_logged": null
+        },
+        {
+          "micro_iter": 36,
+          "peak_allocated_mib_mmcv": 3006,
+          "step_time_s_logged": 0.40057,
+          "data_time_s_logged": 0.00966,
+          "total_loss": 12.60775,
+          "motion_regression_loss": 0.24419,
+          "gradient_norm_logged": null
+        },
+        {
+          "micro_iter": 48,
+          "peak_allocated_mib_mmcv": 3006,
+          "step_time_s_logged": 0.79284,
+          "data_time_s_logged": 0.00983,
+          "total_loss": 11.7977,
+          "motion_regression_loss": 0.26175,
+          "gradient_norm_logged": 11.83654
+        },
+        {
+          "micro_iter": 60,
+          "peak_allocated_mib_mmcv": 3669,
+          "step_time_s_logged": 0.40692,
+          "data_time_s_logged": 0.00981,
+          "total_loss": 11.66436,
+          "motion_regression_loss": 0.38881,
+          "gradient_norm_logged": 11.83654
+        },
+        {
+          "micro_iter": 72,
+          "peak_allocated_mib_mmcv": 3669,
+          "step_time_s_logged": 0.39792,
+          "data_time_s_logged": 0.01088,
+          "total_loss": 14.86498,
+          "motion_regression_loss": 0.99636,
+          "gradient_norm_logged": 11.83654
+        },
+        {
+          "micro_iter": 84,
+          "peak_allocated_mib_mmcv": 3669,
+          "step_time_s_logged": 0.39949,
+          "data_time_s_logged": 0.00989,
+          "total_loss": 11.58423,
+          "motion_regression_loss": 0.5605,
+          "gradient_norm_logged": 11.83654
+        },
+        {
+          "micro_iter": 96,
+          "peak_allocated_mib_mmcv": 3669,
+          "step_time_s_logged": 0.77822,
+          "data_time_s_logged": 0.00989,
+          "total_loss": 11.80344,
+          "motion_regression_loss": 0.93782,
+          "gradient_norm_logged": 21.73704
+        }
+      ],
+      "parameter_counts": {
+        "new_trainable_parameters": 0,
+        "total_trainable_parameters": 85910169
+      },
+      "checkpoints": [
+        {
+          "micro_iter": 48,
+          "elapsed_s": 4.587,
+          "path": "work_dirs/eb_pnp_v1/a_dev/iter_48.pth",
+          "bytes": 1033715637,
+          "sha256": "cb5c6223e8c57d6cb7822e638180c4a0566157d136f8769da6b5c3077685731f"
+        },
+        {
+          "micro_iter": 96,
+          "elapsed_s": 4.338,
+          "path": "work_dirs/eb_pnp_v1/a_dev/iter_96.pth",
+          "bytes": 1033715829,
+          "sha256": "4d60d78167c5ac0d5f1e7c5118389e867ec75dee74d93b86ca6953a72bc40842"
+        }
+      ],
+      "sources": {
+        "text_log": "work_dirs/eb_pnp_v1/a_dev/20261208_155311.log",
+        "json_log": "work_dirs/eb_pnp_v1/a_dev/20261208_155311.log.json",
+        "parameter_audit": "work_dirs/eb_pnp_v1/a_dev/parameter_audit.json",
+        "resolved_config": "work_dirs/eb_pnp_v1/a_dev/a_baseline.py",
+        "resolved_config_sha256": "c65572e577e6f62dad6c2371d0181c16271f71be282221e664e8e2f3a64ec651"
+      }
+    },
+    "s0_d": {
+      "variant": "D",
+      "seed": 0,
+      "split": "S0",
+      "initial_training_state": {
+        "micro_iters": 0,
+        "seen_samples": 0,
+        "optimizer_attempts": 0,
+        "successful_updates": 0,
+        "cumulative_iters": 48,
+        "max_iters": 96,
+        "sampler_skip": 0,
+        "seed": 0
+      },
+      "final_training_state": {
+        "micro_iter": 96,
+        "optimizer_attempt": 2,
+        "successful_updates": 2,
+        "seen_samples": 96,
+        "lr": [
+          1.5014999999999998e-05,
+          0.00015015
+        ],
+        "amp_scale": 1536.0,
+        "skipped": 0
+      },
+      "resume": null,
+      "amp_optimizer_attempts_observed": [
+        {
+          "micro_iter": 48,
+          "optimizer_attempt": 1,
+          "successful_updates": 1,
+          "seen_samples": 48,
+          "lr": [
+            9.999999999999997e-06,
+            9.999999999999996e-05
+          ],
+          "amp_scale": 1536.0,
+          "skipped": 0
+        },
+        {
+          "micro_iter": 96,
+          "optimizer_attempt": 2,
+          "successful_updates": 2,
+          "seen_samples": 96,
+          "lr": [
+            1.5014999999999998e-05,
+            0.00015015
+          ],
+          "amp_scale": 1536.0,
+          "skipped": 0
+        }
+      ],
+      "motion_gradient_audit": {
+        "micro_iter": 1,
+        "motion_regression_loss": 0.48409,
+        "current_detection_feature_gradient_l2": 0.140041,
+        "detector_parameter": "head.det_head.layers.37.weight",
+        "detector_parameter_gradient_l2": 0.148497
+      },
+      "temporal_audit": {
+        "continued_intervals": 92,
+        "discontinuities": 3,
+        "cross_scene": 3,
+        "motion_gradient_probed": true,
+        "time_breaks": [
+          {
+            "micro_iter": 22,
+            "timestamp_gap_s": 1945.15,
+            "ego_period": 1
+          },
+          {
+            "micro_iter": 42,
+            "timestamp_gap_s": -1954.15,
+            "ego_period": 1
+          },
+          {
+            "micro_iter": 62,
+            "timestamp_gap_s": -1631460.0,
+            "ego_period": 1
+          }
+        ]
+      },
+      "benchmark": {
+        "warmup_samples": 12,
+        "samples": 84,
+        "elapsed_s": 59.512,
+        "samples_per_s": 1.411,
+        "dataloader_wait_s": 0.794,
+        "peak_allocated_mib": 3703.05,
+        "peak_reserved_mib": 4302.0,
+        "gpu_used_mib_sampled": 5828.19,
+        "trainer_peak_rss_mib": 4654.39
+      },
+      "logged_training_windows": [
+        {
+          "micro_iter": 12,
+          "peak_allocated_mib_mmcv": 3042,
+          "step_time_s_logged": 0.58994,
+          "data_time_s_logged": 0.06609,
+          "total_loss": 11.21942,
+          "motion_regression_loss": 0.29244,
+          "gradient_norm_logged": null
+        },
+        {
+          "micro_iter": 24,
+          "peak_allocated_mib_mmcv": 3042,
+          "step_time_s_logged": 0.42,
+          "data_time_s_logged": 0.01002,
+          "total_loss": 11.91105,
+          "motion_regression_loss": 0.23408,
+          "gradient_norm_logged": null
+        },
+        {
+          "micro_iter": 36,
+          "peak_allocated_mib_mmcv": 3042,
+          "step_time_s_logged": 0.42921,
+          "data_time_s_logged": 0.01052,
+          "total_loss": 12.88927,
+          "motion_regression_loss": 0.23019,
+          "gradient_norm_logged": null
+        },
+        {
+          "micro_iter": 48,
+          "peak_allocated_mib_mmcv": 3042,
+          "step_time_s_logged": 0.83436,
+          "data_time_s_logged": 0.00958,
+          "total_loss": 12.145,
+          "motion_regression_loss": 0.25492,
+          "gradient_norm_logged": 11.29623
+        },
+        {
+          "micro_iter": 60,
+          "peak_allocated_mib_mmcv": 3703,
+          "step_time_s_logged": 0.44232,
+          "data_time_s_logged": 0.01045,
+          "total_loss": 12.23788,
+          "motion_regression_loss": 0.39589,
+          "gradient_norm_logged": 11.29623
+        },
+        {
+          "micro_iter": 72,
+          "peak_allocated_mib_mmcv": 3703,
+          "step_time_s_logged": 0.43244,
+          "data_time_s_logged": 0.01042,
+          "total_loss": 14.83494,
+          "motion_regression_loss": 0.9586,
+          "gradient_norm_logged": 11.29623
+        },
+        {
+          "micro_iter": 84,
+          "peak_allocated_mib_mmcv": 3703,
+          "step_time_s_logged": 0.4463,
+          "data_time_s_logged": 0.01031,
+          "total_loss": 11.72389,
+          "motion_regression_loss": 0.55802,
+          "gradient_norm_logged": 11.29623
+        },
+        {
+          "micro_iter": 96,
+          "peak_allocated_mib_mmcv": 3703,
+          "step_time_s_logged": 1.95381,
+          "data_time_s_logged": 0.01168,
+          "total_loss": 12.0972,
+          "motion_regression_loss": 0.94576,
+          "gradient_norm_logged": 20.98166
+        }
+      ],
+      "parameter_counts": {
+        "new_trainable_parameters": 173389,
+        "total_trainable_parameters": 86083558
+      },
+      "checkpoints": [
+        {
+          "micro_iter": 48,
+          "elapsed_s": 4.723,
+          "path": "work_dirs/eb_pnp_v1/d_short/iter_48.pth",
+          "bytes": 1035858873,
+          "sha256": "c6b428a3db6724645e08e99b6c1de97465d96d9a1d9d9b1eb81113b4f4b12680"
+        },
+        {
+          "micro_iter": 96,
+          "elapsed_s": 17.918,
+          "path": "work_dirs/eb_pnp_v1/d_short/iter_96.pth",
+          "bytes": 1035859065,
+          "sha256": "960d28bf2efabd415e50d6040b09fcb3bf83da1633e5f6bf4440029d6274eba2"
+        }
+      ],
+      "sources": {
+        "text_log": "work_dirs/eb_pnp_v1/d_short/20261208_155015.log",
+        "json_log": "work_dirs/eb_pnp_v1/d_short/20261208_155015.log.json",
+        "parameter_audit": "work_dirs/eb_pnp_v1/d_short/parameter_audit.json",
+        "resolved_config": "work_dirs/eb_pnp_v1/d_short/d_full.py",
+        "resolved_config_sha256": "972afb96144ce3710b214b360c1f4543a2d2d2f5ac78c0606fa448a1079bec39"
+      }
+    },
+    "s0_d_resume": {
+      "variant": "D",
+      "seed": 0,
+      "split": "S0",
+      "initial_training_state": {
+        "micro_iters": 48,
+        "seen_samples": 48,
+        "optimizer_attempts": 1,
+        "successful_updates": 1,
+        "cumulative_iters": 48,
+        "max_iters": 96,
+        "sampler_skip": 13,
+        "seed": 0
+      },
+      "final_training_state": {
+        "micro_iter": 96,
+        "optimizer_attempt": 2,
+        "successful_updates": 2,
+        "seen_samples": 96,
+        "lr": [
+          1.5014999999999998e-05,
+          0.00015015
+        ],
+        "amp_scale": 1536.0,
+        "skipped": 0
+      },
+      "resume": {
+        "source_checkpoint": "work_dirs/eb_pnp_v1/d_short/iter_48.pth",
+        "start_checkpoint_micro_iter": 48,
+        "start_successful_updates": 1,
+        "frames_skipped_at_resume": 13,
+        "cumulative_skipped_frames": 13,
+        "first_resumed_micro_iter": 49,
+        "last_resumed_micro_iter": 96,
+        "new_successful_optimizer_updates": 1,
+        "restarted_with_empty_model_caches": true,
+        "restarted_data_loader_workers_and_prefetch": true,
+        "source_checkpoint_sha256": "c6b428a3db6724645e08e99b6c1de97465d96d9a1d9d9b1eb81113b4f4b12680"
+      },
+      "amp_optimizer_attempts_observed": [
+        {
+          "micro_iter": 96,
+          "optimizer_attempt": 2,
+          "successful_updates": 2,
+          "seen_samples": 96,
+          "lr": [
+            1.5014999999999998e-05,
+            0.00015015
+          ],
+          "amp_scale": 1536.0,
+          "skipped": 0
+        }
+      ],
+      "motion_gradient_audit": {
+        "micro_iter": 49,
+        "motion_regression_loss": 2.31899,
+        "current_detection_feature_gradient_l2": 0.0979005,
+        "detector_parameter": "head.det_head.layers.37.weight",
+        "detector_parameter_gradient_l2": 0.131376
+      },
+      "temporal_audit": {
+        "continued_intervals": 46,
+        "discontinuities": 1,
+        "cross_scene": 1,
+        "motion_gradient_probed": true,
+        "time_breaks": [
+          {
+            "micro_iter": 90,
+            "timestamp_gap_s": 1633360.0,
+            "ego_period": 1
+          }
+        ]
+      },
+      "benchmark": null,
+      "logged_training_windows": [
+        {
+          "micro_iter": 60,
+          "peak_allocated_mib_mmcv": 3706,
+          "step_time_s_logged": 0.57629,
+          "data_time_s_logged": 0.05966,
+          "total_loss": 14.32158,
+          "motion_regression_loss": 1.06959,
+          "gradient_norm_logged": null
+        },
+        {
+          "micro_iter": 72,
+          "peak_allocated_mib_mmcv": 3706,
+          "step_time_s_logged": 0.41634,
+          "data_time_s_logged": 0.00903,
+          "total_loss": 11.81238,
+          "motion_regression_loss": 0.5486,
+          "gradient_norm_logged": null
+        },
+        {
+          "micro_iter": 84,
+          "peak_allocated_mib_mmcv": 3706,
+          "step_time_s_logged": 0.41976,
+          "data_time_s_logged": 0.00985,
+          "total_loss": 11.84522,
+          "motion_regression_loss": 1.01649,
+          "gradient_norm_logged": null
+        },
+        {
+          "micro_iter": 96,
+          "peak_allocated_mib_mmcv": 3706,
+          "step_time_s_logged": 0.85671,
+          "data_time_s_logged": 0.01223,
+          "total_loss": 13.02722,
+          "motion_regression_loss": 0.28762,
+          "gradient_norm_logged": 28.99125
+        }
+      ],
+      "parameter_counts": {
+        "new_trainable_parameters": 173389,
+        "total_trainable_parameters": 86083558
+      },
+      "checkpoints": [
+        {
+          "micro_iter": 96,
+          "elapsed_s": 4.837,
+          "path": "work_dirs/eb_pnp_v1/d_resume/iter_96.pth",
+          "bytes": 1035858937,
+          "sha256": "a64cea99abf242b8698cebd1b5a552b5eafb50cb5d96533f915d876830d6e369"
+        }
+      ],
+      "sources": {
+        "text_log": "work_dirs/eb_pnp_v1/d_resume/20261208_155222.log",
+        "json_log": "work_dirs/eb_pnp_v1/d_resume/20261208_155222.log.json",
+        "parameter_audit": "work_dirs/eb_pnp_v1/d_resume/parameter_audit.json",
+        "resolved_config": "work_dirs/eb_pnp_v1/d_resume/d_full.py",
+        "resolved_config_sha256": "7fdb1fb5ebf3da212b505fdb5d19d9f26953266537c9d513abfce2f8fb00714d"
+      }
+    }
+  },
+  "excluded_initial_d_attempt": {
+    "source": "work_dirs/eb_pnp_v1/d_short/train-20261208T154652.log",
+    "reason": "Distributed training stopped when img_backbone.layer4.2.bn3.weight was marked ready twice."
+  }
+}

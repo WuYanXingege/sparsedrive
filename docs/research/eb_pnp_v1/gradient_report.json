@@ -1,0 +1,469 @@
+{
+  "source_tree": {
+    "base_commit": "1976a0fe797aa5a47212b3bd90103078f7039312",
+    "study_changes_present_at_run": true
+  },
+  "path_base": "SparseDrive repository root",
+  "scope": "S0 ENGINEERING VALIDATION",
+  "sources": [
+    "work_dirs/eb_pnp_v1/engineering/gradient_report.json",
+    "work_dirs/eb_pnp_v1/engineering/gradient.log",
+    "work_dirs/eb_pnp_v1/d_short/parameter_audit.json"
+  ],
+  "config": "projects/configs/eb_pnp_v1/d_full.py",
+  "config_sha256": "ea3a1664cb7dbd302c464a2dd3a51aa0f3945d6d6d015e0c797cb3fb6e26b7bc",
+  "checkpoint": "work_dirs/eb_pnp_v1/d_short/iter_96.pth",
+  "torch_version": "2.8.0+cu128",
+  "seed": 0,
+  "maximum_frames": 4,
+  "frames": [
+    {
+      "dataset_index": 0,
+      "scene_token": "7b4a37ecca84421fbc22ad15e8b00ed8",
+      "sample_token": "707ee671c47a443a839ae6d33954612c",
+      "timestamp_us": 1535659227049117,
+      "supervision": {
+        "matched": 3,
+        "future": 3,
+        "history": 0,
+        "future_with_history": 0,
+        "available_history": 0,
+        "correct_history": 0,
+        "visual_modes": 0
+      },
+      "probes": {
+        "detection_to_perception_feedback": {
+          "losses": [
+            "det_loss_cls_5",
+            "det_loss_box_5",
+            "det_loss_cns_5",
+            "det_loss_yns_5"
+          ],
+          "supervision": "history",
+          "observations": 0,
+          "status": "no_supervision"
+        },
+        "motion_to_bcmd": {
+          "losses": [
+            "motion_loss_reg_0"
+          ],
+          "supervision": "future_with_history",
+          "observations": 0,
+          "status": "no_supervision"
+        },
+        "motion_to_current_detection_feature": {
+          "losses": [
+            "motion_loss_reg_0"
+          ],
+          "supervision": "future",
+          "observations": 3,
+          "loss_value": 2.1913743019104004,
+          "gradients": {
+            "detection.instance_feature": {
+              "present": true,
+              "finite": true,
+              "nonzero": true,
+              "max_abs": 0.041471801698207855
+            }
+          },
+          "status": "pass"
+        },
+        "belief_to_observation_uncertainty": {
+          "losses": [],
+          "supervision": "correct_history",
+          "observations": 0,
+          "status": "no_supervision"
+        },
+        "belief_to_visual_evidence": {
+          "losses": [],
+          "supervision": "correct_history",
+          "observations": 0,
+          "status": "no_supervision"
+        },
+        "association_to_identity_head": {
+          "losses": [],
+          "supervision": "correct_history",
+          "observations": 0,
+          "status": "no_supervision"
+        },
+        "rejection_to_reliability_head": {
+          "losses": [],
+          "supervision": "correct_history",
+          "observations": 0,
+          "status": "no_supervision"
+        },
+        "uncertainty_to_current_compression": {
+          "losses": [
+            "loss_eb_uncertainty"
+          ],
+          "supervision": "future",
+          "observations": 3,
+          "loss_value": 0.14531603455543518,
+          "gradients": {
+            "head.belief_decoder.compression.0.weight": {
+              "present": true,
+              "finite": true,
+              "nonzero": true,
+              "max_abs": 0.003773587290197611
+            }
+          },
+          "status": "pass"
+        },
+        "uncertainty_to_variance_head": {
+          "losses": [
+            "loss_eb_uncertainty"
+          ],
+          "supervision": "future",
+          "observations": 3,
+          "loss_value": 0.14531603455543518,
+          "gradients": {
+            "head.belief_decoder.log_variance.weight": {
+              "present": true,
+              "finite": true,
+              "nonzero": true,
+              "max_abs": 0.029575923457741737
+            }
+          },
+          "status": "pass"
+        },
+        "uncertainty_to_mode_probability_head": {
+          "losses": [
+            "loss_eb_uncertainty"
+          ],
+          "supervision": "future",
+          "observations": 3,
+          "loss_value": 0.14531603455543518,
+          "gradients": {
+            "head.belief_decoder.mode_correction.weight": {
+              "present": true,
+              "finite": true,
+              "nonzero": true,
+              "max_abs": 0.0026574749499559402
+            }
+          },
+          "status": "pass"
+        },
+        "existence_to_existence_head": {
+          "losses": [
+            "loss_eb_existence"
+          ],
+          "supervision": "matched",
+          "observations": 3,
+          "loss_value": 0.007480452302843332,
+          "gradients": {
+            "head.belief_update.existence_head.2.weight": {
+              "present": true,
+              "finite": true,
+              "nonzero": true,
+              "max_abs": 0.0023315621074289083
+            }
+          },
+          "status": "pass"
+        }
+      }
+    },
+    {
+      "dataset_index": 1,
+      "scene_token": "7b4a37ecca84421fbc22ad15e8b00ed8",
+      "sample_token": "97020f95e6f74c2dba9a5ada2fbfb334",
+      "timestamp_us": 1535659227548440,
+      "supervision": {
+        "matched": 3,
+        "future": 3,
+        "history": 615,
+        "future_with_history": 3,
+        "available_history": 3,
+        "correct_history": 3,
+        "visual_modes": 9714
+      },
+      "probes": {
+        "detection_to_perception_feedback": {
+          "losses": [
+            "det_loss_cls_5",
+            "det_loss_box_5",
+            "det_loss_cns_5",
+            "det_loss_yns_5"
+          ],
+          "supervision": "history",
+          "observations": 615,
+          "loss_value": 1.9212602376937866,
+          "gradients": {
+            "head.belief_update.feedback.2.weight": {
+              "present": true,
+              "finite": true,
+              "nonzero": true,
+              "max_abs": 0.2616400122642517
+            }
+          },
+          "status": "pass"
+        },
+        "motion_to_bcmd": {
+          "losses": [
+            "motion_loss_reg_0"
+          ],
+          "supervision": "future_with_history",
+          "observations": 3,
+          "loss_value": 1.7247835397720337,
+          "gradients": {
+            "head.belief_decoder.feedback.weight": {
+              "present": true,
+              "finite": true,
+              "nonzero": true,
+              "max_abs": 0.0448930524289608
+            },
+            "head.belief_decoder.current_encoder.weight": {
+              "present": true,
+              "finite": true,
+              "nonzero": true,
+              "max_abs": 9.740445966599509e-05
+            }
+          },
+          "status": "pass"
+        },
+        "motion_to_current_detection_feature": {
+          "losses": [
+            "motion_loss_reg_0"
+          ],
+          "supervision": "future",
+          "observations": 3,
+          "loss_value": 1.7247835397720337,
+          "gradients": {
+            "detection.instance_feature": {
+              "present": true,
+              "finite": true,
+              "nonzero": true,
+              "max_abs": 0.02465248480439186
+            }
+          },
+          "status": "pass"
+        },
+        "belief_to_observation_uncertainty": {
+          "losses": [
+            "loss_eb_belief"
+          ],
+          "supervision": "correct_history",
+          "observations": 3,
+          "loss_value": 0.1693975180387497,
+          "gradients": {
+            "head.belief_update.uncertainty_head.2.weight": {
+              "present": true,
+              "finite": true,
+              "nonzero": true,
+              "max_abs": 0.003647156059741974
+            }
+          },
+          "status": "pass"
+        },
+        "belief_to_visual_evidence": {
+          "losses": [
+            "loss_eb_belief"
+          ],
+          "supervision": "correct_history",
+          "observations": 3,
+          "loss_value": 0.1693975180387497,
+          "gradients": {
+            "head.belief_update.visual_score.2.weight": {
+              "present": true,
+              "finite": true,
+              "nonzero": true,
+              "max_abs": 0.0012384485453367233
+            }
+          },
+          "status": "pass"
+        },
+        "association_to_identity_head": {
+          "losses": [
+            "loss_eb_association"
+          ],
+          "supervision": "correct_history",
+          "observations": 3,
+          "loss_value": 0.06866925209760666,
+          "gradients": {
+            "head.belief_update.association_head.2.weight": {
+              "present": true,
+              "finite": true,
+              "nonzero": true,
+              "max_abs": 0.004093807190656662
+            }
+          },
+          "status": "pass"
+        },
+        "rejection_to_reliability_head": {
+          "losses": [
+            "loss_eb_rejection"
+          ],
+          "supervision": "correct_history",
+          "observations": 3,
+          "loss_value": 0.06342360377311707,
+          "gradients": {
+            "head.belief_update.reliability_head.2.weight": {
+              "present": true,
+              "finite": true,
+              "nonzero": true,
+              "max_abs": 0.020009012892842293
+            }
+          },
+          "status": "pass"
+        },
+        "uncertainty_to_current_compression": {
+          "losses": [
+            "loss_eb_uncertainty"
+          ],
+          "supervision": "future",
+          "observations": 3,
+          "loss_value": 0.13481086492538452,
+          "gradients": {
+            "head.belief_decoder.compression.0.weight": {
+              "present": true,
+              "finite": true,
+              "nonzero": true,
+              "max_abs": 0.0035650506615638733
+            }
+          },
+          "status": "pass"
+        },
+        "uncertainty_to_variance_head": {
+          "losses": [
+            "loss_eb_uncertainty"
+          ],
+          "supervision": "future",
+          "observations": 3,
+          "loss_value": 0.13481086492538452,
+          "gradients": {
+            "head.belief_decoder.log_variance.weight": {
+              "present": true,
+              "finite": true,
+              "nonzero": true,
+              "max_abs": 0.033343106508255005
+            }
+          },
+          "status": "pass"
+        },
+        "uncertainty_to_mode_probability_head": {
+          "losses": [
+            "loss_eb_uncertainty"
+          ],
+          "supervision": "future",
+          "observations": 3,
+          "loss_value": 0.13481086492538452,
+          "gradients": {
+            "head.belief_decoder.mode_correction.weight": {
+              "present": true,
+              "finite": true,
+              "nonzero": true,
+              "max_abs": 0.001140076550655067
+            }
+          },
+          "status": "pass"
+        },
+        "existence_to_existence_head": {
+          "losses": [
+            "loss_eb_existence"
+          ],
+          "supervision": "matched",
+          "observations": 3,
+          "loss_value": 0.008580704219639301,
+          "gradients": {
+            "head.belief_update.existence_head.2.weight": {
+              "present": true,
+              "finite": true,
+              "nonzero": true,
+              "max_abs": 0.0035158644896000624
+            }
+          },
+          "status": "pass"
+        }
+      }
+    }
+  ],
+  "passed": true,
+  "device": "NVIDIA GeForce RTX 5070 Ti",
+  "dataset": "../reproduction_assets/trainval_interface/infos/nuscenes_infos_train.pkl",
+  "amp": true,
+  "checkpoint_sha256": "960d28bf2efabd415e50d6040b09fcb3bf83da1633e5f6bf4440029d6274eba2",
+  "training": {
+    "micro_iters": 96,
+    "successful_updates": 2
+  },
+  "parameter_audit": {
+    "path": "work_dirs/eb_pnp_v1/d_short/parameter_audit.json",
+    "sha256": "d3abeb0a2a60ecd441236695ea3abcf31a3348c9431c6c8a44ddeacab8e7fa10",
+    "status": "pass",
+    "targets": {
+      "head.belief_decoder.compression.0.weight": {
+        "registered_in_training_optimizer": true,
+        "max_abs_parameter_change": 0.0002503693103790283,
+        "sampled_max_abs_scaled_gradient": 0.11180179566144943
+      },
+      "head.belief_decoder.current_encoder.weight": {
+        "registered_in_training_optimizer": true,
+        "max_abs_parameter_change": 0.0002468993188813329,
+        "sampled_max_abs_scaled_gradient": 0.0022436443250626326
+      },
+      "head.belief_decoder.feedback.weight": {
+        "registered_in_training_optimizer": true,
+        "max_abs_parameter_change": 0.0002503436990082264,
+        "sampled_max_abs_scaled_gradient": 0.7672457695007324
+      },
+      "head.belief_decoder.log_variance.weight": {
+        "registered_in_training_optimizer": true,
+        "max_abs_parameter_change": 0.00025035138241946697,
+        "sampled_max_abs_scaled_gradient": 0.9383085370063782
+      },
+      "head.belief_decoder.mode_correction.weight": {
+        "registered_in_training_optimizer": true,
+        "max_abs_parameter_change": 0.000250284094363451,
+        "sampled_max_abs_scaled_gradient": 0.0433119535446167
+      },
+      "head.belief_update.association_head.2.weight": {
+        "registered_in_training_optimizer": true,
+        "max_abs_parameter_change": 0.0002503618597984314,
+        "sampled_max_abs_scaled_gradient": 0.15099085867404938
+      },
+      "head.belief_update.existence_head.2.weight": {
+        "registered_in_training_optimizer": true,
+        "max_abs_parameter_change": 0.0002503395080566406,
+        "sampled_max_abs_scaled_gradient": 0.12360645830631256
+      },
+      "head.belief_update.feedback.2.weight": {
+        "registered_in_training_optimizer": true,
+        "max_abs_parameter_change": 0.000250350683927536,
+        "sampled_max_abs_scaled_gradient": 3.1874747276306152
+      },
+      "head.belief_update.reliability_head.2.weight": {
+        "registered_in_training_optimizer": true,
+        "max_abs_parameter_change": 0.0002503618597984314,
+        "sampled_max_abs_scaled_gradient": 0.23596146702766418
+      },
+      "head.belief_update.uncertainty_head.2.weight": {
+        "registered_in_training_optimizer": true,
+        "max_abs_parameter_change": 0.00025038421154022217,
+        "sampled_max_abs_scaled_gradient": 0.42856600880622864
+      },
+      "head.belief_update.visual_score.2.weight": {
+        "registered_in_training_optimizer": true,
+        "max_abs_parameter_change": 0.00025030970573425293,
+        "sampled_max_abs_scaled_gradient": 0.07756621390581131
+      }
+    },
+    "all_added_parameters": {
+      "registered_tensor_count": 47,
+      "changed_tensor_count": 47,
+      "tensor_count_with_nonzero_sampled_scaled_gradient": 47,
+      "new_trainable_parameter_count": 173389
+    }
+  },
+  "paths": {
+    "detection_to_perception_feedback": "pass",
+    "motion_to_bcmd": "pass",
+    "motion_to_current_detection_feature": "pass",
+    "belief_to_observation_uncertainty": "pass",
+    "belief_to_visual_evidence": "pass",
+    "association_to_identity_head": "pass",
+    "rejection_to_reliability_head": "pass",
+    "uncertainty_to_current_compression": "pass",
+    "uncertainty_to_variance_head": "pass",
+    "uncertainty_to_mode_probability_head": "pass",
+    "existence_to_existence_head": "pass"
+  }
+}

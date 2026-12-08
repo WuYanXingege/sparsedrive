@@ -1,0 +1,190 @@
+{
+  "source_tree": {
+    "base_commit": "1976a0fe797aa5a47212b3bd90103078f7039312",
+    "study_changes_present_at_run": true
+  },
+  "path_base": "SparseDrive repository root",
+  "scope": "S0 ENGINEERING VALIDATION",
+  "seed": 0,
+  "device": "NVIDIA GeForce RTX 5070 Ti",
+  "torch_version": "2.8.0+cu128",
+  "checkpoint": "ckpt/sparsedrive_stage2.pth",
+  "checkpoint_sha256": "a9786bd3398907666ef436b287b465d6de8c424467413648e4614e0b884db7ad",
+  "official_tensors_strictly_loaded": 1324,
+  "configs": {
+    "a": "projects/configs/eb_pnp_v1/a_baseline.py",
+    "d": "projects/configs/eb_pnp_v1/d_full.py"
+  },
+  "dataset": "../reproduction_assets/trainval_interface/infos/nuscenes_infos_train.pkl",
+  "consecutive_frames": [
+    {
+      "dataset_index": 0,
+      "scene_token": "7b4a37ecca84421fbc22ad15e8b00ed8",
+      "sample_token": "707ee671c47a443a839ae6d33954612c",
+      "timestamp_us": 1535659227049117
+    },
+    {
+      "dataset_index": 1,
+      "scene_token": "7b4a37ecca84421fbc22ad15e8b00ed8",
+      "sample_token": "97020f95e6f74c2dba9a5ada2fbfb334",
+      "timestamp_us": 1535659227548440
+    },
+    {
+      "dataset_index": 2,
+      "scene_token": "7b4a37ecca84421fbc22ad15e8b00ed8",
+      "sample_token": "3bc8df46fb17479b9711eedc8e293e64",
+      "timestamp_us": 1535659228047789
+    },
+    {
+      "dataset_index": 41,
+      "scene_token": "58af378ff68b49c99aabf320dca1ee25",
+      "sample_token": "2f78c87a92c540bcabec15760024bc20",
+      "timestamp_us": 1537290666298485
+    }
+  ],
+  "rtol": 0.0001,
+  "atol": 0.0003,
+  "reference_sources": [
+    "work_dirs/eb_pnp_v1/engineering/engineering_validation.json",
+    "work_dirs/eb_pnp_v1/engineering/real_frames_grid.log"
+  ],
+  "aggregation": "grid_sample",
+  "memory_passed": true,
+  "newly_initialized_d_tensors": 47,
+  "frames": [
+    {
+      "dataset_index": 0,
+      "scene_token": "7b4a37ecca84421fbc22ad15e8b00ed8",
+      "sample_token": "707ee671c47a443a839ae6d33954612c",
+      "timestamp_us": 1535659227049117,
+      "same_scene_as_previous": null,
+      "prior": {
+        "valid_modes": 0,
+        "instances": 0
+      },
+      "final_cache_commits": 1
+    },
+    {
+      "dataset_index": 1,
+      "scene_token": "7b4a37ecca84421fbc22ad15e8b00ed8",
+      "sample_token": "97020f95e6f74c2dba9a5ada2fbfb334",
+      "timestamp_us": 1535659227548440,
+      "same_scene_as_previous": true,
+      "prior": {
+        "valid_modes": 372,
+        "instances": 64,
+        "normalized": true,
+        "detached": true
+      },
+      "final_cache_commits": 1
+    },
+    {
+      "dataset_index": 2,
+      "scene_token": "7b4a37ecca84421fbc22ad15e8b00ed8",
+      "sample_token": "3bc8df46fb17479b9711eedc8e293e64",
+      "timestamp_us": 1535659228047789,
+      "same_scene_as_previous": true,
+      "prior": {
+        "valid_modes": 546,
+        "instances": 128,
+        "normalized": true,
+        "detached": true
+      },
+      "final_cache_commits": 1
+    },
+    {
+      "dataset_index": 41,
+      "scene_token": "58af378ff68b49c99aabf320dca1ee25",
+      "sample_token": "2f78c87a92c540bcabec15760024bc20",
+      "timestamp_us": 1537290666298485,
+      "same_scene_as_previous": false,
+      "prior": {
+        "valid_modes": 0,
+        "instances": 128,
+        "normalized": true,
+        "detached": true
+      },
+      "final_cache_commits": 1
+    }
+  ],
+  "training_temporal_audits": {
+    "s0_a": {
+      "continued_intervals": 92,
+      "discontinuities": 3,
+      "cross_scene": 3,
+      "motion_gradient_probed": true,
+      "time_breaks": [
+        {
+          "micro_iter": 22,
+          "timestamp_gap_s": 1945.15,
+          "ego_period": 1
+        },
+        {
+          "micro_iter": 42,
+          "timestamp_gap_s": -1954.15,
+          "ego_period": 1
+        },
+        {
+          "micro_iter": 62,
+          "timestamp_gap_s": -1631460.0,
+          "ego_period": 1
+        }
+      ],
+      "source": "work_dirs/eb_pnp_v1/a_dev/20261208_155311.log"
+    },
+    "s0_d": {
+      "continued_intervals": 92,
+      "discontinuities": 3,
+      "cross_scene": 3,
+      "motion_gradient_probed": true,
+      "time_breaks": [
+        {
+          "micro_iter": 22,
+          "timestamp_gap_s": 1945.15,
+          "ego_period": 1
+        },
+        {
+          "micro_iter": 42,
+          "timestamp_gap_s": -1954.15,
+          "ego_period": 1
+        },
+        {
+          "micro_iter": 62,
+          "timestamp_gap_s": -1631460.0,
+          "ego_period": 1
+        }
+      ],
+      "source": "work_dirs/eb_pnp_v1/d_short/20261208_155015.log"
+    },
+    "s0_d_resume": {
+      "continued_intervals": 46,
+      "discontinuities": 1,
+      "cross_scene": 1,
+      "motion_gradient_probed": true,
+      "time_breaks": [
+        {
+          "micro_iter": 90,
+          "timestamp_gap_s": 1633360.0,
+          "ego_period": 1
+        }
+      ],
+      "source": "work_dirs/eb_pnp_v1/d_resume/20261208_155222.log"
+    }
+  },
+  "resume": {
+    "source_checkpoint": "work_dirs/eb_pnp_v1/d_short/iter_48.pth",
+    "start_checkpoint_micro_iter": 48,
+    "start_successful_updates": 1,
+    "frames_skipped_at_resume": 13,
+    "cumulative_skipped_frames": 13,
+    "first_resumed_micro_iter": 49,
+    "last_resumed_micro_iter": 96,
+    "new_successful_optimizer_updates": 1,
+    "restarted_with_empty_model_caches": true,
+    "restarted_data_loader_workers_and_prefetch": true,
+    "source_checkpoint_sha256": "c6b428a3db6724645e08e99b6c1de97465d96d9a1d9d9b1eb81113b4f4b12680",
+    "source": "work_dirs/eb_pnp_v1/d_resume/20261208_155222.log",
+    "output_checkpoint": "work_dirs/eb_pnp_v1/d_resume/iter_96.pth",
+    "output_checkpoint_sha256": "a64cea99abf242b8698cebd1b5a552b5eafb50cb5d96533f915d876830d6e369"
+  }
+}

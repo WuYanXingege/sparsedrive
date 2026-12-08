@@ -1,0 +1,42 @@
+# 复现命令
+
+从 SparseDrive 仓库根目录执行。运行前根据 [原工程复现报告](../../../REPRODUCTION_REPORT.md) 准备 RTX 5070 Ti 环境与官方权重。S0、S1 数据路径和校验方式见 [数据与存储审计](dataset_storage_report.md)。每次只启动一个 GPU 工作负载。
+
+```bash
+export PYTHONPATH="$PWD" MPLCONFIGDIR="$PWD/.build/matplotlib"
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+study=work_dirs/eb_pnp_v1
+mkdir -p "$study/engineering" "$MPLCONFIGDIR"
+
+.venv/bin/python -m reproduction.check_eb_pnp_evidence --device cuda
+.venv/bin/python -m reproduction.check_eb_pnp --aggregation grid_sample --repeat-native \
+  --out "$study/engineering/engineering_validation.json"
+bash reproduction/run_eb_pnp.sh train d "$study/d_short"
+d_checkpoint="$study/d_short/iter_96.pth"
+d_sha=$(sha256sum "$d_checkpoint" | cut -d ' ' -f1)
+.venv/bin/python -m reproduction.check_eb_pnp_gradients \
+  --checkpoint "$d_checkpoint" --checkpoint-sha256 "$d_sha" \
+  --out "$study/engineering/gradient_report.json"
+bash reproduction/run_eb_pnp.sh train d "$study/d_resume" --resume-from "$study/d_short/iter_48.pth"
+bash reproduction/run_eb_pnp.sh train a "$study/a_dev"
+
+a_checkpoint="$study/a_dev/iter_96.pth"
+a_sha=$(sha256sum "$a_checkpoint" | cut -d ' ' -f1)
+bash reproduction/run_eb_pnp.sh eval a "$study/s0_eval_a" "$a_checkpoint" --trusted-checkpoint-sha256 "$a_sha"
+bash reproduction/run_eb_pnp.sh eval d "$study/s0_eval_d" "$d_checkpoint" --trusted-checkpoint-sha256 "$d_sha"
+bash reproduction/run_eb_pnp_study.sh mechanisms-s0 "$study"
+```
+
+S1 从已生成并验收的固定清单运行。评测为每个实验创建独立目录。临时失败后使用新的评测工作目录保留初次日志，或者通过 `scripts/eval_nuscenes_keyframe_subset.py` 单独评测。
+
+```bash
+for variant in a d b c e; do
+  bash reproduction/run_eb_pnp_study.sh train-s1 "$study" "$variant"
+done
+for variant in a d b c e; do
+  bash reproduction/run_eb_pnp_study.sh eval-s1 "$study" "$variant"
+done
+bash reproduction/run_eb_pnp_study.sh mechanisms-s1 "$study"
+```
+
+训练目录包含已解析配置、带时间戳的文本与 JSON 日志、参数更新审计及可恢复检查点。检查训练是否调完规定的预算，检索 `AMP micro_iter`、`Temporal audit` 和 `Benchmark warmup`。检查点文件的存在只表明有可加载状态。评测目录还包含原始预测、指标、数据凭证和独立日志。参数文件和原始数据留在本机。
