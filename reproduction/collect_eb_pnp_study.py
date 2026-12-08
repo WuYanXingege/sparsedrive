@@ -37,7 +37,7 @@ def write_json(path, data):
     path.write_text(json.dumps(data, indent=2, allow_nan=False) + '\n')
 
 
-def export_training(path, variant, stop):
+def export_training(path, variant, stop, *, config_stem=None, seed=0):
     audit_path = path / 'parameter_audit.json'
     audit = read_json(audit_path)
     log = sorted(path.glob('train-*.log'))[-1]
@@ -52,8 +52,8 @@ def export_training(path, variant, stop):
         raise ValueError(f'Incomplete or inconsistent training record in {path}')
     checkpoint = path / f'iter_{stop}.pth'
     report = dict(
-        variant=variant.upper(), seed=0, training_log=str(log),
-        resolved_config=str(path / f'{CONFIGS[variant]}.py'),
+        variant=variant.upper(), seed=seed, training_log=str(log),
+        resolved_config=str(path / f'{config_stem or CONFIGS[variant]}.py'),
         checkpoint=str(checkpoint), checkpoint_sha256=sha256(checkpoint),
         final_training_state=final, amp_optimizer_attempts_observed=amp,
         total_amp_skips=sum(row['skipped'] for row in amp),
