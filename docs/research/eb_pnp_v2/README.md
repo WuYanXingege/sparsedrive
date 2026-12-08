@@ -1,5 +1,9 @@
 # EB-PnP V2
 
+**两次独立训练都复现了缺证据时的错误反馈抑制，同时出现了可靠历史利用下降。S1 检测、跟踪和 EPA 收益未跨 seed 重现。** 缺证据加 6 m 错历史时，D1 的错误候选接受率在两个 seed 都为 100%，D2 分别为 47.3% 和 49.5%。固定同一错误候选和标签，D2 相对 D1 的平均反馈质量分别下降 0.259 和 0.271。干净条件的正确候选接受率却由约 99.8% 降到 58.5% 和 61.4%。保留观测只施加 6 m 冲突时，固定错误候选的反馈质量分别增加 0.091 和 0.103。两次复核中，联合干预的共同目标 minADE、minFDE 退化差值的场景级区间均跨零。 [跨 seed 指标与配对区间](seed_comparison.md)
+
+相对 D1，D2 的 NDS 在 seed 0 上升 0.0252，在 seed 1 下降 0.0090。AMOTA、车辆 EPA 和行人 EPA 的变化也均反向。两次训练的行人 MR 和规划 L2 都变差，高速共同目标的当前中心误差分别增加 0.074 m 和 0.090 m。上述结果均来自同一反复使用的 S1 开发验证集。 [Seed 0 全精度评分](long_training_results.csv) · [Seed 1 全精度评分](seed1/long_training_results.csv)
+
 V2 在固定 V1 提交 `b1d999a389111e0d4e7a168608fdd148ab392d5c` 上加入 ORBU。合法 anchor 的检索、额外几何和视觉证据、历史正确概率与实际反馈控制各自独立。MPBM、BCMD 和原始感知预测任务接口保留。 [架构与公式](architecture.md) · [V1 失效分析](v1_failure_analysis.md)
 
 三组 seed 0 对照均从同一官方 SparseDrive-S Stage 2 初始化。每组完成 4,608 microsteps 和 96 次有效 AdamW 更新，覆盖 S1 全部 1,503 个训练帧及 37 个训练场景。实际样本顺序和学习率相同，AMP 跳步均为 0。 [训练协议与数据覆盖](training_protocol.md) · [实验清单](experiment_manifest.json)
