@@ -8,9 +8,9 @@ V2 在固定 V1 提交 `b1d999a389111e0d4e7a168608fdd148ab392d5c` 上加入 ORBU
 
 ## 独立 seed 复核进度
 
-截至 2026 年 12 月 8 日 20:12（北京时间），seed 1 的 A-long 已完成 4,608 步和 96 次有效更新，AMP 跳步为 0。它覆盖全部 1,503 帧和 37 个训练场景，实际采样顺序与 seed 0 不同。D1-long 已完成 6 次有效更新，前 288 步的样本顺序与 seed 1 的 A 相同。D2-long 排在 D1 长训之后，三组正式评分及机制复核待完成。 [独立复跑命令](reproduction_commands.md)
+截至 2026 年 12 月 8 日 20:44（北京时间），seed 1 的 A-long 和 D1-long 各完成 4,608 步和 96 次有效更新，AMP 跳步为 0。两组均覆盖全部 1,503 帧和 37 个训练场景，seed 1 的采样序列与 seed 0 不同。D1 的 47 个研究张量全部更新，训练吞吐为 2.283 帧／秒。D2-long 已完成首次有效更新。三组正式评分及机制复核待完成。 [独立复跑命令](reproduction_commands.md)
 
-A-long 的最终检查点保存在本地 `work_dirs/eb_pnp_v2/seed1/a_long/iter_4608.pth`，SHA256 为 `f7791a3a1230ae7160e56b0d03355ea6794a66d90965cc576b571095bd3d97dd`。
+最终检查点保存在本地 `work_dirs/eb_pnp_v2/seed1/` 下各模型目录的 `iter_4608.pth`。A-long 的 SHA256 为 `f7791a3a1230ae7160e56b0d03355ea6794a66d90965cc576b571095bd3d97dd`，D1-long 为 `72c57d09f68cd6e3f4e900615704f767b812a622c7cff526ba642bf816c85641`。
 
 ## Seed 0 的 SparseDrive 原始评测
 
