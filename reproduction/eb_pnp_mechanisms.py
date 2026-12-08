@@ -43,6 +43,13 @@ def frame_results(dataset, index, det, motion, diagnostics, history_matches, pre
     score, category = det['classification'][-1][0].sigmoid().max(dim=-1)
     centers = det['prediction'][-1][0, :, :2].float().cpu().numpy()
     forecast = motion['prediction'][-1][0].float().cpu().numpy().cumsum(axis=-2)
+    if 'mode_probs' in motion:
+        probabilities = motion['mode_probs'][0].float().cpu().numpy()
+        variances = motion['variance'][0].float().cpu().numpy()
+    else:
+        native_scores = motion['classification'][-1][0].float()
+        probabilities = torch.nn.functional.logsigmoid(native_scores).softmax(dim=-1).cpu().numpy()
+        variances = None
     matches = match(centers, category.cpu().numpy(), score.cpu().numpy(), annotation)
     frame = dataset.data_infos[index]['token']
     truth = annotation['gt_agent_fut_trajs'].cumsum(axis=-2) + annotation['gt_bboxes_3d'][:, None, :2]
@@ -74,21 +81,21 @@ def frame_results(dataset, index, det, motion, diagnostics, history_matches, pre
             previous_id = previous_native_matches.get(int(native_ids[qi]))
             row['native_identity_correct'] = float(previous_id == ids[gi])
             row['native_wrong_identity_reused'] = float(previous_id is not None and previous_id != ids[gi])
-        if 'mode_probs' in motion:
-            probability = motion['mode_probs'][0, qi].cpu().numpy()
-            variance = motion['variance'][0, qi].cpu().numpy()
+        probability = probabilities[qi]
+        oracle = int(delta.mean(-1).argmin())
+        top_mode = int(probability.argmax())
+        row['mode_brier'] = float(((probability - np.eye(len(probability))[oracle]) ** 2).sum())
+        row['mode_confidence'] = float(probability[top_mode])
+        row['mode_correct'] = float(top_mode == oracle)
+        row['mode_entropy'] = float(-(probability * np.log(probability.clip(1e-8))).sum())
+        if variances is not None:
+            variance = variances[qi]
             if variance.ndim == 2:
                 variance = variance[:, None]
             nll = 0.5 * ((forecast_xy - truth[gi]) ** 2 / variance + np.log(2 * np.pi * variance)).sum(axis=-1)
             row['marginal_nll'] = float(-np.logaddexp.reduce(np.log(probability[:, None].clip(1e-8)) - nll, axis=0).mean())
-            oracle = int(delta.mean(-1).argmin())
-            row['mode_brier'] = float(((probability - np.eye(len(probability))[oracle]) ** 2).sum())
-            best = int(probability.argmax())
-            row['mode_confidence'] = float(probability[best])
-            row['mode_correct'] = float(best == oracle)
-            row['mode_entropy'] = float(-(probability * np.log(probability.clip(1e-8))).sum())
             row['mean_variance_m2'] = float(variance.mean())
-            mahalanobis = ((forecast_xy[best] - truth[gi]) ** 2 / variance[best]).sum(axis=-1)
+            mahalanobis = ((forecast_xy[top_mode] - truth[gi]) ** 2 / variance[top_mode]).sum(axis=-1)
             row['top_mode_coverage95'] = float((mahalanobis <= 5.991464547).mean())
         if diagnostics:
             valid_candidates = diagnostics['valid'][0, qi].any(-1)

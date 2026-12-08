@@ -124,7 +124,7 @@ def main():
         provenance['predictions'] = str(args.predictions.resolve())
         provenance['predictions_sha256'] = prediction_digest
         (work_dir / "subset_provenance.json").write_text(json.dumps(provenance, indent=2) + "\n")
-        command += ["--result-file", str(args.predictions.resolve())]
+        command += ["--result_file", str(args.predictions.resolve())]
     else:
         command += ["--launcher", "pytorch", "--out", str(work_dir / "predictions.pkl")]
     if not args.inference_only:
