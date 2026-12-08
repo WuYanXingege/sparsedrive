@@ -1,0 +1,85 @@
+{
+  "scope": "DEVELOPMENT_SUBSET_RESULTS",
+  "seed": 1,
+  "free_workspace_bytes": 52655202304,
+  "study_runtime": {
+    "A": {
+      "benchmark": {
+        "warmup_samples": 48,
+        "samples": 4560,
+        "elapsed_s": 1846.763,
+        "samples_per_s": 2.469,
+        "dataloader_wait_s": 41.97,
+        "peak_allocated_mib": 3671.46,
+        "peak_reserved_mib": 4242.0,
+        "gpu_used_mib_sampled": 5791.94,
+        "trainer_peak_rss_mib": 4902.57
+      },
+      "checkpoint_write_seconds": {
+        "768": 4.399,
+        "1536": 4.342,
+        "2304": 4.572,
+        "3072": 4.338,
+        "3840": 4.432,
+        "4608": 4.396
+      },
+      "total_trainable_parameters": 85910169,
+      "new_trainable_parameters": 0,
+      "changed_research_tensors": 0,
+      "research_tensors": 0,
+      "total_amp_skips": 0
+    },
+    "D1": {
+      "benchmark": {
+        "warmup_samples": 48,
+        "samples": 4560,
+        "elapsed_s": 1997.17,
+        "samples_per_s": 2.283,
+        "dataloader_wait_s": 42.79,
+        "peak_allocated_mib": 3705.44,
+        "peak_reserved_mib": 4294.0,
+        "gpu_used_mib_sampled": 5884.75,
+        "trainer_peak_rss_mib": 5070.79
+      },
+      "checkpoint_write_seconds": {
+        "768": 4.461,
+        "1536": 4.285,
+        "2304": 4.374,
+        "3072": 4.461,
+        "3840": 4.446,
+        "4608": 4.495
+      },
+      "total_trainable_parameters": 86083558,
+      "new_trainable_parameters": 173389,
+      "changed_research_tensors": 47,
+      "research_tensors": 47,
+      "total_amp_skips": 0
+    },
+    "D2": {
+      "benchmark": {
+        "warmup_samples": 48,
+        "samples": 4560,
+        "elapsed_s": 2060.358,
+        "samples_per_s": 2.213,
+        "dataloader_wait_s": 43.101,
+        "peak_allocated_mib": 3735.38,
+        "peak_reserved_mib": 4306.0,
+        "gpu_used_mib_sampled": 5837.25,
+        "trainer_peak_rss_mib": 5027.47
+      },
+      "checkpoint_write_seconds": {
+        "768": 4.445,
+        "1536": 4.531,
+        "2304": 4.353,
+        "3072": 4.39,
+        "3840": 4.341,
+        "4608": 4.353
+      },
+      "total_trainable_parameters": 86083568,
+      "new_trainable_parameters": 173399,
+      "changed_research_tensors": 48,
+      "research_tensors": 48,
+      "total_amp_skips": 0
+    }
+  }
+}

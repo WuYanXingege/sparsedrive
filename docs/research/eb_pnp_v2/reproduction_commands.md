@@ -39,6 +39,7 @@ export EB_PNP_SEED=1
 study=work_dirs/eb_pnp_v2/seed1
 # 依次执行上面的 train、infer、score 和两条分析命令。
 .venv/bin/python -m reproduction.collect_eb_pnp_v2 --seed 1 --study "$study" --output docs/research/eb_pnp_v2/seed1
+.venv/bin/python -m reproduction.compare_eb_pnp_v2_seeds
 ```
 
 留出集清单使用原 V1 元数据，遍历 `scene.json` 和 `sample.json`，比对每个未用合法 val 场景与 S1 场景的录制编号和时间区间。对应的原始核查结果保存在实验目录中的 `holdout_inventory.json`。

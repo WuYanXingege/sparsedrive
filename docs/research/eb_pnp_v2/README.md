@@ -6,11 +6,17 @@ V2 在固定 V1 提交 `b1d999a389111e0d4e7a168608fdd148ab392d5c` 上加入 ORBU
 
 结果适用于 S1 开发验证集的 19 个场景、765 帧。缓存中剩余六个完整 val 场景紧邻 S1，未建立独立留出集。 [独立留出集核查](holdout_inventory.json)
 
-## 独立 seed 复核进度
+## 独立 seed 复核
 
-截至 2026 年 12 月 8 日 20:44（北京时间），seed 1 的 A-long 和 D1-long 各完成 4,608 步和 96 次有效更新，AMP 跳步为 0。两组均覆盖全部 1,503 帧和 37 个训练场景，seed 1 的采样序列与 seed 0 不同。D1 的 47 个研究张量全部更新，训练吞吐为 2.283 帧／秒。D2-long 已完成首次有效更新。三组正式评分及机制复核待完成。 [独立复跑命令](reproduction_commands.md)
+Seed 1 的 A、D1、D2 各完成 4,608 步和 96 次有效更新，覆盖全部 1,503 个训练帧。三个模型分别完成同一 S1 的 765 帧原始评测。两次独立训练复核了相同 152 帧的干预队列。 [两个 seed 的逐项差异与场景区间](seed_comparison.md) · [Seed 1 实验清单](seed1/experiment_manifest.json)
 
-最终检查点保存在本地 `work_dirs/eb_pnp_v2/seed1/` 下各模型目录的 `iter_4608.pth`。A-long 的 SHA256 为 `f7791a3a1230ae7160e56b0d03355ea6794a66d90965cc576b571095bd3d97dd`，D1-long 为 `72c57d09f68cd6e3f4e900615704f767b812a622c7cff526ba642bf816c85641`。
+| Seed 1 | NDS | AMOTA | Car EPA | Pedestrian EPA | Planning L2（m） |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| A | 0.4169 | 0.2563 | 0.4301 | 0.3259 | 0.7518 |
+| D1 | 0.4247 | 0.2398 | 0.4333 | 0.3432 | 0.7722 |
+| D2 | 0.4157 | 0.2319 | 0.4205 | 0.3003 | 0.8179 |
+
+Seed 1 缺证据加 6 m 错历史时，D1 与 D2 的错误接受率分别为 100.0%、49.5%。干净条件下两者的正确接受率分别为 99.8%、61.4%。该联合干预下，共同 GT 上的 D2 减 D1 轨迹误差退化差值为 minADE -0.0042 m [-0.0267, +0.0199]、minFDE -0.0117 m [-0.0573, +0.0312]。 [Seed 1 机制结果](seed1/mechanism_results.csv) · [Seed 1 场景配对](seed1/mechanism_pairs.json)
 
 ## Seed 0 的 SparseDrive 原始评测
 
