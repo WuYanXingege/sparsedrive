@@ -88,6 +88,16 @@ class BeliefSupervision:
 
         if calibrated and history is not None:
             self.history_losses(losses, aux, history, ids, matched_xy)
+        auxiliary = motion.get('belief_auxiliary')
+        if auxiliary is not None:
+            augmented = {}
+            self.history_losses(augmented, auxiliary['posterior'], auxiliary['prior'], ids, matched_xy, supervise_belief=False)
+            for task in ('association', 'rejection'):
+                loss = f'loss_eb_{task}'
+                if loss in augmented:
+                    amount = augmented[f'eb_{task}_targets']
+                    losses[loss] = torch.where(amount > 0, 0.5 * (losses[loss] + augmented[loss]), losses[loss])
+            losses.update({f'{key}_read_view': value for key, value in augmented.items() if key.startswith('eb_')})
 
         frame = motion['belief_frame_index']
         self.frames[frame] = ids.detach()
@@ -99,7 +109,7 @@ class BeliefSupervision:
         if weight:
             losses[f'loss_eb_{name}'] = weight * value
 
-    def history_losses(self, losses, aux, history, ids, xy):
+    def history_losses(self, losses, aux, history, ids, xy, *, supervise_belief=True):
         frames = history['frame_index']
         query = history['query_indices'].clamp_min(0)
         source_id = torch.full_like(query, -1)
@@ -125,11 +135,12 @@ class BeliefSupervision:
         losses['eb_candidates_available'] = monitored.sum().float().detach()
         losses['eb_candidates_recalled'] = (monitored & retrieved).sum().float().detach()
 
-        evidence_nll = gaussian_nll(xy[:, :, None, None], aux['position'][..., :2], aux['variance'])
-        probability = aux['mode_probs'].float().clamp_min(1e-8)
-        mixture = (-evidence_nll + probability.log()).masked_fill(~valid, -1e6)
-        self.add(losses, 'belief', masked_mean(-torch.logsumexp(mixture, dim=-1), same))
-        losses['eb_belief_targets'] = same.sum().float()
+        if supervise_belief:
+            evidence_nll = gaussian_nll(xy[:, :, None, None], aux['position'][..., :2], aux['variance'])
+            probability = aux['mode_probs'].float().clamp_min(1e-8)
+            mixture = (-evidence_nll + probability.log()).masked_fill(~valid, -1e6)
+            self.add(losses, 'belief', masked_mean(-torch.logsumexp(mixture, dim=-1), same))
+            losses['eb_belief_targets'] = same.sum().float()
 
         prior_positions = aux['prior_position'][..., :2].float().detach()
         distance = torch.linalg.vector_norm(prior_positions - xy[:, :, None, None], dim=-1)
@@ -144,3 +155,8 @@ class BeliefSupervision:
         accepted = gate >= 0.5
         losses['eb_correct_history_rejected'] = masked_mean((~accepted).float(), labeled & reliable)
         losses['eb_wrong_history_accepted'] = masked_mean(accepted.float(), labeled & ~reliable)
+        if 'feedback_control' in aux:
+            mass = aux['weights'].detach().sum(dim=-1)
+            losses['eb_feedback_control'] = masked_mean(aux['feedback_control'].detach(), valid_candidate)
+            losses['eb_correct_feedback_mass'] = masked_mean(mass, labeled & reliable)
+            losses['eb_wrong_feedback_mass'] = masked_mean(mass, labeled & ~reliable)

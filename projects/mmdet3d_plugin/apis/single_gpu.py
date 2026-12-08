@@ -23,6 +23,9 @@ class StudySampleTraceHook(Hook):
         self.path = Path(runner.work_dir) / 'sample_trace.jsonl'
         self.timestamps = None
 
+    def before_train_iter(self, runner):
+        runner.model.module.head.study_microstep = runner.iter
+
     def after_train_iter(self, runner):
         if self.timestamps is None:
             dataset = runner.data_loader._dataloader.dataset
@@ -30,6 +33,9 @@ class StudySampleTraceHook(Hook):
         metas = runner.model.module.head.det_head.instance_bank.metas
         sample, scene = self.timestamps[round(metas['timestamp'].item() * 1e6)]
         record = dict(microstep=runner.iter + 1, sample_token=sample, scene_token=scene)
+        condition = getattr(runner.model.module.head, 'study_intervention', None)
+        if condition is not None:
+            record['read_view'] = condition
         with self.path.open('a') as source:
             source.write(json.dumps(record, separators=(',', ':')) + '\n')
 

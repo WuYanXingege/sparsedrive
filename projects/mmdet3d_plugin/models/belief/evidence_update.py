@@ -26,6 +26,22 @@ def _masked_softmax(logits, valid):
     return masked.softmax(dim=-1) * valid
 
 
+def prepare_history(prior, variance_min, variance_max):
+    position = prior['position'].float()
+    variance = prior['variance'].float()
+    valid = prior['valid'] & position.isfinite().all(dim=-1) & variance.isfinite().all(dim=-1)
+    position = position.masked_fill(~valid[..., None], 0)
+    variance = variance.masked_fill(~valid[..., None], variance_min).clamp(variance_min, variance_max)
+    probability = prior['mode_probs'].float().nan_to_num(0.0, posinf=0.0, neginf=0.0).clamp_min(0)
+    probability = probability.masked_fill(~valid, 0)
+    total = probability.sum(dim=-1, keepdim=True)
+    probability = torch.where(
+        total > 0, probability / total.clamp_min(1e-8),
+        valid.float() / valid.sum(dim=-1, keepdim=True).clamp_min(1),
+    )
+    return position, variance, valid, probability
+
+
 def _pick_representative(score, position, valid):
     """Break equal scores with geometry so mode numbering cannot select evidence."""
     best = score.masked_fill(~valid, -torch.inf).amax(dim=-1, keepdim=True)
@@ -223,30 +239,22 @@ class EvidenceUpdate(nn.Module):
             indices = indices.masked_fill(~values.isfinite(), -1)
         return F.pad(indices, (0, self.max_candidates - indices.shape[-1]), value=-1)
 
-    def forward(self, feature, anchor, class_logits, feature_maps, metas, prior, observation_valid=None):
+    def forward(self, feature, anchor, class_logits, feature_maps, metas, prior, observation_valid=None,
+                *, fixed_indices=None):
         class_logits = class_logits.float()
         existence_logits = self.existence_head(feature).squeeze(-1).float() + 0.5 * class_logits.amax(-1)
         if prior is None or prior['position'].shape[1] == 0:
             return self._empty(feature, anchor, existence_logits)
 
-        position = prior['position'].float()
-        variance = prior['variance'].float()
-        valid = prior['valid'] & position.isfinite().all(dim=-1) & variance.isfinite().all(dim=-1)
-        position = position.masked_fill(~valid[..., None], 0)
-        variance = variance.masked_fill(~valid[..., None], self.variance_min).clamp(self.variance_min, self.variance_max)
-        prior_mode_probs = prior['mode_probs'].float().nan_to_num(0.0, posinf=0.0, neginf=0.0).clamp_min(0)
-        prior_mode_probs = prior_mode_probs.masked_fill(~valid, 0)
-        probability_sum = prior_mode_probs.sum(dim=-1, keepdim=True)
-        prior_mode_probs = torch.where(
-            probability_sum > 0, prior_mode_probs / probability_sum.clamp_min(1e-8),
-            valid.float() / valid.sum(dim=-1, keepdim=True).clamp_min(1),
-        )
+        position, variance, valid, prior_mode_probs = prepare_history(prior, self.variance_min, self.variance_max)
         observation_xyz = anchor[..., :3].float()
         observed = observation_xyz.isfinite().all(dim=-1)
         if observation_valid is not None:
             observed = observed & observation_valid.to(dtype=torch.bool, device=feature.device)
         observation_xy = observation_xyz[..., :2].nan_to_num()
-        indices = self._retrieve(observation_xy, position, valid, class_logits.sigmoid(), prior, observed)
+        indices = fixed_indices
+        if indices is None:
+            indices = self._retrieve(observation_xy, position, valid, class_logits.sigmoid(), prior, observed)
         mode_valid = _gather(valid, indices) & (indices >= 0)[..., None]
         history_position = _gather(position[..., :2], indices).masked_fill(~mode_valid[..., None], 0)
         history_variance = _gather(variance, indices).masked_fill(~mode_valid[..., None], self.variance_min)
