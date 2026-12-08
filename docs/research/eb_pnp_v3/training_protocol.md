@@ -16,6 +16,8 @@
 
 ## 复跑与断点恢复
 
+四次训练采用的模型、训练配置和运行脚本均固定在 `747cbbc913b75ad0f76df2fd82e552776c55ef69`。各次启动时的仓库提交另记于实验清单；其间的提交发布了工程记录和首轮评分。可用 `git diff 747cbbc 04d3416 -- projects reproduction/run_eb_pnp_v3.sh reproduction/eb_pnp_v3_mechanisms.py` 核验训练及回放实现相同。
+
 从 SparseDrive 根目录执行以下命令。每个 train 使用独立目录，infer 先写预测与校验值，score 再调用原始指标实现。
 
 ```bash

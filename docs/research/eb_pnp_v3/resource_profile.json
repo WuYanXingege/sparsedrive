@@ -1,0 +1,105 @@
+{
+  "device": "NVIDIA GeForce RTX 5070 Ti",
+  "runs": {
+    "seed0": {
+      "F": {
+        "benchmark": {
+          "warmup_samples": 48,
+          "samples": 4560,
+          "elapsed_s": 2018.438,
+          "samples_per_s": 2.259,
+          "dataloader_wait_s": 43.266,
+          "peak_allocated_mib": 3740.01,
+          "peak_reserved_mib": 4314.0,
+          "gpu_used_mib_sampled": 5856.0,
+          "trainer_peak_rss_mib": 5023.87
+        },
+        "total_trainable_parameters": 86083568,
+        "new_trainable_parameters": 173399,
+        "changed_research_tensors": 48,
+        "checkpoint_write_seconds": {
+          "768": 4.401,
+          "1536": 4.767,
+          "2304": 4.862,
+          "3072": 4.688,
+          "3840": 4.299,
+          "4608": 4.378
+        }
+      },
+      "G": {
+        "benchmark": {
+          "warmup_samples": 48,
+          "samples": 4560,
+          "elapsed_s": 2068.215,
+          "samples_per_s": 2.205,
+          "dataloader_wait_s": 41.507,
+          "peak_allocated_mib": 3747.46,
+          "peak_reserved_mib": 4318.0,
+          "gpu_used_mib_sampled": 5844.19,
+          "trainer_peak_rss_mib": 5095.55
+        },
+        "total_trainable_parameters": 86117105,
+        "new_trainable_parameters": 206936,
+        "changed_research_tensors": 52,
+        "checkpoint_write_seconds": {
+          "768": 4.32,
+          "1536": 4.219,
+          "2304": 4.535,
+          "3072": 4.376,
+          "3840": 4.37,
+          "4608": 4.33
+        }
+      }
+    },
+    "seed1": {
+      "F": {
+        "benchmark": {
+          "warmup_samples": 48,
+          "samples": 4560,
+          "elapsed_s": 2015.772,
+          "samples_per_s": 2.262,
+          "dataloader_wait_s": 41.811,
+          "peak_allocated_mib": 3743.41,
+          "peak_reserved_mib": 4306.0,
+          "gpu_used_mib_sampled": 5834.19,
+          "trainer_peak_rss_mib": 5004.76
+        },
+        "total_trainable_parameters": 86083568,
+        "new_trainable_parameters": 173399,
+        "changed_research_tensors": 48,
+        "checkpoint_write_seconds": {
+          "768": 5.083,
+          "1536": 4.568,
+          "2304": 4.411,
+          "3072": 4.344,
+          "3840": 4.44,
+          "4608": 4.352
+        }
+      },
+      "G": {
+        "benchmark": {
+          "warmup_samples": 48,
+          "samples": 4560,
+          "elapsed_s": 2063.798,
+          "samples_per_s": 2.21,
+          "dataloader_wait_s": 41.427,
+          "peak_allocated_mib": 3748.41,
+          "peak_reserved_mib": 4308.0,
+          "gpu_used_mib_sampled": 5844.19,
+          "trainer_peak_rss_mib": 5088.58
+        },
+        "total_trainable_parameters": 86117105,
+        "new_trainable_parameters": 206936,
+        "changed_research_tensors": 52,
+        "checkpoint_write_seconds": {
+          "768": 4.266,
+          "1536": 4.33,
+          "2304": 4.423,
+          "3072": 4.404,
+          "3840": 4.224,
+          "4608": 4.333
+        }
+      }
+    }
+  }
+}
