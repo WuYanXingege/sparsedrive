@@ -1,0 +1,136 @@
+{
+  "device": "cpu",
+  "torch_version": "2.8.0+cu128",
+  "epoch_seconds": 1535659227.0,
+  "checks": {
+    "static_target": {
+      "mode0_position_m": [
+        2.0,
+        3.0,
+        1.0
+      ],
+      "mode0_variance_m2": [
+        1.125,
+        2.125
+      ],
+      "variance_dtype": "torch.float32"
+    },
+    "ego_translation": {
+      "mode0_position_m": [
+        -1.0,
+        5.0,
+        1.0
+      ],
+      "mode0_variance_m2": [
+        1.125,
+        2.125
+      ],
+      "variance_dtype": "torch.float32"
+    },
+    "ego_rotation_90_deg": {
+      "mode0_position_m": [
+        3.0,
+        -2.0,
+        1.0
+      ],
+      "mode0_variance_m2": [
+        2.125,
+        1.125
+      ],
+      "variance_dtype": "torch.float32"
+    },
+    "constant_velocity_and_mode_separation": {
+      "elapsed_s": 0.75,
+      "remaining_s": 5.25,
+      "mode_positions_m": [
+        [
+          3.5,
+          2.25,
+          1.0
+        ],
+        [
+          5.0,
+          1.5,
+          1.0
+        ],
+        [
+          6.5,
+          0.75,
+          1.0
+        ],
+        [
+          8.0,
+          0.0,
+          1.0
+        ],
+        [
+          9.5,
+          -0.75,
+          1.0
+        ],
+        [
+          11.0,
+          -1.5,
+          1.0
+        ]
+      ],
+      "mode_probabilities": [
+        0.0476190485060215,
+        0.095238097012043,
+        0.1428571492433548,
+        0.190476194024086,
+        0.2380952388048172,
+        0.2857142984867096
+      ],
+      "mode_valid": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "probabilities_after_mask": [
+        0.06666666269302368,
+        0.13333332538604736,
+        0.20000000298023224,
+        0.2666666507720947,
+        0.3333333134651184,
+        0.0
+      ]
+    },
+    "causal_history_mask": {
+      "empty_before_first_write": true,
+      "empty_after_reset": true,
+      "future_snapshot": {
+        "valid_modes": 0,
+        "probability_mass": 0.0
+      },
+      "same_timestamp": {
+        "valid_modes": 0,
+        "probability_mass": 0.0
+      },
+      "long_gap": {
+        "valid_modes": 0,
+        "probability_mass": 0.0
+      },
+      "adjacent_frame": {
+        "valid_modes": 6,
+        "probability_mass": 1.0
+      },
+      "scene_transition": {
+        "valid_modes": 0,
+        "probability_mass": 0.0
+      },
+      "previous_scene_revisit": {
+        "valid_modes": 0,
+        "probability_mass": 0.0
+      },
+      "new_scene_continuation": {
+        "valid_modes": 6,
+        "probability_mass": 1.0
+      }
+    }
+  },
+  "passed": true
+}

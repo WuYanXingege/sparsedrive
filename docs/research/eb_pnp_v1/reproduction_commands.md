@@ -9,6 +9,7 @@ study=work_dirs/eb_pnp_v1
 mkdir -p "$study/engineering" "$MPLCONFIGDIR"
 
 .venv/bin/python -m reproduction.check_eb_pnp_evidence --device cuda
+.venv/bin/python -m reproduction.check_eb_pnp_memory --out "$study/engineering/belief_memory_synthetic.json"
 .venv/bin/python -m reproduction.check_eb_pnp --aggregation grid_sample --repeat-native \
   --out "$study/engineering/engineering_validation.json"
 bash reproduction/run_eb_pnp.sh train d "$study/d_short"
@@ -27,6 +28,13 @@ bash reproduction/run_eb_pnp.sh eval d "$study/s0_eval_d" "$d_checkpoint" --trus
 bash reproduction/run_eb_pnp_study.sh mechanisms-s0 "$study"
 ```
 
+原生 packed CUDA 自重复诊断也使用相同帧和权重。诊断在保存 JSON 后以退出码 1 表示比较超出当前容差，本机已实测这一结果。
+
+```bash
+.venv/bin/python -m reproduction.check_eb_pnp --aggregation cuda_ext --repeat-native \
+  --out "$study/engineering/engineering_validation_cuda_ext_repeat.json"
+```
+
 S1 从已生成并验收的固定清单运行。评测为每个实验创建独立目录。临时失败后使用新的评测工作目录保留初次日志，或者通过 `scripts/eval_nuscenes_keyframe_subset.py` 单独评测。
 
 ```bash
@@ -38,6 +46,8 @@ for variant in a d b c e; do
 done
 bash reproduction/run_eb_pnp_study.sh mechanisms-s1 "$study"
 bash reproduction/run_eb_pnp_study.sh strata-s1 "$study"
+bash reproduction/run_eb_pnp_wrong_modes.sh "$study"
+.venv/bin/python -m reproduction.check_eb_pnp_low_confidence --study "$study"
 ```
 
 本机扩展子集将 `eval-s1` 拆成 GPU 上的 `infer-s1` 和 CPU 上的 `score-s1`，并在下一组训练期间完成上一组评分。两个步骤核对相同 checkpoint、配置、数据划分、样本令牌和预测文件 SHA256。评分沿用原 SparseDrive 代码。地图评分的多进程数据加载需要可用的本地 Unix socket，所以本机在允许该能力的进程环境中评分。

@@ -94,6 +94,8 @@ def export_metrics(root, output, stage, records, manifest):
         if 'checkpoint_sha256' in raw and raw['checkpoint_sha256'] != training['checkpoint_sha256']:
             raise ValueError(f'Eval weights differ from trained checkpoint in {directory}')
         training['evaluation'] = str(metric_file)
+        if 'predictions_sha256' in raw:
+            training['predictions_sha256'] = raw['predictions_sha256']
         rows.append({
             'scope': 'DEVELOPMENT_SUBSET_RESULTS', 'stage': stage, 'variant': label,
             'validation_scenes': scene_count, 'validation_frames': count,
@@ -126,6 +128,14 @@ def replay_training_stream(config_path, steps, seed):
         'unique_frames': len(set(tokens)),
         'scenes_seen': len({dataset.data_infos[index]['scene_token'] for index in indices}),
     }
+
+
+def export_strata(source, target):
+    report = read_json(source)
+    for group in report['groups'].values():
+        group.pop('members', None)
+        group.pop('forecast_members', None)
+    write_json(target, report)
 
 
 def main():
@@ -173,8 +183,12 @@ def main():
         mechanisms = root / f'mechanisms-{stage.lower()}'
         if (mechanisms / 'mechanism_results.json').is_file():
             name = 'mechanism_results' if stage == 'S0' else 'mechanism_results_s1'
-            for extension in ('json', 'csv'):
-                (output / f'{name}.{extension}').write_text((mechanisms / f'mechanism_results.{extension}').read_text())
+            report = read_json(mechanisms / 'mechanism_results.json')
+            if 'strata_manifest' in report:
+                export_strata(mechanisms / report['strata_manifest'], output / 'strata_manifest_mechanisms_s1.json')
+                report['strata_manifest'] = 'strata_manifest_mechanisms_s1.json'
+            write_json(output / f'{name}.json', report)
+            (output / f'{name}.csv').write_text((mechanisms / 'mechanism_results.csv').read_text())
             manifest['mechanisms'][stage] = dict(local=str(mechanisms), exported=name,
                                                   source_commit=mechanism_commits.get(stage, args.source_commit))
     if manifest['runs']['S1']:
@@ -182,13 +196,21 @@ def main():
     strata = root / 'strata-s1'
     if (strata / 'mechanism_results.csv').is_file():
         (output / 'strata_results_s1.csv').write_text((strata / 'mechanism_results.csv').read_text())
-        report = read_json(strata / 'strata.json')
-        for group in report['groups'].values():
-            group.pop('members', None)
-            group.pop('forecast_members', None)
-        write_json(output / 'strata_manifest_s1.json', report)
+        export_strata(strata / 'strata.json', output / 'strata_manifest_s1.json')
         manifest['mechanisms']['S1_strata'] = dict(local=str(strata), exported='strata_results_s1.csv',
                                                     source_commit=mechanism_commits.get('S1', args.source_commit))
+    wrong_modes = root / 'wrong-modes-s1'
+    if (wrong_modes / 'mechanism_results.json').is_file():
+        for extension in ('json', 'csv'):
+            (output / f'wrong_modes_results_s1.{extension}').write_text(
+                (wrong_modes / f'mechanism_results.{extension}').read_text(),
+            )
+        manifest['mechanisms']['S1_wrong_modes'] = dict(local=str(wrong_modes), exported='wrong_modes_results_s1',
+                                                         source_commit=mechanism_commits.get('S1', args.source_commit))
+    low_confidence = root / 'low_confidence_s1.json'
+    if low_confidence.is_file():
+        write_json(output / 'low_confidence_s1.json', read_json(low_confidence))
+        manifest['mechanisms']['S1_low_confidence'] = dict(local=str(low_confidence), exported=low_confidence.name)
     resources['source_tree']['research_commit'] = args.source_commit
     write_json(resource_path, resources)
     write_json(output / 'experiment_manifest.json', manifest)

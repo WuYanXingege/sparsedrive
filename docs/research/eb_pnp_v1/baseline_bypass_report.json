@@ -135,5 +135,52 @@
     "caveat": "The first production packed CUDA comparison exceeded tolerance. The deformation CUDA kernel uses atomicAdd in forward accumulation, which can vary the floating-point sum order. The initial comparison did not measure a fresh native-to-native control, so the observed differences cannot be attributed exclusively to this source. The shared deterministic grid_sample reference verifies the reported parity and causal checks for its own backend.",
     "cuda_source": "projects/mmdet3d_plugin/ops/src/deformable_aggregation_cuda.cu"
   },
-  "passed_under_reference_backend": true
+  "passed_under_reference_backend": true,
+  "packed_cuda_native_self_repeat": {
+    "raw_report": "work_dirs/eb_pnp_v1/engineering/engineering_validation_cuda_ext_repeat.json",
+    "aggregation": "cuda_ext",
+    "deterministic_algorithms": false,
+    "checkpoint_sha256": "a9786bd3398907666ef436b287b465d6de8c424467413648e4614e0b884db7ad",
+    "passed": false,
+    "bitwise_equal": false,
+    "worst_abs_error_by_output_group": {
+      "detection": 147,
+      "mapping": 0.014202117919921875,
+      "motion": 6.918203353881836,
+      "planning": 0.05995014309883118,
+      "decoded": 248
+    },
+    "first_frame_differences": [
+      {
+        "frame": 0,
+        "field": "detection.classification.3",
+        "error": 0.002399444580078125
+      },
+      {
+        "frame": 0,
+        "field": "detection.classification.4",
+        "error": 0.006225109100341797
+      },
+      {
+        "frame": 0,
+        "field": "detection.classification.5",
+        "error": 0.006047248840332031
+      },
+      {
+        "frame": 0,
+        "field": "detection.prediction.2",
+        "error": 0.0012761950492858887
+      },
+      {
+        "frame": 0,
+        "field": "detection.prediction.3",
+        "error": 0.0011529326438903809
+      },
+      {
+        "frame": 0,
+        "field": "detection.prediction.4",
+        "error": 0.001805037260055542
+      }
+    ]
+  }
 }
