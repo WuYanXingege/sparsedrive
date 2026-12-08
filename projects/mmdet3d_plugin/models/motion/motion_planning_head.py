@@ -317,7 +317,7 @@ class MotionPlanningHead(BaseModule):
             elif op == "refine":
                 motion_query = motion_mode_query + (instance_feature + anchor_embed)[:, :num_anchor].unsqueeze(2)
                 if belief_decoder is not None and condition_motion:
-                    motion_query = belief_decoder.condition(motion_query, posterior)
+                    motion_query = belief_decoder.condition(motion_query, posterior, motion_anchor=motion_anchor)
                 plan_query = plan_mode_query + (instance_feature + anchor_embed)[:, num_anchor:].unsqueeze(2) 
                 (
                     motion_cls,

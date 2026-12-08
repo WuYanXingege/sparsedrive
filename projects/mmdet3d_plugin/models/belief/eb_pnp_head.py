@@ -36,7 +36,10 @@ class EBPnPHead(SparseDriveHead):
         if self.variant == 'A':
             return super().forward(feature_maps, metas)
 
-        prior = self.belief_memory.propagate(metas)
+        if self.belief_decoder.mode_alignment == 'geometry':
+            prior = self.belief_memory.propagate(metas, include_alignment_geometry=True)
+        else:
+            prior = self.belief_memory.propagate(metas)
         prior, missing = self.intervene(prior)
         posterior = {}
 
@@ -46,6 +49,11 @@ class EBPnPHead(SparseDriveHead):
                 feature, anchor, class_logits, feature_maps, metas, prior,
                 observation_valid=visible,
             )
+            if prior is not None and 'endpoint_displacement' in prior:
+                indices = state['indices'].clamp_min(0)
+                batch = torch.arange(indices.shape[0], device=indices.device)[:, None, None]
+                state['endpoint_displacement'] = prior['endpoint_displacement'][batch, indices]
+                state['remaining_seconds'] = prior['remaining_seconds'][batch, indices]
             posterior.update(state)
             if self.capture_belief and not self.training:
                 self.belief_diagnostics = {
@@ -112,6 +120,8 @@ class EBPnPHead(SparseDriveHead):
         elif kind == 'mode_permutation':
             for key in ('position', 'variance', 'mode_probs', 'motion_features', 'valid'):
                 changed[key] = prior[key].flip(dims=(2,))
+            if 'endpoint_displacement' in prior:
+                changed['endpoint_displacement'] = prior['endpoint_displacement'].flip(dims=(2,))
         else:
             raise ValueError(f'Unknown prior intervention {kind}')
         return changed, False

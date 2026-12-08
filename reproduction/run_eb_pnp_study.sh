@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-mode="${1:?expected train-s1, eval-s1, infer-s1, score-s1, mechanisms-s0, or mechanisms-s1}"
+mode="${1:?expected train-s1, eval-s1, infer-s1, score-s1, mechanisms-s0, mechanisms-s1, or strata-s1}"
 study="${2:?expected a study directory under work_dirs}"
 s1="${EB_PNP_S1_ROOT:-../reproduction_assets/trainval06_eb_pnp_s1}"
 python_bin="${SPARSEDRIVE_PYTHON:-$PWD/.venv/bin/python}"
@@ -38,7 +38,7 @@ case "$mode" in
             --val-infos "$s1/infos/nuscenes_infos_val.pkl" \
             --strict-checkpoint --trusted-checkpoint-sha256 "$digest" "${evaluation_args[@]}"
         ;;
-    mechanisms-s0|mechanisms-s1)
+    mechanisms-s0|mechanisms-s1|strata-s1)
         args=()
         add_condition() {
             args+=(--condition "$1" "$config_dir/${configs[$2]}.py" "$checkpoint" "$3")
@@ -64,7 +64,7 @@ case "$mode" in
                 add_condition "D/${intervention/:/-}" d "$intervention"
             done
             args+=(--frames-per-scene 41)
-        else
+        elif [[ "$mode" == mechanisms-s1 ]]; then
             for variant in a b c d e; do
                 checkpoint="$study/s1_$variant/iter_384.pth"
                 add_checkpoint
@@ -76,9 +76,26 @@ case "$mode" in
                 if [[ "$variant" == c || "$variant" == d ]]; then
                     add_condition "$label/missing-0" "$variant" missing:0
                 fi
+                if [[ "$variant" == d ]]; then
+                    add_condition "$label/mode_permutation-0" d mode_permutation:0
+                    for alignment in fixed_index geometry; do
+                        add_condition "$label/$alignment" d none
+                        add_condition "$label/$alignment/mode_permutation-0" d mode_permutation:0
+                        args+=(--mode-alignment "$label/$alignment" "$alignment")
+                        args+=(--mode-alignment "$label/$alignment/mode_permutation-0" "$alignment")
+                    done
+                fi
             done
             args+=(--dataset-root "$s1/nuscenes/" --ann-file "$s1/infos/nuscenes_infos_val.pkl" \
-                --version v1.0-trainval --frames-per-scene 8)
+                --version v1.0-trainval --frames-per-scene 8 --strata)
+        else
+            for variant in a d; do
+                checkpoint="$study/s1_$variant/iter_384.pth"
+                add_checkpoint
+                add_condition "${variant^^}" "$variant" none
+            done
+            args+=(--dataset-root "$s1/nuscenes/" --ann-file "$s1/infos/nuscenes_infos_val.pkl" \
+                --version v1.0-trainval --frames-per-scene 100 --strata)
         fi
         "$python_bin" -m reproduction.eb_pnp_mechanisms "${args[@]}" --out "$study/$mode"
         ;;

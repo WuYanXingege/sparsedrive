@@ -96,7 +96,7 @@ class BeliefMemory(nn.Module):
         p1 = trajectories.gather(-2, high[:, None, None, None, None].expand(index_shape))
         return torch.lerp(p0[..., 0, :], p1[..., 0, :], (t - low)[:, None, None, None])
 
-    def propagate(self, metas):
+    def propagate(self, metas, *, include_alignment_geometry=False):
         """Return the current-frame prior. Invalid stream lanes carry zero mass."""
         if not self._history:
             return None
@@ -116,7 +116,9 @@ class BeliefMemory(nn.Module):
             horizon = (entry["position"].shape[-2] - 1) * self.step_seconds
             temporal = continuity & same_scene & (elapsed > 0) & (elapsed <= horizon)
             age = elapsed.float().nan_to_num(0.0, 0.0, 0.0).clamp(0, horizon)
-            current = self._propagate_snapshot(entry, inverse, age, temporal)
+            current = self._propagate_snapshot(entry, inverse, age, temporal, include_alignment_geometry)
+            if include_alignment_geometry:
+                current["remaining_seconds"] = (horizon - age)[:, None].expand_as(entry["existence"])
 
             # Ignore older copies of an ID as long as a valid newer copy exists.
             for newer in candidates:
@@ -134,13 +136,16 @@ class BeliefMemory(nn.Module):
         merged["mode_probs"] = probabilities / probabilities.sum(dim=-1, keepdim=True).clamp_min(1e-8)
         return merged
 
-    def _propagate_snapshot(self, entry, inverse, age, temporal):
+    def _propagate_snapshot(self, entry, inverse, age, temporal, include_alignment_geometry):
         with torch.autocast(device_type=age.device.type, enabled=False):
             transform = (inverse @ entry["pose"]).float()
             valid_pose = transform.isfinite().all(dim=(-2, -1))
             transform = transform.nan_to_num(0.0, 0.0, 0.0)
             position = self._interpolate(entry["position"], age)
             rotation = transform[:, :3, :3]
+            if include_alignment_geometry:
+                displacement = entry["position"][..., -1, :] - position
+                endpoint_displacement = torch.einsum("bij,bmkj->bmki", rotation[:, :2], displacement)
             position = torch.einsum("bij,bmkj->bmki", rotation, position)
             position = position + transform[:, None, None, :3, 3]
             # diag(R Sigma R^T), dropping off-diagonals. Z is held fixed in
@@ -155,7 +160,7 @@ class BeliefMemory(nn.Module):
                 & (position[..., :2].square().sum(dim=-1) <= self.max_distance ** 2)
             )
 
-        return {
+        current = {
             "position": position,
             "variance": variance,
             "mode_probs": entry["mode_probs"],
@@ -169,6 +174,9 @@ class BeliefMemory(nn.Module):
             "frame_index": entry["frame_index"],
             "query_indices": entry["query_indices"],
         }
+        if include_alignment_geometry:
+            current["endpoint_displacement"] = endpoint_displacement
+        return current
 
     @torch.no_grad()
     def update(self, det_output, motion_output, metas, existence_logits):

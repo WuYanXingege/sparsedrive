@@ -91,3 +91,26 @@ PYTHONPATH="$PWD" .venv/bin/python -m reproduction.summarize_metrics \
 报表工具同时验证评价预测条数和已落盘 nuScenes 结果中的样本令牌，并在运行目录生成 `metrics_development_subset.md`。已有的 S0 官方 checkpoint 结果可用 `--subset S0` 核验和汇总。
 
 S0 与 S1 的训练计划应按各自的 microsteps、梯度累积、optimizer updates、实际处理样本数和名义 epoch 计算，步数与 warmup、LR、checkpoint、评测间隔一同记录在实验配置。完整 val 评测的训练规模仍以对应 checkpoint 本身的训练来源为准。
+
+## S1 固定困难分组
+
+[分组工具](../../../reproduction/eb_pnp_strata.py) 从原始标注与验证 infos 核对样本令牌、官方实例序号和行顺序，按数据集实际 GT 掩码给出每帧的 `get_ann_info` 目标索引。以下统计使用默认的 `num_lidar_pts > 0` 和全部 765 帧。分组可以重叠。完整未来沿用 12 步原始轨迹掩码。摄影机可见性等级最低档作为严重遮挡代理。
+
+| 固定定义 | 帧数／目标数 | 具完整未来的帧数／目标数 |
+| --- | ---: | ---: |
+| 距当前 LiDAR 平面原点至少 40 m | 739／5,217 | 446／1,987 |
+| 当前平面速度至少 8 m/s | 330／775 | 155／273 |
+| 机动车速度至少 1 m/s，上一个关键帧间隔不超过 0.75 s，全局坐标航向变化至少 15° | 9／9 | 3／3 |
+| 低可见性，官方 `v0-40` 或 `v40-60` | 748／5,776 | 444／2,129 |
+| 严重遮挡代理，官方 `v0-40` | 722／3,740 | 395／1,445 |
+| 同一场景中，连续可用的同一身份历史少于两个关键帧，相邻间隔不超过 0.75 s | 725／4,921 | 432／2,161 |
+| 40 m 内至少 15 个有效车辆目标的帧，统计其中的车辆 | 187／3,893 | 93／1,744 |
+| 40 m 内至少 8 个有效行人目标的帧，统计其中的行人 | 18／149 | 4／17 |
+
+带完整 12 步未来的快速变向目标有 3 个，行人密集帧中的此类目标有 17 个。每场景前 8 帧的 152 帧机制实验范围内，两组分别有 0 个和 4 个完整未来目标。完整成员清单、机制实验范围的成员清单及来源文件哈希保存在本地 `../reproduction_assets/trainval06_eb_pnp_s1/` 下的 `held_out_gt_strata.json` 和 `held_out_first8_gt_strata.json`。
+
+```bash
+PYTHONPATH="$PWD" .venv/bin/python -m reproduction.eb_pnp_strata \
+  --dataset-root "$s1/nuscenes" --infos "$s1/infos/nuscenes_infos_val.pkl" \
+  --out "$s1/held_out_gt_strata.json"
+```

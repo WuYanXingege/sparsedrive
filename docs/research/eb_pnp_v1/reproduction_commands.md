@@ -37,6 +37,14 @@ for variant in a d b c e; do
   bash reproduction/run_eb_pnp_study.sh eval-s1 "$study" "$variant"
 done
 bash reproduction/run_eb_pnp_study.sh mechanisms-s1 "$study"
+bash reproduction/run_eb_pnp_study.sh strata-s1 "$study"
+```
+
+本机扩展子集将 `eval-s1` 拆成 GPU 上的 `infer-s1` 和 CPU 上的 `score-s1`，并在下一组训练期间完成上一组评分。两个步骤核对相同 checkpoint、配置、数据划分和样本令牌。原 SparseDrive 评分代码共用。收集已完成指标和训练流记录时，通过 `--source-commit` 提供训练代码的完整 Git SHA。
+
+```bash
+.venv/bin/python -m reproduction.collect_eb_pnp_study --work-dir "$study" \
+  --output docs/research/eb_pnp_v1 --source-commit 6a0efdb2daddfe6af5b6b47c26795d60c95f8c23
 ```
 
 训练目录包含已解析配置、带时间戳的文本与 JSON 日志、参数更新审计及可恢复检查点。检查训练是否调完规定的预算，检索 `AMP micro_iter`、`Temporal audit` 和 `Benchmark warmup`。检查点文件的存在只表明有可加载状态。评测目录还包含原始预测、指标、数据凭证和独立日志。参数文件和原始数据留在本机。

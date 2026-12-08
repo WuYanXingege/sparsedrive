@@ -7,6 +7,9 @@ from torch import nn
 from torch.nn import functional as F
 
 
+MODE_ALIGNMENTS = ("learned", "fixed_index", "geometry")
+
+
 class BeliefMotionDecoder(nn.Module):
     """Align native queries to historical modes without a shared mode index."""
 
@@ -24,6 +27,7 @@ class BeliefMotionDecoder(nn.Module):
         self.variance_floor = variance_floor
         self.variance_ceiling = variance_ceiling
         self.enable_conditioning = enable_conditioning
+        self.mode_alignment = "learned"
         if enable_conditioning:
             self.current_encoder = nn.Linear(embed_dims, belief_dim, bias=False)
             self.history_encoder = nn.Sequential(
@@ -48,7 +52,7 @@ class BeliefMotionDecoder(nn.Module):
         raw = math.log(math.expm1(1.0 - variance_floor))
         nn.init.constant_(self.log_variance.bias, raw)
 
-    def condition(self, motion_query, posterior):
+    def condition(self, motion_query, posterior, *, motion_anchor=None):
         """Residual 6×6 alignment for each proposed historical identity."""
         if not self.enable_conditioning or posterior is None:
             return motion_query
@@ -59,13 +63,26 @@ class BeliefMotionDecoder(nn.Module):
         history = self.history_encoder(
             torch.cat((historical, position, uncertainty), dim=-1).to(historical.dtype)
         )
-        query = self.current_encoder(motion_query)
+        if self.mode_alignment == "learned":
+            query = self.current_encoder(motion_query)
         # Broadcast one current mode against each historical mode, even when
         # their native order differs. All masks and normalization are FP32.
         with torch.autocast(device_type=motion_query.device.type, enabled=False):
-            query = F.normalize(query.float(), dim=-1)
-            normalized_history = F.normalize(history.float(), dim=-1)
-            logits = torch.einsum("bnqd,bnjkd->bnjqk", query, normalized_history) * 3.0
+            if self.mode_alignment == "learned":
+                query = F.normalize(query.float(), dim=-1)
+                normalized_history = F.normalize(history.float(), dim=-1)
+                logits = torch.einsum("bnqd,bnjkd->bnjqk", query, normalized_history) * 3.0
+            elif self.mode_alignment == "fixed_index":
+                same_mode = torch.eye(motion_query.shape[-2], historical.shape[-2],
+                                      dtype=torch.bool, device=history.device)
+                # All mass is available only to the corresponding mode and null.
+                logits = history.new_zeros(same_mode.shape, dtype=torch.float32).masked_fill(~same_mode, -torch.inf)
+            elif self.mode_alignment == "geometry":
+                if "endpoint_displacement" not in posterior:
+                    return motion_query
+                logits = self._geometry_logits(motion_anchor, posterior)
+            else:
+                raise ValueError(f"Unknown BCMD mode alignment: {self.mode_alignment}")
             logits = logits + posterior["mode_probs"].float().clamp_min(1e-8).log().unsqueeze(-2)
             valid = posterior["valid"].unsqueeze(-2)
             logits = logits.masked_fill(~valid, torch.finfo(logits.dtype).min)
@@ -79,6 +96,23 @@ class BeliefMotionDecoder(nn.Module):
             )
         residual = self.feedback(context.to(dtype=motion_query.dtype))
         return motion_query + residual.to(dtype=motion_query.dtype)
+
+    @staticmethod
+    def _geometry_logits(motion_anchor, posterior):
+        # The anchors already contain cumulative 2 Hz XY displacements in
+        # current LiDAR axes. Compare both paths at the old prediction's end time.
+        anchor = F.pad(motion_anchor.float(), (0, 0, 1, 0))
+        time = (posterior["remaining_seconds"] / 0.5).clamp(0, anchor.shape[-2] - 1)
+        low = time.long()
+        high = (low + 1).clamp_max(anchor.shape[-2] - 1)
+        batch = torch.arange(anchor.shape[0], device=anchor.device)[:, None, None]
+        query = torch.arange(anchor.shape[1], device=anchor.device)[None, :, None]
+        anchor_by_time = anchor.transpose(2, 3)
+        start = anchor_by_time[batch, query, low]
+        end = anchor_by_time[batch, query, high]
+        current = torch.lerp(start, end, (time - low)[..., None, None])
+        residual = current.unsqueeze(-2) - posterior["endpoint_displacement"].float().unsqueeze(-3)
+        return -torch.linalg.vector_norm(residual, dim=-1) / 2.0
 
     def predict(self, motion_query, motion_cls):
         """Separate normalized mixture and bounded diagonal variance heads."""

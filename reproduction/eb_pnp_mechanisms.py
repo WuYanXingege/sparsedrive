@@ -20,7 +20,9 @@ from mmdet.models import build_detector
 from scipy.optimize import linear_sum_assignment
 
 import projects.mmdet3d_plugin  # Register native and research modules.
+from projects.mmdet3d_plugin.models.belief.belief_motion_decoder import MODE_ALIGNMENTS
 from reproduction.checkpoints import load_checkpoint_file
+from reproduction.eb_pnp_strata import build_strata
 
 
 def match(positions, labels, scores, annotation):
@@ -117,12 +119,16 @@ def frame_results(dataset, index, det, motion, diagnostics, history_matches):
 
 
 @torch.no_grad()
-def run(cfg, weights, dataset, indices, intervention, motion_output_dir=None):
+def run(cfg, weights, dataset, indices, intervention, motion_output_dir=None, *, mode_alignment='learned'):
     model = build_detector(cfg.model)
     model.load_state_dict(weights, strict=True)
     wrap_fp16_model(model)
     model = model.cuda().eval()
     head = model.head
+    if mode_alignment != 'learned':
+        if head.variant != 'D':
+            raise ValueError('BCMD mode alignment controls require variant D.')
+        head.belief_decoder.mode_alignment = mode_alignment
     if head.variant != 'A':
         head.capture_belief = True
         head.belief_intervention = intervention if intervention and intervention[0] != 'native' else None
@@ -207,11 +213,19 @@ def main():
     parser.add_argument('--trusted-checkpoint', action='append', nargs=2, default=[], metavar=('PATH', 'SHA256'))
     parser.add_argument('--official-epa-condition', action='append', default=[], metavar='LABEL',
                         help='Run the unchanged motion evaluator for an entire selected split.')
+    parser.add_argument('--mode-alignment', action='append', nargs=2, default=[], metavar=('LABEL', 'METHOD'),
+                        help='Override D alignment for a condition: learned, fixed_index or geometry.')
+    parser.add_argument('--strata', action='store_true', help='Report annotation-defined S1 difficulty groups.')
     parser.add_argument('--out', type=Path, required=True)
     args = parser.parse_args()
+    mode_alignments = dict(args.mode_alignment)
+    labels = {condition[0] for condition in args.condition}
+    if any(label not in labels or method not in MODE_ALIGNMENTS for label, method in mode_alignments.items()):
+        parser.error('Mode alignment must specify a condition label and learned, fixed_index or geometry.')
     torch.backends.cudnn.benchmark = False
     torch.backends.cudnn.deterministic = True
     reference = Config.fromfile(args.condition[0][1])
+    reference.data.test.pop('samples_per_gpu', None)
     for key in ('dataset_root', 'ann_file', 'version'):
         value = getattr(args, key)
         if value is not None:
@@ -223,8 +237,17 @@ def main():
         if len(indices) < args.frames_per_scene:
             indices.append(index)
     indices = sorted(index for scene in selected.values() for index in scene)
+    sample_tokens = [dataset.data_infos[index]['token'] for index in indices]
     if args.official_epa_condition and len(indices) != len(dataset):
         parser.error('Official EPA requires every frame in the split.')
+    strata, strata_keys = None, {}
+    if args.strata:
+        if dataset.version != 'v1.0-trainval':
+            parser.error('Difficulty strata require v1.0-trainval metadata.')
+        strata = build_strata(dataset.data_root, dataset.ann_file, use_valid_flag=dataset.use_valid_flag,
+                              classes=dataset.CLASSES, sample_tokens=sample_tokens)
+        strata_keys = {name: {f'{token}:{target}' for token, targets in group['forecast_members'].items()
+                              for target in targets} for name, group in strata['groups'].items()}
     conditions = {}
     trusted = dict(args.trusted_checkpoint)
     previous_path = None
@@ -239,22 +262,28 @@ def main():
         epa_dir = None
         if label in args.official_epa_condition:
             epa_dir = args.out / 'epa' / label.replace('/', '_')
-        predictions = run(Config.fromfile(config), weights, dataset, indices, intervention, epa_dir)
+        predictions = run(Config.fromfile(config), weights, dataset, indices, intervention, epa_dir,
+                          mode_alignment=mode_alignments.get(label, 'learned'))
         conditions[label] = predictions
         print(f'{label}: {len(predictions[1])} matched targets on {len(indices)} frames', flush=True)
 
     args.out.mkdir(parents=True, exist_ok=True)
     payload = dict(scope='DEVELOPMENT_SUBSET_RESULTS', conditions=args.condition,
-                   sample_tokens=[dataset.data_infos[index]['token'] for index in indices], results={})
+                   mode_alignments=mode_alignments, sample_tokens=sample_tokens, results={})
+    if strata is not None:
+        (args.out / 'strata.json').write_text(json.dumps(strata, indent=2) + '\n')
+        payload['strata_manifest'] = 'strata.json'
     classes = {'car': dataset.CLASSES.index('car'), 'pedestrian': dataset.CLASSES.index('pedestrian')}
     for label, (eligible, rows, times, official_motion) in conditions.items():
         # Pair each intervention with its own unperturbed model. Compare clean
         # variants to clean A when available, otherwise use the clean run itself.
-        clean_label = label.split('/')[0]
-        reference_label = clean_label if clean_label != label else 'A'
+        reference_label = label.rpartition('/')[0] or 'A'
         paired = conditions.get(reference_label, conditions[label])[1]
-        for name, label_id in (('all', None), *classes.items()):
-            truth = {key for key, cls in eligible.items() if label_id is None or cls == label_id}
+        truth_groups = {'all': set(eligible)}
+        truth_groups.update({name: {key for key, cls in eligible.items() if cls == label_id}
+                             for name, label_id in classes.items()})
+        truth_groups.update({name: subset & eligible.keys() for name, subset in strata_keys.items()})
+        for name, truth in truth_groups.items():
             matching = {key: value for key, value in rows.items() if key in truth}
             common = set(matching) & set(paired)
             result = summary(truth, matching, common)

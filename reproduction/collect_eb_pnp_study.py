@@ -2,6 +2,8 @@
 
 import argparse
 import csv
+import hashlib
+from itertools import islice
 import json
 from pathlib import Path
 import re
@@ -107,6 +109,26 @@ def export_metrics(root, output, stage, records, manifest):
             writer.writerows(rows)
 
 
+def replay_training_stream(config_path, steps, seed):
+    from mmcv import Config
+    from mmdet.datasets import build_dataset
+    import projects.mmdet3d_plugin  # Register SparseDrive datasets.
+    from projects.mmdet3d_plugin.datasets.samplers import GroupInBatchSampler
+
+    cfg = Config.fromfile(config_path)
+    dataset = build_dataset(cfg.data.train)
+    sampler = GroupInBatchSampler(dataset, seed=seed, world_size=1, rank=0)
+    indices = [item[0]['idx'] for item in islice(sampler, steps)]
+    tokens = [dataset.data_infos[index]['token'] for index in indices]
+    return {
+        'method': 'Replayed GroupInBatchSampler with the resolved dataset and seed',
+        'sample_tokens': tokens,
+        'sequence_sha256': hashlib.sha256('\n'.join(tokens).encode()).hexdigest(),
+        'unique_frames': len(set(tokens)),
+        'scenes_seen': len({dataset.data_infos[index]['scene_token'] for index in indices}),
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--work-dir', type=Path, required=True)
@@ -123,7 +145,7 @@ def main():
         'path_base': 'SparseDrive repository root', 'seed': 0,
         'initialization': resources['initialization'], 'dataset_manifest': str(dataset),
         'dataset_manifest_sha256': sha256(dataset),
-        'commands': str(output / 'reproduction_commands.md'), 'runs': {}, 'mechanisms': {},
+        'commands': str(output / 'reproduction_commands.md'), 'runs': {}, 'mechanisms': {}, 'training_streams': {},
     }
     for stage, cases, stop in (('S0', {'a': 'a_dev', 'd': 'd_short'}, 96),
                                ('S1', {variant: f's1_{variant}' for variant in CONFIGS}, 384)):
@@ -141,6 +163,9 @@ def main():
                 resources['training_runs'][directory] = record
             stage_runs[variant.upper()] = record
         export_metrics(root, output, stage, stage_runs, dataset)
+        if stage_runs:
+            first = next(iter(stage_runs.values()))
+            manifest['training_streams'][stage] = replay_training_stream(first['resolved_config'], stop, first['seed'])
         mechanisms = root / f'mechanisms-{stage.lower()}'
         if (mechanisms / 'mechanism_results.json').is_file():
             name = 'mechanism_results' if stage == 'S0' else 'mechanism_results_s1'
@@ -149,6 +174,15 @@ def main():
             manifest['mechanisms'][stage] = dict(local=str(mechanisms), exported=name)
     if manifest['runs']['S1']:
         resources['scope'] = 'S0 AND S1 DEVELOPMENT SUBSET RESULTS'
+    strata = root / 'strata-s1'
+    if (strata / 'mechanism_results.csv').is_file():
+        shutil.copyfile(strata / 'mechanism_results.csv', output / 'strata_results_s1.csv')
+        report = read_json(strata / 'strata.json')
+        for group in report['groups'].values():
+            group.pop('members', None)
+            group.pop('forecast_members', None)
+        write_json(output / 'strata_manifest_s1.json', report)
+        manifest['mechanisms']['S1_strata'] = dict(local=str(strata), exported='strata_results_s1.csv')
     resources['source_tree']['research_commit'] = args.source_commit
     write_json(resource_path, resources)
     write_json(output / 'experiment_manifest.json', manifest)
