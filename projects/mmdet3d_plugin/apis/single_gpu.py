@@ -16,6 +16,25 @@ STATE_KEY = "sparsedrive_single_gpu"
 
 
 @HOOKS.register_module()
+class StudySampleTraceHook(Hook):
+    """Record delivered samples rather than prefetch or sampler estimates."""
+
+    def before_run(self, runner):
+        self.path = Path(runner.work_dir) / 'sample_trace.jsonl'
+        self.timestamps = None
+
+    def after_train_iter(self, runner):
+        if self.timestamps is None:
+            dataset = runner.data_loader._dataloader.dataset
+            self.timestamps = {row['timestamp']: (row['token'], row['scene_token']) for row in dataset.data_infos}
+        metas = runner.model.module.head.det_head.instance_bank.metas
+        sample, scene = self.timestamps[round(metas['timestamp'].item() * 1e6)]
+        record = dict(microstep=runner.iter + 1, sample_token=sample, scene_token=scene)
+        with self.path.open('a') as source:
+            source.write(json.dumps(record, separators=(',', ':')) + '\n')
+
+
+@HOOKS.register_module()
 class EBParameterAuditHook(Hook):
     def before_run(self, runner):
         model = runner.model.module
