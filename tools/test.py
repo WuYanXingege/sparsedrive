@@ -1,5 +1,7 @@
 # Copyright (c) OpenMMLab. All rights reserved.
 import argparse
+import math
+from numbers import Real
 import mmcv
 import os
 from os import path as osp
@@ -32,6 +34,10 @@ def parse_args():
     parser.add_argument("config", help="test config file path")
     parser.add_argument("checkpoint", help="checkpoint file")
     parser.add_argument("--out", help="output result file in pickle format")
+    parser.add_argument("--metrics-out", help="write evaluation metrics as JSON")
+    parser.add_argument("--resolved-config", help="save config with runtime overrides applied")
+    parser.add_argument("--strict-checkpoint", action="store_true")
+    parser.add_argument("--trusted-checkpoint-sha256", help="expected SHA256 of a trusted local checkpoint")
     parser.add_argument(
         "--fuse-conv-bn",
         action="store_true",
@@ -104,7 +110,7 @@ def parse_args():
         default="none",
         help="job launcher",
     )
-    parser.add_argument("--local_rank", type=int, default=0)
+    parser.add_argument("--local-rank", "--local_rank", dest="local_rank", type=int, default=0)
     parser.add_argument("--result_file", type=str, default=None)
     parser.add_argument("--show_only", action="store_true")
     args = parser.parse_args()
@@ -217,6 +223,8 @@ def main():
     mmcv.mkdir_or_exist(osp.abspath(cfg.work_dir))
     cfg.data.test.work_dir = cfg.work_dir
     print('work_dir: ',cfg.work_dir)
+    if args.resolved_config:
+        cfg.dump(args.resolved_config)
 
     # build the dataloader
     dataset = build_dataset(cfg.data.test)
@@ -246,7 +254,12 @@ def main():
     fp16_cfg = cfg.get("fp16", None)
     if fp16_cfg is not None:
         wrap_fp16_model(model)
-    checkpoint = load_checkpoint(model, args.checkpoint, map_location="cpu")
+    if args.strict_checkpoint:
+        from reproduction.checkpoints import load_strict_model
+
+        checkpoint = load_strict_model(model, args.checkpoint, args.trusted_checkpoint_sha256)
+    else:
+        checkpoint = load_checkpoint(model, args.checkpoint, map_location="cpu")
     if args.fuse_conv_bn:
         model = fuse_conv_bn(model)
     # old versions did not save class info in checkpoints, this walkaround is
@@ -263,8 +276,12 @@ def main():
         model.PALETTE = dataset.PALETTE
 
     if args.result_file is not None:
-        # outputs = torch.load(args.result_file)
-        outputs = mmcv.load(args.result_file)
+        if args.result_file.endswith((".pkl", ".pickle")):
+            from reproduction.predictions import load_local_predictions
+
+            outputs = load_local_predictions(args.result_file)
+        else:
+            outputs = mmcv.load(args.result_file)
     elif not distributed:
         model = MMDataParallel(model, device_ids=[0])
         outputs = single_gpu_test(model, data_loader, args.show, args.show_dir)
@@ -316,6 +333,13 @@ def main():
             print(eval_kwargs)
             results_dict = dataset.evaluate(outputs, **eval_kwargs)
             print(results_dict)
+            if args.metrics_out:
+                metrics = {
+                    key: (float(value) if math.isfinite(value) else None)
+                    if isinstance(value, Real) else value
+                    for key, value in results_dict.items()
+                }
+                mmcv.dump(metrics, args.metrics_out, file_format="json")
 
 
 if __name__ == "__main__":

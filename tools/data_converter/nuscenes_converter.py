@@ -110,6 +110,11 @@ def create_nuscenes_infos(root_path,
     # filter existing scenes.
     available_scenes = get_available_scenes(nusc)
     available_scene_names = [s['name'] for s in available_scenes]
+    missing_train = sorted(set(train_scenes) - set(available_scene_names))
+    missing_val = sorted(set(val_scenes) - set(available_scene_names))
+    print(f'Unavailable split scenes: train={len(missing_train)}, val={len(missing_val)}')
+    if args.require_complete and (missing_train or missing_val):
+        raise RuntimeError(f'Missing scenes: train={missing_train}, val={missing_val}')
     train_scenes = list(
         filter(lambda x: x in available_scene_names, train_scenes))
     val_scenes = list(filter(lambda x: x in available_scene_names, val_scenes))
@@ -563,9 +568,11 @@ parser.add_argument(
     '--out-dir',
     type=str,
     default='./data/kitti',
-    required='False',
+        required=False,
     help='name of info pkl')
 parser.add_argument('--extra-tag', type=str, default='kitti')
+parser.add_argument('--skip-test', action='store_true', help='prepare train/val only')
+parser.add_argument('--require-complete', action='store_true', help='fail if a split scene is unavailable')
 parser.add_argument(
     '--workers', type=int, default=4, help='number of threads to be used')
 args = parser.parse_args()
@@ -581,15 +588,16 @@ if __name__ == '__main__':
             dataset_name='NuScenesDataset',
             out_dir=args.out_dir,
             max_sweeps=args.max_sweeps)
-        test_version = f'{args.version}-test'
-        nuscenes_data_prep(
-            root_path=args.root_path,
-            can_bus_root_path=args.canbus,
-            info_prefix=args.extra_tag,
-            version=test_version,
-            dataset_name='NuScenesDataset',
-            out_dir=args.out_dir,
-            max_sweeps=args.max_sweeps)
+        if not args.skip_test:
+            test_version = f'{args.version}-test'
+            nuscenes_data_prep(
+                root_path=args.root_path,
+                can_bus_root_path=args.canbus,
+                info_prefix=args.extra_tag,
+                version=test_version,
+                dataset_name='NuScenesDataset',
+                out_dir=args.out_dir,
+                max_sweeps=args.max_sweeps)
     elif args.dataset == 'nuscenes' and args.version == 'v1.0-mini':
         train_version = f'{args.version}'
         nuscenes_data_prep(

@@ -120,6 +120,18 @@ class GroupInBatchSampler(Sampler):
             self.global_batch_size,
         )
 
+    def seek_to_next_group(self, consumed):
+        """Position a fresh single-stream sampler after a checkpoint."""
+        if self.global_batch_size != 1 or self.skip_prob or self.sequence_flip_prob:
+            raise ValueError("Resume requires a single chronological sample stream")
+        if consumed < 0 or any(self.buffer_per_local_sample):
+            raise ValueError("Expected a fresh sampler and a nonnegative sample count")
+        groups = self._group_indices_per_global_sample_idx(0)
+        while consumed > 0:
+            consumed -= len(self.group_idx_to_sample_idxs[next(groups)])
+        self.group_indices_per_global_sample_idx = [groups]
+        return -consumed
+
     def __iter__(self):
         while True:
             curr_batch = []

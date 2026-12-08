@@ -33,6 +33,7 @@ from projects.mmdet3d_plugin.core.evaluation.eval_hooks import (
     CustomDistEvalHook,
 )
 from projects.mmdet3d_plugin.datasets import custom_build_dataset
+from .single_gpu import SingleGpuAmpHook, prepare_single_gpu_training
 
 
 def custom_train_detector(
@@ -49,6 +50,17 @@ def custom_train_detector(
     # prepare data loaders
 
     dataset = dataset if isinstance(dataset, (list, tuple)) else [dataset]
+    single_gpu = cfg.get("single_gpu_stage2", None)
+    if single_gpu is not None:
+        _, world_size = get_dist_info()
+        if not distributed or world_size != 1 or cfg.data.samples_per_gpu != 1:
+            raise ValueError(
+                "Single-GPU Stage 2 requires distributed world size and microbatch of 1"
+            )
+        if len(dataset[0]) != single_gpu.train_samples:
+            raise ValueError(
+                f"Expected {single_gpu.train_samples} training samples, got {len(dataset[0])}"
+            )
     # assert len(dataset)==1s
     if "imgs_per_gpu" in cfg.data:
         logger.warning(
@@ -139,7 +151,11 @@ def custom_train_detector(
 
     # fp16 setting
     fp16_cfg = cfg.get("fp16", None)
-    if fp16_cfg is not None:
+    if single_gpu is not None:
+        optimizer_config = SingleGpuAmpHook(
+            **cfg.optimizer_config, **fp16_cfg, distributed=distributed
+        )
+    elif fp16_cfg is not None:
         optimizer_config = Fp16OptimizerHook(
             **cfg.optimizer_config, **fp16_cfg, distributed=distributed
         )
@@ -212,7 +228,9 @@ def custom_train_detector(
             hook = build_from_cfg(hook_cfg, HOOKS)
             runner.register_hook(hook, priority=priority)
 
-    if cfg.resume_from:
+    if single_gpu is not None:
+        prepare_single_gpu_training(runner, cfg, data_loaders[0])
+    elif cfg.resume_from:
         runner.resume(cfg.resume_from)
     elif cfg.load_from:
         runner.load_checkpoint(cfg.load_from)

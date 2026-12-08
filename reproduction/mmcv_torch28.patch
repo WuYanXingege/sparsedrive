@@ -1,0 +1,67 @@
+--- a/setup.py
++++ b/setup.py
+@@ -266,7 +266,7 @@
+         # to compile those cpp files, so there is no need to add the
+         # argument
+         if platform.system() != 'Windows':
+-            extra_compile_args['cxx'] = ['-std=c++14']
++            extra_compile_args['cxx'] = ['-std=c++17']
+ 
+         include_dirs = []
+ 
+@@ -364,7 +364,7 @@
+         # to compile those cpp files, so there is no need to add the
+         # argument
+         if 'nvcc' in extra_compile_args and platform.system() != 'Windows':
+-            extra_compile_args['nvcc'] += ['-std=c++14']
++            extra_compile_args['nvcc'] += ['-std=c++17']
+ 
+         ext_ops = extension(
+             name=ext_name,
+--- a/mmcv/ops/csrc/common/pytorch_cuda_helper.hpp
++++ b/mmcv/ops/csrc/common/pytorch_cuda_helper.hpp
+@@ -6,7 +6,7 @@
+ #include <c10/cuda/CUDAGuard.h>
+ 
+ #include <ATen/cuda/CUDAApplyUtils.cuh>
+-#include <THC/THCAtomics.cuh>
++#include <ATen/cuda/Atomic.cuh>
+ 
+ #include "common_cuda_helper.hpp"
+ 
+--- a/mmcv/ops/csrc/pytorch/cuda/ms_deform_attn_cuda.cu
++++ b/mmcv/ops/csrc/pytorch/cuda/ms_deform_attn_cuda.cu
+@@ -14,7 +14,7 @@
+ #include <cuda.h>
+ #include <cuda_runtime.h>
+ 
+-#include <THC/THCAtomics.cuh>
++#include <ATen/cuda/Atomic.cuh>
+ #include <vector>
+ 
+ #include "ms_deform_attn_cuda_kernel.cuh"
+--- a/mmcv/parallel/distributed.py
++++ b/mmcv/parallel/distributed.py
+@@ -157,7 +157,7 @@
+             Any: Forward result of :attr:`module`.
+         """
+         module_to_run = self._replicated_tensor_module if \
+-            self._use_replicated_tensor_module else self.module
++            getattr(self, '_use_replicated_tensor_module', False) else self.module
+ 
+         if self.device_ids:
+             inputs, kwargs = self.to_kwargs(  # type: ignore
+--- a/mmcv/parallel/_functions.py
++++ b/mmcv/parallel/_functions.py
+@@ -72,7 +72,10 @@
+         streams = None
+         if input_device == -1 and target_gpus != [-1]:
+             # Perform CPU to GPU copies in a background stream
+-            streams = [_get_stream(device) for device in target_gpus]
++            streams = [
++                _get_stream(torch.device('cuda', device))
++                for device in target_gpus
++            ]
+ 
+         outputs = scatter(input, target_gpus, streams)
+         # Synchronize with the copy stream

@@ -3,7 +3,7 @@ import math
 
 import torch
 import torch.nn as nn
-from torch.nn.functional import linear
+from torch.nn.functional import linear, scaled_dot_product_attention
 from torch.nn.init import xavier_uniform_, constant_
 
 from mmcv.utils import deprecated_api_warning
@@ -11,17 +11,7 @@ from mmcv.runner import auto_fp16
 from mmcv.runner.base_module import BaseModule
 from mmcv.cnn.bricks.drop import build_dropout
 from mmcv.cnn.bricks.registry import ATTENTION
-import torch.utils.checkpoint as cp
-
-
 from einops import rearrange
-try:
-    from flash_attn.flash_attn_interface import flash_attn_unpadded_kvpacked_func
-    print('Use flash_attn_unpadded_kvpacked_func')
-except:
-    from flash_attn.flash_attn_interface import  flash_attn_varlen_kvpacked_func as flash_attn_unpadded_kvpacked_func
-    print('Use flash_attn_varlen_kvpacked_func')
-from flash_attn.bert_padding import unpad_input, pad_input, index_first_axis
 
 
 def _in_projection_packed(q, k, v, w, b = None):
@@ -50,52 +40,31 @@ class FlashAttention(nn.Module):
         self.fp16_enabled = True
 
     @auto_fp16(apply_to=('q', 'kv'), out_fp32=True)
-    def forward(self, q, kv, 
-                causal=False, 
-                key_padding_mask=None):
-        """Implements the multihead softmax attention.
-        Arguments
-        ---------
-            q: The tensor containing the query. (B, T, H, D) 
-            kv: The tensor containing the key, and value. (B, S, 2, H, D) 
-            key_padding_mask: a bool tensor of shape (B, S)
-        """
-        assert q.dtype in [torch.float16, torch.bfloat16] and kv.dtype in [torch.float16, torch.bfloat16]
-        assert q.is_cuda and kv.is_cuda
-        assert q.shape[0] == kv.shape[0] and q.shape[-2] == kv.shape[-2] and q.shape[-1] == kv.shape[-1]
-
-        batch_size = q.shape[0]
-        seqlen_q, seqlen_k = q.shape[1], kv.shape[1]
-        if key_padding_mask is None:
-            q, kv = rearrange(q, 'b s ... -> (b s) ...'), rearrange(kv, 'b s ... -> (b s) ...')
-            max_sq, max_sk = seqlen_q, seqlen_k 
-            cu_seqlens_q = torch.arange(0, (batch_size + 1) * seqlen_q, step=seqlen_q, dtype=torch.int32,
-                                    device=q.device)
-            cu_seqlens_k = torch.arange(0, (batch_size + 1) * seqlen_k, step=seqlen_k, dtype=torch.int32,
-                                    device=kv.device)                    
-            output = flash_attn_unpadded_kvpacked_func(
-                q, kv, cu_seqlens_q, cu_seqlens_k, max_sq, max_sk,
-                self.dropout_p if self.training else 0.0,
-                softmax_scale=self.softmax_scale, causal=causal
-            )
-            output = rearrange(output, '(b s) ... -> b s ...', b=batch_size)
-        else:
-            nheads = kv.shape[-2]
-            q = rearrange(q, 'b s ... -> (b s) ...')
-            max_sq = seqlen_q
-            cu_seqlens_q = torch.arange(0, (batch_size + 1) * seqlen_q, step=seqlen_q, dtype=torch.int32,
-                                    device=q.device)
-            x = rearrange(kv, 'b s two h d -> b s (two h d)')
-            x_unpad, indices, cu_seqlens_k, max_sk = unpad_input(x, key_padding_mask)
-            x_unpad = rearrange(x_unpad, 'nnz (two h d) -> nnz two h d', two=2, h=nheads)
-            output_unpad = flash_attn_unpadded_kvpacked_func(
-                q, x_unpad, cu_seqlens_q, cu_seqlens_k, max_sq, max_sk,
-                self.dropout_p if self.training else 0.0,
-                softmax_scale=self.softmax_scale, causal=causal
-            )
-            output = rearrange(output_unpad, '(b s) ... -> b s ...', b=batch_size)
-
-        return output, None
+    def forward(self, q, kv, causal=False, key_padding_mask=None):
+        """Apply attention to (B, T, H, D) queries and (B, S, 2, H, D) KV."""
+        q_len, k_len = q.size(1), kv.size(1)
+        keep = None
+        if key_padding_mask is not None:
+            # FlashAttention's unpad_input and SDPA both use True for valid keys.
+            keep = key_padding_mask.to(dtype=torch.bool)[:, None, None, :]
+        use_causal = causal and keep is None and q_len == k_len
+        if causal and not use_causal:
+            # FlashAttention aligns causal masks to the end of each unpadded sequence.
+            query_index = torch.arange(q_len, device=q.device)[:, None]
+            if keep is None:
+                key_index = torch.arange(k_len, device=q.device)
+                keep = key_index <= query_index + k_len - q_len
+            else:
+                key_index = keep.cumsum(dim=-1) - 1
+                last_key = keep.sum(dim=-1, keepdim=True) - q_len
+                keep = keep & (key_index <= query_index + last_key)
+        k, v = kv.unbind(dim=2)
+        output = scaled_dot_product_attention(
+            q.transpose(1, 2), k.transpose(1, 2), v.transpose(1, 2),
+            attn_mask=keep, dropout_p=self.dropout_p if self.training else 0.0,
+            is_causal=use_causal, scale=self.softmax_scale,
+        )
+        return output.transpose(1, 2), None
 
 
 class FlashMHA(nn.Module):
@@ -131,7 +100,7 @@ class FlashMHA(nn.Module):
         
     def forward(self, q, k, v, key_padding_mask=None):
         """x: (batch, seqlen, hidden_dim) (where hidden_dim = num heads * head dim)
-        key_padding_mask: bool tensor of shape (batch, seqlen)
+        key_padding_mask: bool tensor of shape (batch, seqlen), True for valid keys
         """
         q, k, v = _in_projection_packed(q, k, v, self.in_proj_weight, self.in_proj_bias)
         q = rearrange(q, 'b s (h d) -> b s h d', h=self.num_heads)
@@ -239,7 +208,7 @@ class MultiheadFlashAttention(BaseModule):
             attn_mask (Tensor): ByteTensor mask with shape [num_queries,
                 num_keys]. Same in `nn.MultiheadAttention.forward`.
                 Defaults to None.
-            key_padding_mask (Tensor): ByteTensor with shape [bs, num_keys].
+            key_padding_mask (Tensor): Boolean tensor [bs, num_keys], True for valid keys.
                 Defaults to None.
         Returns:
             Tensor: forwarded results with shape

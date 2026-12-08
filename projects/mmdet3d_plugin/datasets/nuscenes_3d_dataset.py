@@ -389,7 +389,7 @@ class NuScenes3DDataset(Dataset):
             gt_names=gt_names_3d,
         )
         if "instance_inds" in info:
-            instance_inds = np.array(info["instance_inds"], dtype=np.int)[mask]
+            instance_inds = np.array(info["instance_inds"], dtype=int)[mask]
             anns_results["instance_inds"] = instance_inds
             
         if 'gt_agent_fut_trajs' in info:
@@ -577,7 +577,7 @@ class NuScenes3DDataset(Dataset):
                 nusc_version=self.version,
                 nusc_dataroot=self.data_root,
             )
-            metrics = nusc_eval.main()
+            metrics = nusc_eval.main(render_curves=False)
 
             # record metrics
             metrics = mmcv.load(osp.join(output_dir, "metrics_summary.json"))
