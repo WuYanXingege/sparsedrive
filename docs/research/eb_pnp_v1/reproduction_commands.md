@@ -40,11 +40,14 @@ bash reproduction/run_eb_pnp_study.sh mechanisms-s1 "$study"
 bash reproduction/run_eb_pnp_study.sh strata-s1 "$study"
 ```
 
-本机扩展子集将 `eval-s1` 拆成 GPU 上的 `infer-s1` 和 CPU 上的 `score-s1`，并在下一组训练期间完成上一组评分。两个步骤核对相同 checkpoint、配置、数据划分和样本令牌。原 SparseDrive 评分代码共用。收集已完成指标和训练流记录时，通过 `--source-commit` 提供训练代码的完整 Git SHA。
+本机扩展子集将 `eval-s1` 拆成 GPU 上的 `infer-s1` 和 CPU 上的 `score-s1`，并在下一组训练期间完成上一组评分。两个步骤核对相同 checkpoint、配置、数据划分、样本令牌和预测文件 SHA256。评分沿用原 SparseDrive 代码。地图评分的多进程数据加载需要可用的本地 Unix socket，所以本机在允许该能力的进程环境中评分。
 
 ```bash
 .venv/bin/python -m reproduction.collect_eb_pnp_study --work-dir "$study" \
-  --output docs/research/eb_pnp_v1 --source-commit 6a0efdb2daddfe6af5b6b47c26795d60c95f8c23
+  --output docs/research/eb_pnp_v1 --source-commit 6a0efdb2daddfe6af5b6b47c26795d60c95f8c23 \
+  --s1-belief-training-commit 8dfba0bb3ddb91e3a2e8c35b3b0d97fe16f29282 \
+  --mechanism-commit S0 331f0a28cad8e5da0e6e04339de7c88fea96c598 \
+  --mechanism-commit S1 8923a3908c12730d1376ff7dffbb63ff37a0b6a1
 ```
 
 训练目录包含已解析配置、带时间戳的文本与 JSON 日志、参数更新审计及可恢复检查点。检查训练是否调完规定的预算，检索 `AMP micro_iter`、`Temporal audit` 和 `Benchmark warmup`。检查点文件的存在只表明有可加载状态。评测目录还包含原始预测、指标、数据凭证和独立日志。参数文件和原始数据留在本机。
