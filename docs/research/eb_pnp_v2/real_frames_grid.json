@@ -1,0 +1,136 @@
+{
+  "seed": 0,
+  "device": "NVIDIA GeForce RTX 5070 Ti",
+  "torch_version": "2.8.0+cu128",
+  "checkpoint": "ckpt/sparsedrive_stage2.pth",
+  "checkpoint_sha256": "a9786bd3398907666ef436b287b465d6de8c424467413648e4614e0b884db7ad",
+  "official_tensors_strictly_loaded": 1324,
+  "configs": {
+    "a": "projects/configs/eb_pnp_v2/a_long.py",
+    "d": "projects/configs/eb_pnp_v2/d2_long.py"
+  },
+  "aggregation": "grid_sample",
+  "deterministic_algorithms": true,
+  "rtol": 0.0001,
+  "atol": 0.0003,
+  "dataset": "../reproduction_assets/trainval06_eb_pnp_s1/infos/nuscenes_infos_train.pkl",
+  "consecutive_frames": [
+    {
+      "dataset_index": 0,
+      "scene_token": "9056ac9944e846109b00e31cc96259cb",
+      "sample_token": "77f0b1caed4d4f8081021cf49fb1b6e1",
+      "timestamp_us": 1535385052150214
+    },
+    {
+      "dataset_index": 1,
+      "scene_token": "9056ac9944e846109b00e31cc96259cb",
+      "sample_token": "0bff0ec75b73403884dd3d00ad31f252",
+      "timestamp_us": 1535385052650668
+    },
+    {
+      "dataset_index": 2,
+      "scene_token": "9056ac9944e846109b00e31cc96259cb",
+      "sample_token": "124db1e887a9426baf94edb527e27e96",
+      "timestamp_us": 1535385053151106
+    },
+    {
+      "dataset_index": 40,
+      "scene_token": "7b4a37ecca84421fbc22ad15e8b00ed8",
+      "sample_token": "707ee671c47a443a839ae6d33954612c",
+      "timestamp_us": 1535659227049117
+    }
+  ],
+  "native_inference_repeatability": {
+    "passed": true,
+    "bitwise_equal": true,
+    "worst_abs_error": {
+      "detection": 0,
+      "mapping": 0,
+      "motion": 0,
+      "planning": 0,
+      "decoded": 0
+    },
+    "violating": []
+  },
+  "baseline_inference": {
+    "passed": true,
+    "bitwise_equal": true,
+    "worst_abs_error": {
+      "detection": 0,
+      "mapping": 0,
+      "motion": 0,
+      "planning": 0,
+      "decoded": 0
+    },
+    "violating": []
+  },
+  "baseline_training": {
+    "passed": true,
+    "bitwise_equal": true,
+    "worst_abs_error": {
+      "detection": 0,
+      "mapping": 0,
+      "motion": 0,
+      "planning": 0,
+      "loss": 0
+    },
+    "violating": []
+  },
+  "newly_initialized_d_tensors": 48,
+  "final_cache_commits_per_frame": [
+    1,
+    1,
+    1,
+    1
+  ],
+  "memory": [
+    {
+      "valid_modes": 0,
+      "instances": 0
+    },
+    {
+      "valid_modes": 384,
+      "instances": 64,
+      "normalized": true,
+      "detached": true
+    },
+    {
+      "valid_modes": 510,
+      "instances": 128,
+      "normalized": true,
+      "detached": true
+    },
+    {
+      "valid_modes": 0,
+      "instances": 128,
+      "normalized": true,
+      "detached": true
+    }
+  ],
+  "future_gt_invariance": {
+    "passed": true,
+    "bitwise_equal": true,
+    "worst_abs_error": {
+      "detection": 0,
+      "mapping": 0,
+      "motion": 0,
+      "planning": 0,
+      "decoded": 0
+    },
+    "violating": []
+  },
+  "mode_permutation": {
+    "passed": true,
+    "bitwise_equal": false,
+    "worst_abs_error": {
+      "detection": 0,
+      "mapping": 0,
+      "motion": 9.5367431640625e-07,
+      "planning": 0,
+      "decoded": 0
+    },
+    "violating": []
+  },
+  "memory_passed": true,
+  "passed": true
+}

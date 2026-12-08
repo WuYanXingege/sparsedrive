@@ -1,0 +1,22 @@
+{
+  "scope": "ENGINEERING_PREFLIGHT_ONLY",
+  "source_commit": "0298041dd7e4cbc88e5a4ca370c10d326f0efdbf",
+  "log": "work_dirs/eb_pnp_v2/d2_preflight/train-20261208T180337.log",
+  "parameter_audit": "work_dirs/eb_pnp_v2/d2_preflight/parameter_audit.json",
+  "microsteps": 96,
+  "successful_updates": 2,
+  "amp_skips": 0,
+  "changed_research_tensors": 48,
+  "research_tensors": 48,
+  "orbu_adjustment_max_parameter_change": 0.00020022125681862235,
+  "orbu_adjustment_sampled_scaled_max_gradient": 2.1046082973480225,
+  "read_views": {
+    "clean": 36,
+    "missing_conflict": 11,
+    "missing": 11,
+    "conflict": 9,
+    "visual_missing": 14,
+    "geometry_missing": 13,
+    "identity": 2
+  }
+}
