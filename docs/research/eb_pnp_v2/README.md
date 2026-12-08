@@ -6,6 +6,12 @@ V2 在固定 V1 提交 `b1d999a389111e0d4e7a168608fdd148ab392d5c` 上加入 ORBU
 
 结果适用于 S1 开发验证集的 19 个场景、765 帧。缓存中剩余六个完整 val 场景紧邻 S1，未建立独立留出集。 [独立留出集核查](holdout_inventory.json)
 
+## 独立 seed 复核进度
+
+截至 2026 年 12 月 8 日 20:12（北京时间），seed 1 的 A-long 已完成 4,608 步和 96 次有效更新，AMP 跳步为 0。它覆盖全部 1,503 帧和 37 个训练场景，实际采样顺序与 seed 0 不同。D1-long 已完成 6 次有效更新，前 288 步的样本顺序与 seed 1 的 A 相同。D2-long 排在 D1 长训之后，三组正式评分及机制复核待完成。 [独立复跑命令](reproduction_commands.md)
+
+A-long 的最终检查点保存在本地 `work_dirs/eb_pnp_v2/seed1/a_long/iter_4608.pth`，SHA256 为 `f7791a3a1230ae7160e56b0d03355ea6794a66d90965cc576b571095bd3d97dd`。
+
 ## Seed 0 的 SparseDrive 原始评测
 
 | S1 指标 | A-long | D1-long | D2-long |
