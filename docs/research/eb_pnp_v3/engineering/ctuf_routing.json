@@ -1,0 +1,11 @@
+{
+  "scope": "CPU_ROUTING_UNIT_CHECK",
+  "F_G_shared_tensors": 48,
+  "shared_rng_equal": true,
+  "warmup_full_candidate": true,
+  "first_active_control": 0.5,
+  "max_head_gradient": 0.2530784606933594,
+  "candidate_gradient_from_utility": false,
+  "utility_gradient_from_main_task": false,
+  "no_history_identity": true
+}

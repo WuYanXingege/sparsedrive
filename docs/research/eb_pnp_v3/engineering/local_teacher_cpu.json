@@ -1,0 +1,13 @@
+{
+  "input": "synthetic queries and annotated boxes; configured native final refinement and losses",
+  "device": "cpu",
+  "queries": 24,
+  "positive": 2,
+  "background": 22,
+  "zero_residual_abs_utility": 0.0,
+  "native_loss_aggregate_difference": 3.8743019104003906e-07,
+  "assignment_preserved": true,
+  "teacher_detached": true,
+  "module_training_modes_restored": true,
+  "empty_gt_uses_background": true
+}

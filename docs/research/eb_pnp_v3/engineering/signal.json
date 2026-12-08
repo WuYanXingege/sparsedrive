@@ -1,0 +1,60 @@
+{
+  "passed": true,
+  "checkpoint": "work_dirs/eb_pnp_v3/engineering/preflight/iter_144.pth",
+  "checkpoint_sha256": "3c3c822bbae00ac507aeca9623ec548b4d7b148e7f7abaed82d82e14113a312c",
+  "student_input": "detection GT and future labels removed; native route command retained",
+  "teacher_repeated_bitwise": true,
+  "zero_residual_control_exact": true,
+  "side_effects": "one instance bank commit, track-ID call, MPBM write and backbone per frame",
+  "threshold_raw_units": 1e-05,
+  "scenes": {
+    "9056ac9944e846109b00e31cc96259cb": {
+      "samples": [
+        "77f0b1caed4d4f8081021cf49fb1b6e1",
+        "0bff0ec75b73403884dd3d00ad31f252",
+        "124db1e887a9426baf94edb527e27e96",
+        "28b88ca226d44565990bd10b1738ad0d",
+        "6e4e310990c34ac1828567efbd6c7c6c",
+        "c2a5e475b6b64f00a31c1783fa344cd4",
+        "1aa2211f109d42cb99231ddda3b2d5a3",
+        "2222a7dde3f44099a331a8f8795aa74e"
+      ],
+      "counts": {
+        "no_history_frames": 1,
+        "with_history_frames": 7,
+        "valid": 5177,
+        "positive": 154,
+        "negative": 615,
+        "matched_foreground": 189,
+        "classification_background": 4988,
+        "feature_changed": 5177,
+        "anchor_changed": 5177,
+        "near_zero": 4408
+      }
+    },
+    "7b4a37ecca84421fbc22ad15e8b00ed8": {
+      "samples": [
+        "707ee671c47a443a839ae6d33954612c",
+        "97020f95e6f74c2dba9a5ada2fbfb334",
+        "3bc8df46fb17479b9711eedc8e293e64",
+        "090ccfc3c7c04c06b7aae001ba0ae962",
+        "396d9cd41ccf473598e3ee162af53c2b",
+        "fce98ab5379e4ad7a17cbe7b6089fff6",
+        "e69e0cb7d68e42329b2de9be7abff863",
+        "7f4b42e51baf46db8f27581d23c90cb1"
+      ],
+      "counts": {
+        "no_history_frames": 1,
+        "with_history_frames": 7,
+        "valid": 4746,
+        "positive": 25,
+        "negative": 46,
+        "matched_foreground": 41,
+        "classification_background": 4705,
+        "feature_changed": 4746,
+        "anchor_changed": 4746,
+        "near_zero": 4675
+      }
+    }
+  }
+}

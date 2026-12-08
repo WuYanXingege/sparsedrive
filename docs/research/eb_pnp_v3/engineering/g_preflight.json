@@ -1,0 +1,28 @@
+{
+  "successful_updates": 3,
+  "micro_iters": 144,
+  "total_trainable_parameters": 86117105,
+  "new_trainable_parameters": 206936,
+  "utility_parameters": {
+    "head.belief_utility.layers.0.weight": {
+      "change": 5.517899990081787e-05,
+      "sampled_abs_scaled_gradient": 2.761565519904252e-05
+    },
+    "head.belief_utility.layers.0.bias": {
+      "change": 5.3134048357605934e-05,
+      "sampled_abs_scaled_gradient": 1.0449391993461177e-05
+    },
+    "head.belief_utility.layers.2.weight": {
+      "change": 0.0003003799938596785,
+      "sampled_abs_scaled_gradient": 0.02948746271431446
+    },
+    "head.belief_utility.layers.2.bias": {
+      "change": 0.0002998189302161336,
+      "sampled_abs_scaled_gradient": 0.05810592696070671
+    }
+  },
+  "log": "work_dirs/eb_pnp_v3/engineering/preflight/train-20261208T215436.log",
+  "log_sha256": "6448a654db4bf4f4f71cf47aa41d6e2869853ebf59fb2497b8e75c3bb3fe11c9",
+  "checkpoint_sha256": "3c3c822bbae00ac507aeca9623ec548b4d7b148e7f7abaed82d82e14113a312c",
+  "resource_log": "warmup=48 samples=96 elapsed_s=48.080 samples_per_s=1.997 dataloader_wait_s=0.840 peak_allocated_mib=3745.21 peak_reserved_mib=4316.00 gpu_used_mib_sampled=5876.00 trainer_peak_rss_mib=5016.35"
+}
