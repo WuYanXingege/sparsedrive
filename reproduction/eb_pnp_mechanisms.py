@@ -5,6 +5,7 @@ This tool leaves official detection, tracking and EPA evaluation intact.
 
 import argparse
 import csv
+from functools import lru_cache
 import json
 import math
 from pathlib import Path
@@ -37,7 +38,7 @@ def match(positions, labels, scores, annotation):
             if acceptable[row, col]]
 
 
-def frame_results(dataset, index, det, motion, diagnostics, history_matches):
+def frame_results(dataset, index, det, motion, diagnostics, history_matches, previous_native_matches):
     annotation = dataset.get_ann_info(index)
     score, category = det['classification'][-1][0].sigmoid().max(dim=-1)
     centers = det['prediction'][-1][0, :, :2].float().cpu().numpy()
@@ -47,6 +48,9 @@ def frame_results(dataset, index, det, motion, diagnostics, history_matches):
     truth = annotation['gt_agent_fut_trajs'].cumsum(axis=-2) + annotation['gt_bboxes_3d'][:, None, :2]
     valid = annotation['gt_agent_fut_masks'].astype(bool)
     ids = annotation['instance_inds']
+    native_ids = det['instance_id'][0].cpu().numpy()
+    native_matches = {int(native_ids[query]): int(ids[gt]) for query, gt, _ in matches if native_ids[query] >= 0}
+    previously_matched = set(previous_native_matches.values())
     current_matches = {query: int(ids[gt]) for query, gt, _ in matches}
     instances = source_valid = None
     if diagnostics and 'source_frame_index' in diagnostics:
@@ -66,6 +70,10 @@ def frame_results(dataset, index, det, motion, diagnostics, history_matches):
         delta = np.linalg.norm(forecast_xy - truth[gi][None], axis=-1)
         row = dict(ade=float(delta.mean(-1).min()), fde=float(delta[:, -1].min()), position_error=position_error,
                    miss_2m=float(delta[:, -1].min() > 2), detection_score=float(score[qi]))
+        if ids[gi] in previously_matched:
+            previous_id = previous_native_matches.get(int(native_ids[qi]))
+            row['native_identity_correct'] = float(previous_id == ids[gi])
+            row['native_wrong_identity_reused'] = float(previous_id is not None and previous_id != ids[gi])
         if 'mode_probs' in motion:
             probability = motion['mode_probs'][0, qi].cpu().numpy()
             variance = motion['variance'][0, qi].cpu().numpy()
@@ -115,40 +123,49 @@ def frame_results(dataset, index, det, motion, diagnostics, history_matches):
                 if wrong.any():
                     row['wrong_history_accepted'] = float(accepted[wrong].mean())
         observations[key] = row
-    return eligible, observations, current_matches
+    return eligible, observations, current_matches, native_matches
 
 
 @torch.no_grad()
-def run(cfg, weights, dataset, indices, intervention, motion_output_dir=None, *, mode_alignment='learned'):
+def run(cfg, weights, dataset, indices, intervention, motion_output_dir=None, *, mode_alignment='learned',
+        load_batch):
     model = build_detector(cfg.model)
     model.load_state_dict(weights, strict=True)
     wrap_fp16_model(model)
     model = model.cuda().eval()
     head = model.head
+    native_perturbation = intervention and intervention[0] in ('native', 'native_identity')
     if mode_alignment != 'learned':
         if head.variant != 'D':
             raise ValueError('BCMD mode alignment controls require variant D.')
         head.belief_decoder.mode_alignment = mode_alignment
     if head.variant != 'A':
         head.capture_belief = True
-        head.belief_intervention = intervention if intervention and intervention[0] != 'native' else None
-    if intervention and intervention[0] == 'native':
+        head.belief_intervention = None if native_perturbation else intervention
+    if native_perturbation:
         bank = head.det_head.instance_bank
         get_instance = bank.get
 
         def perturb(*args, **kwargs):
-            if bank.cached_anchor is not None:
+            if intervention[0] == 'native' and bank.cached_anchor is not None:
                 bank.cached_anchor = bank.cached_anchor.clone()
                 bank.cached_anchor[..., 0] += intervention[1]
+            if intervention[0] == 'native_identity' and bank.instance_id is not None:
+                identities = bank.instance_id.clone()
+                for row in identities:
+                    active = row >= 0
+                    row[active] = row[active].roll(1)
+                bank.instance_id = identities
             return get_instance(*args, **kwargs)
 
         bank.get = perturb
 
     eligible, observations = {}, {}
     history_matches, decoded = {}, []
+    previous_native_matches, previous_frame = {}, None
     times = []
     for index in indices:
-        batch = scatter(collate([dataset[index]], samples_per_gpu=1), [0])[0]
+        batch = scatter(load_batch(index), [0])[0]
         image = batch.pop('img')
         torch.cuda.synchronize()
         start = time.monotonic()
@@ -157,9 +174,16 @@ def run(cfg, weights, dataset, indices, intervention, motion_output_dir=None, *,
         det, _, motion, _ = outputs
         torch.cuda.synchronize()
         times.append(time.monotonic() - start)
-        truth, pred, current = frame_results(
+        frame = dataset.data_infos[index]
+        if previous_frame is None or frame['scene_token'] != previous_frame['scene_token'] or not (
+            0 < frame['timestamp'] - previous_frame['timestamp'] <= 1_000_000
+        ):
+            previous_native_matches = {}
+        truth, pred, current, previous_native_matches = frame_results(
             dataset, index, det, motion, getattr(head, 'belief_diagnostics', None), history_matches,
+            previous_native_matches,
         )
+        previous_frame = frame
         eligible.update(truth)
         observations.update(pred)
         if head.variant != 'A':
@@ -183,7 +207,8 @@ def summary(truth, rows, common):
     keys = ('ade', 'fde', 'miss_2m', 'position_error', 'history_mass', 'null_probability', 'candidate_count',
             'reliability', 'feedback_shift', 'feedback_position_error_before', 'feedback_position_error_after',
             'marginal_nll', 'mode_brier', 'mode_entropy', 'mean_variance_m2', 'top_mode_coverage95',
-            'candidate_recalled', 'association_correct', 'correct_history_rejected', 'wrong_history_accepted')
+            'candidate_recalled', 'association_correct', 'correct_history_rejected', 'wrong_history_accepted',
+            'native_identity_correct', 'native_wrong_identity_reused')
     result = dict(eligible=len(truth), matched=len(rows), unmatched=len(truth) - len(rows),
                   matched_common=len(common), coverage=len(rows) / len(truth) if truth else None)
     for group, selection in (('matched', rows), ('common', common)):
@@ -191,6 +216,12 @@ def summary(truth, rows, common):
             values = [rows[row][key] for row in sorted(selection) if key in rows[row]]
             if values:
                 result[f'{group}_{key}'] = float(np.mean(values))
+                if key in ('history_mass', 'reliability', 'mean_variance_m2'):
+                    result[f'{group}_{key}_p10'] = float(np.quantile(values, 0.1))
+                    result[f'{group}_{key}_p90'] = float(np.quantile(values, 0.9))
+                if key in ('candidate_recalled', 'association_correct', 'correct_history_rejected',
+                           'wrong_history_accepted', 'native_identity_correct', 'native_wrong_identity_reused'):
+                    result[f'{group}_{key}_n'] = len(values)
         calibrated = [rows[row] for row in selection if 'mode_confidence' in rows[row]]
         if calibrated:
             confidence = np.array([row['mode_confidence'] for row in calibrated])
@@ -216,6 +247,8 @@ def main():
     parser.add_argument('--mode-alignment', action='append', nargs=2, default=[], metavar=('LABEL', 'METHOD'),
                         help='Override D alignment for a condition: learned, fixed_index or geometry.')
     parser.add_argument('--strata', action='store_true', help='Report annotation-defined S1 difficulty groups.')
+    parser.add_argument('--reuse-preprocessed-frames', action='store_true',
+                        help='Reuse CPU inputs for repeated conditions on at most 160 selected frames.')
     parser.add_argument('--out', type=Path, required=True)
     args = parser.parse_args()
     mode_alignments = dict(args.mode_alignment)
@@ -237,6 +270,12 @@ def main():
         if len(indices) < args.frames_per_scene:
             indices.append(index)
     indices = sorted(index for scene in selected.values() for index in scene)
+    cache_size = len(indices) if args.reuse_preprocessed_frames and len(indices) <= 160 else 0
+
+    @lru_cache(maxsize=cache_size)
+    def load_batch(index):
+        return collate([dataset[index]], samples_per_gpu=1)
+
     sample_tokens = [dataset.data_infos[index]['token'] for index in indices]
     if args.official_epa_condition and len(indices) != len(dataset):
         parser.error('Official EPA requires every frame in the split.')
@@ -263,7 +302,7 @@ def main():
         if label in args.official_epa_condition:
             epa_dir = args.out / 'epa' / label.replace('/', '_')
         predictions = run(Config.fromfile(config), weights, dataset, indices, intervention, epa_dir,
-                          mode_alignment=mode_alignments.get(label, 'learned'))
+                          mode_alignment=mode_alignments.get(label, 'learned'), load_batch=load_batch)
         conditions[label] = predictions
         print(f'{label}: {len(predictions[1])} matched targets on {len(indices)} frames', flush=True)
 

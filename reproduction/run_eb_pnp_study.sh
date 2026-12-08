@@ -70,8 +70,10 @@ case "$mode" in
                 add_checkpoint
                 label="${variant^^}"
                 add_condition "$label" "$variant" none
+                add_condition "$label/native_identity" "$variant" native_identity:0
                 if [[ "$variant" != a ]]; then
                     add_condition "$label/conflict-6" "$variant" conflict:6
+                    add_condition "$label/identity-0" "$variant" identity:0
                 fi
                 if [[ "$variant" == c || "$variant" == d ]]; then
                     add_condition "$label/missing-0" "$variant" missing:0
@@ -87,7 +89,7 @@ case "$mode" in
                 fi
             done
             args+=(--dataset-root "$s1/nuscenes/" --ann-file "$s1/infos/nuscenes_infos_val.pkl" \
-                --version v1.0-trainval --frames-per-scene 8 --strata)
+                --version v1.0-trainval --frames-per-scene 8 --strata --reuse-preprocessed-frames)
         else
             for variant in a d; do
                 checkpoint="$study/s1_$variant/iter_384.pth"

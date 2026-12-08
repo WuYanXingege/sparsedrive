@@ -117,7 +117,11 @@ def main():
         for key in ("version", "sample_count", "infos_sha256", "checkpoint_sha256", "config", "seed"):
             if original.get(key) != provenance.get(key):
                 raise ValueError(f"Prediction provenance differs at {key}")
+        prediction_digest = sha256(args.predictions)
+        if prediction_digest != original.get('predictions_sha256'):
+            raise ValueError("Prediction file differs from the inference artifact")
         provenance['predictions'] = str(args.predictions.resolve())
+        provenance['predictions_sha256'] = prediction_digest
         (work_dir / "subset_provenance.json").write_text(json.dumps(provenance, indent=2) + "\n")
         command += ["--result-file", str(args.predictions.resolve())]
     else:
@@ -141,7 +145,10 @@ def main():
     print(f"Evaluation log is written to {work_dir / 'eval.log'}", flush=True)
     with (work_dir / "eval.log").open("w") as log:
         subprocess.run(command, cwd=repo, env=env, stdout=log, stderr=subprocess.STDOUT, check=True)
-    if not args.inference_only:
+    if args.inference_only:
+        provenance['predictions_sha256'] = sha256(work_dir / 'predictions.pkl')
+        (work_dir / "subset_provenance.json").write_text(json.dumps(provenance, indent=2) + "\n")
+    else:
         metrics.write_text(json.dumps({**provenance, "metrics": read_json(metrics)}, indent=2) + "\n")
 
 
