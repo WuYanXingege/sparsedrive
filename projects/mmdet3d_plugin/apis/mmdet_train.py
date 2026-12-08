@@ -102,7 +102,9 @@ def custom_train_detector(
     ]
 
     # put model on gpus
-    if distributed:
+    # Keep the rank-one temporal sampler without a DDP reducer. Old MMCV
+    # backbones use reentrant checkpointing and EB-PnP has optional paths.
+    if distributed and not (single_gpu and single_gpu.get("local_model", False)):
         find_unused_parameters = cfg.get("find_unused_parameters", False)
         # Sets the `find_unused_parameters` parameter in
         # torch.nn.parallel.DistributedDataParallel
@@ -114,9 +116,8 @@ def custom_train_detector(
         )
 
     else:
-        model = MMDataParallel(
-            model.cuda(cfg.gpu_ids[0]), device_ids=cfg.gpu_ids
-        )
+        device_ids = [torch.cuda.current_device()] if distributed else cfg.gpu_ids
+        model = MMDataParallel(model.cuda(device_ids[0]), device_ids=device_ids)
 
     # build runner
     optimizer = build_optimizer(model, cfg.optimizer)

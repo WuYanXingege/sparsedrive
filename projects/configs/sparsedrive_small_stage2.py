@@ -565,7 +565,7 @@ train_pipeline = [
             'gt_ego_fut_cmd',
             'ego_status',
         ],
-        meta_keys=["T_global", "T_global_inv", "timestamp", "instance_id"],
+        meta_keys=["T_global", "T_global_inv", "timestamp", "instance_id", "scene_token", "token"],
     ),
 ]
 test_pipeline = [
@@ -583,7 +583,7 @@ test_pipeline = [
             'ego_status',
             'gt_ego_fut_cmd',
         ],
-        meta_keys=["T_global", "T_global_inv", "timestamp"],
+        meta_keys=["T_global", "T_global_inv", "timestamp", "scene_token", "token"],
     ),
 ]
 eval_pipeline = [

@@ -1,5 +1,6 @@
 from .sparsedrive import SparseDrive
 from .sparsedrive_head import SparseDriveHead
+from .belief import EBPnPHead
 from .blocks import (
     DeformableFeatureAggregation,
     DenseDepthNet,
@@ -20,6 +21,7 @@ from .motion import *
 __all__ = [
     "SparseDrive",
     "SparseDriveHead",
+    "EBPnPHead",
     "DeformableFeatureAggregation",
     "DenseDepthNet",
     "AsymmetricFFN",

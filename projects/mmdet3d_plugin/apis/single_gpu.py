@@ -1,7 +1,9 @@
 import math
+import json
 import random
 import resource
 import time
+from pathlib import Path
 from types import SimpleNamespace
 
 import numpy as np
@@ -11,6 +13,54 @@ from mmcv.runner.hooks.lr_updater import CosineAnnealingLrUpdaterHook
 
 
 STATE_KEY = "sparsedrive_single_gpu"
+
+
+@HOOKS.register_module()
+class EBParameterAuditHook(Hook):
+    def before_run(self, runner):
+        model = runner.model.module
+        optimizer_ids = {id(param) for group in runner.optimizer.param_groups for param in group['params']}
+        self.parameters = {
+            name: value for name, value in model.named_parameters()
+            if name.startswith('head.belief_') and value.requires_grad
+        }
+        self.initial = {name: param.detach().cpu().clone() for name, param in self.parameters.items()}
+        self.sample_grad = False
+        self.max_abs_gradient = {}
+        self.handles = []
+        for name, param in self.parameters.items():
+            if id(param) not in optimizer_ids:
+                raise RuntimeError(f'Belief parameter missing from optimizer: {name}')
+            self.handles.append(param.register_hook(self.record_gradient(name)))
+
+    def record_gradient(self, name):
+        def observe(grad):
+            if self.sample_grad:
+                peak = grad.detach().abs().amax().item()
+                if math.isfinite(peak):
+                    self.max_abs_gradient[name] = max(self.max_abs_gradient.get(name, 0), peak)
+        return observe
+
+    def before_train_iter(self, runner):
+        cumulative = runner.meta[STATE_KEY]['cumulative_iters']
+        self.sample_grad = runner.iter % cumulative in (0, cumulative - 1)
+
+    def after_run(self, runner):
+        for handle in self.handles:
+            handle.remove()
+        updated = {
+            name: (param.detach().cpu() - self.initial[name]).abs().max().item()
+            for name, param in self.parameters.items()
+        }
+        summary = dict(
+            new_trainable_parameters=sum(p.numel() for p in self.parameters.values()),
+            total_trainable_parameters=sum(p.numel() for p in runner.model.parameters() if p.requires_grad),
+            max_parameter_change=updated,
+            sampled_max_abs_scaled_gradient=self.max_abs_gradient,
+            successful_updates=runner.meta[STATE_KEY]['successful_updates'],
+            micro_iters=runner.meta[STATE_KEY]['micro_iters'],
+        )
+        (Path(runner.work_dir) / 'parameter_audit.json').write_text(json.dumps(summary, indent=2) + '\n')
 
 
 @HOOKS.register_module()
@@ -297,27 +347,31 @@ def prepare_single_gpu_training(runner, cfg, loader):
     if not checkpoint_path:
         raise ValueError("The single-GPU Stage 2 run requires a checkpoint")
 
-    trusted_sha256 = None if cfg.resume_from else cfg.single_gpu_stage2.get("stage1_sha256")
+    initialization = cfg.single_gpu_stage2.get("initialization", "stage1")
+    if initialization not in ("stage1", "stage2"):
+        raise ValueError(f"Unsupported initialization {initialization}")
+    trusted_sha256 = None if cfg.resume_from else cfg.single_gpu_stage2.get(f"{initialization}_sha256")
     checkpoint, state_dict = load_checkpoint_file(checkpoint_path, trusted_sha256)
     model = runner.model.module
 
     if not cfg.resume_from:
-        motion_prefix = "head.motion_plan_head."
         model_keys = set(model.state_dict())
-        expected_missing = {key for key in model_keys if key.startswith(motion_prefix)}
+        new_prefixes = ("head.belief_",)
+        if initialization == "stage1":
+            new_prefixes += ("head.motion_plan_head.",)
+        expected_missing = {key for key in model_keys if key.startswith(new_prefixes)}
         missing = model_keys - state_dict.keys()
         unexpected = state_dict.keys() - model_keys
         if missing != expected_missing or unexpected:
             raise RuntimeError(
-                f"Stage 1 key mismatch: other missing={sorted(missing - expected_missing)}, "
-                f"preloaded motion/planning keys={sorted(expected_missing - missing)}, "
+                f"{initialization} key mismatch: other missing={sorted(missing - expected_missing)}, "
+                f"unexpectedly initialized keys={sorted(expected_missing - missing)}, "
                 f"unexpected={sorted(unexpected)}"
             )
         model.load_state_dict(state_dict, strict=False)
         runner.logger.info(
-            "Loaded Stage 1 checkpoint %s with %d matched tensors. "
-            "Initialized %d new motion/planning tensors: %s",
-            checkpoint_path, len(state_dict), len(missing), sorted(missing),
+            "Loaded %s checkpoint %s with %d matched tensors. Initialized %d new tensors: %s",
+            initialization, checkpoint_path, len(state_dict), len(missing), sorted(missing),
         )
         return
 

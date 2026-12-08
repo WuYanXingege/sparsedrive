@@ -86,6 +86,9 @@ class Sparse4DHead(BaseModule):
             # delete the 'gnn' and 'norm' layers in the first transformer blocks
             operation_order = operation_order[3:]
         self.operation_order = operation_order
+        self.final_refinement = max(
+            (i for i, op in enumerate(operation_order) if op == "refine"), default=-1
+        )
 
         # =========== build modules ===========
         def build(cfg, registry):
@@ -169,6 +172,7 @@ class Sparse4DHead(BaseModule):
         self,
         feature_maps: Union[torch.Tensor, List],
         metas: dict,
+        feedback=None,
     ):
         if isinstance(feature_maps, torch.Tensor):
             feature_maps = [feature_maps]
@@ -293,6 +297,15 @@ class Sparse4DHead(BaseModule):
                     metas,
                 )
             elif op == "refine":
+                if feedback is not None and i == self.final_refinement:
+                    # Only ordinary queries carry predicted state into the stream.
+                    n = self.instance_bank.num_anchor
+                    refined_feature, refined_anchor = feedback(
+                        instance_feature[:, :n], anchor[:, :n], classification[-1][:, :n]
+                    )
+                    instance_feature = torch.cat((refined_feature, instance_feature[:, n:]), dim=1)
+                    anchor = torch.cat((refined_anchor, anchor[:, n:]), dim=1)
+                    anchor_embed = self.anchor_encoder(anchor)
                 anchor, cls, qt = self.layers[i](
                     instance_feature,
                     anchor,

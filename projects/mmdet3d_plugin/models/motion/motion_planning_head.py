@@ -213,6 +213,9 @@ class MotionPlanningHead(BaseModule):
         anchor_encoder,
         mask,
         anchor_handler,
+        belief_decoder=None,
+        posterior=None,
+        condition_motion=False,
     ):   
         # =========== det/map feature/anchor ===========
         instance_feature = det_output["instance_feature"]
@@ -313,6 +316,8 @@ class MotionPlanningHead(BaseModule):
                 )
             elif op == "refine":
                 motion_query = motion_mode_query + (instance_feature + anchor_embed)[:, :num_anchor].unsqueeze(2)
+                if belief_decoder is not None and condition_motion:
+                    motion_query = belief_decoder.condition(motion_query, posterior)
                 plan_query = plan_mode_query + (instance_feature + anchor_embed)[:, num_anchor:].unsqueeze(2) 
                 (
                     motion_cls,
@@ -341,6 +346,8 @@ class MotionPlanningHead(BaseModule):
             "period": self.instance_queue.period,
             "anchor_queue": self.instance_queue.anchor_queue,
         }
+        if belief_decoder is not None:
+            motion_output.update(belief_decoder.predict(motion_query, motion_cls))
         planning_output = {
             "classification": planning_classification,
             "prediction": planning_prediction,
