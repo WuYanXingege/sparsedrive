@@ -32,6 +32,15 @@ done
 .venv/bin/python -m reproduction.collect_eb_pnp_v2 --study "$study" --output docs/research/eb_pnp_v2
 ```
 
+独立训练复核沿用三组完整预算。在独立目录中设置 `EB_PNP_SEED=1`，然后依照上面的顺序执行 train、infer、score、预测覆盖分析和机制回放。机制回放的干预样本与随机种子保持固定。最终将该次汇总单独写入 `seed1`。
+
+```bash
+export EB_PNP_SEED=1
+study=work_dirs/eb_pnp_v2/seed1
+# 依次执行上面的 train、infer、score 和两条分析命令。
+.venv/bin/python -m reproduction.collect_eb_pnp_v2 --seed 1 --study "$study" --output docs/research/eb_pnp_v2/seed1
+```
+
 留出集清单使用原 V1 元数据，遍历 `scene.json` 和 `sample.json`，比对每个未用合法 val 场景与 S1 场景的录制编号和时间区间。对应的原始核查结果保存在实验目录中的 `holdout_inventory.json`。
 
-断点用同一配置和 seed 的 `--resume-from <检查点>`。V1 恢复语义从下一时序组继续并重建历史缓存。若发生恢复，以实际 `sample_trace.jsonl` 比对三组顺序。汇总会拒绝将顺序、学习率、更新数或预测来源不相等的运行标成同预算结果。
+断点用同一配置和 seed 的 `--resume-from <检查点>`。V1 恢复语义从下一时序组继续并重建历史缓存。若发生恢复，以实际 `sample_trace.jsonl` 比对三组顺序。汇总以日志、优化器记录和预测哈希核查对照，并登记训练、推理、评分日志和最终权重的 SHA256。
