@@ -65,6 +65,12 @@ class MotionPlanningRefinementModule(BaseModule):
         nn.init.constant_(self.motion_cls_branch[-1].bias, bias_init)
         nn.init.constant_(self.plan_cls_branch[-1].bias, bias_init)
 
+    def predict_motion(self, motion_query):
+        bs, num_anchor = motion_query.shape[:2]
+        motion_cls = self.motion_cls_branch(motion_query).squeeze(-1)
+        motion_reg = self.motion_reg_branch(motion_query).reshape(bs, num_anchor, self.fut_mode, self.fut_ts, 2)
+        return motion_cls, motion_reg
+
     def forward(
         self,
         motion_query,
@@ -72,9 +78,8 @@ class MotionPlanningRefinementModule(BaseModule):
         ego_feature,
         ego_anchor_embed,
     ):
-        bs, num_anchor = motion_query.shape[:2]
-        motion_cls = self.motion_cls_branch(motion_query).squeeze(-1)
-        motion_reg = self.motion_reg_branch(motion_query).reshape(bs, num_anchor, self.fut_mode, self.fut_ts, 2)
+        bs = motion_query.shape[0]
+        motion_cls, motion_reg = self.predict_motion(motion_query)
         plan_cls = self.plan_cls_branch(plan_query).squeeze(-1)
         plan_reg = self.plan_reg_branch(plan_query).reshape(bs, 1, 3 * self.ego_fut_mode, self.ego_fut_ts, 2)
         planning_status = self.plan_status_branch(ego_feature + ego_anchor_embed)

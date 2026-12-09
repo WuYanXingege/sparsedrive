@@ -1,0 +1,534 @@
+{
+  "frames": {
+    "backend": "grid_sample",
+    "device": "NVIDIA GeForce RTX 5070 Ti",
+    "samples": [
+      {
+        "dataset_index": 0,
+        "scene_token": "9056ac9944e846109b00e31cc96259cb",
+        "sample_token": "77f0b1caed4d4f8081021cf49fb1b6e1",
+        "timestamp_us": 1535385052150214
+      },
+      {
+        "dataset_index": 1,
+        "scene_token": "9056ac9944e846109b00e31cc96259cb",
+        "sample_token": "0bff0ec75b73403884dd3d00ad31f252",
+        "timestamp_us": 1535385052650668
+      },
+      {
+        "dataset_index": 40,
+        "scene_token": "7b4a37ecca84421fbc22ad15e8b00ed8",
+        "sample_token": "707ee671c47a443a839ae6d33954612c",
+        "timestamp_us": 1535659227049117
+      }
+    ],
+    "init_checkpoint": "ckpt/sparsedrive_stage2.pth",
+    "init_sha256": "a9786bd3398907666ef436b287b465d6de8c424467413648e4614e0b884db7ad",
+    "seed": 0,
+    "results": {
+      "inference": {
+        "reference_temporal_trace": [
+          {
+            "events": [
+              "backbone",
+              "detector",
+              "instance_bank.get",
+              "instance_bank.update",
+              "final_det_refinement",
+              "instance_bank.cache",
+              "instance_bank.get_instance_id",
+              "motion_planning",
+              "instance_queue.get",
+              "instance_queue.prepare_motion",
+              "instance_queue.prepare_planning",
+              "instance_queue.cache_motion",
+              "instance_queue.cache_planning"
+            ],
+            "bank_history_valid": null,
+            "ego_period": 1,
+            "max_agent_period": 1
+          },
+          {
+            "events": [
+              "backbone",
+              "detector",
+              "instance_bank.get",
+              "instance_bank.update",
+              "final_det_refinement",
+              "instance_bank.cache",
+              "instance_bank.get_instance_id",
+              "motion_planning",
+              "instance_queue.get",
+              "instance_queue.prepare_motion",
+              "instance_queue.prepare_planning",
+              "instance_queue.cache_motion",
+              "instance_queue.cache_planning"
+            ],
+            "bank_history_valid": true,
+            "ego_period": 2,
+            "max_agent_period": 2
+          },
+          {
+            "events": [
+              "backbone",
+              "detector",
+              "instance_bank.get",
+              "instance_bank.update",
+              "final_det_refinement",
+              "instance_bank.cache",
+              "instance_bank.get_instance_id",
+              "motion_planning",
+              "instance_queue.get",
+              "instance_queue.prepare_motion",
+              "instance_queue.prepare_planning",
+              "instance_queue.cache_motion",
+              "instance_queue.cache_planning"
+            ],
+            "bank_history_valid": false,
+            "ego_period": 1,
+            "max_agent_period": 1
+          }
+        ],
+        "a": {
+          "comparison": {
+            "passed": true,
+            "bitwise_equal": true,
+            "worst_abs_error": {
+              "detection": 0,
+              "mapping": 0,
+              "motion": 0,
+              "planning": 0,
+              "decoded": 0
+            },
+            "violating": []
+          },
+          "temporal_trace_matches": true,
+          "coarse": []
+        },
+        "uni": {
+          "comparison": {
+            "passed": true,
+            "bitwise_equal": true,
+            "worst_abs_error": {
+              "detection": 0,
+              "mapping": 0,
+              "motion": 0,
+              "planning": 0,
+              "decoded": 0
+            },
+            "violating": []
+          },
+          "temporal_trace_matches": true,
+          "coarse": [],
+          "future_to_current_probe": {
+            "masked_pairs": 12,
+            "blocked": true,
+            "token_shape": [
+              1,
+              16,
+              12,
+              128
+            ],
+            "future_replacement": "roll real future token sets along object dimension by one",
+            "nonzero_probe_projection": "rectangular identity after full-model comparisons",
+            "detection_residual_max_abs_change": 0.0,
+            "changed_elements": 0
+          }
+        },
+        "bi": {
+          "comparison": {
+            "passed": true,
+            "bitwise_equal": true,
+            "worst_abs_error": {
+              "detection": 0,
+              "mapping": 0,
+              "motion": 0,
+              "planning": 0,
+              "decoded": 0
+            },
+            "violating": []
+          },
+          "temporal_trace_matches": true,
+          "coarse": [],
+          "future_to_current_probe": {
+            "masked_pairs": 0,
+            "blocked": false,
+            "token_shape": [
+              1,
+              16,
+              12,
+              128
+            ],
+            "future_replacement": "roll real future token sets along object dimension by one",
+            "nonzero_probe_projection": "rectangular identity after full-model comparisons",
+            "detection_residual_max_abs_change": 1.9338194131851196,
+            "changed_elements": 2048
+          }
+        }
+      },
+      "train": {
+        "reference_temporal_trace": [
+          {
+            "events": [
+              "backbone",
+              "detector",
+              "instance_bank.get",
+              "instance_bank.update",
+              "final_det_refinement",
+              "instance_bank.cache",
+              "instance_bank.get_instance_id",
+              "motion_planning",
+              "instance_queue.get",
+              "instance_queue.prepare_motion",
+              "instance_queue.prepare_planning",
+              "instance_queue.cache_motion",
+              "instance_queue.cache_planning"
+            ],
+            "bank_history_valid": null,
+            "ego_period": 1,
+            "max_agent_period": 1
+          },
+          {
+            "events": [
+              "backbone",
+              "detector",
+              "instance_bank.get",
+              "instance_bank.update",
+              "final_det_refinement",
+              "instance_bank.cache",
+              "instance_bank.get_instance_id",
+              "motion_planning",
+              "instance_queue.get",
+              "instance_queue.prepare_motion",
+              "instance_queue.prepare_planning",
+              "instance_queue.cache_motion",
+              "instance_queue.cache_planning"
+            ],
+            "bank_history_valid": true,
+            "ego_period": 2,
+            "max_agent_period": 2
+          },
+          {
+            "events": [
+              "backbone",
+              "detector",
+              "instance_bank.get",
+              "instance_bank.update",
+              "final_det_refinement",
+              "instance_bank.cache",
+              "instance_bank.get_instance_id",
+              "motion_planning",
+              "instance_queue.get",
+              "instance_queue.prepare_motion",
+              "instance_queue.prepare_planning",
+              "instance_queue.cache_motion",
+              "instance_queue.cache_planning"
+            ],
+            "bank_history_valid": false,
+            "ego_period": 1,
+            "max_agent_period": 1
+          }
+        ],
+        "a": {
+          "comparison": {
+            "passed": true,
+            "bitwise_equal": true,
+            "worst_abs_error": {
+              "detection": 0,
+              "mapping": 0,
+              "motion": 0,
+              "planning": 0,
+              "loss": 0
+            },
+            "violating": []
+          },
+          "temporal_trace_matches": true,
+          "coarse": []
+        },
+        "uni": {
+          "comparison": {
+            "passed": true,
+            "bitwise_equal": true,
+            "worst_abs_error": {
+              "detection": 0,
+              "mapping": 0,
+              "motion": 0,
+              "planning": 0,
+              "loss": 0
+            },
+            "violating": []
+          },
+          "temporal_trace_matches": true,
+          "coarse": [
+            {
+              "coarse_motion_loss_cls_0": 0.019634446129202843,
+              "coarse_motion_loss_reg_0": 0.567162275314331,
+              "joint_current_residual_norm": 0.0,
+              "joint_future_residual_norm": 0.0
+            },
+            {
+              "coarse_motion_loss_cls_0": 0.02146010845899582,
+              "coarse_motion_loss_reg_0": 0.43560028076171875,
+              "joint_current_residual_norm": 0.0,
+              "joint_future_residual_norm": 0.0
+            },
+            {
+              "coarse_motion_loss_cls_0": 0.025507664307951927,
+              "coarse_motion_loss_reg_0": 0.7949063181877136,
+              "joint_current_residual_norm": 0.0,
+              "joint_future_residual_norm": 0.0
+            }
+          ]
+        },
+        "bi": {
+          "comparison": {
+            "passed": true,
+            "bitwise_equal": true,
+            "worst_abs_error": {
+              "detection": 0,
+              "mapping": 0,
+              "motion": 0,
+              "planning": 0,
+              "loss": 0
+            },
+            "violating": []
+          },
+          "temporal_trace_matches": true,
+          "coarse": [
+            {
+              "coarse_motion_loss_cls_0": 0.019634446129202843,
+              "coarse_motion_loss_reg_0": 0.567162275314331,
+              "joint_current_residual_norm": 0.0,
+              "joint_future_residual_norm": 0.0
+            },
+            {
+              "coarse_motion_loss_cls_0": 0.02146010845899582,
+              "coarse_motion_loss_reg_0": 0.43560028076171875,
+              "joint_current_residual_norm": 0.0,
+              "joint_future_residual_norm": 0.0
+            },
+            {
+              "coarse_motion_loss_cls_0": 0.025507664307951927,
+              "coarse_motion_loss_reg_0": 0.7949063181877136,
+              "joint_current_residual_norm": 0.0,
+              "joint_future_residual_norm": 0.0
+            }
+          ]
+        }
+      }
+    },
+    "initialization": {
+      "J_uni_and_J_bi_identical": {
+        "native_tensors_loaded": 1324,
+        "missing_new": [
+          "head.joint_refinement.current_input_projection.bias",
+          "head.joint_refinement.current_input_projection.weight",
+          "head.joint_refinement.current_output_projection.bias",
+          "head.joint_refinement.current_output_projection.weight",
+          "head.joint_refinement.future_attention.in_proj_bias",
+          "head.joint_refinement.future_attention.in_proj_weight",
+          "head.joint_refinement.future_attention.out_proj.bias",
+          "head.joint_refinement.future_attention.out_proj.weight",
+          "head.joint_refinement.future_output_projection.bias",
+          "head.joint_refinement.future_output_projection.weight",
+          "head.joint_refinement.joint_block.attention.in_proj_bias",
+          "head.joint_refinement.joint_block.attention.in_proj_weight",
+          "head.joint_refinement.joint_block.attention.out_proj.bias",
+          "head.joint_refinement.joint_block.attention.out_proj.weight",
+          "head.joint_refinement.joint_block.attention_norm.bias",
+          "head.joint_refinement.joint_block.attention_norm.weight",
+          "head.joint_refinement.joint_block.ffn.0.bias",
+          "head.joint_refinement.joint_block.ffn.0.weight",
+          "head.joint_refinement.joint_block.ffn.2.bias",
+          "head.joint_refinement.joint_block.ffn.2.weight",
+          "head.joint_refinement.joint_block.ffn_norm.bias",
+          "head.joint_refinement.joint_block.ffn_norm.weight",
+          "head.joint_refinement.mode_input_projection.bias",
+          "head.joint_refinement.mode_input_projection.weight",
+          "head.joint_refinement.native_query_projection.bias",
+          "head.joint_refinement.native_query_projection.weight",
+          "head.joint_refinement.time_embedding.weight"
+        ],
+        "unexpected": [],
+        "added_parameter_shapes": {
+          "head.joint_refinement.current_input_projection.weight": [
+            128,
+            512
+          ],
+          "head.joint_refinement.current_input_projection.bias": [
+            128
+          ],
+          "head.joint_refinement.mode_input_projection.weight": [
+            128,
+            256
+          ],
+          "head.joint_refinement.mode_input_projection.bias": [
+            128
+          ],
+          "head.joint_refinement.time_embedding.weight": [
+            2,
+            128
+          ],
+          "head.joint_refinement.joint_block.attention.in_proj_weight": [
+            384,
+            128
+          ],
+          "head.joint_refinement.joint_block.attention.in_proj_bias": [
+            384
+          ],
+          "head.joint_refinement.joint_block.attention.out_proj.weight": [
+            128,
+            128
+          ],
+          "head.joint_refinement.joint_block.attention.out_proj.bias": [
+            128
+          ],
+          "head.joint_refinement.joint_block.attention_norm.weight": [
+            128
+          ],
+          "head.joint_refinement.joint_block.attention_norm.bias": [
+            128
+          ],
+          "head.joint_refinement.joint_block.ffn.0.weight": [
+            256,
+            128
+          ],
+          "head.joint_refinement.joint_block.ffn.0.bias": [
+            256
+          ],
+          "head.joint_refinement.joint_block.ffn.2.weight": [
+            128,
+            256
+          ],
+          "head.joint_refinement.joint_block.ffn.2.bias": [
+            128
+          ],
+          "head.joint_refinement.joint_block.ffn_norm.weight": [
+            128
+          ],
+          "head.joint_refinement.joint_block.ffn_norm.bias": [
+            128
+          ],
+          "head.joint_refinement.current_output_projection.weight": [
+            256,
+            128
+          ],
+          "head.joint_refinement.current_output_projection.bias": [
+            256
+          ],
+          "head.joint_refinement.native_query_projection.weight": [
+            128,
+            256
+          ],
+          "head.joint_refinement.native_query_projection.bias": [
+            128
+          ],
+          "head.joint_refinement.future_attention.in_proj_weight": [
+            384,
+            128
+          ],
+          "head.joint_refinement.future_attention.in_proj_bias": [
+            384
+          ],
+          "head.joint_refinement.future_attention.out_proj.weight": [
+            128,
+            128
+          ],
+          "head.joint_refinement.future_attention.out_proj.bias": [
+            128
+          ],
+          "head.joint_refinement.future_output_projection.weight": [
+            256,
+            128
+          ],
+          "head.joint_refinement.future_output_projection.bias": [
+            256
+          ]
+        },
+        "added_trainable": 396288,
+        "added_initial_sha256": "e086c67327cfc610b4511e54c5653686c6aa780cc3c5d76f221b4335bd425901",
+        "added_optimizer_membership_verified": true,
+        "torch_rng_sha256": "d2b9fb832908a65b29d4db0e0fde04cb8073f0947194fe6b1ed24def65151858"
+      },
+      "A": {
+        "native_tensors_loaded": 1324,
+        "missing_new": [],
+        "unexpected": [],
+        "added_parameter_shapes": {},
+        "added_trainable": 0,
+        "added_initial_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "added_optimizer_membership_verified": true,
+        "torch_rng_sha256": "d2b9fb832908a65b29d4db0e0fde04cb8073f0947194fe6b1ed24def65151858"
+      }
+    },
+    "passed": true
+  },
+  "smoke": {
+    "passed": true,
+    "checkpoint": "work_dirs/pnp_joint_refinement_v1/engineering/bi_smoke/iter_192.pth",
+    "sha256": "5e1395811cf29d90f49e70e10615ff651d5952acd65476b5cb0a3fe92be02ceb",
+    "config": "projects/configs/pnp_joint_refinement/bi_smoke.py",
+    "config_sha256": "a3d60fbe8104f06898fb64ecee1470877fdc23cd2a0cf85970f9179d56ec536d",
+    "model_strictly_reloaded": true,
+    "adamw_reloaded": true,
+    "amp_scale_and_rng_present": true,
+    "sampler_skip": 0,
+    "microsteps": 192,
+    "successful_updates": 4,
+    "amp_skips": 0,
+    "summary_by_joint_module": {
+      "current_input_projection": {
+        "tensors": 2,
+        "max_scaled_grad": 0.08852839469909668,
+        "max_update": 0.0003597773611545563
+      },
+      "mode_input_projection": {
+        "tensors": 2,
+        "max_scaled_grad": 0.1902446746826172,
+        "max_update": 0.00035980716347694397
+      },
+      "time_embedding": {
+        "tensors": 1,
+        "max_scaled_grad": 0.016507012769579887,
+        "max_update": 0.00035762786865234375
+      },
+      "joint_block": {
+        "tensors": 12,
+        "max_scaled_grad": 0.05623435601592064,
+        "max_update": 0.0003596842288970947
+      },
+      "current_output_projection": {
+        "tensors": 2,
+        "max_scaled_grad": 5.041822910308838,
+        "max_update": 0.000551482429727912
+      },
+      "native_query_projection": {
+        "tensors": 2,
+        "max_scaled_grad": 0.01421847939491272,
+        "max_update": 0.0003587305545806885
+      },
+      "future_attention": {
+        "tensors": 4,
+        "max_scaled_grad": 0.11989657580852509,
+        "max_update": 0.00035965442657470703
+      },
+      "future_output_projection": {
+        "tensors": 2,
+        "max_scaled_grad": 4.073258399963379,
+        "max_update": 0.0005516038509085774
+      }
+    },
+    "parameter_audit_sha256": "b91e59f449f5721fa564f81b26ebcaf807992645652435d660e0a5bf9136dd49",
+    "log": "work_dirs/pnp_joint_refinement_v1/engineering/bi_smoke/20261209_105634.log.json",
+    "log_sha256": "22c24ba0003ced0d577c90c1f1fa4a9d3c382b82a84e8b67d5647093552e634e",
+    "logged_windows": 4,
+    "last_logged_losses": {
+      "coarse_motion_loss_cls_0": 0.01016,
+      "coarse_motion_loss_reg_0": 0.32823,
+      "joint_current_residual_norm": 0.18225,
+      "joint_future_residual_norm": 0.08182,
+      "loss": 12.40684
+    }
+  },
+  "passed": true
+}

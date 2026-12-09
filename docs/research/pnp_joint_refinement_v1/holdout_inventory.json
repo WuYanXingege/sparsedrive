@@ -1,0 +1,826 @@
+{
+  "status": "INDEPENDENT_HOLDOUT_NOT_AVAILABLE",
+  "as_of": "2026-12-09T10:56:18+08:00",
+  "decision_timing": "Before the six new runs. No formal joint-refinement prediction or metric used.",
+  "rule": "Consider every official trainval scene for which each annotated keyframe has the six cameras and LIDAR_TOP. Exclude past development including all mini scenes, S0, S1 and their recording logs; report the closest S1 segment in every shared log. Check expanded roots and the entire available local keyframe archive.",
+  "search": "Project assets, local disk WYX_DETECTION nuScenes mini/front-only demos and home project/download roots. The full trainval metadata alone do not supply sensor observations.",
+  "dataset_manifest": "docs/research/eb_pnp_v1/dataset_manifest.json",
+  "dataset_manifest_sha256": "920b19132c9125caea2612133fb2b65506d49168380435bb4a6df85a06660380",
+  "trainval_tables": {
+    "scene": "bdc3211bfbfda652d5e9dab73c45c7132925ca84f869bf45e8e14edeafb1d20b",
+    "log": "774c8256554a5569f64660e5f450394ce7e3a82168edfab530edab81f9ae7edc",
+    "sample": "6035ac58b6e971622be2bb1be15b917e7cb4e05ae984d6b339c27c1699c4ad9d"
+  },
+  "local_unpacked_sensor_roots": {
+    "S1": {
+      "root": "../reproduction_assets/trainval06_eb_pnp_s1/nuscenes",
+      "files_in_samples": 15876
+    },
+    "S0_training": {
+      "root": "../reproduction_assets/trainval_interface/nuscenes-trainval-subset",
+      "files_in_samples": 854
+    },
+    "mini": {
+      "root": "../reproduction_assets/nuscenes-mini",
+      "files_in_samples": 4848
+    }
+  },
+  "keyframe_archive": {
+    "path": "../reproduction_assets/trainval_interface/v1.0-trainval06_keyframes.tgz",
+    "bytes": 3856821591,
+    "sha256": "7af5ffc6ed7b4abdaaa153180af13218fda2bc031bf4bb4c7be68e2c993239dc",
+    "listing": "../reproduction_assets/trainval_interface/trainval06-archive-inventory.txt",
+    "listing_sha256": "2f29d33e234f7f8087a105c50716ba18b05256790c1f3023ea3b75237dcd7fc1"
+  },
+  "S1_train_scenes": 37,
+  "S1_val_scenes": 19,
+  "S1_recordings": 8,
+  "complete_outside_S1": 37,
+  "scenes_outside_S1": [
+    {
+      "scene": "scene-0061",
+      "scene_token": "cc8c0bf57f984915a77078b10eb33198",
+      "source_log_token": "7e25a2c8ea1f41c5b0da1e69ecfa71a2",
+      "recording": "n015-2018-07-24-11-22-45+0800",
+      "location": "singapore-onenorth",
+      "official_split": "train",
+      "frames": 39,
+      "begin_timestamp_us": 1532402927647951,
+      "end_timestamp_us": 1532402946797517,
+      "prior_mini_development": true,
+      "prior_S0_training": false,
+      "same_S1_log": false,
+      "nearest_S1_same_log": null,
+      "fully_available_in": [
+        "mini"
+      ]
+    },
+    {
+      "scene": "scene-0103",
+      "scene_token": "fcbccedd61424f1b85dcbf8f897f9754",
+      "source_log_token": "53cf9c55dd8644bea67b9f009fc1ee38",
+      "recording": "n008-2018-08-01-15-16-36-0400",
+      "location": "boston-seaport",
+      "official_split": "val",
+      "frames": 40,
+      "begin_timestamp_us": 1533151603547590,
+      "end_timestamp_us": 1533151622948227,
+      "prior_mini_development": true,
+      "prior_S0_training": false,
+      "same_S1_log": false,
+      "nearest_S1_same_log": null,
+      "fully_available_in": [
+        "mini"
+      ]
+    },
+    {
+      "scene": "scene-0536",
+      "scene_token": "6b80170cd8404e6298d353bf1fa8dc0c",
+      "source_log_token": "6c12081a828548b6b0a36f12d53be6ca",
+      "recording": "n008-2018-08-30-15-52-26-0400",
+      "location": "boston-seaport",
+      "official_split": "train",
+      "frames": 40,
+      "begin_timestamp_us": 1535659267048619,
+      "end_timestamp_us": 1535659286701084,
+      "prior_mini_development": false,
+      "prior_S0_training": false,
+      "same_S1_log": true,
+      "nearest_S1_same_log": {
+        "scene": "scene-0537",
+        "split": "train",
+        "gap_seconds": 0.349233
+      },
+      "fully_available_in": [
+        "trainval06_archive"
+      ]
+    },
+    {
+      "scene": "scene-0538",
+      "scene_token": "5890face846e47a899246159b7c30bd7",
+      "source_log_token": "6c12081a828548b6b0a36f12d53be6ca",
+      "recording": "n008-2018-08-30-15-52-26-0400",
+      "location": "boston-seaport",
+      "official_split": "train",
+      "frames": 41,
+      "begin_timestamp_us": 1535659307048652,
+      "end_timestamp_us": 1535659326648331,
+      "prior_mini_development": false,
+      "prior_S0_training": false,
+      "same_S1_log": true,
+      "nearest_S1_same_log": {
+        "scene": "scene-0537",
+        "split": "train",
+        "gap_seconds": 0.39979
+      },
+      "fully_available_in": [
+        "trainval06_archive"
+      ]
+    },
+    {
+      "scene": "scene-0541",
+      "scene_token": "788c5502523f4d01b3a8de47ec3dadfb",
+      "source_log_token": "6c12081a828548b6b0a36f12d53be6ca",
+      "recording": "n008-2018-08-30-15-52-26-0400",
+      "location": "boston-seaport",
+      "official_split": "train",
+      "frames": 41,
+      "begin_timestamp_us": 1535659387049312,
+      "end_timestamp_us": 1535659406797724,
+      "prior_mini_development": false,
+      "prior_S0_training": false,
+      "same_S1_log": true,
+      "nearest_S1_same_log": {
+        "scene": "scene-0542",
+        "split": "train",
+        "gap_seconds": 0.249996
+      },
+      "fully_available_in": [
+        "trainval06_archive"
+      ]
+    },
+    {
+      "scene": "scene-0543",
+      "scene_token": "c7604a179ea94e45857ec2c16416e5ad",
+      "source_log_token": "6c12081a828548b6b0a36f12d53be6ca",
+      "recording": "n008-2018-08-30-15-52-26-0400",
+      "location": "boston-seaport",
+      "official_split": "train",
+      "frames": 40,
+      "begin_timestamp_us": 1535659467049382,
+      "end_timestamp_us": 1535659486549032,
+      "prior_mini_development": false,
+      "prior_S0_training": false,
+      "same_S1_log": true,
+      "nearest_S1_same_log": {
+        "scene": "scene-0544",
+        "split": "train",
+        "gap_seconds": 0.499835
+      },
+      "fully_available_in": [
+        "trainval06_archive"
+      ]
+    },
+    {
+      "scene": "scene-0553",
+      "scene_token": "6f83169d067343658251f72e1dd17dbc",
+      "source_log_token": "881dd2f8aaec49b681eb54be5bf3b3e2",
+      "recording": "n008-2018-08-28-16-43-51-0400",
+      "location": "boston-seaport",
+      "official_split": "val",
+      "frames": 41,
+      "begin_timestamp_us": 1535489296047917,
+      "end_timestamp_us": 1535489315948406,
+      "prior_mini_development": true,
+      "prior_S0_training": false,
+      "same_S1_log": true,
+      "nearest_S1_same_log": {
+        "scene": "scene-0555",
+        "split": "val",
+        "gap_seconds": 20.097896
+      },
+      "fully_available_in": [
+        "mini",
+        "trainval06_archive"
+      ]
+    },
+    {
+      "scene": "scene-0554",
+      "scene_token": "f2541977a00a448db9b46a32187d9059",
+      "source_log_token": "881dd2f8aaec49b681eb54be5bf3b3e2",
+      "recording": "n008-2018-08-28-16-43-51-0400",
+      "location": "boston-seaport",
+      "official_split": "val",
+      "frames": 41,
+      "begin_timestamp_us": 1535489316047944,
+      "end_timestamp_us": 1535489335946212,
+      "prior_mini_development": false,
+      "prior_S0_training": false,
+      "same_S1_log": true,
+      "nearest_S1_same_log": {
+        "scene": "scene-0555",
+        "split": "val",
+        "gap_seconds": 0.10009
+      },
+      "fully_available_in": [
+        "trainval06_archive"
+      ]
+    },
+    {
+      "scene": "scene-0560",
+      "scene_token": "44c9089913db4d4ab839a2fcb35989ed",
+      "source_log_token": "0d68b81100a640129a185cca5aa1edd7",
+      "recording": "n008-2018-08-31-11-37-23-0400",
+      "location": "boston-seaport",
+      "official_split": "val",
+      "frames": 40,
+      "begin_timestamp_us": 1535730420949747,
+      "end_timestamp_us": 1535730440447721,
+      "prior_mini_development": false,
+      "prior_S0_training": false,
+      "same_S1_log": true,
+      "nearest_S1_same_log": {
+        "scene": "scene-0559",
+        "split": "val",
+        "gap_seconds": 0.300257
+      },
+      "fully_available_in": [
+        "trainval06_archive"
+      ]
+    },
+    {
+      "scene": "scene-0564",
+      "scene_token": "84e056bd8e994362a37cba45c0f75558",
+      "source_log_token": "0d68b81100a640129a185cca5aa1edd7",
+      "recording": "n008-2018-08-31-11-37-23-0400",
+      "location": "boston-seaport",
+      "official_split": "val",
+      "frames": 40,
+      "begin_timestamp_us": 1535730634948137,
+      "end_timestamp_us": 1535730654447737,
+      "prior_mini_development": false,
+      "prior_S0_training": false,
+      "same_S1_log": true,
+      "nearest_S1_same_log": {
+        "scene": "scene-0565",
+        "split": "val",
+        "gap_seconds": 0.449552
+      },
+      "fully_available_in": [
+        "trainval06_archive"
+      ]
+    },
+    {
+      "scene": "scene-0571",
+      "scene_token": "673ce9bdd9254fff82a524653a07b57f",
+      "source_log_token": "84ff0dbb8d7343ab95e776c4955d5884",
+      "recording": "n008-2018-09-18-13-10-39-0400",
+      "location": "boston-seaport",
+      "official_split": "train",
+      "frames": 41,
+      "begin_timestamp_us": 1537290796300024,
+      "end_timestamp_us": 1537290816199409,
+      "prior_mini_development": false,
+      "prior_S0_training": false,
+      "same_S1_log": true,
+      "nearest_S1_same_log": {
+        "scene": "scene-0572",
+        "split": "train",
+        "gap_seconds": 0.100072
+      },
+      "fully_available_in": [
+        "trainval06_archive"
+      ]
+    },
+    {
+      "scene": "scene-0573",
+      "scene_token": "47a73fb6a41a4c4b9fe2897254dd3671",
+      "source_log_token": "84ff0dbb8d7343ab95e776c4955d5884",
+      "recording": "n008-2018-09-18-13-10-39-0400",
+      "location": "boston-seaport",
+      "official_split": "train",
+      "frames": 41,
+      "begin_timestamp_us": 1537290836300081,
+      "end_timestamp_us": 1537290856198884,
+      "prior_mini_development": false,
+      "prior_S0_training": false,
+      "same_S1_log": true,
+      "nearest_S1_same_log": {
+        "scene": "scene-0574",
+        "split": "train",
+        "gap_seconds": 0.100087
+      },
+      "fully_available_in": [
+        "trainval06_archive"
+      ]
+    },
+    {
+      "scene": "scene-0575",
+      "scene_token": "e329b73341204af7a9de29e65291ce1c",
+      "source_log_token": "84ff0dbb8d7343ab95e776c4955d5884",
+      "recording": "n008-2018-09-18-13-10-39-0400",
+      "location": "boston-seaport",
+      "official_split": "train",
+      "frames": 40,
+      "begin_timestamp_us": 1537290876299000,
+      "end_timestamp_us": 1537290895948995,
+      "prior_mini_development": false,
+      "prior_S0_training": false,
+      "same_S1_log": true,
+      "nearest_S1_same_log": {
+        "scene": "scene-0574",
+        "split": "train",
+        "gap_seconds": 0.499305
+      },
+      "fully_available_in": [
+        "trainval06_archive"
+      ]
+    },
+    {
+      "scene": "scene-0582",
+      "scene_token": "45fc8a7a26c5469a88db999ae8468777",
+      "source_log_token": "84ff0dbb8d7343ab95e776c4955d5884",
+      "recording": "n008-2018-09-18-13-10-39-0400",
+      "location": "boston-seaport",
+      "official_split": "train",
+      "frames": 40,
+      "begin_timestamp_us": 1537291123399843,
+      "end_timestamp_us": 1537291142949213,
+      "prior_mini_development": false,
+      "prior_S0_training": false,
+      "same_S1_log": true,
+      "nearest_S1_same_log": {
+        "scene": "scene-0583",
+        "split": "train",
+        "gap_seconds": 0.349462
+      },
+      "fully_available_in": [
+        "trainval06_archive"
+      ]
+    },
+    {
+      "scene": "scene-0585",
+      "scene_token": "5d709891c41d423687ae4ea0473cb9c4",
+      "source_log_token": "8e0ced20b9d847608afcfbc23056460e",
+      "recording": "n008-2018-09-18-13-41-50-0400",
+      "location": "boston-seaport",
+      "official_split": "train",
+      "frames": 41,
+      "begin_timestamp_us": 1537292671299591,
+      "end_timestamp_us": 1537292691148081,
+      "prior_mini_development": false,
+      "prior_S0_training": false,
+      "same_S1_log": true,
+      "nearest_S1_same_log": {
+        "scene": "scene-0586",
+        "split": "train",
+        "gap_seconds": 0.149858
+      },
+      "fully_available_in": [
+        "trainval06_archive"
+      ]
+    },
+    {
+      "scene": "scene-0587",
+      "scene_token": "0287702725184161af95373198546a59",
+      "source_log_token": "8e0ced20b9d847608afcfbc23056460e",
+      "recording": "n008-2018-09-18-13-41-50-0400",
+      "location": "boston-seaport",
+      "official_split": "train",
+      "frames": 41,
+      "begin_timestamp_us": 1537292711301106,
+      "end_timestamp_us": 1537292731150338,
+      "prior_mini_development": false,
+      "prior_S0_training": false,
+      "same_S1_log": true,
+      "nearest_S1_same_log": {
+        "scene": "scene-0588",
+        "split": "train",
+        "gap_seconds": 0.149863
+      },
+      "fully_available_in": [
+        "trainval06_archive"
+      ]
+    },
+    {
+      "scene": "scene-0590",
+      "scene_token": "d8a5dd6087de4e808c61c27f91e8216e",
+      "source_log_token": "8e0ced20b9d847608afcfbc23056460e",
+      "recording": "n008-2018-09-18-13-41-50-0400",
+      "location": "boston-seaport",
+      "official_split": "train",
+      "frames": 40,
+      "begin_timestamp_us": 1537292791398156,
+      "end_timestamp_us": 1537292810897752,
+      "prior_mini_development": false,
+      "prior_S0_training": false,
+      "same_S1_log": true,
+      "nearest_S1_same_log": {
+        "scene": "scene-0589",
+        "split": "train",
+        "gap_seconds": 0.249394
+      },
+      "fully_available_in": [
+        "trainval06_archive"
+      ]
+    },
+    {
+      "scene": "scene-0594",
+      "scene_token": "66461d94f2e44d39a90843ff2dce11e8",
+      "source_log_token": "8e0ced20b9d847608afcfbc23056460e",
+      "recording": "n008-2018-09-18-13-41-50-0400",
+      "location": "boston-seaport",
+      "official_split": "train",
+      "frames": 40,
+      "begin_timestamp_us": 1537292943399770,
+      "end_timestamp_us": 1537292963049757,
+      "prior_mini_development": false,
+      "prior_S0_training": false,
+      "same_S1_log": true,
+      "nearest_S1_same_log": {
+        "scene": "scene-0593",
+        "split": "train",
+        "gap_seconds": 0.45012
+      },
+      "fully_available_in": [
+        "trainval06_archive"
+      ]
+    },
+    {
+      "scene": "scene-0596",
+      "scene_token": "c4ab236557c8423caa8add5fb48a0898",
+      "source_log_token": "8e0ced20b9d847608afcfbc23056460e",
+      "recording": "n008-2018-09-18-13-41-50-0400",
+      "location": "boston-seaport",
+      "official_split": "train",
+      "frames": 41,
+      "begin_timestamp_us": 1537293196300046,
+      "end_timestamp_us": 1537293216200507,
+      "prior_mini_development": false,
+      "prior_S0_training": false,
+      "same_S1_log": true,
+      "nearest_S1_same_log": {
+        "scene": "scene-0597",
+        "split": "train",
+        "gap_seconds": 0.100109
+      },
+      "fully_available_in": [
+        "trainval06_archive"
+      ]
+    },
+    {
+      "scene": "scene-0599",
+      "scene_token": "d4c5db6faa9f443795ad86561e9e556e",
+      "source_log_token": "8e0ced20b9d847608afcfbc23056460e",
+      "recording": "n008-2018-09-18-13-41-50-0400",
+      "location": "boston-seaport",
+      "official_split": "train",
+      "frames": 40,
+      "begin_timestamp_us": 1537293296299586,
+      "end_timestamp_us": 1537293315800273,
+      "prior_mini_development": false,
+      "prior_S0_training": false,
+      "same_S1_log": true,
+      "nearest_S1_same_log": {
+        "scene": "scene-0598",
+        "split": "train",
+        "gap_seconds": 0.100089
+      },
+      "fully_available_in": [
+        "trainval06_archive"
+      ]
+    },
+    {
+      "scene": "scene-0625",
+      "scene_token": "0ac05652a4c44374998be876ba5cd6fd",
+      "source_log_token": "01ebe4444f624b4699ec6bf58837b153",
+      "recording": "n008-2018-09-18-14-35-12-0400",
+      "location": "boston-seaport",
+      "official_split": "val",
+      "frames": 40,
+      "begin_timestamp_us": 1537295813898777,
+      "end_timestamp_us": 1537295833448160,
+      "prior_mini_development": false,
+      "prior_S0_training": false,
+      "same_S1_log": true,
+      "nearest_S1_same_log": {
+        "scene": "scene-0626",
+        "split": "val",
+        "gap_seconds": 0.450649
+      },
+      "fully_available_in": [
+        "trainval06_archive"
+      ]
+    },
+    {
+      "scene": "scene-0634",
+      "scene_token": "7210f928860043b5a7e0d3dd4b3e80ff",
+      "source_log_token": "01ebe4444f624b4699ec6bf58837b153",
+      "recording": "n008-2018-09-18-14-35-12-0400",
+      "location": "boston-seaport",
+      "official_split": "val",
+      "frames": 40,
+      "begin_timestamp_us": 1537296055898536,
+      "end_timestamp_us": 1537296075449550,
+      "prior_mini_development": false,
+      "prior_S0_training": false,
+      "same_S1_log": true,
+      "nearest_S1_same_log": {
+        "scene": "scene-0633",
+        "split": "val",
+        "gap_seconds": 0.450119
+      },
+      "fully_available_in": [
+        "trainval06_archive"
+      ]
+    },
+    {
+      "scene": "scene-0638",
+      "scene_token": "f5b29a1e09d04355adcd60ab72de006b",
+      "source_log_token": "01ebe4444f624b4699ec6bf58837b153",
+      "recording": "n008-2018-09-18-14-35-12-0400",
+      "location": "boston-seaport",
+      "official_split": "val",
+      "frames": 41,
+      "begin_timestamp_us": 1537296195898137,
+      "end_timestamp_us": 1537296215698548,
+      "prior_mini_development": false,
+      "prior_S0_training": false,
+      "same_S1_log": true,
+      "nearest_S1_same_log": {
+        "scene": "scene-0637",
+        "split": "val",
+        "gap_seconds": 0.499881
+      },
+      "fully_available_in": [
+        "trainval06_archive"
+      ]
+    },
+    {
+      "scene": "scene-0639",
+      "scene_token": "66134aebdaca4aca82aec91ec8c6245e",
+      "source_log_token": "8aa38e0d963f48ba84708bc8eb1a07c2",
+      "recording": "n008-2018-09-18-14-43-59-0400",
+      "location": "boston-seaport",
+      "official_split": "train",
+      "frames": 40,
+      "begin_timestamp_us": 1537296324399498,
+      "end_timestamp_us": 1537296343949986,
+      "prior_mini_development": false,
+      "prior_S0_training": false,
+      "same_S1_log": true,
+      "nearest_S1_same_log": {
+        "scene": "scene-0640",
+        "split": "train",
+        "gap_seconds": 0.450084
+      },
+      "fully_available_in": [
+        "trainval06_archive"
+      ]
+    },
+    {
+      "scene": "scene-0641",
+      "scene_token": "e02aee6f1fec4d13ad77044466da5fb4",
+      "source_log_token": "8aa38e0d963f48ba84708bc8eb1a07c2",
+      "recording": "n008-2018-09-18-14-43-59-0400",
+      "location": "boston-seaport",
+      "official_split": "train",
+      "frames": 40,
+      "begin_timestamp_us": 1537296364298903,
+      "end_timestamp_us": 1537296383950008,
+      "prior_mini_development": false,
+      "prior_S0_training": false,
+      "same_S1_log": true,
+      "nearest_S1_same_log": {
+        "scene": "scene-0642",
+        "split": "train",
+        "gap_seconds": 0.350059
+      },
+      "fully_available_in": [
+        "trainval06_archive"
+      ]
+    },
+    {
+      "scene": "scene-0643",
+      "scene_token": "98fc76cc0e364efdaa7e86a36b666dda",
+      "source_log_token": "8aa38e0d963f48ba84708bc8eb1a07c2",
+      "recording": "n008-2018-09-18-14-43-59-0400",
+      "location": "boston-seaport",
+      "official_split": "train",
+      "frames": 41,
+      "begin_timestamp_us": 1537296404299502,
+      "end_timestamp_us": 1537296424150226,
+      "prior_mini_development": false,
+      "prior_S0_training": false,
+      "same_S1_log": true,
+      "nearest_S1_same_log": {
+        "scene": "scene-0644",
+        "split": "train",
+        "gap_seconds": 0.249381
+      },
+      "fully_available_in": [
+        "trainval06_archive"
+      ]
+    },
+    {
+      "scene": "scene-0645",
+      "scene_token": "38b3010304734913bb148d17ebbc352b",
+      "source_log_token": "8aa38e0d963f48ba84708bc8eb1a07c2",
+      "recording": "n008-2018-09-18-14-43-59-0400",
+      "location": "boston-seaport",
+      "official_split": "train",
+      "frames": 41,
+      "begin_timestamp_us": 1537296444299553,
+      "end_timestamp_us": 1537296464199487,
+      "prior_mini_development": false,
+      "prior_S0_training": false,
+      "same_S1_log": true,
+      "nearest_S1_same_log": {
+        "scene": "scene-0646",
+        "split": "train",
+        "gap_seconds": 0.199677
+      },
+      "fully_available_in": [
+        "trainval06_archive"
+      ]
+    },
+    {
+      "scene": "scene-0647",
+      "scene_token": "37cfda558193400bbe3a5ff14ae4606e",
+      "source_log_token": "8aa38e0d963f48ba84708bc8eb1a07c2",
+      "recording": "n008-2018-09-18-14-43-59-0400",
+      "location": "boston-seaport",
+      "official_split": "train",
+      "frames": 41,
+      "begin_timestamp_us": 1537296484300175,
+      "end_timestamp_us": 1537296504199025,
+      "prior_mini_development": false,
+      "prior_S0_training": false,
+      "same_S1_log": true,
+      "nearest_S1_same_log": {
+        "scene": "scene-0648",
+        "split": "train",
+        "gap_seconds": 0.100036
+      },
+      "fully_available_in": [
+        "trainval06_archive"
+      ]
+    },
+    {
+      "scene": "scene-0649",
+      "scene_token": "b7bb8ec5bf22476f8ba8ca0b2e57e8f6",
+      "source_log_token": "8aa38e0d963f48ba84708bc8eb1a07c2",
+      "recording": "n008-2018-09-18-14-43-59-0400",
+      "location": "boston-seaport",
+      "official_split": "train",
+      "frames": 41,
+      "begin_timestamp_us": 1537296524299089,
+      "end_timestamp_us": 1537296544200164,
+      "prior_mini_development": false,
+      "prior_S0_training": false,
+      "same_S1_log": true,
+      "nearest_S1_same_log": {
+        "scene": "scene-0648",
+        "split": "train",
+        "gap_seconds": 0.249386
+      },
+      "fully_available_in": [
+        "trainval06_archive"
+      ]
+    },
+    {
+      "scene": "scene-0653",
+      "scene_token": "08110c8640454affb5167801442a85fd",
+      "source_log_token": "6f7fe59adf984e55a82571ab4f17e4e2",
+      "recording": "n008-2018-08-27-11-48-51-0400",
+      "location": "boston-seaport",
+      "official_split": "train",
+      "frames": 41,
+      "begin_timestamp_us": 1535385032149086,
+      "end_timestamp_us": 1535385051950056,
+      "prior_mini_development": false,
+      "prior_S0_training": false,
+      "same_S1_log": true,
+      "nearest_S1_same_log": {
+        "scene": "scene-0654",
+        "split": "train",
+        "gap_seconds": 0.200158
+      },
+      "fully_available_in": [
+        "trainval06_archive"
+      ]
+    },
+    {
+      "scene": "scene-0655",
+      "scene_token": "bebf5f5b2a674631ab5c88fd1aa9e87a",
+      "source_log_token": "6f7fe59adf984e55a82571ab4f17e4e2",
+      "recording": "n008-2018-08-27-11-48-51-0400",
+      "location": "boston-seaport",
+      "official_split": "train",
+      "frames": 41,
+      "begin_timestamp_us": 1535385092150099,
+      "end_timestamp_us": 1535385111949270,
+      "prior_mini_development": true,
+      "prior_S0_training": false,
+      "same_S1_log": true,
+      "nearest_S1_same_log": {
+        "scene": "scene-0654",
+        "split": "train",
+        "gap_seconds": 20.450742
+      },
+      "fully_available_in": [
+        "mini",
+        "trainval06_archive"
+      ]
+    },
+    {
+      "scene": "scene-0757",
+      "scene_token": "2fc3753772e241f2ab2cd16a784cc680",
+      "source_log_token": "3a43824b84534c98bda1d07548db5817",
+      "recording": "n008-2018-08-30-15-16-55-0400",
+      "location": "boston-seaport",
+      "official_split": "train",
+      "frames": 41,
+      "begin_timestamp_us": 1535657108301401,
+      "end_timestamp_us": 1535657128149910,
+      "prior_mini_development": true,
+      "prior_S0_training": false,
+      "same_S1_log": false,
+      "nearest_S1_same_log": null,
+      "fully_available_in": [
+        "mini"
+      ]
+    },
+    {
+      "scene": "scene-0796",
+      "scene_token": "c5224b9b454b4ded9b5d2d2634bbda8a",
+      "source_log_token": "8ff48ad1df8e4966a2151730c92b7f3c",
+      "recording": "n015-2018-10-02-10-50-40+0800",
+      "location": "singapore-queenstown",
+      "official_split": "val",
+      "frames": 40,
+      "begin_timestamp_us": 1538448744447639,
+      "end_timestamp_us": 1538448764047314,
+      "prior_mini_development": true,
+      "prior_S0_training": false,
+      "same_S1_log": false,
+      "nearest_S1_same_log": null,
+      "fully_available_in": [
+        "mini"
+      ]
+    },
+    {
+      "scene": "scene-0916",
+      "scene_token": "325cef682f064c55a255f2625c533b75",
+      "source_log_token": "5bd40b613ac740cd9dbacdfbc3d68201",
+      "recording": "n015-2018-10-08-15-36-50+0800",
+      "location": "singapore-queenstown",
+      "official_split": "val",
+      "frames": 41,
+      "begin_timestamp_us": 1538984233547259,
+      "end_timestamp_us": 1538984253447765,
+      "prior_mini_development": true,
+      "prior_S0_training": false,
+      "same_S1_log": false,
+      "nearest_S1_same_log": null,
+      "fully_available_in": [
+        "mini"
+      ]
+    },
+    {
+      "scene": "scene-1077",
+      "scene_token": "d25718445d89453381c659b9c8734939",
+      "source_log_token": "8fefc430cbfa4c2191978c0df302eb98",
+      "recording": "n015-2018-11-21-19-38-26+0800",
+      "location": "singapore-hollandvillage",
+      "official_split": "train",
+      "frames": 41,
+      "begin_timestamp_us": 1542800367947576,
+      "end_timestamp_us": 1542800387897823,
+      "prior_mini_development": true,
+      "prior_S0_training": false,
+      "same_S1_log": false,
+      "nearest_S1_same_log": null,
+      "fully_available_in": [
+        "mini"
+      ]
+    },
+    {
+      "scene": "scene-1094",
+      "scene_token": "de7d80a1f5fb4c3e82ce8a4f213b450a",
+      "source_log_token": "8fefc430cbfa4c2191978c0df302eb98",
+      "recording": "n015-2018-11-21-19-38-26+0800",
+      "location": "singapore-hollandvillage",
+      "official_split": "train",
+      "frames": 40,
+      "begin_timestamp_us": 1542800847948119,
+      "end_timestamp_us": 1542800867447688,
+      "prior_mini_development": true,
+      "prior_S0_training": false,
+      "same_S1_log": false,
+      "nearest_S1_same_log": null,
+      "fully_available_in": [
+        "mini"
+      ]
+    },
+    {
+      "scene": "scene-1100",
+      "scene_token": "e233467e827140efa4b42d2b4c435855",
+      "source_log_token": "8fefc430cbfa4c2191978c0df302eb98",
+      "recording": "n015-2018-11-21-19-38-26+0800",
+      "location": "singapore-hollandvillage",
+      "official_split": "train",
+      "frames": 40,
+      "begin_timestamp_us": 1542800987947699,
+      "end_timestamp_us": 1542801007446751,
+      "prior_mini_development": true,
+      "prior_S0_training": false,
+      "same_S1_log": false,
+      "nearest_S1_same_log": null,
+      "fully_available_in": [
+        "mini"
+      ]
+    }
+  ],
+  "eligible": []
+}

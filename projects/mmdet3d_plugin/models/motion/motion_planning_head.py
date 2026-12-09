@@ -97,6 +97,9 @@ class MotionPlanningHead(BaseModule):
             ]
         )
         self.embed_dims = embed_dims
+        self.final_refinement = max(
+            (i for i, op in enumerate(operation_order) if op == "refine"), default=-1
+        )
 
         if self.decouple_attn:
             self.fc_before = nn.Linear(
@@ -176,6 +179,16 @@ class MotionPlanningHead(BaseModule):
         trajs_lidar = torch.einsum('abcij,jkab->abcik', trajs, rot_mat_T)
         return trajs_lidar
 
+    def encode_motion_modes(self, motion_anchor):
+        return self.motion_anchor_encoder(gen_sineembed_for_position(motion_anchor[..., -1, :]))
+
+    def coarse_motion(self, feature, anchor, anchor_embed, class_logits):
+        """Stateless proposal in the current LiDAR frame, using native motion parameters."""
+        motion_anchor = self.get_motion_anchor(class_logits.sigmoid(), anchor)
+        mode_query = self.encode_motion_modes(motion_anchor) + (feature + anchor_embed).unsqueeze(2)
+        cls, reg = self.layers[self.final_refinement].predict_motion(mode_query)
+        return mode_query, cls, reg
+
     def graph_model(
         self,
         index,
@@ -216,6 +229,7 @@ class MotionPlanningHead(BaseModule):
         belief_decoder=None,
         posterior=None,
         condition_motion=False,
+        final_motion_query_conditioner=None,
     ):   
         # =========== det/map feature/anchor ===========
         instance_feature = det_output["instance_feature"]
@@ -265,7 +279,7 @@ class MotionPlanningHead(BaseModule):
         )
 
         # =========== mode query init ===========
-        motion_mode_query = self.motion_anchor_encoder(gen_sineembed_for_position(motion_anchor[..., -1, :]))
+        motion_mode_query = self.encode_motion_modes(motion_anchor)
         plan_pos = gen_sineembed_for_position(plan_anchor[..., -1, :])
         plan_mode_query = self.plan_anchor_encoder(plan_pos).flatten(1, 2).unsqueeze(1)
 
@@ -318,6 +332,8 @@ class MotionPlanningHead(BaseModule):
                 motion_query = motion_mode_query + (instance_feature + anchor_embed)[:, :num_anchor].unsqueeze(2)
                 if belief_decoder is not None and condition_motion:
                     motion_query = belief_decoder.condition(motion_query, posterior, motion_anchor=motion_anchor)
+                if final_motion_query_conditioner is not None and i == self.final_refinement:
+                    motion_query = final_motion_query_conditioner(motion_query)
                 plan_query = plan_mode_query + (instance_feature + anchor_embed)[:, num_anchor:].unsqueeze(2) 
                 (
                     motion_cls,

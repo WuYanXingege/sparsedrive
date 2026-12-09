@@ -44,12 +44,15 @@ class StudySampleTraceHook(Hook):
 
 @HOOKS.register_module()
 class EBParameterAuditHook(Hook):
+    def __init__(self, parameter_prefix='head.belief_'):
+        self.parameter_prefix = parameter_prefix
+
     def before_run(self, runner):
         model = runner.model.module
         optimizer_ids = {id(param) for group in runner.optimizer.param_groups for param in group['params']}
         self.parameters = {
             name: value for name, value in model.named_parameters()
-            if name.startswith('head.belief_') and value.requires_grad
+            if name.startswith(self.parameter_prefix) and value.requires_grad
         }
         self.initial = {name: param.detach().cpu().clone() for name, param in self.parameters.items()}
         self.sample_grad = False
@@ -57,7 +60,7 @@ class EBParameterAuditHook(Hook):
         self.handles = []
         for name, param in self.parameters.items():
             if id(param) not in optimizer_ids:
-                raise RuntimeError(f'Belief parameter missing from optimizer: {name}')
+                raise RuntimeError(f'Parameter missing from optimizer: {name}')
             self.handles.append(param.register_hook(self.record_gradient(name)))
 
     def record_gradient(self, name):
@@ -383,7 +386,7 @@ def prepare_single_gpu_training(runner, cfg, loader):
 
     if not cfg.resume_from:
         model_keys = set(model.state_dict())
-        new_prefixes = ("head.belief_",)
+        new_prefixes = tuple(cfg.single_gpu_stage2.get("new_state_prefixes", ("head.belief_",)))
         if initialization == "stage1":
             new_prefixes += ("head.motion_plan_head.",)
         expected_missing = {key for key in model_keys if key.startswith(new_prefixes)}
@@ -396,6 +399,17 @@ def prepare_single_gpu_training(runner, cfg, loader):
                 f"unexpected={sorted(unexpected)}"
             )
         model.load_state_dict(state_dict, strict=False)
+        if "new_state_prefixes" in cfg.single_gpu_stage2:
+            counts = {}
+            for key in state_dict:
+                parts = key.split(".")
+                name = ".".join(parts[:2]) if parts[0] == "head" else parts[0]
+                counts[name] = counts.get(name, 0) + 1
+            evidence = dict(checkpoint=str(checkpoint_path), sha256=trusted_sha256,
+                            loaded_native_tensors=counts, allowed_missing=sorted(missing),
+                            unexpected=sorted(unexpected))
+            (Path(runner.work_dir) / "initialization.json").write_text(
+                json.dumps(evidence, indent=2) + "\n")
         runner.logger.info(
             "Loaded %s checkpoint %s with %d matched tensors. Initialized %d new tensors: %s",
             initialization, checkpoint_path, len(state_dict), len(missing), sorted(missing),

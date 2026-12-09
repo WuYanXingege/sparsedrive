@@ -1,6 +1,7 @@
 from .sparsedrive import SparseDrive
 from .sparsedrive_head import SparseDriveHead
 from .belief import EBPnPHead
+from .joint_pnp import JointPnPHead
 from .blocks import (
     DeformableFeatureAggregation,
     DenseDepthNet,
@@ -22,6 +23,7 @@ __all__ = [
     "SparseDrive",
     "SparseDriveHead",
     "EBPnPHead",
+    "JointPnPHead",
     "DeformableFeatureAggregation",
     "DenseDepthNet",
     "AsymmetricFFN",

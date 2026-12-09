@@ -292,7 +292,9 @@ def main():
             broadcast_buffers=False,
         )
         outputs = custom_multi_gpu_test(
-            model, data_loader, args.tmpdir, args.gpu_collect
+            model, data_loader, args.tmpdir, args.gpu_collect,
+            timing_path=(osp.join(cfg.work_dir, "inference_timing.json")
+                         if cfg.get("profile_subset_inference", False) else None),
         )
 
     rank, _ = get_dist_info()

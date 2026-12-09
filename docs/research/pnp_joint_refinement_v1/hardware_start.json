@@ -1,0 +1,31 @@
+{
+  "time": "2026-12-09T10:57:01+08:00",
+  "cpu": "Intel(R) Core(TM) i9-10900K CPU @ 3.70GHz",
+  "os": "Linux-5.15.0-139-generic-x86_64-with-glibc2.31",
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "driver": "570.133.07",
+  "gpu_mib_pre_smoke": {
+    "total": 16303,
+    "free": 15149,
+    "used": 700
+  },
+  "memory_bytes": {
+    "MemTotal": 33541427200,
+    "MemAvailable": 24446316544
+  },
+  "work_volume_free_bytes": 40592891904,
+  "tmp_volume_free_bytes": 4643762176,
+  "stage2": {
+    "path": "ckpt/sparsedrive_stage2.pth",
+    "bytes": 1033678905,
+    "sha256": "a9786bd3398907666ef436b287b465d6de8c424467413648e4614e0b884db7ad"
+  },
+  "example_full_checkpoint": {
+    "path": "work_dirs/eb_pnp_v3/seed0/f_long/iter_4608.pth",
+    "bytes": 1035861109
+  },
+  "estimated_peak_increment_gib": 17.5,
+  "increment_budget_gib": 20,
+  "free_space_floor_gib": 12,
+  "notes": "Before formal training. Pre-smoke GPU sample was captured separately before any new GPU work; host memory and free disk counters can fluctuate. Estimate includes two resumable checkpoints per arm, evaluation copies, predictions and one smoke checkpoint."
+}

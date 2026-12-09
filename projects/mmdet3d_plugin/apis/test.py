@@ -46,7 +46,7 @@ def custom_encode_mask_results(mask_results):
     return [encoded_mask_results]
 
 
-def custom_multi_gpu_test(model, data_loader, tmpdir=None, gpu_collect=False):
+def custom_multi_gpu_test(model, data_loader, tmpdir=None, gpu_collect=False, timing_path=None):
     """Test model with multiple gpus.
     This method tests model with multiple gpus and collects the results
     under two different modes: gpu and cpu modes. By setting 'gpu_collect=True'
@@ -71,6 +71,13 @@ def custom_multi_gpu_test(model, data_loader, tmpdir=None, gpu_collect=False):
         prog_bar = mmcv.ProgressBar(len(dataset))
     time.sleep(2)  # This line can prevent deadlock problem in some cases.
     have_mask = False
+    if timing_path:
+        if world_size != 1:
+            raise ValueError("Inference profiling requires one device")
+        torch.cuda.synchronize()
+        torch.cuda.reset_peak_memory_stats()
+        start = time.perf_counter()
+        gpu_used = 0
     for i, data in enumerate(data_loader):
         with torch.no_grad():
             result = model(return_loss=False, rescale=True, **data)
@@ -96,6 +103,18 @@ def custom_multi_gpu_test(model, data_loader, tmpdir=None, gpu_collect=False):
         if rank == 0:
             for _ in range(batch_size * world_size):
                 prog_bar.update()
+
+        if timing_path:
+            free, total = torch.cuda.mem_get_info()
+            gpu_used = max(gpu_used, total - free)
+    if timing_path:
+        torch.cuda.synchronize()
+        elapsed = time.perf_counter() - start
+        count = len(bbox_results)
+        mmcv.dump(dict(frames=count, elapsed_s=elapsed, mean_ms_per_frame=1000 * elapsed / count,
+                       peak_allocated_mib=torch.cuda.max_memory_allocated() / 2**20,
+                       peak_reserved_mib=torch.cuda.max_memory_reserved() / 2**20,
+                       gpu_used_mib_sampled=gpu_used / 2**20), timing_path)
 
     # collect results from all ranks
     if gpu_collect:
