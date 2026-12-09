@@ -78,8 +78,9 @@ def sample_trace(path, selection):
 
 
 def training_log(run):
-    logs = sorted(run.glob('train-*.log'))
-    require(logs, f'No training logs {run}')
+    # The trainer's own file continues across a console/tee disconnect.
+    logs = sorted(p for p in run.glob('*.log') if re.fullmatch(r'[0-9]{8}_[0-9]{6}\.log', p.name))
+    require(logs, f'No native MMCV training logs in {run}')
     attempts, resumes, benchmarks = {}, [], []
     for log in logs:
         message = log.read_text()
@@ -117,13 +118,16 @@ def collect_run(study, seed, model, split):
             and bool(init['allowed_missing']) == (model != 'A'), f'Wrong initialization record {root}')
     audit_file = root/'parameter_audit.json'
     audit = read(audit_file)
-    logs, attempts, skips, resumes, train_timing = training_log(root)
+    native_logs, attempts, skips, resumes, train_timing = training_log(root)
     require(audit['successful_updates'] == attempts[-1]['updates'] and audit['micro_iters'] == STEPS,
             f'Final parameter audit and log disagree in {root}')
     trace = sample_trace(root/'sample_trace.jsonl', split['train'])
     source_files = sorted(root.glob('source-*.txt'))
+    console_logs = sorted(root.glob('train-*.log'))
     commits = sorted({p.read_text().strip() for p in source_files})
-    require(commits and len(source_files)==len(logs), f'Missing source records {root}')
+    launches = {p.stem.removeprefix('source-') for p in source_files}
+    require(commits and launches == {p.stem.removeprefix('train-') for p in console_logs},
+            f'Missing source or console launch records in {root}')
     ckpt = artifact(root/f'iter_{STEPS}.pth')
     inf, ev = root/'inference', root/'evaluation'
     predictions = artifact(inf/'predictions.pkl')
@@ -155,7 +159,8 @@ def collect_run(study, seed, model, split):
                training_config=artifact(cfg_file), inference_config=artifact(inf/'resolved_config.py'),
                scoring_config=artifact(ev/'resolved_config.py'), initialization=init, initialization_record=artifact(root/'initialization.json'),
                final_checkpoint=ckpt, parameter_audit=artifact(audit_file), sample_trace=trace,
-               inference_timing=artifact(inf/'inference_timing.json'), training_logs=[artifact(p) for p in logs],
+               inference_timing=artifact(inf/'inference_timing.json'), training_logs=[artifact(p) for p in console_logs],
+               native_training_logs=[artifact(p) for p in native_logs],
                training_window_logs=[artifact(p) for p in sorted(root.glob('*.log.json'))],
                inference_log=artifact(inf/'eval.log'), evaluation_log=artifact(ev/'eval.log'), native_metrics=artifact(raw_file),
                predictions=predictions, inference_provenance=artifact(inf/'subset_provenance.json'), resources=resource,
