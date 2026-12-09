@@ -1,0 +1,1973 @@
+{
+  "scope": "DEVELOPMENT_SUBSET_RESULTS",
+  "branch": "research/pnp-joint-refinement-v1",
+  "fixed_parent": "014c3c8bc61585d8a6e0dc5ae90e54df3070087d",
+  "dataset_manifest": {
+    "path": "docs/research/eb_pnp_v1/dataset_manifest.json",
+    "sha256": "920b19132c9125caea2612133fb2b65506d49168380435bb4a6df85a06660380",
+    "bytes": 143383
+  },
+  "training_infos_sha256": "d6afd7fa365f08c3bdec5a2d54b80589e868cc8263afbb36fce51f4962aef237",
+  "validation_infos_sha256": "6dac20b19711c241c98de9916c74c77e1f2f04a47fe94184f4ab05b8142c08f7",
+  "official_stage2": {
+    "path": "ckpt/sparsedrive_stage2.pth",
+    "sha256": "a9786bd3398907666ef436b287b465d6de8c424467413648e4614e0b884db7ad",
+    "bytes": 1033678905
+  },
+  "engineering": {
+    "path": "docs/research/pnp_joint_refinement_v1/engineering_report.json",
+    "sha256": "e31ead588d4529008d1bce6357b4cecd828c059027e02e245bbe931ee7aefb2d",
+    "bytes": 18010
+  },
+  "holdout": {
+    "path": "docs/research/pnp_joint_refinement_v1/holdout_inventory.json",
+    "sha256": "984679b921588501e888137bb0b8b9659ada69747e535751294d64ac7ff6bbbe",
+    "bytes": 26739
+  },
+  "fixed_protocol": {
+    "path": "docs/research/pnp_joint_refinement_v1/training_protocol.md",
+    "sha256": "13a99bfd982b11541f8193474129703fbd3f27eb68c315e4ff4b2350f82a2489",
+    "bytes": 4717
+  },
+  "frozen_implementation_paths": [
+    "projects/mmdet3d_plugin",
+    "projects/configs",
+    "tools/train.py",
+    "tools/test.py",
+    "scripts/eval_nuscenes_keyframe_subset.py",
+    "reproduction/run_pnp_joint_refinement.sh"
+  ],
+  "train_execution_order": [
+    "0/A",
+    "0/J_uni",
+    "0/J_bi",
+    "1/A",
+    "1/J_bi",
+    "1/J_uni"
+  ],
+  "same_sample_sequence_within_seed": {
+    "seed0": true,
+    "seed1": true
+  },
+  "logs_and_weights": "Paths relative to the local SparseDrive repository unless absolute.",
+  "diagnostics": {
+    "long_training_results.csv": {
+      "path": "docs/research/pnp_joint_refinement_v1/long_training_results.csv",
+      "sha256": "c9ba666e40dd7073df8486256f2c10c4fdb9944a88784fe969e1e50fa8dfaff8",
+      "bytes": 2455
+    },
+    "paired_forecast_results.json": {
+      "path": "docs/research/pnp_joint_refinement_v1/paired_forecast_results.json",
+      "sha256": "13118ef8b17209d036765c41387dc14b4fabf397d6a3867db107f6521e3316d0",
+      "bytes": 10328
+    },
+    "resource_profile.json": {
+      "path": "docs/research/pnp_joint_refinement_v1/resource_profile.json",
+      "sha256": "db79254412254157d20fc4c63b3d88f375105f41bc1a921f3ddc348e01af5fbd",
+      "bytes": 6364
+    }
+  },
+  "research_decision": {
+    "structural": {
+      "passed": false,
+      "criteria": {
+        "both_macro_positive": false,
+        "mean_macro_at_least_0_005": false,
+        "both_nds_at_least_minus_0_005": false,
+        "both_classes_each_seed_at_least_minus_0_005": false,
+        "engineering_passed": true,
+        "comparable": true,
+        "distinct_seeds": true,
+        "same_implementation_across_seeds": true
+      },
+      "seed_checks": [
+        {
+          "complete_384_each": true,
+          "matching_sample_order": true,
+          "complete_train_coverage": true,
+          "matching_LR": true,
+          "same_code": true,
+          "identical_common_configuration": true,
+          "capacity_control": true
+        },
+        {
+          "complete_384_each": true,
+          "matching_sample_order": true,
+          "complete_train_coverage": true,
+          "matching_LR": true,
+          "same_code": true,
+          "identical_common_configuration": true,
+          "capacity_control": true
+        }
+      ],
+      "seed_deltas": [
+        {
+          "NDS": 0.007260003755968469,
+          "\u8f66\u8f86 EPA": 0.004352606982497953,
+          "\u884c\u4eba EPA": 0.002228412256267409,
+          "EPA_macro": 0.0032905096193826533
+        },
+        {
+          "NDS": -0.007425006276017387,
+          "\u8f66\u8f86 EPA": 0.001878493539814896,
+          "\u884c\u4eba EPA": -0.014206128133704754,
+          "EPA_macro": -0.006163817296944929
+        }
+      ],
+      "mean_macro_difference": -0.0014366538387811378
+    },
+    "vs_baseline": {
+      "passed": false,
+      "criteria": {
+        "both_macro_positive": false,
+        "mean_macro_at_least_0_005": false,
+        "both_nds_at_least_minus_0_005": false,
+        "both_classes_each_seed_at_least_minus_0_005": false,
+        "engineering_passed": true,
+        "comparable": true,
+        "distinct_seeds": true,
+        "same_implementation_across_seeds": true
+      },
+      "seed_checks": [
+        {
+          "complete_384_each": true,
+          "matching_sample_order": true,
+          "complete_train_coverage": true,
+          "matching_LR": true,
+          "same_code": true,
+          "identical_common_configuration": true,
+          "capacity_control": true
+        },
+        {
+          "complete_384_each": true,
+          "matching_sample_order": true,
+          "complete_train_coverage": true,
+          "matching_LR": true,
+          "same_code": true,
+          "identical_common_configuration": true,
+          "capacity_control": true
+        }
+      ],
+      "seed_deltas": [
+        {
+          "NDS": -0.009757565099886734,
+          "\u8f66\u8f86 EPA": 0.013378539356730501,
+          "\u884c\u4eba EPA": 0.012534818941504156,
+          "EPA_macro": 0.0129566791491173
+        },
+        {
+          "NDS": -0.004600130683281967,
+          "\u8f66\u8f86 EPA": 0.0003665353248419323,
+          "\u884c\u4eba EPA": -0.0072423398328690936,
+          "EPA_macro": -0.003437902254013636
+        }
+      ],
+      "mean_macro_difference": 0.004759388447551832
+    },
+    "joint_benefit_supported": false,
+    "structural_verdict": "STRUCTURAL_HYPOTHESIS_NOT_ESTABLISHED",
+    "system_verdict_cn": "\u8054\u5408\u6a21\u578b\u7684\u7cfb\u7edf\u6536\u76ca\u672a\u83b7\u4e24\u9879\u6bd4\u8f83\u5171\u540c\u652f\u6301\u3002"
+  },
+  "runs": {
+    "seed0": {
+      "A": {
+        "model": "A",
+        "seed": 0,
+        "scope": "DEVELOPMENT_SUBSET_RESULTS",
+        "scenes": 19,
+        "frames": 765,
+        "microsteps": 18432,
+        "effective_updates": 384,
+        "amp_skips": 0,
+        "training_source_commits": [
+          "69b1c444acd599b4a7c94a1812ab8cd855e130c8"
+        ],
+        "source_tree_sha256": {
+          "69b1c444acd599b4a7c94a1812ab8cd855e130c8": "824fee8a9ad3c0632562a9e2f6133ac87dcba74c2c1f4608ed8d2fb227aae897"
+        },
+        "training_config": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed0/a_long/a_long.py",
+          "sha256": "11a3252165b167086b4fbb602bfb96f06d746906b23a4f00362f7e1865980a28",
+          "bytes": 31968
+        },
+        "inference_config": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed0/a_long/inference/resolved_config.py",
+          "sha256": "36a2d81e49182871341dd9f00bb305b022b703e85b159334af5de87cc6750775",
+          "bytes": 32379
+        },
+        "scoring_config": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed0/a_long/evaluation/resolved_config.py",
+          "sha256": "c8da677f4b6d317b0d74c66e8b5a5f23e49faefbbd65bce5fd77077e59a5ab4e",
+          "bytes": 32381
+        },
+        "initialization": {
+          "checkpoint": "ckpt/sparsedrive_stage2.pth",
+          "sha256": "a9786bd3398907666ef436b287b465d6de8c424467413648e4614e0b884db7ad",
+          "loaded_native_tensors": {
+            "img_backbone": 318,
+            "img_neck": 16,
+            "head.det_head": 479,
+            "head.map_head": 360,
+            "head.motion_plan_head": 145,
+            "depth_branch": 6
+          },
+          "allowed_missing": [],
+          "unexpected": []
+        },
+        "initialization_record": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed0/a_long/initialization.json",
+          "sha256": "570d2148c3a463789be118497579e459352abb6bf57846c175841f2495d7552d",
+          "bytes": 362
+        },
+        "final_checkpoint": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed0/a_long/iter_18432.pth",
+          "sha256": "195d1a63731363309d970a41c7d2d5110d879cff26f61a8ac08a8c346b810346",
+          "bytes": 1033716085
+        },
+        "parameter_audit": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed0/a_long/parameter_audit.json",
+          "sha256": "b664b9cf62f2a24decda0cdcb3c941df12a484e1d96b45b8344121ffbbcc03b2",
+          "bytes": 202
+        },
+        "sample_trace": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed0/a_long/sample_trace.jsonl",
+          "sha256": "e77f46b8f4c7164ef226d4f5b077dce6cc8cce80589de6bfa6b47d5b84003d9c",
+          "bytes": 2182302,
+          "sequence_sha256": "5a8f8ef583ed306e9493561bb5bb8207b70d43c43465786f25303e1532aefca9",
+          "frames": 1503,
+          "scenes": 37,
+          "samples": 18432,
+          "replaced_records": 0
+        },
+        "inference_timing": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed0/a_long/inference/inference_timing.json",
+          "sha256": "5bacf3367bf0fe0881cd8b7799de21375bff037eb3df73c1aae8defbc8b114e4",
+          "bytes": 190
+        },
+        "training_logs": [
+          {
+            "path": "work_dirs/pnp_joint_refinement_v1/seed0/a_long/train-20261209T110038.log",
+            "sha256": "8752937e7b05c4ed79b261730bcf9b76ad8370f2f3332141efccd7b79329160f",
+            "bytes": 621477
+          }
+        ],
+        "native_training_logs": [
+          {
+            "path": "work_dirs/pnp_joint_refinement_v1/seed0/a_long/20261209_110047.log",
+            "sha256": "03e00cc10edceb42639c7f2b260d60cb9aae3fb1ca19c37601c24842812f585d",
+            "bytes": 747654
+          }
+        ],
+        "training_window_logs": [
+          {
+            "path": "work_dirs/pnp_joint_refinement_v1/seed0/a_long/20261209_110047.log.json",
+            "sha256": "d6dbd4d4376bafaa25f40250e115e5e63cd2cb7498d891afb4611481adf77353",
+            "bytes": 540076
+          }
+        ],
+        "inference_log": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed0/a_long/inference/eval.log",
+          "sha256": "f81df84af4b8db6e4c47cd128a32fddf36e797886fd5fab8b32eeca6d3dff0c2",
+          "bytes": 63383
+        },
+        "evaluation_log": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed0/a_long/evaluation/eval.log",
+          "sha256": "d18617b4f5377f89a8fa7224bc359ab4a010a19697d1c6593a97afbdf907279b",
+          "bytes": 804756
+        },
+        "native_metrics": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed0/a_long/evaluation/metrics.json",
+          "sha256": "f3a423cdc56251aa574e98d519b61c1437caaa0db2c3ac9c798b40cf1ee925af",
+          "bytes": 7717
+        },
+        "predictions": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed0/a_long/inference/predictions.pkl",
+          "sha256": "febcaab614f6ea182c89480d751c41ed495652c595e91dadd1f676ed475901d0",
+          "bytes": 301178138
+        },
+        "inference_provenance": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed0/a_long/inference/subset_provenance.json",
+          "sha256": "0a1fb3d2f53f603a21e9218ad686fea1cd46aef0675bc2cd36cdf8d7f2221d62",
+          "bytes": 1152
+        },
+        "resources": {
+          "train": {
+            "warmup_samples": 48,
+            "samples": 18384,
+            "elapsed_s": 7679.274,
+            "samples_per_s": 2.394,
+            "dataloader_wait_s": 289.75,
+            "peak_allocated_mib": 3669.29,
+            "peak_reserved_mib": 4262.0,
+            "gpu_used_mib_sampled": 5901.56,
+            "trainer_peak_rss_mib": 4969.26
+          },
+          "inference": {
+            "frames": 765,
+            "elapsed_s": 136.7661332092248,
+            "mean_ms_per_frame": 178.77925909702586,
+            "peak_allocated_mib": 1634.326171875,
+            "peak_reserved_mib": 1926.0,
+            "gpu_used_mib_sampled": 3417.0625
+          },
+          "inference_command_wall_s": 181.62,
+          "total_trainable_parameters": 85910169,
+          "new_trainable_parameters": 0
+        },
+        "native_metric_values": {
+          "img_bbox_NuScenes/car_AP_dist_0.5": 0.2951,
+          "img_bbox_NuScenes/car_AP_dist_1.0": 0.5506,
+          "img_bbox_NuScenes/car_AP_dist_2.0": 0.738,
+          "img_bbox_NuScenes/car_AP_dist_4.0": 0.8228,
+          "img_bbox_NuScenes/car_trans_err": 0.4289,
+          "img_bbox_NuScenes/car_scale_err": 0.1536,
+          "img_bbox_NuScenes/car_orient_err": 0.0929,
+          "img_bbox_NuScenes/car_vel_err": 0.2187,
+          "img_bbox_NuScenes/car_attr_err": 0.1631,
+          "img_bbox_NuScenes/mATE": 0.6856,
+          "img_bbox_NuScenes/mASE": 0.3111,
+          "img_bbox_NuScenes/mAOE": 0.9045,
+          "img_bbox_NuScenes/mAVE": 0.3033,
+          "img_bbox_NuScenes/mAAE": 0.1579,
+          "img_bbox_NuScenes/truck_AP_dist_0.5": 0.0359,
+          "img_bbox_NuScenes/truck_AP_dist_1.0": 0.1628,
+          "img_bbox_NuScenes/truck_AP_dist_2.0": 0.389,
+          "img_bbox_NuScenes/truck_AP_dist_4.0": 0.59,
+          "img_bbox_NuScenes/truck_trans_err": 0.7371,
+          "img_bbox_NuScenes/truck_scale_err": 0.244,
+          "img_bbox_NuScenes/truck_orient_err": 0.1243,
+          "img_bbox_NuScenes/truck_vel_err": 0.2243,
+          "img_bbox_NuScenes/truck_attr_err": 0.2487,
+          "img_bbox_NuScenes/construction_vehicle_AP_dist_0.5": 0.0,
+          "img_bbox_NuScenes/construction_vehicle_AP_dist_1.0": 0.0472,
+          "img_bbox_NuScenes/construction_vehicle_AP_dist_2.0": 0.2398,
+          "img_bbox_NuScenes/construction_vehicle_AP_dist_4.0": 0.3461,
+          "img_bbox_NuScenes/construction_vehicle_trans_err": 0.9576,
+          "img_bbox_NuScenes/construction_vehicle_scale_err": 0.5106,
+          "img_bbox_NuScenes/construction_vehicle_orient_err": 1.9028,
+          "img_bbox_NuScenes/construction_vehicle_vel_err": 0.1604,
+          "img_bbox_NuScenes/construction_vehicle_attr_err": 0.3638,
+          "img_bbox_NuScenes/bus_AP_dist_0.5": 0.0105,
+          "img_bbox_NuScenes/bus_AP_dist_1.0": 0.1183,
+          "img_bbox_NuScenes/bus_AP_dist_2.0": 0.2198,
+          "img_bbox_NuScenes/bus_AP_dist_4.0": 0.5875,
+          "img_bbox_NuScenes/bus_trans_err": 0.7016,
+          "img_bbox_NuScenes/bus_scale_err": 0.2407,
+          "img_bbox_NuScenes/bus_orient_err": 0.4168,
+          "img_bbox_NuScenes/bus_vel_err": 0.6286,
+          "img_bbox_NuScenes/bus_attr_err": 0.35,
+          "img_bbox_NuScenes/trailer_AP_dist_0.5": 0.0,
+          "img_bbox_NuScenes/trailer_AP_dist_1.0": 0.0007,
+          "img_bbox_NuScenes/trailer_AP_dist_2.0": 0.0271,
+          "img_bbox_NuScenes/trailer_AP_dist_4.0": 0.1905,
+          "img_bbox_NuScenes/trailer_trans_err": 0.9653,
+          "img_bbox_NuScenes/trailer_scale_err": 0.2685,
+          "img_bbox_NuScenes/trailer_orient_err": 0.6901,
+          "img_bbox_NuScenes/trailer_vel_err": 0.2995,
+          "img_bbox_NuScenes/trailer_attr_err": 0.0088,
+          "img_bbox_NuScenes/barrier_AP_dist_0.5": 0.2423,
+          "img_bbox_NuScenes/barrier_AP_dist_1.0": 0.4835,
+          "img_bbox_NuScenes/barrier_AP_dist_2.0": 0.6218,
+          "img_bbox_NuScenes/barrier_AP_dist_4.0": 0.6676,
+          "img_bbox_NuScenes/barrier_trans_err": 0.4207,
+          "img_bbox_NuScenes/barrier_scale_err": 0.2908,
+          "img_bbox_NuScenes/barrier_orient_err": 0.1509,
+          "img_bbox_NuScenes/barrier_vel_err": null,
+          "img_bbox_NuScenes/barrier_attr_err": null,
+          "img_bbox_NuScenes/motorcycle_AP_dist_0.5": 0.0,
+          "img_bbox_NuScenes/motorcycle_AP_dist_1.0": 0.0,
+          "img_bbox_NuScenes/motorcycle_AP_dist_2.0": 0.0994,
+          "img_bbox_NuScenes/motorcycle_AP_dist_4.0": 0.0994,
+          "img_bbox_NuScenes/motorcycle_trans_err": 1.4725,
+          "img_bbox_NuScenes/motorcycle_scale_err": 0.4913,
+          "img_bbox_NuScenes/motorcycle_orient_err": 1.9964,
+          "img_bbox_NuScenes/motorcycle_vel_err": 0.308,
+          "img_bbox_NuScenes/motorcycle_attr_err": 0.0,
+          "img_bbox_NuScenes/bicycle_AP_dist_0.5": 0.1611,
+          "img_bbox_NuScenes/bicycle_AP_dist_1.0": 0.2925,
+          "img_bbox_NuScenes/bicycle_AP_dist_2.0": 0.4127,
+          "img_bbox_NuScenes/bicycle_AP_dist_4.0": 0.424,
+          "img_bbox_NuScenes/bicycle_trans_err": 0.3019,
+          "img_bbox_NuScenes/bicycle_scale_err": 0.2724,
+          "img_bbox_NuScenes/bicycle_orient_err": 2.2014,
+          "img_bbox_NuScenes/bicycle_vel_err": 0.1258,
+          "img_bbox_NuScenes/bicycle_attr_err": 0.0153,
+          "img_bbox_NuScenes/pedestrian_AP_dist_0.5": 0.1252,
+          "img_bbox_NuScenes/pedestrian_AP_dist_1.0": 0.3581,
+          "img_bbox_NuScenes/pedestrian_AP_dist_2.0": 0.5827,
+          "img_bbox_NuScenes/pedestrian_AP_dist_4.0": 0.6832,
+          "img_bbox_NuScenes/pedestrian_trans_err": 0.6273,
+          "img_bbox_NuScenes/pedestrian_scale_err": 0.295,
+          "img_bbox_NuScenes/pedestrian_orient_err": 0.5645,
+          "img_bbox_NuScenes/pedestrian_vel_err": 0.4608,
+          "img_bbox_NuScenes/pedestrian_attr_err": 0.1133,
+          "img_bbox_NuScenes/traffic_cone_AP_dist_0.5": 0.491,
+          "img_bbox_NuScenes/traffic_cone_AP_dist_1.0": 0.6045,
+          "img_bbox_NuScenes/traffic_cone_AP_dist_2.0": 0.6401,
+          "img_bbox_NuScenes/traffic_cone_AP_dist_4.0": 0.6726,
+          "img_bbox_NuScenes/traffic_cone_trans_err": 0.2431,
+          "img_bbox_NuScenes/traffic_cone_scale_err": 0.3437,
+          "img_bbox_NuScenes/traffic_cone_orient_err": null,
+          "img_bbox_NuScenes/traffic_cone_vel_err": null,
+          "img_bbox_NuScenes/traffic_cone_attr_err": null,
+          "img_bbox_NuScenes/NDS": 0.4266939496568501,
+          "img_bbox_NuScenes/mAP": 0.32583565537802295,
+          "img_bbox_NuScenes/amota": 0.22080385054724921,
+          "img_bbox_NuScenes/amotp": 1.5098974548458346,
+          "img_bbox_NuScenes/recall": 0.34962508633599343,
+          "img_bbox_NuScenes/motar": 0.4913946600849945,
+          "img_bbox_NuScenes/gt": 1892.5714285714287,
+          "img_bbox_NuScenes/mota": 0.22094876986851325,
+          "img_bbox_NuScenes/motp": 0.8386257832490843,
+          "img_bbox_NuScenes/mt": 256.0,
+          "img_bbox_NuScenes/ml": 333.0,
+          "img_bbox_NuScenes/faf": 133.81875016946262,
+          "img_bbox_NuScenes/tp": 7152.0,
+          "img_bbox_NuScenes/fp": 2106.0,
+          "img_bbox_NuScenes/fn": 5949.0,
+          "img_bbox_NuScenes/ids": 147.0,
+          "img_bbox_NuScenes/frag": 84.0,
+          "img_bbox_NuScenes/tid": 4.849260815051464,
+          "img_bbox_NuScenes/lgd": 5.915028677211947,
+          "ped_crossing": 0.3865768669444282,
+          "divider": 0.5243831884824163,
+          "boundary": 0.4310790137272525,
+          "mAP_normal": 0.4473463563846989,
+          "car_EPA": 0.42687620269403465,
+          "pedestrian_EPA": 0.3167130919220056,
+          "car_min_ade_err": 0.697733604197761,
+          "car_min_fde_err": 1.0383769013710116,
+          "car_miss_rate_err": 0.1392615456554825,
+          "pedestrian_min_ade_err": 0.8792587501131127,
+          "pedestrian_min_fde_err": 1.3572505679984448,
+          "pedestrian_miss_rate_err": 0.18062815843342095,
+          "obj_col": 0.001621437103797992,
+          "obj_box_col": 0.0008533879493673643,
+          "L2": 0.6895657148626114
+        },
+        "scored_sample_sequence_sha256": "7c86a5f810337452e8bfcf4dda48cf3716a301d7d90a4b4d4337fa9544b82aff",
+        "resume_events": [],
+        "realized_lr_sha256": "58936e2aef36e293b251e4bf246d7ce798949932de7870a8c66d1c0937a51e4b",
+        "protocol_signature": "a511f731610a57a072aefad9d88d11d96dde8333d933c7a3aaaa28dd95ababa1"
+      },
+      "J_uni": {
+        "model": "J_uni",
+        "seed": 0,
+        "scope": "DEVELOPMENT_SUBSET_RESULTS",
+        "scenes": 19,
+        "frames": 765,
+        "microsteps": 18432,
+        "effective_updates": 384,
+        "amp_skips": 0,
+        "training_source_commits": [
+          "a234575dc491de2f01464fd976f8db2daa9eaa20"
+        ],
+        "source_tree_sha256": {
+          "a234575dc491de2f01464fd976f8db2daa9eaa20": "824fee8a9ad3c0632562a9e2f6133ac87dcba74c2c1f4608ed8d2fb227aae897"
+        },
+        "training_config": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed0/uni_long/uni_long.py",
+          "sha256": "292b95de3c9e5fd2a78cb1bf649f31e7d9ffccf0734e1d6d4b49166c80789389",
+          "bytes": 31974
+        },
+        "inference_config": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed0/uni_long/inference/resolved_config.py",
+          "sha256": "994b29d99437534d73ccb447c51dc2534f7ba3e6cf9df31920fd6a6450c96be6",
+          "bytes": 32387
+        },
+        "scoring_config": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed0/uni_long/evaluation/resolved_config.py",
+          "sha256": "d7e4203fecc2bd9490c056a17d52df82914c19115710749e6f96176253ef5791",
+          "bytes": 32389
+        },
+        "initialization": {
+          "checkpoint": "ckpt/sparsedrive_stage2.pth",
+          "sha256": "a9786bd3398907666ef436b287b465d6de8c424467413648e4614e0b884db7ad",
+          "loaded_native_tensors": {
+            "img_backbone": 318,
+            "img_neck": 16,
+            "head.det_head": 479,
+            "head.map_head": 360,
+            "head.motion_plan_head": 145,
+            "depth_branch": 6
+          },
+          "allowed_missing": [
+            "head.joint_refinement.attention_mask",
+            "head.joint_refinement.current_input_projection.bias",
+            "head.joint_refinement.current_input_projection.weight",
+            "head.joint_refinement.current_output_projection.bias",
+            "head.joint_refinement.current_output_projection.weight",
+            "head.joint_refinement.future_attention.in_proj_bias",
+            "head.joint_refinement.future_attention.in_proj_weight",
+            "head.joint_refinement.future_attention.out_proj.bias",
+            "head.joint_refinement.future_attention.out_proj.weight",
+            "head.joint_refinement.future_output_projection.bias",
+            "head.joint_refinement.future_output_projection.weight",
+            "head.joint_refinement.joint_block.attention.in_proj_bias",
+            "head.joint_refinement.joint_block.attention.in_proj_weight",
+            "head.joint_refinement.joint_block.attention.out_proj.bias",
+            "head.joint_refinement.joint_block.attention.out_proj.weight",
+            "head.joint_refinement.joint_block.attention_norm.bias",
+            "head.joint_refinement.joint_block.attention_norm.weight",
+            "head.joint_refinement.joint_block.ffn.0.bias",
+            "head.joint_refinement.joint_block.ffn.0.weight",
+            "head.joint_refinement.joint_block.ffn.2.bias",
+            "head.joint_refinement.joint_block.ffn.2.weight",
+            "head.joint_refinement.joint_block.ffn_norm.bias",
+            "head.joint_refinement.joint_block.ffn_norm.weight",
+            "head.joint_refinement.mode_input_projection.bias",
+            "head.joint_refinement.mode_input_projection.weight",
+            "head.joint_refinement.native_query_projection.bias",
+            "head.joint_refinement.native_query_projection.weight",
+            "head.joint_refinement.time_embedding.weight"
+          ],
+          "unexpected": []
+        },
+        "initialization_record": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed0/uni_long/initialization.json",
+          "sha256": "0eda040811e374e24c3c839cc88e517b57a9cce2bf636d04810d1daf89d43654",
+          "bytes": 2005
+        },
+        "final_checkpoint": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed0/uni_long/iter_18432.pth",
+          "sha256": "f41656e3818c773d0ef9434c36b3d9daf5485068fef1165422f8b544d0a09673",
+          "bytes": 1038508232
+        },
+        "parameter_audit": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed0/uni_long/parameter_audit.json",
+          "sha256": "c789ffc161f3887aea9ae6e05e3864ef811d74ad29d1023e85c58a36b0fe4ff1",
+          "bytes": 4522
+        },
+        "sample_trace": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed0/uni_long/sample_trace.jsonl",
+          "sha256": "e77f46b8f4c7164ef226d4f5b077dce6cc8cce80589de6bfa6b47d5b84003d9c",
+          "bytes": 2182302,
+          "sequence_sha256": "5a8f8ef583ed306e9493561bb5bb8207b70d43c43465786f25303e1532aefca9",
+          "frames": 1503,
+          "scenes": 37,
+          "samples": 18432,
+          "replaced_records": 0
+        },
+        "inference_timing": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed0/uni_long/inference/inference_timing.json",
+          "sha256": "8afe905dc0f1df47f4c37cd07cfb1f174c47b6dde3f9c3d28399cbe7c9dffb86",
+          "bytes": 191
+        },
+        "training_logs": [
+          {
+            "path": "work_dirs/pnp_joint_refinement_v1/seed0/uni_long/train-20261209T131841.log",
+            "sha256": "8655d8abef21276ff04d550d523ec707174ffcecb778d3cc474e1fe9bcc1b948",
+            "bytes": 1027766
+          }
+        ],
+        "native_training_logs": [
+          {
+            "path": "work_dirs/pnp_joint_refinement_v1/seed0/uni_long/20261209_131900.log",
+            "sha256": "516971339257ee0b2c333203eac65e50b19600099c2d0bac7a1048df204c2310",
+            "bytes": 804584
+          }
+        ],
+        "training_window_logs": [
+          {
+            "path": "work_dirs/pnp_joint_refinement_v1/seed0/uni_long/20261209_131900.log.json",
+            "sha256": "90757afdc445cdd42db976e75013febc7c1c2b922a5c5bdb6a53bd80fe10baaf",
+            "bytes": 598646
+          }
+        ],
+        "inference_log": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed0/uni_long/inference/eval.log",
+          "sha256": "ca149d1628f4d2ebbc84541cb9e6103dc690477f8b839b79bca9961a7162b21a",
+          "bytes": 63389
+        },
+        "evaluation_log": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed0/uni_long/evaluation/eval.log",
+          "sha256": "dd64f23b7e02fe74b5054dc1c4c0c78d7c63915a7d1ea3af94bb949313e436c4",
+          "bytes": 820314
+        },
+        "native_metrics": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed0/uni_long/evaluation/metrics.json",
+          "sha256": "62fe35531411664fd63f3b46ff875b29e38b12383b2ca1a39849da30ef16f9dc",
+          "bytes": 7708
+        },
+        "predictions": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed0/uni_long/inference/predictions.pkl",
+          "sha256": "c6d7a76c83db398c382ec16f9a8407e8d34b7fdea9eff6d73ec77b9a72b34eda",
+          "bytes": 301261888
+        },
+        "inference_provenance": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed0/uni_long/inference/subset_provenance.json",
+          "sha256": "db03f3c59906b84e238c10968993498b207e90a542726ea92e11e98df8943546",
+          "bytes": 1156
+        },
+        "resources": {
+          "train": {
+            "warmup_samples": 48,
+            "samples": 18384,
+            "elapsed_s": 7714.761,
+            "samples_per_s": 2.383,
+            "dataloader_wait_s": 172.215,
+            "peak_allocated_mib": 3832.77,
+            "peak_reserved_mib": 4522.0,
+            "gpu_used_mib_sampled": 6047.31,
+            "trainer_peak_rss_mib": 5044.5
+          },
+          "inference": {
+            "frames": 765,
+            "elapsed_s": 141.69888186873868,
+            "mean_ms_per_frame": 185.2272965604427,
+            "peak_allocated_mib": 1643.55126953125,
+            "peak_reserved_mib": 1930.0,
+            "gpu_used_mib_sampled": 3427.375
+          },
+          "inference_command_wall_s": 171.01,
+          "total_trainable_parameters": 86306457,
+          "new_trainable_parameters": 396288
+        },
+        "native_metric_values": {
+          "img_bbox_NuScenes/car_AP_dist_0.5": 0.2956,
+          "img_bbox_NuScenes/car_AP_dist_1.0": 0.5453,
+          "img_bbox_NuScenes/car_AP_dist_2.0": 0.7386,
+          "img_bbox_NuScenes/car_AP_dist_4.0": 0.8191,
+          "img_bbox_NuScenes/car_trans_err": 0.433,
+          "img_bbox_NuScenes/car_scale_err": 0.1557,
+          "img_bbox_NuScenes/car_orient_err": 0.1033,
+          "img_bbox_NuScenes/car_vel_err": 0.2253,
+          "img_bbox_NuScenes/car_attr_err": 0.1672,
+          "img_bbox_NuScenes/mATE": 0.6485,
+          "img_bbox_NuScenes/mASE": 0.3659,
+          "img_bbox_NuScenes/mAOE": 0.82,
+          "img_bbox_NuScenes/mAVE": 0.4157,
+          "img_bbox_NuScenes/mAAE": 0.269,
+          "img_bbox_NuScenes/truck_AP_dist_0.5": 0.0245,
+          "img_bbox_NuScenes/truck_AP_dist_1.0": 0.1439,
+          "img_bbox_NuScenes/truck_AP_dist_2.0": 0.4127,
+          "img_bbox_NuScenes/truck_AP_dist_4.0": 0.5683,
+          "img_bbox_NuScenes/truck_trans_err": 0.7836,
+          "img_bbox_NuScenes/truck_scale_err": 0.2363,
+          "img_bbox_NuScenes/truck_orient_err": 0.1236,
+          "img_bbox_NuScenes/truck_vel_err": 0.2237,
+          "img_bbox_NuScenes/truck_attr_err": 0.2336,
+          "img_bbox_NuScenes/construction_vehicle_AP_dist_0.5": 0.0,
+          "img_bbox_NuScenes/construction_vehicle_AP_dist_1.0": 0.0114,
+          "img_bbox_NuScenes/construction_vehicle_AP_dist_2.0": 0.246,
+          "img_bbox_NuScenes/construction_vehicle_AP_dist_4.0": 0.3319,
+          "img_bbox_NuScenes/construction_vehicle_trans_err": 1.0523,
+          "img_bbox_NuScenes/construction_vehicle_scale_err": 0.5225,
+          "img_bbox_NuScenes/construction_vehicle_orient_err": 2.1253,
+          "img_bbox_NuScenes/construction_vehicle_vel_err": 0.1848,
+          "img_bbox_NuScenes/construction_vehicle_attr_err": 0.3496,
+          "img_bbox_NuScenes/bus_AP_dist_0.5": 0.0144,
+          "img_bbox_NuScenes/bus_AP_dist_1.0": 0.1242,
+          "img_bbox_NuScenes/bus_AP_dist_2.0": 0.2705,
+          "img_bbox_NuScenes/bus_AP_dist_4.0": 0.6288,
+          "img_bbox_NuScenes/bus_trans_err": 0.725,
+          "img_bbox_NuScenes/bus_scale_err": 0.2381,
+          "img_bbox_NuScenes/bus_orient_err": 0.4772,
+          "img_bbox_NuScenes/bus_vel_err": 0.7841,
+          "img_bbox_NuScenes/bus_attr_err": 0.2699,
+          "img_bbox_NuScenes/trailer_AP_dist_0.5": 0.0,
+          "img_bbox_NuScenes/trailer_AP_dist_1.0": 0.0051,
+          "img_bbox_NuScenes/trailer_AP_dist_2.0": 0.0563,
+          "img_bbox_NuScenes/trailer_AP_dist_4.0": 0.1933,
+          "img_bbox_NuScenes/trailer_trans_err": 0.9335,
+          "img_bbox_NuScenes/trailer_scale_err": 0.2756,
+          "img_bbox_NuScenes/trailer_orient_err": 0.8816,
+          "img_bbox_NuScenes/trailer_vel_err": 0.3349,
+          "img_bbox_NuScenes/trailer_attr_err": 0.0124,
+          "img_bbox_NuScenes/barrier_AP_dist_0.5": 0.2314,
+          "img_bbox_NuScenes/barrier_AP_dist_1.0": 0.4799,
+          "img_bbox_NuScenes/barrier_AP_dist_2.0": 0.6217,
+          "img_bbox_NuScenes/barrier_AP_dist_4.0": 0.6597,
+          "img_bbox_NuScenes/barrier_trans_err": 0.4266,
+          "img_bbox_NuScenes/barrier_scale_err": 0.2969,
+          "img_bbox_NuScenes/barrier_orient_err": 0.1466,
+          "img_bbox_NuScenes/barrier_vel_err": null,
+          "img_bbox_NuScenes/barrier_attr_err": null,
+          "img_bbox_NuScenes/motorcycle_AP_dist_0.5": 0.0,
+          "img_bbox_NuScenes/motorcycle_AP_dist_1.0": 0.0,
+          "img_bbox_NuScenes/motorcycle_AP_dist_2.0": 0.0,
+          "img_bbox_NuScenes/motorcycle_AP_dist_4.0": 0.0,
+          "img_bbox_NuScenes/motorcycle_trans_err": 1.0,
+          "img_bbox_NuScenes/motorcycle_scale_err": 1.0,
+          "img_bbox_NuScenes/motorcycle_orient_err": 1.0,
+          "img_bbox_NuScenes/motorcycle_vel_err": 1.0,
+          "img_bbox_NuScenes/motorcycle_attr_err": 1.0,
+          "img_bbox_NuScenes/bicycle_AP_dist_0.5": 0.2269,
+          "img_bbox_NuScenes/bicycle_AP_dist_1.0": 0.3281,
+          "img_bbox_NuScenes/bicycle_AP_dist_2.0": 0.3549,
+          "img_bbox_NuScenes/bicycle_AP_dist_4.0": 0.393,
+          "img_bbox_NuScenes/bicycle_trans_err": 0.2706,
+          "img_bbox_NuScenes/bicycle_scale_err": 0.2972,
+          "img_bbox_NuScenes/bicycle_orient_err": 1.9898,
+          "img_bbox_NuScenes/bicycle_vel_err": 0.1447,
+          "img_bbox_NuScenes/bicycle_attr_err": 0.0195,
+          "img_bbox_NuScenes/pedestrian_AP_dist_0.5": 0.1307,
+          "img_bbox_NuScenes/pedestrian_AP_dist_1.0": 0.3707,
+          "img_bbox_NuScenes/pedestrian_AP_dist_2.0": 0.5863,
+          "img_bbox_NuScenes/pedestrian_AP_dist_4.0": 0.6853,
+          "img_bbox_NuScenes/pedestrian_trans_err": 0.616,
+          "img_bbox_NuScenes/pedestrian_scale_err": 0.2983,
+          "img_bbox_NuScenes/pedestrian_orient_err": 0.5326,
+          "img_bbox_NuScenes/pedestrian_vel_err": 0.428,
+          "img_bbox_NuScenes/pedestrian_attr_err": 0.0997,
+          "img_bbox_NuScenes/traffic_cone_AP_dist_0.5": 0.4812,
+          "img_bbox_NuScenes/traffic_cone_AP_dist_1.0": 0.6058,
+          "img_bbox_NuScenes/traffic_cone_AP_dist_2.0": 0.6556,
+          "img_bbox_NuScenes/traffic_cone_AP_dist_4.0": 0.6858,
+          "img_bbox_NuScenes/traffic_cone_trans_err": 0.2449,
+          "img_bbox_NuScenes/traffic_cone_scale_err": 0.3385,
+          "img_bbox_NuScenes/traffic_cone_orient_err": null,
+          "img_bbox_NuScenes/traffic_cone_vel_err": null,
+          "img_bbox_NuScenes/traffic_cone_attr_err": null,
+          "img_bbox_NuScenes/NDS": 0.4096763808009949,
+          "img_bbox_NuScenes/mAP": 0.32317562151598467,
+          "img_bbox_NuScenes/amota": 0.22393905743335038,
+          "img_bbox_NuScenes/amotp": 1.5041169276523878,
+          "img_bbox_NuScenes/recall": 0.3613595707018047,
+          "img_bbox_NuScenes/motar": 0.4842280838268812,
+          "img_bbox_NuScenes/gt": 1892.5714285714287,
+          "img_bbox_NuScenes/mota": 0.22056149363543712,
+          "img_bbox_NuScenes/motp": 0.8461915647074588,
+          "img_bbox_NuScenes/mt": 260.0,
+          "img_bbox_NuScenes/ml": 336.0,
+          "img_bbox_NuScenes/faf": 133.67332761068852,
+          "img_bbox_NuScenes/tp": 7141.0,
+          "img_bbox_NuScenes/fp": 2130.0,
+          "img_bbox_NuScenes/fn": 5946.0,
+          "img_bbox_NuScenes/ids": 161.0,
+          "img_bbox_NuScenes/frag": 88.0,
+          "img_bbox_NuScenes/tid": 5.626068726556043,
+          "img_bbox_NuScenes/lgd": 6.483296279096767,
+          "ped_crossing": 0.3663888701828119,
+          "divider": 0.5136408167772749,
+          "boundary": 0.4284440324905387,
+          "mAP_normal": 0.43615790648354186,
+          "car_EPA": 0.4359021350682672,
+          "pedestrian_EPA": 0.32701949860724233,
+          "car_min_ade_err": 0.6896171944038829,
+          "car_min_fde_err": 1.0050493018533728,
+          "car_miss_rate_err": 0.13477665219578258,
+          "pedestrian_min_ade_err": 0.8322328446820725,
+          "pedestrian_min_fde_err": 1.2850676971017287,
+          "pedestrian_miss_rate_err": 0.1742093246347455,
+          "obj_col": 0.001621437103797992,
+          "obj_box_col": 0.0023041475150320265,
+          "L2": 0.7988667281137571
+        },
+        "scored_sample_sequence_sha256": "7c86a5f810337452e8bfcf4dda48cf3716a301d7d90a4b4d4337fa9544b82aff",
+        "resume_events": [],
+        "realized_lr_sha256": "58936e2aef36e293b251e4bf246d7ce798949932de7870a8c66d1c0937a51e4b",
+        "protocol_signature": "a511f731610a57a072aefad9d88d11d96dde8333d933c7a3aaaa28dd95ababa1"
+      },
+      "J_bi": {
+        "model": "J_bi",
+        "seed": 0,
+        "scope": "DEVELOPMENT_SUBSET_RESULTS",
+        "scenes": 19,
+        "frames": 765,
+        "microsteps": 18432,
+        "effective_updates": 384,
+        "amp_skips": 0,
+        "training_source_commits": [
+          "a234575dc491de2f01464fd976f8db2daa9eaa20"
+        ],
+        "source_tree_sha256": {
+          "a234575dc491de2f01464fd976f8db2daa9eaa20": "824fee8a9ad3c0632562a9e2f6133ac87dcba74c2c1f4608ed8d2fb227aae897"
+        },
+        "training_config": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed0/bi_long/bi_long.py",
+          "sha256": "4f9dcdb53f17a86c87be4f6dc9281cc89722ec477d9d5c354118571deaf85157",
+          "bytes": 31972
+        },
+        "inference_config": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed0/bi_long/inference/resolved_config.py",
+          "sha256": "488039362a22790fc4cd1b226ee5365b1c3612dfddcdcb24d755ddb2346ed9b9",
+          "bytes": 32384
+        },
+        "scoring_config": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed0/bi_long/evaluation/resolved_config.py",
+          "sha256": "ea8f65b03855fe1359c1a60cc9f506789625f686f3ef35c30aad35a8f5b99a05",
+          "bytes": 32386
+        },
+        "initialization": {
+          "checkpoint": "ckpt/sparsedrive_stage2.pth",
+          "sha256": "a9786bd3398907666ef436b287b465d6de8c424467413648e4614e0b884db7ad",
+          "loaded_native_tensors": {
+            "img_backbone": 318,
+            "img_neck": 16,
+            "head.det_head": 479,
+            "head.map_head": 360,
+            "head.motion_plan_head": 145,
+            "depth_branch": 6
+          },
+          "allowed_missing": [
+            "head.joint_refinement.attention_mask",
+            "head.joint_refinement.current_input_projection.bias",
+            "head.joint_refinement.current_input_projection.weight",
+            "head.joint_refinement.current_output_projection.bias",
+            "head.joint_refinement.current_output_projection.weight",
+            "head.joint_refinement.future_attention.in_proj_bias",
+            "head.joint_refinement.future_attention.in_proj_weight",
+            "head.joint_refinement.future_attention.out_proj.bias",
+            "head.joint_refinement.future_attention.out_proj.weight",
+            "head.joint_refinement.future_output_projection.bias",
+            "head.joint_refinement.future_output_projection.weight",
+            "head.joint_refinement.joint_block.attention.in_proj_bias",
+            "head.joint_refinement.joint_block.attention.in_proj_weight",
+            "head.joint_refinement.joint_block.attention.out_proj.bias",
+            "head.joint_refinement.joint_block.attention.out_proj.weight",
+            "head.joint_refinement.joint_block.attention_norm.bias",
+            "head.joint_refinement.joint_block.attention_norm.weight",
+            "head.joint_refinement.joint_block.ffn.0.bias",
+            "head.joint_refinement.joint_block.ffn.0.weight",
+            "head.joint_refinement.joint_block.ffn.2.bias",
+            "head.joint_refinement.joint_block.ffn.2.weight",
+            "head.joint_refinement.joint_block.ffn_norm.bias",
+            "head.joint_refinement.joint_block.ffn_norm.weight",
+            "head.joint_refinement.mode_input_projection.bias",
+            "head.joint_refinement.mode_input_projection.weight",
+            "head.joint_refinement.native_query_projection.bias",
+            "head.joint_refinement.native_query_projection.weight",
+            "head.joint_refinement.time_embedding.weight"
+          ],
+          "unexpected": []
+        },
+        "initialization_record": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed0/bi_long/initialization.json",
+          "sha256": "0eda040811e374e24c3c839cc88e517b57a9cce2bf636d04810d1daf89d43654",
+          "bytes": 2005
+        },
+        "final_checkpoint": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed0/bi_long/iter_18432.pth",
+          "sha256": "b9375f3e089661b341c78aa3ae4ee816356ea9872317405a2fdb98c8af0594eb",
+          "bytes": 1038508232
+        },
+        "parameter_audit": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed0/bi_long/parameter_audit.json",
+          "sha256": "5c12f5a406e7ff2b37db5a096dc0dcd28cc37f7ce6fde72de6a03b00a2c4cc4b",
+          "bytes": 4536
+        },
+        "sample_trace": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed0/bi_long/sample_trace.jsonl",
+          "sha256": "e77f46b8f4c7164ef226d4f5b077dce6cc8cce80589de6bfa6b47d5b84003d9c",
+          "bytes": 2182302,
+          "sequence_sha256": "5a8f8ef583ed306e9493561bb5bb8207b70d43c43465786f25303e1532aefca9",
+          "frames": 1503,
+          "scenes": 37,
+          "samples": 18432,
+          "replaced_records": 0
+        },
+        "inference_timing": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed0/bi_long/inference/inference_timing.json",
+          "sha256": "37edab1ad1364f2ed901b98044a8a4995fc4f37855d313da632c1f053a5ac686",
+          "bytes": 191
+        },
+        "training_logs": [
+          {
+            "path": "work_dirs/pnp_joint_refinement_v1/seed0/bi_long/train-20261209T153704.log",
+            "sha256": "a94d49bd0892f4c3486e695b17202a6d45b076122dbf004c389e5ca640f5aaef",
+            "bytes": 1027760
+          }
+        ],
+        "native_training_logs": [
+          {
+            "path": "work_dirs/pnp_joint_refinement_v1/seed0/bi_long/20261209_153713.log",
+            "sha256": "885b95e03a7c5afe57cacecddb495007f591917486e5898ed23371f5cff2a6ed",
+            "bytes": 804578
+          }
+        ],
+        "training_window_logs": [
+          {
+            "path": "work_dirs/pnp_joint_refinement_v1/seed0/bi_long/20261209_153713.log.json",
+            "sha256": "e5e465a21b8cbd98ab097fcc209b7120faffe04dbeb246f95bffa9a308018f5a",
+            "bytes": 598596
+          }
+        ],
+        "inference_log": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed0/bi_long/inference/eval.log",
+          "sha256": "0c3d6f116fc604535b2d8b55795f4ae176d2ea9428ea74585afcab26469fb9d1",
+          "bytes": 63386
+        },
+        "evaluation_log": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed0/bi_long/evaluation/eval.log",
+          "sha256": "c93e20185805e78ca39b7bad5079dc7076bc39f5da60c2773873984c00934ea9",
+          "bytes": 848965
+        },
+        "native_metrics": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed0/bi_long/evaluation/metrics.json",
+          "sha256": "204a4fa2d4a1a1a58e530030d28e81873b21ee0c07fe8d22ed6be716d80176a8",
+          "bytes": 7710
+        },
+        "predictions": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed0/bi_long/inference/predictions.pkl",
+          "sha256": "55daf0ab4c5a1449871d2a1ffaf08a5e9df8fc4ca7a05a5ebf8904deadc0d9b5",
+          "bytes": 301400074
+        },
+        "inference_provenance": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed0/bi_long/inference/subset_provenance.json",
+          "sha256": "61dd154173e704364d20698c3120be2260d4b8e3d180ad4215e0eae41e1ffa1f",
+          "bytes": 1154
+        },
+        "resources": {
+          "train": {
+            "warmup_samples": 48,
+            "samples": 18384,
+            "elapsed_s": 7739.056,
+            "samples_per_s": 2.375,
+            "dataloader_wait_s": 173.393,
+            "peak_allocated_mib": 3832.77,
+            "peak_reserved_mib": 4522.0,
+            "gpu_used_mib_sampled": 6045.25,
+            "trainer_peak_rss_mib": 5040.57
+          },
+          "inference": {
+            "frames": 765,
+            "elapsed_s": 146.0594079727307,
+            "mean_ms_per_frame": 190.9273306833081,
+            "peak_allocated_mib": 1643.55126953125,
+            "peak_reserved_mib": 1930.0,
+            "gpu_used_mib_sampled": 3421.1875
+          },
+          "inference_command_wall_s": 173.64,
+          "total_trainable_parameters": 86306457,
+          "new_trainable_parameters": 396288
+        },
+        "native_metric_values": {
+          "img_bbox_NuScenes/car_AP_dist_0.5": 0.2979,
+          "img_bbox_NuScenes/car_AP_dist_1.0": 0.5502,
+          "img_bbox_NuScenes/car_AP_dist_2.0": 0.7459,
+          "img_bbox_NuScenes/car_AP_dist_4.0": 0.8269,
+          "img_bbox_NuScenes/car_trans_err": 0.4241,
+          "img_bbox_NuScenes/car_scale_err": 0.153,
+          "img_bbox_NuScenes/car_orient_err": 0.0957,
+          "img_bbox_NuScenes/car_vel_err": 0.2304,
+          "img_bbox_NuScenes/car_attr_err": 0.1664,
+          "img_bbox_NuScenes/mATE": 0.6628,
+          "img_bbox_NuScenes/mASE": 0.3636,
+          "img_bbox_NuScenes/mAOE": 0.799,
+          "img_bbox_NuScenes/mAVE": 0.3878,
+          "img_bbox_NuScenes/mAAE": 0.277,
+          "img_bbox_NuScenes/truck_AP_dist_0.5": 0.0343,
+          "img_bbox_NuScenes/truck_AP_dist_1.0": 0.1665,
+          "img_bbox_NuScenes/truck_AP_dist_2.0": 0.4149,
+          "img_bbox_NuScenes/truck_AP_dist_4.0": 0.5867,
+          "img_bbox_NuScenes/truck_trans_err": 0.7502,
+          "img_bbox_NuScenes/truck_scale_err": 0.2388,
+          "img_bbox_NuScenes/truck_orient_err": 0.1034,
+          "img_bbox_NuScenes/truck_vel_err": 0.2298,
+          "img_bbox_NuScenes/truck_attr_err": 0.2556,
+          "img_bbox_NuScenes/construction_vehicle_AP_dist_0.5": 0.0,
+          "img_bbox_NuScenes/construction_vehicle_AP_dist_1.0": 0.0102,
+          "img_bbox_NuScenes/construction_vehicle_AP_dist_2.0": 0.2234,
+          "img_bbox_NuScenes/construction_vehicle_AP_dist_4.0": 0.3243,
+          "img_bbox_NuScenes/construction_vehicle_trans_err": 1.0761,
+          "img_bbox_NuScenes/construction_vehicle_scale_err": 0.4548,
+          "img_bbox_NuScenes/construction_vehicle_orient_err": 1.9931,
+          "img_bbox_NuScenes/construction_vehicle_vel_err": 0.1791,
+          "img_bbox_NuScenes/construction_vehicle_attr_err": 0.3634,
+          "img_bbox_NuScenes/bus_AP_dist_0.5": 0.0174,
+          "img_bbox_NuScenes/bus_AP_dist_1.0": 0.1243,
+          "img_bbox_NuScenes/bus_AP_dist_2.0": 0.4881,
+          "img_bbox_NuScenes/bus_AP_dist_4.0": 0.6918,
+          "img_bbox_NuScenes/bus_trans_err": 0.8206,
+          "img_bbox_NuScenes/bus_scale_err": 0.2648,
+          "img_bbox_NuScenes/bus_orient_err": 0.3478,
+          "img_bbox_NuScenes/bus_vel_err": 0.513,
+          "img_bbox_NuScenes/bus_attr_err": 0.2806,
+          "img_bbox_NuScenes/trailer_AP_dist_0.5": 0.0,
+          "img_bbox_NuScenes/trailer_AP_dist_1.0": 0.0019,
+          "img_bbox_NuScenes/trailer_AP_dist_2.0": 0.0647,
+          "img_bbox_NuScenes/trailer_AP_dist_4.0": 0.1958,
+          "img_bbox_NuScenes/trailer_trans_err": 1.0165,
+          "img_bbox_NuScenes/trailer_scale_err": 0.2975,
+          "img_bbox_NuScenes/trailer_orient_err": 0.702,
+          "img_bbox_NuScenes/trailer_vel_err": 0.3379,
+          "img_bbox_NuScenes/trailer_attr_err": 0.0065,
+          "img_bbox_NuScenes/barrier_AP_dist_0.5": 0.2455,
+          "img_bbox_NuScenes/barrier_AP_dist_1.0": 0.4998,
+          "img_bbox_NuScenes/barrier_AP_dist_2.0": 0.6394,
+          "img_bbox_NuScenes/barrier_AP_dist_4.0": 0.6793,
+          "img_bbox_NuScenes/barrier_trans_err": 0.4211,
+          "img_bbox_NuScenes/barrier_scale_err": 0.3008,
+          "img_bbox_NuScenes/barrier_orient_err": 0.1472,
+          "img_bbox_NuScenes/barrier_vel_err": null,
+          "img_bbox_NuScenes/barrier_attr_err": null,
+          "img_bbox_NuScenes/motorcycle_AP_dist_0.5": 0.0,
+          "img_bbox_NuScenes/motorcycle_AP_dist_1.0": 0.0,
+          "img_bbox_NuScenes/motorcycle_AP_dist_2.0": 0.0,
+          "img_bbox_NuScenes/motorcycle_AP_dist_4.0": 0.0,
+          "img_bbox_NuScenes/motorcycle_trans_err": 1.0,
+          "img_bbox_NuScenes/motorcycle_scale_err": 1.0,
+          "img_bbox_NuScenes/motorcycle_orient_err": 1.0,
+          "img_bbox_NuScenes/motorcycle_vel_err": 1.0,
+          "img_bbox_NuScenes/motorcycle_attr_err": 1.0,
+          "img_bbox_NuScenes/bicycle_AP_dist_0.5": 0.2155,
+          "img_bbox_NuScenes/bicycle_AP_dist_1.0": 0.3237,
+          "img_bbox_NuScenes/bicycle_AP_dist_2.0": 0.3394,
+          "img_bbox_NuScenes/bicycle_AP_dist_4.0": 0.386,
+          "img_bbox_NuScenes/bicycle_trans_err": 0.2365,
+          "img_bbox_NuScenes/bicycle_scale_err": 0.2816,
+          "img_bbox_NuScenes/bicycle_orient_err": 2.1745,
+          "img_bbox_NuScenes/bicycle_vel_err": 0.1543,
+          "img_bbox_NuScenes/bicycle_attr_err": 0.0064,
+          "img_bbox_NuScenes/pedestrian_AP_dist_0.5": 0.1225,
+          "img_bbox_NuScenes/pedestrian_AP_dist_1.0": 0.3682,
+          "img_bbox_NuScenes/pedestrian_AP_dist_2.0": 0.6022,
+          "img_bbox_NuScenes/pedestrian_AP_dist_4.0": 0.7068,
+          "img_bbox_NuScenes/pedestrian_trans_err": 0.6306,
+          "img_bbox_NuScenes/pedestrian_scale_err": 0.3032,
+          "img_bbox_NuScenes/pedestrian_orient_err": 0.6277,
+          "img_bbox_NuScenes/pedestrian_vel_err": 0.4581,
+          "img_bbox_NuScenes/pedestrian_attr_err": 0.1372,
+          "img_bbox_NuScenes/traffic_cone_AP_dist_0.5": 0.4785,
+          "img_bbox_NuScenes/traffic_cone_AP_dist_1.0": 0.5949,
+          "img_bbox_NuScenes/traffic_cone_AP_dist_2.0": 0.6406,
+          "img_bbox_NuScenes/traffic_cone_AP_dist_4.0": 0.6699,
+          "img_bbox_NuScenes/traffic_cone_trans_err": 0.2528,
+          "img_bbox_NuScenes/traffic_cone_scale_err": 0.341,
+          "img_bbox_NuScenes/traffic_cone_orient_err": null,
+          "img_bbox_NuScenes/traffic_cone_vel_err": null,
+          "img_bbox_NuScenes/traffic_cone_attr_err": null,
+          "img_bbox_NuScenes/NDS": 0.41693638455696336,
+          "img_bbox_NuScenes/mAP": 0.3319307836573247,
+          "img_bbox_NuScenes/amota": 0.26338205933720704,
+          "img_bbox_NuScenes/amotp": 1.4798730731007181,
+          "img_bbox_NuScenes/recall": 0.38416768713337573,
+          "img_bbox_NuScenes/motar": 0.5259868146415244,
+          "img_bbox_NuScenes/gt": 1892.5714285714287,
+          "img_bbox_NuScenes/mota": 0.25132265430744016,
+          "img_bbox_NuScenes/motp": 0.8779563653394161,
+          "img_bbox_NuScenes/mt": 255.0,
+          "img_bbox_NuScenes/ml": 345.0,
+          "img_bbox_NuScenes/faf": 129.46136825465652,
+          "img_bbox_NuScenes/tp": 7115.0,
+          "img_bbox_NuScenes/fp": 1913.0,
+          "img_bbox_NuScenes/fn": 5968.0,
+          "img_bbox_NuScenes/ids": 165.0,
+          "img_bbox_NuScenes/frag": 79.0,
+          "img_bbox_NuScenes/tid": 4.9190571630640125,
+          "img_bbox_NuScenes/lgd": 5.600040888397053,
+          "ped_crossing": 0.38250289859403813,
+          "divider": 0.5113001429610241,
+          "boundary": 0.4266843900649495,
+          "mAP_normal": 0.4401624772066706,
+          "car_EPA": 0.44025474205076515,
+          "pedestrian_EPA": 0.32924791086350974,
+          "car_min_ade_err": 0.6985871566154196,
+          "car_min_fde_err": 1.0128160690099148,
+          "car_miss_rate_err": 0.1373123166774688,
+          "pedestrian_min_ade_err": 0.9325417264521861,
+          "pedestrian_min_fde_err": 1.4562636618467972,
+          "pedestrian_miss_rate_err": 0.20267838253509374,
+          "obj_col": 0.001621437103797992,
+          "obj_box_col": 0.0005120327696204185,
+          "L2": 0.7354889218178059
+        },
+        "scored_sample_sequence_sha256": "7c86a5f810337452e8bfcf4dda48cf3716a301d7d90a4b4d4337fa9544b82aff",
+        "resume_events": [],
+        "realized_lr_sha256": "58936e2aef36e293b251e4bf246d7ce798949932de7870a8c66d1c0937a51e4b",
+        "protocol_signature": "a511f731610a57a072aefad9d88d11d96dde8333d933c7a3aaaa28dd95ababa1"
+      }
+    },
+    "seed1": {
+      "A": {
+        "model": "A",
+        "seed": 1,
+        "scope": "DEVELOPMENT_SUBSET_RESULTS",
+        "scenes": 19,
+        "frames": 765,
+        "microsteps": 18432,
+        "effective_updates": 384,
+        "amp_skips": 0,
+        "training_source_commits": [
+          "a234575dc491de2f01464fd976f8db2daa9eaa20"
+        ],
+        "source_tree_sha256": {
+          "a234575dc491de2f01464fd976f8db2daa9eaa20": "824fee8a9ad3c0632562a9e2f6133ac87dcba74c2c1f4608ed8d2fb227aae897"
+        },
+        "training_config": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed1/a_long/a_long.py",
+          "sha256": "7e781bb2c61134b759db69808df807a0d41467b886ac03c8ca858be04f0c02d6",
+          "bytes": 31968
+        },
+        "inference_config": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed1/a_long/inference/resolved_config.py",
+          "sha256": "4bd29a70454da96d2d4f662c7d852a2a3b538273843ab98e11ca4407e4c2b311",
+          "bytes": 32379
+        },
+        "scoring_config": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed1/a_long/evaluation/resolved_config.py",
+          "sha256": "c5a42561d621d26b95b557dfe2b1f6eed1ea5a77dc81e0651e39078ab08d84e6",
+          "bytes": 32381
+        },
+        "initialization": {
+          "checkpoint": "ckpt/sparsedrive_stage2.pth",
+          "sha256": "a9786bd3398907666ef436b287b465d6de8c424467413648e4614e0b884db7ad",
+          "loaded_native_tensors": {
+            "img_backbone": 318,
+            "img_neck": 16,
+            "head.det_head": 479,
+            "head.map_head": 360,
+            "head.motion_plan_head": 145,
+            "depth_branch": 6
+          },
+          "allowed_missing": [],
+          "unexpected": []
+        },
+        "initialization_record": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed1/a_long/initialization.json",
+          "sha256": "570d2148c3a463789be118497579e459352abb6bf57846c175841f2495d7552d",
+          "bytes": 362
+        },
+        "final_checkpoint": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed1/a_long/iter_18432.pth",
+          "sha256": "4d9a678dcd0025d825ac2ef70c207a167e846827cea0e336eb25250b0013df97",
+          "bytes": 1033716085
+        },
+        "parameter_audit": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed1/a_long/parameter_audit.json",
+          "sha256": "b664b9cf62f2a24decda0cdcb3c941df12a484e1d96b45b8344121ffbbcc03b2",
+          "bytes": 202
+        },
+        "sample_trace": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed1/a_long/sample_trace.jsonl",
+          "sha256": "6a9b7c706558aaf6b0d37a078dd56e2ccee351055b860fdeabf3d8677af9043e",
+          "bytes": 2182302,
+          "sequence_sha256": "7b4f0793eda87e46bebfab2e72bb40cec7d958cfc5ec11e05a0d0c3c690f22e9",
+          "frames": 1503,
+          "scenes": 37,
+          "samples": 18432,
+          "replaced_records": 0
+        },
+        "inference_timing": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed1/a_long/inference/inference_timing.json",
+          "sha256": "0193897557de9e2dc3a3f4cb9052e844882025783f836ce7a5629383f6cb53b9",
+          "bytes": 190
+        },
+        "training_logs": [
+          {
+            "path": "work_dirs/pnp_joint_refinement_v1/seed1/a_long/train-20261209T175539.log",
+            "sha256": "beea709bfeaea6bc99dedfaa95653d143a86f1569c810938b93fb66aa9e00811",
+            "bytes": 965206
+          }
+        ],
+        "native_training_logs": [
+          {
+            "path": "work_dirs/pnp_joint_refinement_v1/seed1/a_long/20261209_175558.log",
+            "sha256": "b5ca6628c5da17210bf90824adc1a2b3a670b7c700fe61c5452c90fed5c50c3f",
+            "bytes": 747378
+          }
+        ],
+        "training_window_logs": [
+          {
+            "path": "work_dirs/pnp_joint_refinement_v1/seed1/a_long/20261209_175558.log.json",
+            "sha256": "1757a45d6d70f85b4640c090c00e5ecd1ddcd877f250aec309e21121f4b4d472",
+            "bytes": 540027
+          }
+        ],
+        "inference_log": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed1/a_long/inference/eval.log",
+          "sha256": "5d1bf766de263e5c86dd1524928dd2fe526d77ef35246c3bc4c982b0277a94c6",
+          "bytes": 63383
+        },
+        "evaluation_log": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed1/a_long/evaluation/eval.log",
+          "sha256": "dc2ec03c1b20b5933faf359b5ce196951b78d603d98b398880b780f5d9158dc4",
+          "bytes": 854736
+        },
+        "native_metrics": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed1/a_long/evaluation/metrics.json",
+          "sha256": "1d8688b401f26f4286cd8b1d28f20453064dfe9a89194dafee5f3683f8af0407",
+          "bytes": 7701
+        },
+        "predictions": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed1/a_long/inference/predictions.pkl",
+          "sha256": "388e58e944603e54a109d41bd870b14e8ef5b6ad4303d749034368233a8fdba4",
+          "bytes": 301092939
+        },
+        "inference_provenance": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed1/a_long/inference/subset_provenance.json",
+          "sha256": "9d5b9b01bc2599b4360e7cff5532646d555d76b8340331b458522f8e21da131a",
+          "bytes": 1152
+        },
+        "resources": {
+          "train": {
+            "warmup_samples": 48,
+            "samples": 18384,
+            "elapsed_s": 7313.161,
+            "samples_per_s": 2.514,
+            "dataloader_wait_s": 169.979,
+            "peak_allocated_mib": 3671.46,
+            "peak_reserved_mib": 4242.0,
+            "gpu_used_mib_sampled": 5754.75,
+            "trainer_peak_rss_mib": 5018.71
+          },
+          "inference": {
+            "frames": 765,
+            "elapsed_s": 135.7072163457051,
+            "mean_ms_per_frame": 177.39505404667332,
+            "peak_allocated_mib": 1634.326171875,
+            "peak_reserved_mib": 1926.0,
+            "gpu_used_mib_sampled": 3421.0625
+          },
+          "inference_command_wall_s": 162.93,
+          "total_trainable_parameters": 85910169,
+          "new_trainable_parameters": 0
+        },
+        "native_metric_values": {
+          "img_bbox_NuScenes/car_AP_dist_0.5": 0.3042,
+          "img_bbox_NuScenes/car_AP_dist_1.0": 0.5476,
+          "img_bbox_NuScenes/car_AP_dist_2.0": 0.7358,
+          "img_bbox_NuScenes/car_AP_dist_4.0": 0.8268,
+          "img_bbox_NuScenes/car_trans_err": 0.4149,
+          "img_bbox_NuScenes/car_scale_err": 0.1527,
+          "img_bbox_NuScenes/car_orient_err": 0.0779,
+          "img_bbox_NuScenes/car_vel_err": 0.2237,
+          "img_bbox_NuScenes/car_attr_err": 0.1605,
+          "img_bbox_NuScenes/mATE": 0.6373,
+          "img_bbox_NuScenes/mASE": 0.3611,
+          "img_bbox_NuScenes/mAOE": 0.7364,
+          "img_bbox_NuScenes/mAVE": 0.3849,
+          "img_bbox_NuScenes/mAAE": 0.2768,
+          "img_bbox_NuScenes/truck_AP_dist_0.5": 0.0423,
+          "img_bbox_NuScenes/truck_AP_dist_1.0": 0.2005,
+          "img_bbox_NuScenes/truck_AP_dist_2.0": 0.4204,
+          "img_bbox_NuScenes/truck_AP_dist_4.0": 0.6054,
+          "img_bbox_NuScenes/truck_trans_err": 0.6972,
+          "img_bbox_NuScenes/truck_scale_err": 0.2311,
+          "img_bbox_NuScenes/truck_orient_err": 0.1107,
+          "img_bbox_NuScenes/truck_vel_err": 0.2243,
+          "img_bbox_NuScenes/truck_attr_err": 0.2236,
+          "img_bbox_NuScenes/construction_vehicle_AP_dist_0.5": 0.0,
+          "img_bbox_NuScenes/construction_vehicle_AP_dist_1.0": 0.0116,
+          "img_bbox_NuScenes/construction_vehicle_AP_dist_2.0": 0.1691,
+          "img_bbox_NuScenes/construction_vehicle_AP_dist_4.0": 0.3036,
+          "img_bbox_NuScenes/construction_vehicle_trans_err": 1.039,
+          "img_bbox_NuScenes/construction_vehicle_scale_err": 0.5029,
+          "img_bbox_NuScenes/construction_vehicle_orient_err": 0.8304,
+          "img_bbox_NuScenes/construction_vehicle_vel_err": 0.1901,
+          "img_bbox_NuScenes/construction_vehicle_attr_err": 0.3092,
+          "img_bbox_NuScenes/bus_AP_dist_0.5": 0.0168,
+          "img_bbox_NuScenes/bus_AP_dist_1.0": 0.1513,
+          "img_bbox_NuScenes/bus_AP_dist_2.0": 0.2911,
+          "img_bbox_NuScenes/bus_AP_dist_4.0": 0.6532,
+          "img_bbox_NuScenes/bus_trans_err": 0.7061,
+          "img_bbox_NuScenes/bus_scale_err": 0.2493,
+          "img_bbox_NuScenes/bus_orient_err": 0.4113,
+          "img_bbox_NuScenes/bus_vel_err": 0.6973,
+          "img_bbox_NuScenes/bus_attr_err": 0.3647,
+          "img_bbox_NuScenes/trailer_AP_dist_0.5": 0.0,
+          "img_bbox_NuScenes/trailer_AP_dist_1.0": 0.0045,
+          "img_bbox_NuScenes/trailer_AP_dist_2.0": 0.0538,
+          "img_bbox_NuScenes/trailer_AP_dist_4.0": 0.298,
+          "img_bbox_NuScenes/trailer_trans_err": 0.9753,
+          "img_bbox_NuScenes/trailer_scale_err": 0.2371,
+          "img_bbox_NuScenes/trailer_orient_err": 1.0476,
+          "img_bbox_NuScenes/trailer_vel_err": 0.187,
+          "img_bbox_NuScenes/trailer_attr_err": 0.0218,
+          "img_bbox_NuScenes/barrier_AP_dist_0.5": 0.269,
+          "img_bbox_NuScenes/barrier_AP_dist_1.0": 0.503,
+          "img_bbox_NuScenes/barrier_AP_dist_2.0": 0.6377,
+          "img_bbox_NuScenes/barrier_AP_dist_4.0": 0.6856,
+          "img_bbox_NuScenes/barrier_trans_err": 0.4097,
+          "img_bbox_NuScenes/barrier_scale_err": 0.2901,
+          "img_bbox_NuScenes/barrier_orient_err": 0.171,
+          "img_bbox_NuScenes/barrier_vel_err": null,
+          "img_bbox_NuScenes/barrier_attr_err": null,
+          "img_bbox_NuScenes/motorcycle_AP_dist_0.5": 0.0,
+          "img_bbox_NuScenes/motorcycle_AP_dist_1.0": 0.0,
+          "img_bbox_NuScenes/motorcycle_AP_dist_2.0": 0.0,
+          "img_bbox_NuScenes/motorcycle_AP_dist_4.0": 0.0,
+          "img_bbox_NuScenes/motorcycle_trans_err": 1.0,
+          "img_bbox_NuScenes/motorcycle_scale_err": 1.0,
+          "img_bbox_NuScenes/motorcycle_orient_err": 1.0,
+          "img_bbox_NuScenes/motorcycle_vel_err": 1.0,
+          "img_bbox_NuScenes/motorcycle_attr_err": 1.0,
+          "img_bbox_NuScenes/bicycle_AP_dist_0.5": 0.2052,
+          "img_bbox_NuScenes/bicycle_AP_dist_1.0": 0.3035,
+          "img_bbox_NuScenes/bicycle_AP_dist_2.0": 0.3551,
+          "img_bbox_NuScenes/bicycle_AP_dist_4.0": 0.4405,
+          "img_bbox_NuScenes/bicycle_trans_err": 0.2384,
+          "img_bbox_NuScenes/bicycle_scale_err": 0.306,
+          "img_bbox_NuScenes/bicycle_orient_err": 2.4074,
+          "img_bbox_NuScenes/bicycle_vel_err": 0.0915,
+          "img_bbox_NuScenes/bicycle_attr_err": 0.0103,
+          "img_bbox_NuScenes/pedestrian_AP_dist_0.5": 0.1129,
+          "img_bbox_NuScenes/pedestrian_AP_dist_1.0": 0.3172,
+          "img_bbox_NuScenes/pedestrian_AP_dist_2.0": 0.5772,
+          "img_bbox_NuScenes/pedestrian_AP_dist_4.0": 0.6964,
+          "img_bbox_NuScenes/pedestrian_trans_err": 0.6551,
+          "img_bbox_NuScenes/pedestrian_scale_err": 0.3007,
+          "img_bbox_NuScenes/pedestrian_orient_err": 0.5708,
+          "img_bbox_NuScenes/pedestrian_vel_err": 0.4657,
+          "img_bbox_NuScenes/pedestrian_attr_err": 0.1244,
+          "img_bbox_NuScenes/traffic_cone_AP_dist_0.5": 0.4859,
+          "img_bbox_NuScenes/traffic_cone_AP_dist_1.0": 0.5883,
+          "img_bbox_NuScenes/traffic_cone_AP_dist_2.0": 0.6368,
+          "img_bbox_NuScenes/traffic_cone_AP_dist_4.0": 0.6696,
+          "img_bbox_NuScenes/traffic_cone_trans_err": 0.2374,
+          "img_bbox_NuScenes/traffic_cone_scale_err": 0.3414,
+          "img_bbox_NuScenes/traffic_cone_orient_err": null,
+          "img_bbox_NuScenes/traffic_cone_vel_err": null,
+          "img_bbox_NuScenes/traffic_cone_attr_err": null,
+          "img_bbox_NuScenes/NDS": 0.42435407450548845,
+          "img_bbox_NuScenes/mAP": 0.3280070078735551,
+          "img_bbox_NuScenes/amota": 0.23417980912363917,
+          "img_bbox_NuScenes/amotp": 1.4721240780099296,
+          "img_bbox_NuScenes/recall": 0.3987269854882323,
+          "img_bbox_NuScenes/motar": 0.4562378275029517,
+          "img_bbox_NuScenes/gt": 1892.5714285714287,
+          "img_bbox_NuScenes/mota": 0.22287395025356607,
+          "img_bbox_NuScenes/motp": 0.8707568487896991,
+          "img_bbox_NuScenes/mt": 264.0,
+          "img_bbox_NuScenes/ml": 306.0,
+          "img_bbox_NuScenes/faf": 148.17595315721846,
+          "img_bbox_NuScenes/tp": 7441.0,
+          "img_bbox_NuScenes/fp": 2600.0,
+          "img_bbox_NuScenes/fn": 5615.0,
+          "img_bbox_NuScenes/ids": 192.0,
+          "img_bbox_NuScenes/frag": 87.0,
+          "img_bbox_NuScenes/tid": 5.046380397477852,
+          "img_bbox_NuScenes/lgd": 6.069137790801531,
+          "ped_crossing": 0.4202983596956344,
+          "divider": 0.515141224202934,
+          "boundary": 0.43110793777911655,
+          "mAP_normal": 0.4555158405592283,
+          "car_EPA": 0.41817098872903874,
+          "pedestrian_EPA": 0.3066852367688022,
+          "car_min_ade_err": 0.7032056488658602,
+          "car_min_fde_err": 1.061831513167341,
+          "car_miss_rate_err": 0.1444143928243094,
+          "pedestrian_min_ade_err": 0.926338032010496,
+          "pedestrian_min_fde_err": 1.4362140123321396,
+          "pedestrian_miss_rate_err": 0.20979060088938026,
+          "obj_col": 0.001621437103797992,
+          "obj_box_col": 0.0008533879493673643,
+          "L2": 0.7512193665736252
+        },
+        "scored_sample_sequence_sha256": "7c86a5f810337452e8bfcf4dda48cf3716a301d7d90a4b4d4337fa9544b82aff",
+        "resume_events": [],
+        "realized_lr_sha256": "58936e2aef36e293b251e4bf246d7ce798949932de7870a8c66d1c0937a51e4b",
+        "protocol_signature": "a511f731610a57a072aefad9d88d11d96dde8333d933c7a3aaaa28dd95ababa1"
+      },
+      "J_uni": {
+        "model": "J_uni",
+        "seed": 1,
+        "scope": "DEVELOPMENT_SUBSET_RESULTS",
+        "scenes": 19,
+        "frames": 765,
+        "microsteps": 18432,
+        "effective_updates": 384,
+        "amp_skips": 0,
+        "training_source_commits": [
+          "e4a3dc5c7a9d258ce1813d3c315a6ae7d76d86a0"
+        ],
+        "source_tree_sha256": {
+          "e4a3dc5c7a9d258ce1813d3c315a6ae7d76d86a0": "824fee8a9ad3c0632562a9e2f6133ac87dcba74c2c1f4608ed8d2fb227aae897"
+        },
+        "training_config": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed1/uni_long/uni_long.py",
+          "sha256": "e2200bdd2afc4ef919cedba305eabaef0d082a4d09dab1461470720a3b789cd5",
+          "bytes": 31974
+        },
+        "inference_config": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed1/uni_long/inference/resolved_config.py",
+          "sha256": "1a251379ea6d87745c6fe7689e378c018e87afb0568727c0a298a401013a56b0",
+          "bytes": 32387
+        },
+        "scoring_config": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed1/uni_long/evaluation/resolved_config.py",
+          "sha256": "9b7a269d45ffde313ec02e8d13fe6ea1014b68286b4a87da701874ddc3209a26",
+          "bytes": 32389
+        },
+        "initialization": {
+          "checkpoint": "ckpt/sparsedrive_stage2.pth",
+          "sha256": "a9786bd3398907666ef436b287b465d6de8c424467413648e4614e0b884db7ad",
+          "loaded_native_tensors": {
+            "img_backbone": 318,
+            "img_neck": 16,
+            "head.det_head": 479,
+            "head.map_head": 360,
+            "head.motion_plan_head": 145,
+            "depth_branch": 6
+          },
+          "allowed_missing": [
+            "head.joint_refinement.attention_mask",
+            "head.joint_refinement.current_input_projection.bias",
+            "head.joint_refinement.current_input_projection.weight",
+            "head.joint_refinement.current_output_projection.bias",
+            "head.joint_refinement.current_output_projection.weight",
+            "head.joint_refinement.future_attention.in_proj_bias",
+            "head.joint_refinement.future_attention.in_proj_weight",
+            "head.joint_refinement.future_attention.out_proj.bias",
+            "head.joint_refinement.future_attention.out_proj.weight",
+            "head.joint_refinement.future_output_projection.bias",
+            "head.joint_refinement.future_output_projection.weight",
+            "head.joint_refinement.joint_block.attention.in_proj_bias",
+            "head.joint_refinement.joint_block.attention.in_proj_weight",
+            "head.joint_refinement.joint_block.attention.out_proj.bias",
+            "head.joint_refinement.joint_block.attention.out_proj.weight",
+            "head.joint_refinement.joint_block.attention_norm.bias",
+            "head.joint_refinement.joint_block.attention_norm.weight",
+            "head.joint_refinement.joint_block.ffn.0.bias",
+            "head.joint_refinement.joint_block.ffn.0.weight",
+            "head.joint_refinement.joint_block.ffn.2.bias",
+            "head.joint_refinement.joint_block.ffn.2.weight",
+            "head.joint_refinement.joint_block.ffn_norm.bias",
+            "head.joint_refinement.joint_block.ffn_norm.weight",
+            "head.joint_refinement.mode_input_projection.bias",
+            "head.joint_refinement.mode_input_projection.weight",
+            "head.joint_refinement.native_query_projection.bias",
+            "head.joint_refinement.native_query_projection.weight",
+            "head.joint_refinement.time_embedding.weight"
+          ],
+          "unexpected": []
+        },
+        "initialization_record": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed1/uni_long/initialization.json",
+          "sha256": "0eda040811e374e24c3c839cc88e517b57a9cce2bf636d04810d1daf89d43654",
+          "bytes": 2005
+        },
+        "final_checkpoint": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed1/uni_long/iter_18432.pth",
+          "sha256": "2c5554897bd4c6b89f9e64945fb76bda68ffae7c7b88e26ed4031a39db53e75e",
+          "bytes": 1038508232
+        },
+        "parameter_audit": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed1/uni_long/parameter_audit.json",
+          "sha256": "4d0094f050114e81c31608c97680c1921679546db32d179f4b37226a0a671511",
+          "bytes": 4535
+        },
+        "sample_trace": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed1/uni_long/sample_trace.jsonl",
+          "sha256": "6a9b7c706558aaf6b0d37a078dd56e2ccee351055b860fdeabf3d8677af9043e",
+          "bytes": 2182302,
+          "sequence_sha256": "7b4f0793eda87e46bebfab2e72bb40cec7d958cfc5ec11e05a0d0c3c690f22e9",
+          "frames": 1503,
+          "scenes": 37,
+          "samples": 18432,
+          "replaced_records": 0
+        },
+        "inference_timing": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed1/uni_long/inference/inference_timing.json",
+          "sha256": "f93a55389047b690e23944b5d6ba5aea0b19a92e1f4a85e459fc13f5b26baf9a",
+          "bytes": 192
+        },
+        "training_logs": [
+          {
+            "path": "work_dirs/pnp_joint_refinement_v1/seed1/uni_long/train-20261209T222555.log",
+            "sha256": "39bbd8a9a74c0bcfa0ccf67efdb3b96e7f4b6291f57cf30ecca4c72a24249351",
+            "bytes": 1027493
+          }
+        ],
+        "native_training_logs": [
+          {
+            "path": "work_dirs/pnp_joint_refinement_v1/seed1/uni_long/20261209_222604.log",
+            "sha256": "2bc75721535617156c656cc75db11fb1394a1098ddcc4e23523fb2ad648e52f0",
+            "bytes": 804311
+          }
+        ],
+        "training_window_logs": [
+          {
+            "path": "work_dirs/pnp_joint_refinement_v1/seed1/uni_long/20261209_222604.log.json",
+            "sha256": "b34113a53f32a518295548ac275b5c41bc877f1bdb0da463821e78267bd16be9",
+            "bytes": 598680
+          }
+        ],
+        "inference_log": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed1/uni_long/inference/eval.log",
+          "sha256": "ca6c0e8355a5f37a60336114c562fd3839dfbc1b6641128e3e8b97b59b3fe60e",
+          "bytes": 63389
+        },
+        "evaluation_log": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed1/uni_long/evaluation/eval.log",
+          "sha256": "6daf845df16d7972fefa67e89a6ae9b0f006816ee562b6b8b1a328ec75464b8b",
+          "bytes": 826483
+        },
+        "native_metrics": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed1/uni_long/evaluation/metrics.json",
+          "sha256": "7e09fd1246a932e35c885084482e34ce8b572919cf0644f00e55ceccd495f3bf",
+          "bytes": 7706
+        },
+        "predictions": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed1/uni_long/inference/predictions.pkl",
+          "sha256": "c3f42b45c709b83df8e102ae1973883b2708c41c1ee71e2fe7a0d8d4a8dce229",
+          "bytes": 301816503
+        },
+        "inference_provenance": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed1/uni_long/inference/subset_provenance.json",
+          "sha256": "95643366cae217f8bd4c64c9b8321d7d761678e6e4fd0e64dd03dd79548cd44d",
+          "bytes": 1156
+        },
+        "resources": {
+          "train": {
+            "warmup_samples": 48,
+            "samples": 18384,
+            "elapsed_s": 7555.578,
+            "samples_per_s": 2.433,
+            "dataloader_wait_s": 165.156,
+            "peak_allocated_mib": 3830.93,
+            "peak_reserved_mib": 4560.0,
+            "gpu_used_mib_sampled": 6075.56,
+            "trainer_peak_rss_mib": 5094.21
+          },
+          "inference": {
+            "frames": 765,
+            "elapsed_s": 132.46986095421016,
+            "mean_ms_per_frame": 173.16321693360806,
+            "peak_allocated_mib": 1643.55126953125,
+            "peak_reserved_mib": 1930.0,
+            "gpu_used_mib_sampled": 3412.125
+          },
+          "inference_command_wall_s": 159.7,
+          "total_trainable_parameters": 86306457,
+          "new_trainable_parameters": 396288
+        },
+        "native_metric_values": {
+          "img_bbox_NuScenes/car_AP_dist_0.5": 0.3142,
+          "img_bbox_NuScenes/car_AP_dist_1.0": 0.5554,
+          "img_bbox_NuScenes/car_AP_dist_2.0": 0.7335,
+          "img_bbox_NuScenes/car_AP_dist_4.0": 0.8248,
+          "img_bbox_NuScenes/car_trans_err": 0.4095,
+          "img_bbox_NuScenes/car_scale_err": 0.1539,
+          "img_bbox_NuScenes/car_orient_err": 0.0868,
+          "img_bbox_NuScenes/car_vel_err": 0.2221,
+          "img_bbox_NuScenes/car_attr_err": 0.1677,
+          "img_bbox_NuScenes/mATE": 0.6226,
+          "img_bbox_NuScenes/mASE": 0.3542,
+          "img_bbox_NuScenes/mAOE": 0.7413,
+          "img_bbox_NuScenes/mAVE": 0.3716,
+          "img_bbox_NuScenes/mAAE": 0.2873,
+          "img_bbox_NuScenes/truck_AP_dist_0.5": 0.0453,
+          "img_bbox_NuScenes/truck_AP_dist_1.0": 0.1708,
+          "img_bbox_NuScenes/truck_AP_dist_2.0": 0.4215,
+          "img_bbox_NuScenes/truck_AP_dist_4.0": 0.5931,
+          "img_bbox_NuScenes/truck_trans_err": 0.7201,
+          "img_bbox_NuScenes/truck_scale_err": 0.2369,
+          "img_bbox_NuScenes/truck_orient_err": 0.0931,
+          "img_bbox_NuScenes/truck_vel_err": 0.2201,
+          "img_bbox_NuScenes/truck_attr_err": 0.2313,
+          "img_bbox_NuScenes/construction_vehicle_AP_dist_0.5": 0.0005,
+          "img_bbox_NuScenes/construction_vehicle_AP_dist_1.0": 0.0279,
+          "img_bbox_NuScenes/construction_vehicle_AP_dist_2.0": 0.1711,
+          "img_bbox_NuScenes/construction_vehicle_AP_dist_4.0": 0.2669,
+          "img_bbox_NuScenes/construction_vehicle_trans_err": 0.9374,
+          "img_bbox_NuScenes/construction_vehicle_scale_err": 0.4697,
+          "img_bbox_NuScenes/construction_vehicle_orient_err": 1.0278,
+          "img_bbox_NuScenes/construction_vehicle_vel_err": 0.1807,
+          "img_bbox_NuScenes/construction_vehicle_attr_err": 0.3533,
+          "img_bbox_NuScenes/bus_AP_dist_0.5": 0.0612,
+          "img_bbox_NuScenes/bus_AP_dist_1.0": 0.1724,
+          "img_bbox_NuScenes/bus_AP_dist_2.0": 0.3531,
+          "img_bbox_NuScenes/bus_AP_dist_4.0": 0.6891,
+          "img_bbox_NuScenes/bus_trans_err": 0.6338,
+          "img_bbox_NuScenes/bus_scale_err": 0.255,
+          "img_bbox_NuScenes/bus_orient_err": 0.3567,
+          "img_bbox_NuScenes/bus_vel_err": 0.5774,
+          "img_bbox_NuScenes/bus_attr_err": 0.4234,
+          "img_bbox_NuScenes/trailer_AP_dist_0.5": 0.0,
+          "img_bbox_NuScenes/trailer_AP_dist_1.0": 0.0025,
+          "img_bbox_NuScenes/trailer_AP_dist_2.0": 0.0234,
+          "img_bbox_NuScenes/trailer_AP_dist_4.0": 0.2242,
+          "img_bbox_NuScenes/trailer_trans_err": 0.8731,
+          "img_bbox_NuScenes/trailer_scale_err": 0.2586,
+          "img_bbox_NuScenes/trailer_orient_err": 1.0155,
+          "img_bbox_NuScenes/trailer_vel_err": 0.2011,
+          "img_bbox_NuScenes/trailer_attr_err": 0.0121,
+          "img_bbox_NuScenes/barrier_AP_dist_0.5": 0.2793,
+          "img_bbox_NuScenes/barrier_AP_dist_1.0": 0.5267,
+          "img_bbox_NuScenes/barrier_AP_dist_2.0": 0.6797,
+          "img_bbox_NuScenes/barrier_AP_dist_4.0": 0.726,
+          "img_bbox_NuScenes/barrier_trans_err": 0.4214,
+          "img_bbox_NuScenes/barrier_scale_err": 0.2933,
+          "img_bbox_NuScenes/barrier_orient_err": 0.1705,
+          "img_bbox_NuScenes/barrier_vel_err": null,
+          "img_bbox_NuScenes/barrier_attr_err": null,
+          "img_bbox_NuScenes/motorcycle_AP_dist_0.5": 0.0,
+          "img_bbox_NuScenes/motorcycle_AP_dist_1.0": 0.0,
+          "img_bbox_NuScenes/motorcycle_AP_dist_2.0": 0.0,
+          "img_bbox_NuScenes/motorcycle_AP_dist_4.0": 0.0,
+          "img_bbox_NuScenes/motorcycle_trans_err": 1.0,
+          "img_bbox_NuScenes/motorcycle_scale_err": 1.0,
+          "img_bbox_NuScenes/motorcycle_orient_err": 1.0,
+          "img_bbox_NuScenes/motorcycle_vel_err": 1.0,
+          "img_bbox_NuScenes/motorcycle_attr_err": 1.0,
+          "img_bbox_NuScenes/bicycle_AP_dist_0.5": 0.1936,
+          "img_bbox_NuScenes/bicycle_AP_dist_1.0": 0.2859,
+          "img_bbox_NuScenes/bicycle_AP_dist_2.0": 0.4,
+          "img_bbox_NuScenes/bicycle_AP_dist_4.0": 0.4109,
+          "img_bbox_NuScenes/bicycle_trans_err": 0.3735,
+          "img_bbox_NuScenes/bicycle_scale_err": 0.244,
+          "img_bbox_NuScenes/bicycle_orient_err": 2.3383,
+          "img_bbox_NuScenes/bicycle_vel_err": 0.0749,
+          "img_bbox_NuScenes/bicycle_attr_err": 0.0,
+          "img_bbox_NuScenes/pedestrian_AP_dist_0.5": 0.109,
+          "img_bbox_NuScenes/pedestrian_AP_dist_1.0": 0.3418,
+          "img_bbox_NuScenes/pedestrian_AP_dist_2.0": 0.5652,
+          "img_bbox_NuScenes/pedestrian_AP_dist_4.0": 0.6824,
+          "img_bbox_NuScenes/pedestrian_trans_err": 0.6266,
+          "img_bbox_NuScenes/pedestrian_scale_err": 0.2933,
+          "img_bbox_NuScenes/pedestrian_orient_err": 0.5829,
+          "img_bbox_NuScenes/pedestrian_vel_err": 0.4962,
+          "img_bbox_NuScenes/pedestrian_attr_err": 0.1102,
+          "img_bbox_NuScenes/traffic_cone_AP_dist_0.5": 0.4878,
+          "img_bbox_NuScenes/traffic_cone_AP_dist_1.0": 0.5776,
+          "img_bbox_NuScenes/traffic_cone_AP_dist_2.0": 0.6158,
+          "img_bbox_NuScenes/traffic_cone_AP_dist_4.0": 0.6566,
+          "img_bbox_NuScenes/traffic_cone_trans_err": 0.2302,
+          "img_bbox_NuScenes/traffic_cone_scale_err": 0.3375,
+          "img_bbox_NuScenes/traffic_cone_orient_err": null,
+          "img_bbox_NuScenes/traffic_cone_vel_err": null,
+          "img_bbox_NuScenes/traffic_cone_attr_err": null,
+          "img_bbox_NuScenes/NDS": 0.4271789500982239,
+          "img_bbox_NuScenes/mAP": 0.32973563527806415,
+          "img_bbox_NuScenes/amota": 0.25207588293300737,
+          "img_bbox_NuScenes/amotp": 1.470723654628077,
+          "img_bbox_NuScenes/recall": 0.37595069185674224,
+          "img_bbox_NuScenes/motar": 0.535077645944405,
+          "img_bbox_NuScenes/gt": 1892.5714285714287,
+          "img_bbox_NuScenes/mota": 0.24795678373367167,
+          "img_bbox_NuScenes/motp": 0.8506273667896792,
+          "img_bbox_NuScenes/mt": 244.0,
+          "img_bbox_NuScenes/ml": 361.0,
+          "img_bbox_NuScenes/faf": 152.19520686442658,
+          "img_bbox_NuScenes/tp": 6937.0,
+          "img_bbox_NuScenes/fp": 2478.0,
+          "img_bbox_NuScenes/fn": 6198.0,
+          "img_bbox_NuScenes/ids": 113.0,
+          "img_bbox_NuScenes/frag": 85.0,
+          "img_bbox_NuScenes/tid": 5.001009800313206,
+          "img_bbox_NuScenes/lgd": 6.095783370396374,
+          "ped_crossing": 0.418364011059079,
+          "divider": 0.5150706577162941,
+          "boundary": 0.43238323210990987,
+          "mAP_normal": 0.4552726336284276,
+          "car_EPA": 0.4166590305140658,
+          "pedestrian_EPA": 0.3136490250696379,
+          "car_min_ade_err": 0.662580757318593,
+          "car_min_fde_err": 0.971011222632322,
+          "car_miss_rate_err": 0.13876758261866484,
+          "pedestrian_min_ade_err": 0.8973586444483314,
+          "pedestrian_min_fde_err": 1.4174513746296609,
+          "pedestrian_miss_rate_err": 0.19400453208433674,
+          "obj_col": 0.001621437103797992,
+          "obj_box_col": 0.0011094043859177164,
+          "L2": 0.6951410373051962
+        },
+        "scored_sample_sequence_sha256": "7c86a5f810337452e8bfcf4dda48cf3716a301d7d90a4b4d4337fa9544b82aff",
+        "resume_events": [],
+        "realized_lr_sha256": "58936e2aef36e293b251e4bf246d7ce798949932de7870a8c66d1c0937a51e4b",
+        "protocol_signature": "a511f731610a57a072aefad9d88d11d96dde8333d933c7a3aaaa28dd95ababa1"
+      },
+      "J_bi": {
+        "model": "J_bi",
+        "seed": 1,
+        "scope": "DEVELOPMENT_SUBSET_RESULTS",
+        "scenes": 19,
+        "frames": 765,
+        "microsteps": 18432,
+        "effective_updates": 384,
+        "amp_skips": 0,
+        "training_source_commits": [
+          "e4a3dc5c7a9d258ce1813d3c315a6ae7d76d86a0"
+        ],
+        "source_tree_sha256": {
+          "e4a3dc5c7a9d258ce1813d3c315a6ae7d76d86a0": "824fee8a9ad3c0632562a9e2f6133ac87dcba74c2c1f4608ed8d2fb227aae897"
+        },
+        "training_config": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed1/bi_long/bi_long.py",
+          "sha256": "f2a512e8a912fb81f592303e37d39d5da4baa84771a88d9b68e5c73d15ea35e6",
+          "bytes": 31972
+        },
+        "inference_config": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed1/bi_long/inference/resolved_config.py",
+          "sha256": "e9b5aa140e26a4833f13e63a38333dbf2bc6db4bf54a814a39e1ec11ec23ce73",
+          "bytes": 32384
+        },
+        "scoring_config": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed1/bi_long/evaluation/resolved_config.py",
+          "sha256": "db356ff18f9185122e9d704878a9e34d0295395350dabb1e2ec2c50dc8ba243a",
+          "bytes": 32386
+        },
+        "initialization": {
+          "checkpoint": "ckpt/sparsedrive_stage2.pth",
+          "sha256": "a9786bd3398907666ef436b287b465d6de8c424467413648e4614e0b884db7ad",
+          "loaded_native_tensors": {
+            "img_backbone": 318,
+            "img_neck": 16,
+            "head.det_head": 479,
+            "head.map_head": 360,
+            "head.motion_plan_head": 145,
+            "depth_branch": 6
+          },
+          "allowed_missing": [
+            "head.joint_refinement.attention_mask",
+            "head.joint_refinement.current_input_projection.bias",
+            "head.joint_refinement.current_input_projection.weight",
+            "head.joint_refinement.current_output_projection.bias",
+            "head.joint_refinement.current_output_projection.weight",
+            "head.joint_refinement.future_attention.in_proj_bias",
+            "head.joint_refinement.future_attention.in_proj_weight",
+            "head.joint_refinement.future_attention.out_proj.bias",
+            "head.joint_refinement.future_attention.out_proj.weight",
+            "head.joint_refinement.future_output_projection.bias",
+            "head.joint_refinement.future_output_projection.weight",
+            "head.joint_refinement.joint_block.attention.in_proj_bias",
+            "head.joint_refinement.joint_block.attention.in_proj_weight",
+            "head.joint_refinement.joint_block.attention.out_proj.bias",
+            "head.joint_refinement.joint_block.attention.out_proj.weight",
+            "head.joint_refinement.joint_block.attention_norm.bias",
+            "head.joint_refinement.joint_block.attention_norm.weight",
+            "head.joint_refinement.joint_block.ffn.0.bias",
+            "head.joint_refinement.joint_block.ffn.0.weight",
+            "head.joint_refinement.joint_block.ffn.2.bias",
+            "head.joint_refinement.joint_block.ffn.2.weight",
+            "head.joint_refinement.joint_block.ffn_norm.bias",
+            "head.joint_refinement.joint_block.ffn_norm.weight",
+            "head.joint_refinement.mode_input_projection.bias",
+            "head.joint_refinement.mode_input_projection.weight",
+            "head.joint_refinement.native_query_projection.bias",
+            "head.joint_refinement.native_query_projection.weight",
+            "head.joint_refinement.time_embedding.weight"
+          ],
+          "unexpected": []
+        },
+        "initialization_record": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed1/bi_long/initialization.json",
+          "sha256": "0eda040811e374e24c3c839cc88e517b57a9cce2bf636d04810d1daf89d43654",
+          "bytes": 2005
+        },
+        "final_checkpoint": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed1/bi_long/iter_18432.pth",
+          "sha256": "d2c17689991c7d6967cdc2cfd69aa180da91dbf4f3472ebd39bad9b0d7828ab8",
+          "bytes": 1038508232
+        },
+        "parameter_audit": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed1/bi_long/parameter_audit.json",
+          "sha256": "8c582b8750eba5f9e4fa85ee390f520f18117b4e3939509fd18714c9402e9d76",
+          "bytes": 4536
+        },
+        "sample_trace": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed1/bi_long/sample_trace.jsonl",
+          "sha256": "6a9b7c706558aaf6b0d37a078dd56e2ccee351055b860fdeabf3d8677af9043e",
+          "bytes": 2182302,
+          "sequence_sha256": "7b4f0793eda87e46bebfab2e72bb40cec7d958cfc5ec11e05a0d0c3c690f22e9",
+          "frames": 1503,
+          "scenes": 37,
+          "samples": 18432,
+          "replaced_records": 0
+        },
+        "inference_timing": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed1/bi_long/inference/inference_timing.json",
+          "sha256": "65638895089aa143da8335611f7ee32533dd77c5bc4461a1a4c7d7fbbf6b4994",
+          "bytes": 192
+        },
+        "training_logs": [
+          {
+            "path": "work_dirs/pnp_joint_refinement_v1/seed1/bi_long/train-20261209T200703.log",
+            "sha256": "f513564f113653924199cf121c11820ce2aa225c2d00362937b71a5ef43e7fca",
+            "bytes": 1027488
+          }
+        ],
+        "native_training_logs": [
+          {
+            "path": "work_dirs/pnp_joint_refinement_v1/seed1/bi_long/20261209_200729.log",
+            "sha256": "927d375fd994b8e089448675aa32d01510262a71014a848b557bd90ef0c2c458",
+            "bytes": 804306
+          }
+        ],
+        "training_window_logs": [
+          {
+            "path": "work_dirs/pnp_joint_refinement_v1/seed1/bi_long/20261209_200729.log.json",
+            "sha256": "3adccd1f623a5f7519da4164fe6e372532413bf1acda2e5652446e0b5183baee",
+            "bytes": 598633
+          }
+        ],
+        "inference_log": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed1/bi_long/inference/eval.log",
+          "sha256": "b15320f3c6c84e3606c2608afc3e3f7594e1d5bd81feb8790fe63d57d2f146e0",
+          "bytes": 63386
+        },
+        "evaluation_log": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed1/bi_long/evaluation/eval.log",
+          "sha256": "7a3db4e0c2c70e0868cc3856b29f9c12469178b756ec0ad4633b9ad36cf821b9",
+          "bytes": 837818
+        },
+        "native_metrics": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed1/bi_long/evaluation/metrics.json",
+          "sha256": "f5c3085fd482be802488bfbbaefb703cdc5a2849e2f3a32666b9c6419b0b7434",
+          "bytes": 7703
+        },
+        "predictions": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed1/bi_long/inference/predictions.pkl",
+          "sha256": "aa164bb2058526a042f9e6dac2279dd6539bd864ef45787b55c911f1d316ded7",
+          "bytes": 301176362
+        },
+        "inference_provenance": {
+          "path": "work_dirs/pnp_joint_refinement_v1/seed1/bi_long/inference/subset_provenance.json",
+          "sha256": "e98b66f07703a4360431732621a0ed67b8004fdf73bced85df4aa2806319a616",
+          "bytes": 1154
+        },
+        "resources": {
+          "train": {
+            "warmup_samples": 48,
+            "samples": 18384,
+            "elapsed_s": 7742.354,
+            "samples_per_s": 2.374,
+            "dataloader_wait_s": 173.157,
+            "peak_allocated_mib": 3830.93,
+            "peak_reserved_mib": 4560.0,
+            "gpu_used_mib_sampled": 6083.75,
+            "trainer_peak_rss_mib": 4938.45
+          },
+          "inference": {
+            "frames": 765,
+            "elapsed_s": 139.6969502940774,
+            "mean_ms_per_frame": 182.61039254127763,
+            "peak_allocated_mib": 1643.55126953125,
+            "peak_reserved_mib": 1930.0,
+            "gpu_used_mib_sampled": 3421.1875
+          },
+          "inference_command_wall_s": 167.82,
+          "total_trainable_parameters": 86306457,
+          "new_trainable_parameters": 396288
+        },
+        "native_metric_values": {
+          "img_bbox_NuScenes/car_AP_dist_0.5": 0.3206,
+          "img_bbox_NuScenes/car_AP_dist_1.0": 0.5529,
+          "img_bbox_NuScenes/car_AP_dist_2.0": 0.732,
+          "img_bbox_NuScenes/car_AP_dist_4.0": 0.8331,
+          "img_bbox_NuScenes/car_trans_err": 0.4036,
+          "img_bbox_NuScenes/car_scale_err": 0.1542,
+          "img_bbox_NuScenes/car_orient_err": 0.0844,
+          "img_bbox_NuScenes/car_vel_err": 0.2235,
+          "img_bbox_NuScenes/car_attr_err": 0.162,
+          "img_bbox_NuScenes/mATE": 0.6485,
+          "img_bbox_NuScenes/mASE": 0.363,
+          "img_bbox_NuScenes/mAOE": 0.7394,
+          "img_bbox_NuScenes/mAVE": 0.3948,
+          "img_bbox_NuScenes/mAAE": 0.2865,
+          "img_bbox_NuScenes/truck_AP_dist_0.5": 0.0362,
+          "img_bbox_NuScenes/truck_AP_dist_1.0": 0.1555,
+          "img_bbox_NuScenes/truck_AP_dist_2.0": 0.4152,
+          "img_bbox_NuScenes/truck_AP_dist_4.0": 0.5931,
+          "img_bbox_NuScenes/truck_trans_err": 0.7533,
+          "img_bbox_NuScenes/truck_scale_err": 0.2348,
+          "img_bbox_NuScenes/truck_orient_err": 0.1506,
+          "img_bbox_NuScenes/truck_vel_err": 0.248,
+          "img_bbox_NuScenes/truck_attr_err": 0.2248,
+          "img_bbox_NuScenes/construction_vehicle_AP_dist_0.5": 0.0001,
+          "img_bbox_NuScenes/construction_vehicle_AP_dist_1.0": 0.0115,
+          "img_bbox_NuScenes/construction_vehicle_AP_dist_2.0": 0.1656,
+          "img_bbox_NuScenes/construction_vehicle_AP_dist_4.0": 0.2803,
+          "img_bbox_NuScenes/construction_vehicle_trans_err": 0.9778,
+          "img_bbox_NuScenes/construction_vehicle_scale_err": 0.4796,
+          "img_bbox_NuScenes/construction_vehicle_orient_err": 1.039,
+          "img_bbox_NuScenes/construction_vehicle_vel_err": 0.2076,
+          "img_bbox_NuScenes/construction_vehicle_attr_err": 0.372,
+          "img_bbox_NuScenes/bus_AP_dist_0.5": 0.0367,
+          "img_bbox_NuScenes/bus_AP_dist_1.0": 0.162,
+          "img_bbox_NuScenes/bus_AP_dist_2.0": 0.3145,
+          "img_bbox_NuScenes/bus_AP_dist_4.0": 0.6284,
+          "img_bbox_NuScenes/bus_trans_err": 0.6688,
+          "img_bbox_NuScenes/bus_scale_err": 0.2698,
+          "img_bbox_NuScenes/bus_orient_err": 0.4267,
+          "img_bbox_NuScenes/bus_vel_err": 0.6954,
+          "img_bbox_NuScenes/bus_attr_err": 0.3923,
+          "img_bbox_NuScenes/trailer_AP_dist_0.5": 0.0,
+          "img_bbox_NuScenes/trailer_AP_dist_1.0": 0.0,
+          "img_bbox_NuScenes/trailer_AP_dist_2.0": 0.0328,
+          "img_bbox_NuScenes/trailer_AP_dist_4.0": 0.2165,
+          "img_bbox_NuScenes/trailer_trans_err": 1.0853,
+          "img_bbox_NuScenes/trailer_scale_err": 0.2385,
+          "img_bbox_NuScenes/trailer_orient_err": 0.8693,
+          "img_bbox_NuScenes/trailer_vel_err": 0.2275,
+          "img_bbox_NuScenes/trailer_attr_err": 0.0302,
+          "img_bbox_NuScenes/barrier_AP_dist_0.5": 0.2691,
+          "img_bbox_NuScenes/barrier_AP_dist_1.0": 0.497,
+          "img_bbox_NuScenes/barrier_AP_dist_2.0": 0.6379,
+          "img_bbox_NuScenes/barrier_AP_dist_4.0": 0.677,
+          "img_bbox_NuScenes/barrier_trans_err": 0.4122,
+          "img_bbox_NuScenes/barrier_scale_err": 0.2962,
+          "img_bbox_NuScenes/barrier_orient_err": 0.1749,
+          "img_bbox_NuScenes/barrier_vel_err": null,
+          "img_bbox_NuScenes/barrier_attr_err": null,
+          "img_bbox_NuScenes/motorcycle_AP_dist_0.5": 0.0,
+          "img_bbox_NuScenes/motorcycle_AP_dist_1.0": 0.0,
+          "img_bbox_NuScenes/motorcycle_AP_dist_2.0": 0.0,
+          "img_bbox_NuScenes/motorcycle_AP_dist_4.0": 0.0,
+          "img_bbox_NuScenes/motorcycle_trans_err": 1.0,
+          "img_bbox_NuScenes/motorcycle_scale_err": 1.0,
+          "img_bbox_NuScenes/motorcycle_orient_err": 1.0,
+          "img_bbox_NuScenes/motorcycle_vel_err": 1.0,
+          "img_bbox_NuScenes/motorcycle_attr_err": 1.0,
+          "img_bbox_NuScenes/bicycle_AP_dist_0.5": 0.2153,
+          "img_bbox_NuScenes/bicycle_AP_dist_1.0": 0.3031,
+          "img_bbox_NuScenes/bicycle_AP_dist_2.0": 0.4186,
+          "img_bbox_NuScenes/bicycle_AP_dist_4.0": 0.4414,
+          "img_bbox_NuScenes/bicycle_trans_err": 0.2905,
+          "img_bbox_NuScenes/bicycle_scale_err": 0.3172,
+          "img_bbox_NuScenes/bicycle_orient_err": 2.2861,
+          "img_bbox_NuScenes/bicycle_vel_err": 0.0925,
+          "img_bbox_NuScenes/bicycle_attr_err": 0.0054,
+          "img_bbox_NuScenes/pedestrian_AP_dist_0.5": 0.098,
+          "img_bbox_NuScenes/pedestrian_AP_dist_1.0": 0.3197,
+          "img_bbox_NuScenes/pedestrian_AP_dist_2.0": 0.5709,
+          "img_bbox_NuScenes/pedestrian_AP_dist_4.0": 0.7019,
+          "img_bbox_NuScenes/pedestrian_trans_err": 0.6576,
+          "img_bbox_NuScenes/pedestrian_scale_err": 0.2987,
+          "img_bbox_NuScenes/pedestrian_orient_err": 0.6238,
+          "img_bbox_NuScenes/pedestrian_vel_err": 0.464,
+          "img_bbox_NuScenes/pedestrian_attr_err": 0.1055,
+          "img_bbox_NuScenes/traffic_cone_AP_dist_0.5": 0.4914,
+          "img_bbox_NuScenes/traffic_cone_AP_dist_1.0": 0.594,
+          "img_bbox_NuScenes/traffic_cone_AP_dist_2.0": 0.6377,
+          "img_bbox_NuScenes/traffic_cone_AP_dist_4.0": 0.6787,
+          "img_bbox_NuScenes/traffic_cone_trans_err": 0.2363,
+          "img_bbox_NuScenes/traffic_cone_scale_err": 0.3406,
+          "img_bbox_NuScenes/traffic_cone_orient_err": null,
+          "img_bbox_NuScenes/traffic_cone_vel_err": null,
+          "img_bbox_NuScenes/traffic_cone_attr_err": null,
+          "img_bbox_NuScenes/NDS": 0.4197539438222065,
+          "img_bbox_NuScenes/mAP": 0.32596136629471245,
+          "img_bbox_NuScenes/amota": 0.2518611981664022,
+          "img_bbox_NuScenes/amotp": 1.4800504019025271,
+          "img_bbox_NuScenes/recall": 0.3699670732230857,
+          "img_bbox_NuScenes/motar": 0.5537097516365654,
+          "img_bbox_NuScenes/gt": 1892.5714285714287,
+          "img_bbox_NuScenes/mota": 0.25104400549769684,
+          "img_bbox_NuScenes/motp": 0.8837438505358601,
+          "img_bbox_NuScenes/mt": 245.0,
+          "img_bbox_NuScenes/ml": 334.0,
+          "img_bbox_NuScenes/faf": 144.39518813427648,
+          "img_bbox_NuScenes/tp": 7007.0,
+          "img_bbox_NuScenes/fp": 2378.0,
+          "img_bbox_NuScenes/fn": 6100.0,
+          "img_bbox_NuScenes/ids": 141.0,
+          "img_bbox_NuScenes/frag": 87.0,
+          "img_bbox_NuScenes/tid": 5.043579931972789,
+          "img_bbox_NuScenes/lgd": 6.121996851276743,
+          "ped_crossing": 0.4007579633622436,
+          "divider": 0.5069414128175747,
+          "boundary": 0.43272960023122725,
+          "mAP_normal": 0.44680965880368184,
+          "car_EPA": 0.41853752405388067,
+          "pedestrian_EPA": 0.2994428969359331,
+          "car_min_ade_err": 0.6937789058904417,
+          "car_min_fde_err": 1.0416221144452678,
+          "car_miss_rate_err": 0.14501262652339775,
+          "pedestrian_min_ade_err": 0.9368498188853631,
+          "pedestrian_min_fde_err": 1.4682012631936723,
+          "pedestrian_miss_rate_err": 0.20595706095778576,
+          "obj_col": 0.001621437103797992,
+          "obj_box_col": 0.0013654207189877827,
+          "L2": 0.7602693322632049
+        },
+        "scored_sample_sequence_sha256": "7c86a5f810337452e8bfcf4dda48cf3716a301d7d90a4b4d4337fa9544b82aff",
+        "resume_events": [],
+        "realized_lr_sha256": "58936e2aef36e293b251e4bf246d7ce798949932de7870a8c66d1c0937a51e4b",
+        "protocol_signature": "a511f731610a57a072aefad9d88d11d96dde8333d933c7a3aaaa28dd95ababa1"
+      }
+    }
+  }
+}
