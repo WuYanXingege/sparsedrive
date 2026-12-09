@@ -1,6 +1,7 @@
 """Paired, class-specific forecast errors on decoded S1 predictions."""
 
 from collections import defaultdict
+import hashlib
 from pathlib import Path
 
 import numpy as np
@@ -59,6 +60,7 @@ def compare(predictions, eligible, scenes, treatment, reference):
 def paired_forecasts(test_config, selection, runs):
     dataset = build_dataset(test_config)
     scenes, eligible, count = eligible_targets(dataset, selection)
+    order_digest = hashlib.sha256('\n'.join(scenes).encode()).hexdigest()
     report = dict(
         scope='DEVELOPMENT_SUBSET_RESULTS', frames=len(dataset), scenes=len(set(scenes.values())),
         matching='Per-frame Hungarian on decoded centers. Same detection class, score >=0.2, center distance <=2 m. GT requires all 12 valid future steps. This diagnostic uses the identical matched frame+GT row per pair.',
@@ -69,6 +71,8 @@ def paired_forecasts(test_config, selection, runs):
     for seed, models in runs.items():
         predictions = {}
         for name, run in models.items():
+            if run['scored_sample_sequence_sha256'] != order_digest:
+                raise ValueError(f'Ordered scored sample tokens differ from the GT dataset in {seed}/{name}')
             values, total, shape = observations(dataset, Path(run['predictions']['path']))
             if total != count or shape != [6, 12, 2]:
                 raise ValueError(f'Invalid cohort or forecast shape for {seed}/{name}')
