@@ -267,8 +267,16 @@ def summary(rows, runs, paired, decisions, holdout):
              ('both_classes_each_seed_at_least_minus_0_005','各 seed 逐类 EPA 差至少 −0.005'),
              ('engineering_passed','工程与信息流核验通过'),('comparable','样本、更新、学习率及配置可比'),
              ('distinct_seeds','两个 seed 的样本顺序不同'),('same_implementation_across_seeds','两轮算法版本一致')]
+    second_pair = paired['seeds']['seed1']['J_bi-J_uni']
+    car = second_pair['car']['difference']['min_fde_m']
+    pedestrian = second_pair['pedestrian']['difference']['min_fde_m']
+    interpretation = (
+        '这两个区间的下界均大于零，双向细化在这些共同目标上增大了远期终点误差。'
+        if all(x['ci95_low'] is not None and x['ci95_low'] > 0 for x in (car, pedestrian))
+        else '区间仅反映同一开发集内共同匹配目标的场景变异。'
+    )
     lines = ['# SparseDrive-S 对象内当前与未来联合细化', '',
-             '本轮在最后一次检测 refinement 前生成粗预测。J_uni 和 J_bi 共用相同参数、粗预测监督和正式运动头条件化，两者唯一的结构差异是当前 token 能否在同一帧读取未来 token。', '',
+             '本轮在最后一次检测 refinement 前生成粗预测。J_uni 和 J_bi 的参数量、粗预测监督及正式运动头条件化一致，同一 seed 从相同初值分别训练。两者唯一的结构差异是当前 token 能否在同一帧读取未来 token。', '',
              f"1. **执行完成。** 六组均各完成 {STEPS:,} 个微步，使用最终权重评分相同的 19 个 S1 开发场景、765 帧。"
              + '有效更新数按 A／J_uni／J_bi 为 '
              + '，'.join(f"seed {s} "+'／'.join(str(runs[f'seed{s}'][m]['effective_updates']) for m in STEMS) for s in SEEDS)+'。',
@@ -278,6 +286,10 @@ def summary(rows, runs, paired, decisions, holdout):
              f"5. **独立场景。** `{holdout['status']}`。S1 外的 {len(extra)} 个完整本地场景包括 {seen_mini} 个已使用的 mini 场景和 {nearby} 个与 S1 相邻的同一录制日志片段。",
              '6. **本轮处置。** '+('两项预设比较均通过，扩大独立数据验证具有开发依据。' if decisions['joint_benefit_supported']
                                     else '已按预设判据封存本轮结果。'),
+             '',
+             f"相对 A，J_bi 的 AMOTA 变化为 {amounts('J_bi','A','AMOTA')}，规划 L2 变化为 {amounts('J_bi','A','规划 L2')} m。"
+             f"以同容量的 J_uni 为对照，seed 1 的共同匹配车辆和行人 minFDE 差分别为 {ci_text(car)} m 和 {ci_text(pedestrian)} m"
+             f"（场景级 95% 区间）。{interpretation}",
              '', '## 预设判据', '', '每格按全部未舍入的开发集评分判定。0.005 是绝对指标差。', '']
     lines += table(['判据','J_bi−J_uni','J_bi−A'],[[text, *('通过' if d['criteria'][key] else '未通过' for d in (structural,baseline))]
                                                   for key,text in tests])
