@@ -827,11 +827,13 @@ class NuScenes3DDataset(Dataset):
         show=False,
         out_dir=None,
         pipeline=None,
+        dump_raw_results=True,
     ):
-        res_path = "results.pkl" if "trainval" in self.version else "results_mini.pkl"
-        res_path = osp.join(self.work_dir, res_path)
-        print('All Results write to', res_path)
-        mmcv.dump(results, res_path)
+        if dump_raw_results:
+            res_path = "results.pkl" if "trainval" in self.version else "results_mini.pkl"
+            res_path = osp.join(self.work_dir, res_path)
+            print('All Results write to', res_path)
+            mmcv.dump(results, res_path)
 
         results_dict = dict()
         if eval_mode['with_det']:

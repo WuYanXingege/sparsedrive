@@ -1,0 +1,915 @@
+{
+  "status": "STATE_PROTOCOL_DIAGNOSIS_COMPLETE",
+  "base_commit": "502b12afc7dc34e81dc34eb9b9db540c98ea89ab",
+  "branch": "research/pnp-state-protocol-v1",
+  "scope": "DEVELOPMENT_SUBSET_RESULTS",
+  "protected_references": {
+    "research/eb-pnp-v1": "b1d999a389111e0d4e7a168608fdd148ab392d5c",
+    "research/eb-pnp-v2": "3d766a848d97ba139d1476543d113826ccc27977",
+    "research/eb-pnp-v3": "014c3c8bc61585d8a6e0dc5ae90e54df3070087d",
+    "research/pnp-joint-refinement-v1": "5d9066cae37b3ad57fb0251fc34600828ef93935",
+    "research/pnp-result-diagnosis-v1": "502b12afc7dc34e81dc34eb9b9db540c98ea89ab"
+  },
+  "previous_manifest": {
+    "path": "docs/research/pnp_result_diagnosis_v1/experiment_manifest.json",
+    "bytes": 24020,
+    "sha256": "e2b0cb677fdc252a481f9a7b7f945f00aa881e0b35d920689a1447f42352136a"
+  },
+  "protocol": {
+    "path": "docs/research/pnp_state_protocol_v1/protocol.md",
+    "bytes": 6522,
+    "sha256": "6cd899c7326c252a750f40a38f651bc871a4857955a34a2ed907bd0bc4b6dd86"
+  },
+  "report": {
+    "path": "docs/research/pnp_state_protocol_v1/README.md",
+    "bytes": 13322,
+    "sha256": "92407a8a4481001d52463b5c9270a7d5ed23f9df736e159e9e9158660cac78a0"
+  },
+  "implementation": [
+    {
+      "path": "projects/configs/pnp_state_protocol/scene.py",
+      "bytes": 203,
+      "sha256": "78ae15cc638af1c07094f60c14a07ab34af1e82ea846b41d78a11c2790f33934"
+    },
+    {
+      "path": "projects/configs/pnp_state_protocol/scene_bn0.py",
+      "bytes": 163,
+      "sha256": "9ce6580a3d368f79115294f42e6d1c2966ccd5655cc4eee9387523e2391496b1"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/apis/test.py",
+      "bytes": 8219,
+      "sha256": "e076f3beb969ba3b9ff8a42e5fb0f8ad4c9bf6973b368b227f9302632553e1de"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/datasets/nuscenes_3d_dataset.py",
+      "bytes": 42279,
+      "sha256": "e313441f1fd2e79a07ff1efd11dbe2de499338d27695ac796e64aff834b54c9e"
+    },
+    {
+      "path": "reproduction/pnp_state_archive.py",
+      "bytes": 14948,
+      "sha256": "00090f71e460ae726cc05e67549b8ab93661b6693c5cd92d94754cb181448e31"
+    },
+    {
+      "path": "reproduction/pnp_state_bn.py",
+      "bytes": 6449,
+      "sha256": "475f1becb085a967bf0294f9f29452ec292d74dc5268248d5c5b1d29491fe050"
+    },
+    {
+      "path": "reproduction/pnp_state_probe.py",
+      "bytes": 9750,
+      "sha256": "75ed1c53b7b7b72f68297050feae18e9573b4f444587513763b3c9ab92cceec3"
+    },
+    {
+      "path": "reproduction/pnp_state_report.py",
+      "bytes": 14734,
+      "sha256": "eb944fa1ee54003f517299325bf75049ced9e34f9c48cce42ed717fdb998f3e1"
+    },
+    {
+      "path": "reproduction/pnp_state_scene.py",
+      "bytes": 4267,
+      "sha256": "45785261d55717c3049433707fbac4752842defd46ccd4365962b4b7da7db02b"
+    },
+    {
+      "path": "reproduction/pnp_state_stats.py",
+      "bytes": 11136,
+      "sha256": "a2b1d5148bd4ff9d00488e7b2aa5e0c161ed5e7d2186291f5f78db826035d58e"
+    },
+    {
+      "path": "reproduction/run_pnp_state_protocol.py",
+      "bytes": 8984,
+      "sha256": "45e51b17e9a20570f325c7cfae433058e2f46f05dbf88c1f2e978209668e2a9c"
+    },
+    {
+      "path": "tools/test.py",
+      "bytes": 14750,
+      "sha256": "e55c2d624a310bb646995a39daaf2b6094951e26db89de0b626c49c7d2432cba"
+    }
+  ],
+  "data": {
+    "stage": "S1",
+    "frames": 765,
+    "scenes": 19,
+    "sequence_sha256": "7c86a5f810337452e8bfcf4dda48cf3716a301d7d90a4b4d4337fa9544b82aff",
+    "selection": {
+      "path": "docs/research/eb_pnp_v1/dataset_manifest.json",
+      "bytes": 143383,
+      "sha256": "920b19132c9125caea2612133fb2b65506d49168380435bb4a6df85a06660380"
+    },
+    "val_infos_sha256": "6dac20b19711c241c98de9916c74c77e1f2f04a47fe94184f4ab05b8142c08f7",
+    "backend": "original packed CUDA"
+  },
+  "runs": {
+    "A0_SCENE": {
+      "training_seed": null,
+      "inference_rng_seed": 0,
+      "temporal_boundary_policy": "scene_reset",
+      "source_checkpoint": {
+        "path": "ckpt/sparsedrive_stage2.pth",
+        "sha256": "a9786bd3398907666ef436b287b465d6de8c424467413648e4614e0b884db7ad",
+        "bytes": 1033678905
+      },
+      "checkpoint_realpath": "/media/ee615/0F590B2C0F590B2C/sparsedrive/reproduction_assets/sparsedrive_stage2.pth",
+      "official_bn_replacement": false,
+      "load_audit": "Checkpoint audit /media/ee615/0F590B2C0F590B2C/sparsedrive/reproduction_assets/sparsedrive_stage2.pth: 1324 tensors; missing=[]; unexpected=[]; shapes={}",
+      "predictor_config": {
+        "path": "projects/configs/pnp_state_protocol/scene.py",
+        "bytes": 203,
+        "sha256": "78ae15cc638af1c07094f60c14a07ab34af1e82ea846b41d78a11c2790f33934"
+      },
+      "compared_legacy_config": {
+        "path": "work_dirs/pnp_result_diagnosis_v1/official/inference/resolved_config.py",
+        "bytes": 32371,
+        "sha256": "6e284047a6321fce08e5b2b3d02f704485a1c7350b85106e32b253591d323a25"
+      },
+      "matched_legacy_outside_protocol_and_output_paths": true,
+      "resolved_inference_config": {
+        "path": "work_dirs/pnp_state_protocol_v1/A0_SCENE/inference/resolved_config.py",
+        "bytes": 32436,
+        "sha256": "298fa08e76e153ba8cfd209a4d3878bb1680972ba39f9eaa555da81f5305e047"
+      },
+      "resolved_scoring_config": {
+        "path": "work_dirs/pnp_state_protocol_v1/A0_SCENE/evaluation/resolved_config.py",
+        "bytes": 32438,
+        "sha256": "61c85aee2e0a770b201108042457a259ace6966096a39fb1664c7f7f2fadefa1"
+      },
+      "predict_invocation": {
+        "argv": [
+          "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/.venv/bin/python",
+          "scripts/eval_nuscenes_keyframe_subset.py",
+          "projects/configs/pnp_state_protocol/scene.py",
+          "ckpt/sparsedrive_stage2.pth",
+          "--manifest",
+          "docs/research/eb_pnp_v1/dataset_manifest.json",
+          "--stage",
+          "S1",
+          "--dataset-root",
+          "../reproduction_assets/trainval06_eb_pnp_s1/nuscenes",
+          "--val-infos",
+          "../reproduction_assets/trainval06_eb_pnp_s1/infos/nuscenes_infos_val.pkl",
+          "--seed",
+          "0",
+          "--strict-checkpoint",
+          "--trusted-checkpoint-sha256",
+          "a9786bd3398907666ef436b287b465d6de8c424467413648e4614e0b884db7ad",
+          "--work-dir",
+          "work_dirs/pnp_state_protocol_v1/A0_SCENE/inference",
+          "--inference-only"
+        ],
+        "started_utc": "2026-12-10T03:33:44.128027+00:00",
+        "free_bytes_before": 22319013888,
+        "elapsed_wall_s": 167.81395407719538,
+        "exit_code": 0,
+        "finished_utc": "2026-12-10T03:36:31.941983+00:00",
+        "free_bytes_after": 22020308992
+      },
+      "native_score_invocation": {
+        "argv": [
+          "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/.venv/bin/python",
+          "scripts/eval_nuscenes_keyframe_subset.py",
+          "projects/configs/pnp_state_protocol/scene.py",
+          "ckpt/sparsedrive_stage2.pth",
+          "--manifest",
+          "docs/research/eb_pnp_v1/dataset_manifest.json",
+          "--stage",
+          "S1",
+          "--dataset-root",
+          "../reproduction_assets/trainval06_eb_pnp_s1/nuscenes",
+          "--val-infos",
+          "../reproduction_assets/trainval06_eb_pnp_s1/infos/nuscenes_infos_val.pkl",
+          "--seed",
+          "0",
+          "--strict-checkpoint",
+          "--trusted-checkpoint-sha256",
+          "a9786bd3398907666ef436b287b465d6de8c424467413648e4614e0b884db7ad",
+          "--work-dir",
+          "work_dirs/pnp_state_protocol_v1/A0_SCENE/evaluation",
+          "--predictions",
+          "work_dirs/pnp_state_protocol_v1/A0_SCENE/inference/predictions.pkl"
+        ],
+        "started_utc": "2026-12-10T03:36:31.946652+00:00",
+        "free_bytes_before": 22020304896,
+        "elapsed_wall_s": 571.3612229991704,
+        "exit_code": 0,
+        "finished_utc": "2026-12-10T03:46:03.307876+00:00",
+        "free_bytes_after": 21269032960
+      },
+      "prediction_provenance": {
+        "path": "work_dirs/pnp_state_protocol_v1/A0_SCENE/inference/subset_provenance.json",
+        "bytes": 1118,
+        "sha256": "8acce66e0454f08fa147ae213aaaad027e98bda8992ae5420a6d3328ff41fbde"
+      },
+      "predictions": {
+        "path": "work_dirs/pnp_state_protocol_v1/A0_SCENE/inference/predictions.pkl",
+        "bytes": 298498499,
+        "sha256": "a9c4305e7d3f21789174687351bf6d2bb92bda6880d61ea4ea4c5d1f2cb23f0a"
+      },
+      "actual_tokens": {
+        "path": "work_dirs/pnp_state_protocol_v1/A0_SCENE/inference/actual_sample_order.json",
+        "bytes": 27639,
+        "sha256": "d6af74f7488faa3d2dc8861b3fb8d4ff2afc5d2454dc606151b70334e2041b00"
+      },
+      "actual_sequence_sha256": "7c86a5f810337452e8bfcf4dda48cf3716a301d7d90a4b4d4337fa9544b82aff",
+      "scoring_order_sha256": "7c86a5f810337452e8bfcf4dda48cf3716a301d7d90a4b4d4337fa9544b82aff",
+      "native_metrics": {
+        "path": "work_dirs/pnp_state_protocol_v1/A0_SCENE/evaluation/metrics.json",
+        "bytes": 7665,
+        "sha256": "154b86cba30afd63d0ead12fee35472825f4546519c6a6f5b533df02d9c204aa"
+      },
+      "inference_log": {
+        "path": "work_dirs/pnp_state_protocol_v1/A0_SCENE/inference/eval.log",
+        "bytes": 63340,
+        "sha256": "6dee7e0c2a4d13143ddd017967b464b0b7a33171ac76a2d56b97308880aa4184"
+      },
+      "native_scoring_log": {
+        "path": "work_dirs/pnp_state_protocol_v1/A0_SCENE/evaluation/eval.log",
+        "bytes": 879555,
+        "sha256": "7dc140367421af940dedaeafa7349c8ec50e03195b962f2cdebaec6b0952280c"
+      }
+    },
+    "A384_S0_SCENE": {
+      "training_seed": 0,
+      "inference_rng_seed": 0,
+      "temporal_boundary_policy": "scene_reset",
+      "source_checkpoint": {
+        "path": "work_dirs/pnp_joint_refinement_v1/seed0/a_long/iter_18432.pth",
+        "sha256": "195d1a63731363309d970a41c7d2d5110d879cff26f61a8ac08a8c346b810346",
+        "bytes": 1033716085
+      },
+      "checkpoint_realpath": "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/work_dirs/pnp_joint_refinement_v1/seed0/a_long/iter_18432.pth",
+      "official_bn_replacement": false,
+      "load_audit": "Checkpoint audit /media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/work_dirs/pnp_joint_refinement_v1/seed0/a_long/iter_18432.pth: 1324 tensors; missing=[]; unexpected=[]; shapes={}",
+      "predictor_config": {
+        "path": "projects/configs/pnp_state_protocol/scene.py",
+        "bytes": 203,
+        "sha256": "78ae15cc638af1c07094f60c14a07ab34af1e82ea846b41d78a11c2790f33934"
+      },
+      "compared_legacy_config": {
+        "path": "work_dirs/pnp_joint_refinement_v1/seed0/a_long/inference/resolved_config.py",
+        "bytes": 32379,
+        "sha256": "36a2d81e49182871341dd9f00bb305b022b703e85b159334af5de87cc6750775"
+      },
+      "matched_legacy_outside_protocol_and_output_paths": true,
+      "resolved_inference_config": {
+        "path": "work_dirs/pnp_state_protocol_v1/A384_S0_SCENE/inference/resolved_config.py",
+        "bytes": 32446,
+        "sha256": "137f568bb3a1069668382ca46af330113423205a4c5944d1e60310067c318f9b"
+      },
+      "resolved_scoring_config": {
+        "path": "work_dirs/pnp_state_protocol_v1/A384_S0_SCENE/evaluation/resolved_config.py",
+        "bytes": 32448,
+        "sha256": "618a02827716ad0f3024472edf9297bb54d7ff83883e9889c5c0c90a89a02319"
+      },
+      "predict_invocation": {
+        "argv": [
+          "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/.venv/bin/python",
+          "scripts/eval_nuscenes_keyframe_subset.py",
+          "projects/configs/pnp_state_protocol/scene.py",
+          "work_dirs/pnp_joint_refinement_v1/seed0/a_long/iter_18432.pth",
+          "--manifest",
+          "docs/research/eb_pnp_v1/dataset_manifest.json",
+          "--stage",
+          "S1",
+          "--dataset-root",
+          "../reproduction_assets/trainval06_eb_pnp_s1/nuscenes",
+          "--val-infos",
+          "../reproduction_assets/trainval06_eb_pnp_s1/infos/nuscenes_infos_val.pkl",
+          "--seed",
+          "0",
+          "--strict-checkpoint",
+          "--trusted-checkpoint-sha256",
+          "195d1a63731363309d970a41c7d2d5110d879cff26f61a8ac08a8c346b810346",
+          "--work-dir",
+          "work_dirs/pnp_state_protocol_v1/A384_S0_SCENE/inference",
+          "--inference-only"
+        ],
+        "started_utc": "2026-12-10T03:36:31.945125+00:00",
+        "free_bytes_before": 22020304896,
+        "elapsed_wall_s": 187.4479200122878,
+        "exit_code": 0,
+        "finished_utc": "2026-12-10T03:39:39.393046+00:00",
+        "free_bytes_after": 21710675968
+      },
+      "native_score_invocation": {
+        "argv": [
+          "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/.venv/bin/python",
+          "scripts/eval_nuscenes_keyframe_subset.py",
+          "projects/configs/pnp_state_protocol/scene.py",
+          "work_dirs/pnp_joint_refinement_v1/seed0/a_long/iter_18432.pth",
+          "--manifest",
+          "docs/research/eb_pnp_v1/dataset_manifest.json",
+          "--stage",
+          "S1",
+          "--dataset-root",
+          "../reproduction_assets/trainval06_eb_pnp_s1/nuscenes",
+          "--val-infos",
+          "../reproduction_assets/trainval06_eb_pnp_s1/infos/nuscenes_infos_val.pkl",
+          "--seed",
+          "0",
+          "--strict-checkpoint",
+          "--trusted-checkpoint-sha256",
+          "195d1a63731363309d970a41c7d2d5110d879cff26f61a8ac08a8c346b810346",
+          "--work-dir",
+          "work_dirs/pnp_state_protocol_v1/A384_S0_SCENE/evaluation",
+          "--predictions",
+          "work_dirs/pnp_state_protocol_v1/A384_S0_SCENE/inference/predictions.pkl"
+        ],
+        "started_utc": "2026-12-10T03:39:39.397360+00:00",
+        "free_bytes_before": 21710671872,
+        "elapsed_wall_s": 676.3913359614089,
+        "exit_code": 0,
+        "finished_utc": "2026-12-10T03:50:55.788701+00:00",
+        "free_bytes_after": 21259341824
+      },
+      "prediction_provenance": {
+        "path": "work_dirs/pnp_state_protocol_v1/A384_S0_SCENE/inference/subset_provenance.json",
+        "bytes": 1149,
+        "sha256": "671166098b7aff669810650d7254e77986a43d84d7f1586fcbefe0731c96b071"
+      },
+      "predictions": {
+        "path": "work_dirs/pnp_state_protocol_v1/A384_S0_SCENE/inference/predictions.pkl",
+        "bytes": 299551018,
+        "sha256": "56e0914699a65942a643efa2e2ba878c80d3cf195f7d43ed77d2073d26178a7a"
+      },
+      "actual_tokens": {
+        "path": "work_dirs/pnp_state_protocol_v1/A384_S0_SCENE/inference/actual_sample_order.json",
+        "bytes": 27639,
+        "sha256": "d6af74f7488faa3d2dc8861b3fb8d4ff2afc5d2454dc606151b70334e2041b00"
+      },
+      "actual_sequence_sha256": "7c86a5f810337452e8bfcf4dda48cf3716a301d7d90a4b4d4337fa9544b82aff",
+      "scoring_order_sha256": "7c86a5f810337452e8bfcf4dda48cf3716a301d7d90a4b4d4337fa9544b82aff",
+      "native_metrics": {
+        "path": "work_dirs/pnp_state_protocol_v1/A384_S0_SCENE/evaluation/metrics.json",
+        "bytes": 7710,
+        "sha256": "5bc7e5f4661d19568a4294f9ad3cb7c019edbc1095daf7a649e0d430562989b9"
+      },
+      "inference_log": {
+        "path": "work_dirs/pnp_state_protocol_v1/A384_S0_SCENE/inference/eval.log",
+        "bytes": 63381,
+        "sha256": "7570b4e6755637a3b8fb9a828fd57a1fb1ba437bae739e41de0eac89635c8179"
+      },
+      "native_scoring_log": {
+        "path": "work_dirs/pnp_state_protocol_v1/A384_S0_SCENE/evaluation/eval.log",
+        "bytes": 823506,
+        "sha256": "0d294b289735dd582f280261ecfae7e971a27f63caab6f5a1f13ee39eb3c070b"
+      }
+    },
+    "A384_S1_SCENE": {
+      "training_seed": 1,
+      "inference_rng_seed": 1,
+      "temporal_boundary_policy": "scene_reset",
+      "source_checkpoint": {
+        "path": "work_dirs/pnp_joint_refinement_v1/seed1/a_long/iter_18432.pth",
+        "sha256": "4d9a678dcd0025d825ac2ef70c207a167e846827cea0e336eb25250b0013df97",
+        "bytes": 1033716085
+      },
+      "checkpoint_realpath": "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/work_dirs/pnp_joint_refinement_v1/seed1/a_long/iter_18432.pth",
+      "official_bn_replacement": false,
+      "load_audit": "Checkpoint audit /media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/work_dirs/pnp_joint_refinement_v1/seed1/a_long/iter_18432.pth: 1324 tensors; missing=[]; unexpected=[]; shapes={}",
+      "predictor_config": {
+        "path": "projects/configs/pnp_state_protocol/scene.py",
+        "bytes": 203,
+        "sha256": "78ae15cc638af1c07094f60c14a07ab34af1e82ea846b41d78a11c2790f33934"
+      },
+      "compared_legacy_config": {
+        "path": "work_dirs/pnp_joint_refinement_v1/seed1/a_long/inference/resolved_config.py",
+        "bytes": 32379,
+        "sha256": "4bd29a70454da96d2d4f662c7d852a2a3b538273843ab98e11ca4407e4c2b311"
+      },
+      "matched_legacy_outside_protocol_and_output_paths": true,
+      "resolved_inference_config": {
+        "path": "work_dirs/pnp_state_protocol_v1/A384_S1_SCENE/inference/resolved_config.py",
+        "bytes": 32446,
+        "sha256": "2a868fea3cb9b4fc50671d432d33cb5c553a5267160b7a259c640720ee426fe8"
+      },
+      "resolved_scoring_config": {
+        "path": "work_dirs/pnp_state_protocol_v1/A384_S1_SCENE/evaluation/resolved_config.py",
+        "bytes": 32448,
+        "sha256": "54706dda3be143e7b7e98f53055461094453a7e36b1e22ef327b0794a45a1dd4"
+      },
+      "predict_invocation": {
+        "argv": [
+          "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/.venv/bin/python",
+          "scripts/eval_nuscenes_keyframe_subset.py",
+          "projects/configs/pnp_state_protocol/scene.py",
+          "work_dirs/pnp_joint_refinement_v1/seed1/a_long/iter_18432.pth",
+          "--manifest",
+          "docs/research/eb_pnp_v1/dataset_manifest.json",
+          "--stage",
+          "S1",
+          "--dataset-root",
+          "../reproduction_assets/trainval06_eb_pnp_s1/nuscenes",
+          "--val-infos",
+          "../reproduction_assets/trainval06_eb_pnp_s1/infos/nuscenes_infos_val.pkl",
+          "--seed",
+          "1",
+          "--strict-checkpoint",
+          "--trusted-checkpoint-sha256",
+          "4d9a678dcd0025d825ac2ef70c207a167e846827cea0e336eb25250b0013df97",
+          "--work-dir",
+          "work_dirs/pnp_state_protocol_v1/A384_S1_SCENE/inference",
+          "--inference-only"
+        ],
+        "started_utc": "2026-12-10T03:39:39.395990+00:00",
+        "free_bytes_before": 21710671872,
+        "elapsed_wall_s": 337.30523755028844,
+        "exit_code": 0,
+        "finished_utc": "2026-12-10T03:45:16.701234+00:00",
+        "free_bytes_after": 21335302144
+      },
+      "native_score_invocation": {
+        "argv": [
+          "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/.venv/bin/python",
+          "scripts/eval_nuscenes_keyframe_subset.py",
+          "projects/configs/pnp_state_protocol/scene.py",
+          "work_dirs/pnp_joint_refinement_v1/seed1/a_long/iter_18432.pth",
+          "--manifest",
+          "docs/research/eb_pnp_v1/dataset_manifest.json",
+          "--stage",
+          "S1",
+          "--dataset-root",
+          "../reproduction_assets/trainval06_eb_pnp_s1/nuscenes",
+          "--val-infos",
+          "../reproduction_assets/trainval06_eb_pnp_s1/infos/nuscenes_infos_val.pkl",
+          "--seed",
+          "1",
+          "--strict-checkpoint",
+          "--trusted-checkpoint-sha256",
+          "4d9a678dcd0025d825ac2ef70c207a167e846827cea0e336eb25250b0013df97",
+          "--work-dir",
+          "work_dirs/pnp_state_protocol_v1/A384_S1_SCENE/evaluation",
+          "--predictions",
+          "work_dirs/pnp_state_protocol_v1/A384_S1_SCENE/inference/predictions.pkl"
+        ],
+        "started_utc": "2026-12-10T03:46:03.530779+00:00",
+        "free_bytes_before": 21269028864,
+        "elapsed_wall_s": 699.14036882855,
+        "exit_code": 0,
+        "finished_utc": "2026-12-10T03:57:42.671149+00:00",
+        "free_bytes_after": 20585115648
+      },
+      "prediction_provenance": {
+        "path": "work_dirs/pnp_state_protocol_v1/A384_S1_SCENE/inference/subset_provenance.json",
+        "bytes": 1149,
+        "sha256": "f96746d69b879221e3ca308ec27aaf336d7fcbcc92a165b9112c207535c0ed87"
+      },
+      "predictions": {
+        "path": "work_dirs/pnp_state_protocol_v1/A384_S1_SCENE/inference/predictions.pkl",
+        "bytes": 299529664,
+        "sha256": "1f74fcb58970eedf5e016700808929b883a19336f057c49a2da614b5abdc1418"
+      },
+      "actual_tokens": {
+        "path": "work_dirs/pnp_state_protocol_v1/A384_S1_SCENE/inference/actual_sample_order.json",
+        "bytes": 27639,
+        "sha256": "d6af74f7488faa3d2dc8861b3fb8d4ff2afc5d2454dc606151b70334e2041b00"
+      },
+      "actual_sequence_sha256": "7c86a5f810337452e8bfcf4dda48cf3716a301d7d90a4b4d4337fa9544b82aff",
+      "scoring_order_sha256": "7c86a5f810337452e8bfcf4dda48cf3716a301d7d90a4b4d4337fa9544b82aff",
+      "native_metrics": {
+        "path": "work_dirs/pnp_state_protocol_v1/A384_S1_SCENE/evaluation/metrics.json",
+        "bytes": 7695,
+        "sha256": "d7122fc55d36fcfcd387d332fca092f0907beb68d7e0be460f1c1d343870f5a5"
+      },
+      "inference_log": {
+        "path": "work_dirs/pnp_state_protocol_v1/A384_S1_SCENE/inference/eval.log",
+        "bytes": 63381,
+        "sha256": "5d4a43df2690e330af886fc419b2ea3b833ec3e71b6c035dbca36aea832b74cc"
+      },
+      "native_scoring_log": {
+        "path": "work_dirs/pnp_state_protocol_v1/A384_S1_SCENE/evaluation/eval.log",
+        "bytes": 839359,
+        "sha256": "6de46b43d64f57ca3ec140963c194a38371ce75e5813f47429ac67ddb103e362"
+      }
+    },
+    "A384_S0_SCENE_BN0": {
+      "training_seed": 0,
+      "inference_rng_seed": 0,
+      "temporal_boundary_policy": "scene_reset",
+      "source_checkpoint": {
+        "path": "work_dirs/pnp_joint_refinement_v1/seed0/a_long/iter_18432.pth",
+        "sha256": "195d1a63731363309d970a41c7d2d5110d879cff26f61a8ac08a8c346b810346",
+        "bytes": 1033716085
+      },
+      "checkpoint_realpath": "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/work_dirs/pnp_joint_refinement_v1/seed0/a_long/iter_18432.pth",
+      "official_bn_replacement": true,
+      "load_audit": "Checkpoint audit /media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/work_dirs/pnp_joint_refinement_v1/seed0/a_long/iter_18432.pth: 1324 tensors; missing=[]; unexpected=[]; shapes={}",
+      "predictor_config": {
+        "path": "projects/configs/pnp_state_protocol/scene_bn0.py",
+        "bytes": 163,
+        "sha256": "9ce6580a3d368f79115294f42e6d1c2966ccd5655cc4eee9387523e2391496b1"
+      },
+      "compared_legacy_config": {
+        "path": "work_dirs/pnp_joint_refinement_v1/seed0/a_long/inference/resolved_config.py",
+        "bytes": 32379,
+        "sha256": "36a2d81e49182871341dd9f00bb305b022b703e85b159334af5de87cc6750775"
+      },
+      "matched_legacy_outside_protocol_and_output_paths": true,
+      "resolved_inference_config": {
+        "path": "work_dirs/pnp_state_protocol_v1/A384_S0_SCENE_BN0/inference/resolved_config.py",
+        "bytes": 32594,
+        "sha256": "8eae7750f0df1e2f19cf212089ceb7ab950e46660eb21a9e9cf4fbc6786ff324"
+      },
+      "resolved_scoring_config": {
+        "path": "work_dirs/pnp_state_protocol_v1/A384_S0_SCENE_BN0/evaluation/resolved_config.py",
+        "bytes": 32596,
+        "sha256": "c7c4a16ecb27121d964b5c0be7252beeacc45aad5c75662ef2873b0977760f83"
+      },
+      "predict_invocation": {
+        "argv": [
+          "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/.venv/bin/python",
+          "scripts/eval_nuscenes_keyframe_subset.py",
+          "projects/configs/pnp_state_protocol/scene_bn0.py",
+          "work_dirs/pnp_joint_refinement_v1/seed0/a_long/iter_18432.pth",
+          "--manifest",
+          "docs/research/eb_pnp_v1/dataset_manifest.json",
+          "--stage",
+          "S1",
+          "--dataset-root",
+          "../reproduction_assets/trainval06_eb_pnp_s1/nuscenes",
+          "--val-infos",
+          "../reproduction_assets/trainval06_eb_pnp_s1/infos/nuscenes_infos_val.pkl",
+          "--seed",
+          "0",
+          "--strict-checkpoint",
+          "--trusted-checkpoint-sha256",
+          "195d1a63731363309d970a41c7d2d5110d879cff26f61a8ac08a8c346b810346",
+          "--work-dir",
+          "work_dirs/pnp_state_protocol_v1/A384_S0_SCENE_BN0/inference",
+          "--inference-only"
+        ],
+        "started_utc": "2026-12-10T03:45:16.714337+00:00",
+        "free_bytes_before": 21335298048,
+        "elapsed_wall_s": 367.7453644438647,
+        "exit_code": 0,
+        "finished_utc": "2026-12-10T03:51:24.459703+00:00",
+        "free_bytes_after": 20959707136
+      },
+      "native_score_invocation": {
+        "argv": [
+          "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/.venv/bin/python",
+          "scripts/eval_nuscenes_keyframe_subset.py",
+          "projects/configs/pnp_state_protocol/scene_bn0.py",
+          "work_dirs/pnp_joint_refinement_v1/seed0/a_long/iter_18432.pth",
+          "--manifest",
+          "docs/research/eb_pnp_v1/dataset_manifest.json",
+          "--stage",
+          "S1",
+          "--dataset-root",
+          "../reproduction_assets/trainval06_eb_pnp_s1/nuscenes",
+          "--val-infos",
+          "../reproduction_assets/trainval06_eb_pnp_s1/infos/nuscenes_infos_val.pkl",
+          "--seed",
+          "0",
+          "--strict-checkpoint",
+          "--trusted-checkpoint-sha256",
+          "195d1a63731363309d970a41c7d2d5110d879cff26f61a8ac08a8c346b810346",
+          "--work-dir",
+          "work_dirs/pnp_state_protocol_v1/A384_S0_SCENE_BN0/evaluation",
+          "--predictions",
+          "work_dirs/pnp_state_protocol_v1/A384_S0_SCENE_BN0/inference/predictions.pkl"
+        ],
+        "started_utc": "2026-12-10T03:51:24.498153+00:00",
+        "free_bytes_before": 20959698944,
+        "elapsed_wall_s": 589.9063814147376,
+        "exit_code": 0,
+        "finished_utc": "2026-12-10T04:01:14.404534+00:00",
+        "free_bytes_after": 20509491200
+      },
+      "prediction_provenance": {
+        "path": "work_dirs/pnp_state_protocol_v1/A384_S0_SCENE_BN0/inference/subset_provenance.json",
+        "bytes": 1153,
+        "sha256": "89abb7b517168fd6e9b0c6e3c3b96de1c270d59572d9a579108bb8876f834cb2"
+      },
+      "predictions": {
+        "path": "work_dirs/pnp_state_protocol_v1/A384_S0_SCENE_BN0/inference/predictions.pkl",
+        "bytes": 299328253,
+        "sha256": "0fa7024f8703857650b42468f6ead5fc9ce10ba14c5abde93b90cfff001a5bc6"
+      },
+      "actual_tokens": {
+        "path": "work_dirs/pnp_state_protocol_v1/A384_S0_SCENE_BN0/inference/actual_sample_order.json",
+        "bytes": 27639,
+        "sha256": "d6af74f7488faa3d2dc8861b3fb8d4ff2afc5d2454dc606151b70334e2041b00"
+      },
+      "actual_sequence_sha256": "7c86a5f810337452e8bfcf4dda48cf3716a301d7d90a4b4d4337fa9544b82aff",
+      "scoring_order_sha256": "7c86a5f810337452e8bfcf4dda48cf3716a301d7d90a4b4d4337fa9544b82aff",
+      "native_metrics": {
+        "path": "work_dirs/pnp_state_protocol_v1/A384_S0_SCENE_BN0/evaluation/metrics.json",
+        "bytes": 7727,
+        "sha256": "7d5d98adbd4937771e882d8849da803057a8f23b355369e752650354d2303dc4"
+      },
+      "inference_log": {
+        "path": "work_dirs/pnp_state_protocol_v1/A384_S0_SCENE_BN0/inference/eval.log",
+        "bytes": 63389,
+        "sha256": "c79a28262f9d5d1d41b60862872fa9b913be6194294d42decadd3405d408c4fe"
+      },
+      "native_scoring_log": {
+        "path": "work_dirs/pnp_state_protocol_v1/A384_S0_SCENE_BN0/evaluation/eval.log",
+        "bytes": 819998,
+        "sha256": "29a093a0e680afaf2df530a76a0184566e50c231cfad15cae9c36fe7227752b4"
+      }
+    },
+    "A384_S1_SCENE_BN0": {
+      "training_seed": 1,
+      "inference_rng_seed": 1,
+      "temporal_boundary_policy": "scene_reset",
+      "source_checkpoint": {
+        "path": "work_dirs/pnp_joint_refinement_v1/seed1/a_long/iter_18432.pth",
+        "sha256": "4d9a678dcd0025d825ac2ef70c207a167e846827cea0e336eb25250b0013df97",
+        "bytes": 1033716085
+      },
+      "checkpoint_realpath": "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/work_dirs/pnp_joint_refinement_v1/seed1/a_long/iter_18432.pth",
+      "official_bn_replacement": true,
+      "load_audit": "Checkpoint audit /media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/work_dirs/pnp_joint_refinement_v1/seed1/a_long/iter_18432.pth: 1324 tensors; missing=[]; unexpected=[]; shapes={}",
+      "predictor_config": {
+        "path": "projects/configs/pnp_state_protocol/scene_bn0.py",
+        "bytes": 163,
+        "sha256": "9ce6580a3d368f79115294f42e6d1c2966ccd5655cc4eee9387523e2391496b1"
+      },
+      "compared_legacy_config": {
+        "path": "work_dirs/pnp_joint_refinement_v1/seed1/a_long/inference/resolved_config.py",
+        "bytes": 32379,
+        "sha256": "4bd29a70454da96d2d4f662c7d852a2a3b538273843ab98e11ca4407e4c2b311"
+      },
+      "matched_legacy_outside_protocol_and_output_paths": true,
+      "resolved_inference_config": {
+        "path": "work_dirs/pnp_state_protocol_v1/A384_S1_SCENE_BN0/inference/resolved_config.py",
+        "bytes": 32594,
+        "sha256": "dbd10d63c70029cd4d250948e9281e5ffb6534cb66cf1f7448a24f693a075d59"
+      },
+      "resolved_scoring_config": {
+        "path": "work_dirs/pnp_state_protocol_v1/A384_S1_SCENE_BN0/evaluation/resolved_config.py",
+        "bytes": 32596,
+        "sha256": "a35d9f65534c4d1ecf9495171fc586d20f08501bbe28cfc49f3cbd6739c373a1"
+      },
+      "predict_invocation": {
+        "argv": [
+          "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/.venv/bin/python",
+          "scripts/eval_nuscenes_keyframe_subset.py",
+          "projects/configs/pnp_state_protocol/scene_bn0.py",
+          "work_dirs/pnp_joint_refinement_v1/seed1/a_long/iter_18432.pth",
+          "--manifest",
+          "docs/research/eb_pnp_v1/dataset_manifest.json",
+          "--stage",
+          "S1",
+          "--dataset-root",
+          "../reproduction_assets/trainval06_eb_pnp_s1/nuscenes",
+          "--val-infos",
+          "../reproduction_assets/trainval06_eb_pnp_s1/infos/nuscenes_infos_val.pkl",
+          "--seed",
+          "1",
+          "--strict-checkpoint",
+          "--trusted-checkpoint-sha256",
+          "4d9a678dcd0025d825ac2ef70c207a167e846827cea0e336eb25250b0013df97",
+          "--work-dir",
+          "work_dirs/pnp_state_protocol_v1/A384_S1_SCENE_BN0/inference",
+          "--inference-only"
+        ],
+        "started_utc": "2026-12-10T03:51:24.474370+00:00",
+        "free_bytes_before": 20959698944,
+        "elapsed_wall_s": 354.446713980753,
+        "exit_code": 0,
+        "finished_utc": "2026-12-10T03:57:18.921087+00:00",
+        "free_bytes_after": 20584853504
+      },
+      "native_score_invocation": {
+        "argv": [
+          "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/.venv/bin/python",
+          "scripts/eval_nuscenes_keyframe_subset.py",
+          "projects/configs/pnp_state_protocol/scene_bn0.py",
+          "work_dirs/pnp_joint_refinement_v1/seed1/a_long/iter_18432.pth",
+          "--manifest",
+          "docs/research/eb_pnp_v1/dataset_manifest.json",
+          "--stage",
+          "S1",
+          "--dataset-root",
+          "../reproduction_assets/trainval06_eb_pnp_s1/nuscenes",
+          "--val-infos",
+          "../reproduction_assets/trainval06_eb_pnp_s1/infos/nuscenes_infos_val.pkl",
+          "--seed",
+          "1",
+          "--strict-checkpoint",
+          "--trusted-checkpoint-sha256",
+          "4d9a678dcd0025d825ac2ef70c207a167e846827cea0e336eb25250b0013df97",
+          "--work-dir",
+          "work_dirs/pnp_state_protocol_v1/A384_S1_SCENE_BN0/evaluation",
+          "--predictions",
+          "work_dirs/pnp_state_protocol_v1/A384_S1_SCENE_BN0/inference/predictions.pkl"
+        ],
+        "started_utc": "2026-12-10T03:57:42.854612+00:00",
+        "free_bytes_before": 20585107456,
+        "elapsed_wall_s": 445.09286393923685,
+        "exit_code": 0,
+        "finished_utc": "2026-12-10T04:05:07.947478+00:00",
+        "free_bytes_after": 20443074560
+      },
+      "prediction_provenance": {
+        "path": "work_dirs/pnp_state_protocol_v1/A384_S1_SCENE_BN0/inference/subset_provenance.json",
+        "bytes": 1153,
+        "sha256": "a488f1040ba62e5650adf2b1fb99a21de0566b548a863510a368e21ffac70570"
+      },
+      "predictions": {
+        "path": "work_dirs/pnp_state_protocol_v1/A384_S1_SCENE_BN0/inference/predictions.pkl",
+        "bytes": 299093993,
+        "sha256": "87ba6dc1a4f3def6e82147272ac0752feababd3f8f2e04e865e90ef292f1c767"
+      },
+      "actual_tokens": {
+        "path": "work_dirs/pnp_state_protocol_v1/A384_S1_SCENE_BN0/inference/actual_sample_order.json",
+        "bytes": 27639,
+        "sha256": "d6af74f7488faa3d2dc8861b3fb8d4ff2afc5d2454dc606151b70334e2041b00"
+      },
+      "actual_sequence_sha256": "7c86a5f810337452e8bfcf4dda48cf3716a301d7d90a4b4d4337fa9544b82aff",
+      "scoring_order_sha256": "7c86a5f810337452e8bfcf4dda48cf3716a301d7d90a4b4d4337fa9544b82aff",
+      "native_metrics": {
+        "path": "work_dirs/pnp_state_protocol_v1/A384_S1_SCENE_BN0/evaluation/metrics.json",
+        "bytes": 7706,
+        "sha256": "55ad03d2088db516b3f0074e69d803a4a10141260ca8716accdf66a8fecd4d40"
+      },
+      "inference_log": {
+        "path": "work_dirs/pnp_state_protocol_v1/A384_S1_SCENE_BN0/inference/eval.log",
+        "bytes": 63389,
+        "sha256": "9773c39eef6c3f83ddfe1cb3f5567f9f618a9982294c590a9dc58b7188e7989c"
+      },
+      "native_scoring_log": {
+        "path": "work_dirs/pnp_state_protocol_v1/A384_S1_SCENE_BN0/evaluation/eval.log",
+        "bytes": 815419,
+        "sha256": "7a9f91b4f4d7eda9911ff8fca898741acefe260f78f2cff4138e268cab92fc60"
+      }
+    }
+  },
+  "reference_rows": {
+    "A_official_0update": {
+      "result_source": "work_dirs/pnp_result_diagnosis_v1/official/evaluation/metrics.json#/metrics",
+      "checkpoint": {
+        "path": "ckpt/sparsedrive_stage2.pth",
+        "sha256": "a9786bd3398907666ef436b287b465d6de8c424467413648e4614e0b884db7ad",
+        "bytes": 1033678905
+      },
+      "predictions": {
+        "path": "work_dirs/pnp_result_diagnosis_v1/official/inference/predictions.pkl",
+        "bytes": 300149777,
+        "sha256": "9267b99cac0652942a526a71bc3107b7eaaa3a379337ccdcca9dd2bd928fe404"
+      },
+      "native_metrics": {
+        "path": "work_dirs/pnp_result_diagnosis_v1/official/evaluation/metrics.json",
+        "bytes": 7660,
+        "sha256": "faee00731f8015fb6093e6d8e91873956131d016890f90d57e83fe0ac4a254e0"
+      },
+      "evaluation_log": {
+        "path": "work_dirs/pnp_result_diagnosis_v1/official/evaluation/eval.log",
+        "bytes": 877876,
+        "sha256": "0d26dacc6bc775f604316dbd93f54c5320485b419961b3dbd008cd14bb4a3995"
+      },
+      "inference_rng_seed": 0,
+      "scored_sample_sequence_sha256": "7c86a5f810337452e8bfcf4dda48cf3716a301d7d90a4b4d4337fa9544b82aff"
+    },
+    "A_384_seed0": {
+      "result_source": "5d9066cae37b3ad57fb0251fc34600828ef93935:docs/research/pnp_joint_refinement_v1/experiment_manifest.json#/runs/seed0/A/native_metric_values",
+      "checkpoint": {
+        "path": "work_dirs/pnp_joint_refinement_v1/seed0/a_long/iter_18432.pth",
+        "sha256": "195d1a63731363309d970a41c7d2d5110d879cff26f61a8ac08a8c346b810346",
+        "bytes": 1033716085
+      },
+      "predictions": {
+        "path": "work_dirs/pnp_joint_refinement_v1/seed0/a_long/inference/predictions.pkl",
+        "sha256": "febcaab614f6ea182c89480d751c41ed495652c595e91dadd1f676ed475901d0",
+        "bytes": 301178138
+      },
+      "native_metrics": {
+        "path": "work_dirs/pnp_joint_refinement_v1/seed0/a_long/evaluation/metrics.json",
+        "bytes": 7717,
+        "sha256": "f3a423cdc56251aa574e98d519b61c1437caaa0db2c3ac9c798b40cf1ee925af"
+      },
+      "evaluation_log": {
+        "path": "work_dirs/pnp_joint_refinement_v1/seed0/a_long/evaluation/eval.log",
+        "bytes": 804756,
+        "sha256": "d18617b4f5377f89a8fa7224bc359ab4a010a19697d1c6593a97afbdf907279b"
+      },
+      "inference_rng_seed": 0,
+      "scored_sample_sequence_sha256": "7c86a5f810337452e8bfcf4dda48cf3716a301d7d90a4b4d4337fa9544b82aff",
+      "training_provenance": "5d9066cae37b3ad57fb0251fc34600828ef93935:docs/research/pnp_joint_refinement_v1/experiment_manifest.json#/runs/seed0/A"
+    },
+    "A_384_seed1": {
+      "result_source": "5d9066cae37b3ad57fb0251fc34600828ef93935:docs/research/pnp_joint_refinement_v1/experiment_manifest.json#/runs/seed1/A/native_metric_values",
+      "checkpoint": {
+        "path": "work_dirs/pnp_joint_refinement_v1/seed1/a_long/iter_18432.pth",
+        "sha256": "4d9a678dcd0025d825ac2ef70c207a167e846827cea0e336eb25250b0013df97",
+        "bytes": 1033716085
+      },
+      "predictions": {
+        "path": "work_dirs/pnp_joint_refinement_v1/seed1/a_long/inference/predictions.pkl",
+        "sha256": "388e58e944603e54a109d41bd870b14e8ef5b6ad4303d749034368233a8fdba4",
+        "bytes": 301092939
+      },
+      "native_metrics": {
+        "path": "work_dirs/pnp_joint_refinement_v1/seed1/a_long/evaluation/metrics.json",
+        "bytes": 7701,
+        "sha256": "1d8688b401f26f4286cd8b1d28f20453064dfe9a89194dafee5f3683f8af0407"
+      },
+      "evaluation_log": {
+        "path": "work_dirs/pnp_joint_refinement_v1/seed1/a_long/evaluation/eval.log",
+        "bytes": 854736,
+        "sha256": "dc2ec03c1b20b5933faf359b5ce196951b78d603d98b398880b780f5d9158dc4"
+      },
+      "inference_rng_seed": 1,
+      "scored_sample_sequence_sha256": "7c86a5f810337452e8bfcf4dda48cf3716a301d7d90a4b4d4337fa9544b82aff",
+      "training_provenance": "5d9066cae37b3ad57fb0251fc34600828ef93935:docs/research/pnp_joint_refinement_v1/experiment_manifest.json#/runs/seed1/A"
+    }
+  },
+  "anchor_records": [
+    {
+      "path": "data/kmeans_eval/kmeans_det_900.npy",
+      "bytes": 39728,
+      "sha256": "ee499cd401d1308ceab829e2a1bd641de7c5aa5027e43f2368eec67ecdf0c5a5"
+    },
+    {
+      "path": "data/kmeans_eval/kmeans_map_100.npy",
+      "bytes": 16128,
+      "sha256": "405353e450b806eb191acc98de5efe5132351f211c5a20c582c7a3afb18e363f"
+    },
+    {
+      "path": "data/kmeans_eval/kmeans_motion_6.npy",
+      "bytes": 5888,
+      "sha256": "b343adc2fc84d10e556bf7698ce840887ab25111c999563088982f05236a97cb"
+    },
+    {
+      "path": "data/kmeans_eval/kmeans_plan_6.npy",
+      "bytes": 992,
+      "sha256": "eba94f7656ee90dfce22b1f95217f757fbcc6950988a968017f713c9b956efc6"
+    }
+  ],
+  "start_in_dedicated_directory": {
+    "free_bytes_first_check": 22319271936,
+    "free_bytes_at_initialization": 22319267840,
+    "utc": "2026-12-10T03:30:30.019522+00:00",
+    "prior_run_results_in_dedicated_directory": []
+  },
+  "new_successful_full_inferences": 5,
+  "new_native_scores": 5,
+  "new_training_runs": 0,
+  "new_training_updates": 0,
+  "new_full_checkpoints": 0,
+  "data_download_bytes": 0,
+  "retries": {
+    "work_dirs/pnp_state_protocol_v1/probe/attempt_1.json": {
+      "status": "failed_probe_shape_assertion",
+      "checkpoint": "A0",
+      "stage": "legacy first boundary, before isolated replay",
+      "reason": "The probe expected 9 decoded box coordinates. This configuration has 11 encoded anchor values; native decode_box replaces sin/cos by yaw, yielding 10. Observed [300, 10] with [300, 6, 12, 2] trajectories. Corrected the check to encoded_dim minus one.",
+      "full_s1_inferences": 0
+    }
+  },
+  "bounded_probe_command": [
+    ".venv/bin/python",
+    "-m",
+    "reproduction.pnp_state_probe"
+  ],
+  "bounded_probe_successes": 1,
+  "experiment_command": [
+    ".venv/bin/python",
+    "-m",
+    "reproduction.run_pnp_state_protocol",
+    "--stage",
+    "suite"
+  ],
+  "analysis_command": [
+    ".venv/bin/python",
+    "-m",
+    "reproduction.run_pnp_state_protocol",
+    "--stage",
+    "analysis"
+  ],
+  "statistical_outputs": [
+    {
+      "path": "docs/research/pnp_state_protocol_v1/metrics.csv",
+      "bytes": 15903,
+      "sha256": "101ca75d1929dfed3f97201385f74755c764b5cff3e893a7a1fa56d132e82179"
+    },
+    {
+      "path": "docs/research/pnp_state_protocol_v1/metric_deltas.csv",
+      "bytes": 16947,
+      "sha256": "1f40db75e0ed6c99123650ccda2f8fb1ef9f57e6fe5600366940bca5e93d733d"
+    },
+    {
+      "path": "docs/research/pnp_state_protocol_v1/paired_forecast_results.json",
+      "bytes": 22085,
+      "sha256": "ee5eb4b408465655b5910f5be72a8b8e7bc191a1546dda235c59f522d6adc44f"
+    },
+    {
+      "path": "docs/research/pnp_state_protocol_v1/state_intervention_audit.json",
+      "bytes": 413588,
+      "sha256": "6116c58fc3edd2b0044a0ec87c81a916c3682d6649bbd4ce821460f839f614d4"
+    }
+  ],
+  "archived_decisions": [
+    "TASK_UTILITY_HYPOTHESIS_NOT_ESTABLISHED",
+    "STRUCTURAL_HYPOTHESIS_NOT_ESTABLISHED",
+    "INDEPENDENT_HOLDOUT_NOT_AVAILABLE"
+  ],
+  "limitations": [
+    "Native packed-CUDA forward passes can differ numerically; no repeated full inference.",
+    "Historical training remains unchanged; inference-only official BN buffers are a state intervention.",
+    "No BN0 arm under legacy: main effects and interaction cannot be separately estimated.",
+    "Shared official reference, two training seeds, correlated development scenes and fixed-weight scene bootstrap."
+  ]
+}

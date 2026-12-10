@@ -1,0 +1,170 @@
+{
+  "start_utc": "2026-12-10T03:30:30.019522+00:00",
+  "start_free_bytes": 22319271936,
+  "end_free_bytes": 20442513408,
+  "lowest_sampled_free_bytes": 20442513408,
+  "budget_bytes": 4294967296,
+  "reserve_bytes": 12884901888,
+  "dedicated_work_dir_logical_bytes": 1875601821,
+  "small_code_and_reports_excluding_this_report_bytes": 665204,
+  "total_product_bytes_upper_bound": 1876299793,
+  "accounting": "Logical files in this run directory, code and report directory. All edited source files counted in full, 32 KiB reserved for this resource report. Read-only legacy assets, Git internals, shared libraries and ordinary runtime caches excluded. Free bytes sampled at stage boundaries.",
+  "runs": {
+    "A0_SCENE": {
+      "inference_wall_s": 167.81395407719538,
+      "native_scoring_wall_s": 571.3612229991704,
+      "inference_loop": {
+        "frames": 765,
+        "elapsed_s": 139.33306599827483,
+        "mean_ms_per_frame": 182.1347267951305,
+        "peak_allocated_mib": 1634.326171875,
+        "peak_reserved_mib": 1926.0,
+        "gpu_used_mib_sampled": 3415.4375
+      },
+      "gpu_command_start_utc": "2026-12-10T03:33:44.128027+00:00",
+      "gpu_command_end_utc": "2026-12-10T03:36:31.941983+00:00",
+      "cpu_score_start_utc": "2026-12-10T03:36:31.946652+00:00",
+      "cpu_score_end_utc": "2026-12-10T03:46:03.307876+00:00"
+    },
+    "A384_S0_SCENE": {
+      "inference_wall_s": 187.4479200122878,
+      "native_scoring_wall_s": 676.3913359614089,
+      "inference_loop": {
+        "frames": 765,
+        "elapsed_s": 148.57788476301357,
+        "mean_ms_per_frame": 194.2194572065537,
+        "peak_allocated_mib": 1634.326171875,
+        "peak_reserved_mib": 1926.0,
+        "gpu_used_mib_sampled": 3413.4375
+      },
+      "gpu_command_start_utc": "2026-12-10T03:36:31.945125+00:00",
+      "gpu_command_end_utc": "2026-12-10T03:39:39.393046+00:00",
+      "cpu_score_start_utc": "2026-12-10T03:39:39.397360+00:00",
+      "cpu_score_end_utc": "2026-12-10T03:50:55.788701+00:00"
+    },
+    "A384_S1_SCENE": {
+      "inference_wall_s": 337.30523755028844,
+      "native_scoring_wall_s": 699.14036882855,
+      "inference_loop": {
+        "frames": 765,
+        "elapsed_s": 287.7700349907391,
+        "mean_ms_per_frame": 376.1699803800511,
+        "peak_allocated_mib": 1634.326171875,
+        "peak_reserved_mib": 1926.0,
+        "gpu_used_mib_sampled": 3415.3125
+      },
+      "gpu_command_start_utc": "2026-12-10T03:39:39.395990+00:00",
+      "gpu_command_end_utc": "2026-12-10T03:45:16.701234+00:00",
+      "cpu_score_start_utc": "2026-12-10T03:46:03.530779+00:00",
+      "cpu_score_end_utc": "2026-12-10T03:57:42.671149+00:00"
+    },
+    "A384_S0_SCENE_BN0": {
+      "inference_wall_s": 367.7453644438647,
+      "native_scoring_wall_s": 589.9063814147376,
+      "inference_loop": {
+        "frames": 765,
+        "elapsed_s": 235.34416928887367,
+        "mean_ms_per_frame": 307.63943697891983,
+        "peak_allocated_mib": 1634.326171875,
+        "peak_reserved_mib": 1926.0,
+        "gpu_used_mib_sampled": 3413.3125
+      },
+      "gpu_command_start_utc": "2026-12-10T03:45:16.714337+00:00",
+      "gpu_command_end_utc": "2026-12-10T03:51:24.459703+00:00",
+      "cpu_score_start_utc": "2026-12-10T03:51:24.498153+00:00",
+      "cpu_score_end_utc": "2026-12-10T04:01:14.404534+00:00"
+    },
+    "A384_S1_SCENE_BN0": {
+      "inference_wall_s": 354.446713980753,
+      "native_scoring_wall_s": 445.09286393923685,
+      "inference_loop": {
+        "frames": 765,
+        "elapsed_s": 290.9946561297402,
+        "mean_ms_per_frame": 380.38517141142506,
+        "peak_allocated_mib": 1634.326171875,
+        "peak_reserved_mib": 1926.0,
+        "gpu_used_mib_sampled": 3411.8125
+      },
+      "gpu_command_start_utc": "2026-12-10T03:51:24.474370+00:00",
+      "gpu_command_end_utc": "2026-12-10T03:57:18.921087+00:00",
+      "cpu_score_start_utc": "2026-12-10T03:57:42.854612+00:00",
+      "cpu_score_end_utc": "2026-12-10T04:05:07.947478+00:00"
+    }
+  },
+  "hardware": {
+    "sampled_utc": "2026-12-10T03:34:05.941512+00:00",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti",
+    "driver": "570.133.07",
+    "gpu_total_mib": 16303,
+    "os": "Linux-5.15.0-139-generic-x86_64-with-glibc2.31",
+    "cpu": "Intel(R) Core(TM) i9-10900K CPU @ 3.70GHz",
+    "system_ram_kib": 32755300
+  },
+  "bounded_probe_file_bytes": 10160,
+  "large_outputs": [
+    {
+      "path": "work_dirs/pnp_state_protocol_v1/A0_SCENE/evaluation/results_nusc.json",
+      "bytes": 8852690
+    },
+    {
+      "path": "work_dirs/pnp_state_protocol_v1/A0_SCENE/evaluation/submission_vector.json",
+      "bytes": 66381779
+    },
+    {
+      "path": "work_dirs/pnp_state_protocol_v1/A0_SCENE/inference/predictions.pkl",
+      "bytes": 298498499
+    },
+    {
+      "path": "work_dirs/pnp_state_protocol_v1/A384_S0_SCENE/evaluation/results_nusc.json",
+      "bytes": 8207565
+    },
+    {
+      "path": "work_dirs/pnp_state_protocol_v1/A384_S0_SCENE/evaluation/submission_vector.json",
+      "bytes": 66436042
+    },
+    {
+      "path": "work_dirs/pnp_state_protocol_v1/A384_S0_SCENE/inference/predictions.pkl",
+      "bytes": 299551018
+    },
+    {
+      "path": "work_dirs/pnp_state_protocol_v1/A384_S0_SCENE_BN0/evaluation/results_nusc.json",
+      "bytes": 7912804
+    },
+    {
+      "path": "work_dirs/pnp_state_protocol_v1/A384_S0_SCENE_BN0/evaluation/submission_vector.json",
+      "bytes": 66437871
+    },
+    {
+      "path": "work_dirs/pnp_state_protocol_v1/A384_S0_SCENE_BN0/inference/predictions.pkl",
+      "bytes": 299328253
+    },
+    {
+      "path": "work_dirs/pnp_state_protocol_v1/A384_S1_SCENE/evaluation/results_nusc.json",
+      "bytes": 8571055
+    },
+    {
+      "path": "work_dirs/pnp_state_protocol_v1/A384_S1_SCENE/evaluation/submission_vector.json",
+      "bytes": 66476042
+    },
+    {
+      "path": "work_dirs/pnp_state_protocol_v1/A384_S1_SCENE/inference/predictions.pkl",
+      "bytes": 299529664
+    },
+    {
+      "path": "work_dirs/pnp_state_protocol_v1/A384_S1_SCENE_BN0/evaluation/results_nusc.json",
+      "bytes": 7981020
+    },
+    {
+      "path": "work_dirs/pnp_state_protocol_v1/A384_S1_SCENE_BN0/evaluation/submission_vector.json",
+      "bytes": 66455832
+    },
+    {
+      "path": "work_dirs/pnp_state_protocol_v1/A384_S1_SCENE_BN0/inference/predictions.pkl",
+      "bytes": 299093993
+    }
+  ],
+  "new_full_inferences": 5,
+  "new_training_runs": 0,
+  "new_training_checkpoints": 0,
+  "data_download_bytes": 0
+}

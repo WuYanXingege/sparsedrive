@@ -48,7 +48,8 @@ def custom_encode_mask_results(mask_results):
     return [encoded_mask_results]
 
 
-def custom_multi_gpu_test(model, data_loader, tmpdir=None, gpu_collect=False, timing_path=None):
+def custom_multi_gpu_test(model, data_loader, tmpdir=None, gpu_collect=False, timing_path=None,
+                          temporal_boundary_policy="legacy", state_audit_path=None):
     """Test model with multiple gpus.
     This method tests model with multiple gpus and collects the results
     under two different modes: gpu and cpu modes. By setting 'gpu_collect=True'
@@ -69,6 +70,14 @@ def custom_multi_gpu_test(model, data_loader, tmpdir=None, gpu_collect=False, ti
     mask_results = []
     dataset = data_loader.dataset
     rank, world_size = get_dist_info()
+    if temporal_boundary_policy not in {"legacy", "scene_reset"}:
+        raise ValueError(f"Unknown temporal boundary policy: {temporal_boundary_policy}")
+    boundary = None
+    if temporal_boundary_policy == "scene_reset":
+        from reproduction.pnp_state_scene import SceneReset
+        if world_size != 1 or not state_audit_path:
+            raise ValueError("Scene isolation requires one process and a boundary audit destination")
+        boundary = SceneReset(model.module, dataset)
     trace_path = os.environ.get("SPARSEDRIVE_EVAL_TOKEN_TRACE")
     if trace_path and world_size != 1:
         raise ValueError("Ordered evaluation token tracing requires one device")
@@ -88,6 +97,8 @@ def custom_multi_gpu_test(model, data_loader, tmpdir=None, gpu_collect=False, ti
         if trace_path:
             tokens.extend(meta["token"] for meta in data["img_metas"].data[0])
         with torch.no_grad():
+            if boundary is not None:
+                boundary.prepare(data)
             result = model(return_loss=False, rescale=True, **data)
             # encode mask results
             if isinstance(result, dict):
@@ -129,6 +140,9 @@ def custom_multi_gpu_test(model, data_loader, tmpdir=None, gpu_collect=False, ti
             raise ValueError("Unexpected token count or duplicates in evaluation stream")
         digest = hashlib.sha256("\n".join(tokens).encode()).hexdigest()
         mmcv.dump(dict(tokens=tokens, sequence_sha256=digest), trace_path)
+
+    if boundary is not None:
+        boundary.save(state_audit_path)
 
     # collect results from all ranks
     if gpu_collect:

@@ -275,6 +275,17 @@ def main():
         # segmentation dataset has `PALETTE` attribute
         model.PALETTE = dataset.PALETTE
 
+    boundary_policy = cfg.get("temporal_boundary_policy", "legacy")
+    bn_source = cfg.get("state_bn_source")
+    if boundary_policy not in ("legacy", "scene_reset"):
+        raise ValueError(f"Unknown temporal boundary policy: {boundary_policy}")
+    if args.result_file is None and (bn_source or boundary_policy == "scene_reset"):
+        if not distributed or get_dist_info()[1] != 1 or samples_per_gpu != 1:
+            raise ValueError("Scene-state diagnostics require the single-rank, batch=1 evaluation entry")
+        if bn_source and (boundary_policy != "scene_reset" or args.fuse_conv_bn or
+                          not args.strict_checkpoint or not args.trusted_checkpoint_sha256):
+            raise ValueError("Official BN restoration requires scene_reset, strict weights and unfused BN")
+
     if args.result_file is not None:
         if args.result_file.endswith((".pkl", ".pickle")):
             from reproduction.predictions import load_local_predictions
@@ -291,11 +302,24 @@ def main():
             device_ids=[torch.cuda.current_device()],
             broadcast_buffers=False,
         )
+        if bn_source:
+            from reproduction.pnp_state_bn import restore_official_bn, verify_after_inference
+
+            del checkpoint
+            model.eval()
+            bn_audit = restore_official_bn(model.module, bn_source, cfg.get("state_bn_source_sha256"))
+            bn_audit["evaluated_checkpoint_sha256"] = args.trusted_checkpoint_sha256
         outputs = custom_multi_gpu_test(
             model, data_loader, args.tmpdir, args.gpu_collect,
             timing_path=(osp.join(cfg.work_dir, "inference_timing.json")
                          if cfg.get("profile_subset_inference", False) else None),
+            temporal_boundary_policy=boundary_policy,
+            state_audit_path=(osp.join(cfg.work_dir, "scene_audit.json")
+                              if boundary_policy == "scene_reset" else None),
         )
+        if bn_source:
+            verify_after_inference(model.module, bn_audit)
+            mmcv.dump(bn_audit, osp.join(cfg.work_dir, "bn_audit.json"), indent=2)
 
     rank, _ = get_dist_info()
     if rank == 0:
