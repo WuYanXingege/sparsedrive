@@ -3,6 +3,8 @@
 # ---------------------------------------------
 #  Modified by Zhiqi Li
 # ---------------------------------------------
+import hashlib
+import os
 import os.path as osp
 import pickle
 import shutil
@@ -67,6 +69,10 @@ def custom_multi_gpu_test(model, data_loader, tmpdir=None, gpu_collect=False, ti
     mask_results = []
     dataset = data_loader.dataset
     rank, world_size = get_dist_info()
+    trace_path = os.environ.get("SPARSEDRIVE_EVAL_TOKEN_TRACE")
+    if trace_path and world_size != 1:
+        raise ValueError("Ordered evaluation token tracing requires one device")
+    tokens = []
     if rank == 0:
         prog_bar = mmcv.ProgressBar(len(dataset))
     time.sleep(2)  # This line can prevent deadlock problem in some cases.
@@ -79,6 +85,8 @@ def custom_multi_gpu_test(model, data_loader, tmpdir=None, gpu_collect=False, ti
         start = time.perf_counter()
         gpu_used = 0
     for i, data in enumerate(data_loader):
+        if trace_path:
+            tokens.extend(meta["token"] for meta in data["img_metas"].data[0])
         with torch.no_grad():
             result = model(return_loss=False, rescale=True, **data)
             # encode mask results
@@ -115,6 +123,12 @@ def custom_multi_gpu_test(model, data_loader, tmpdir=None, gpu_collect=False, ti
                        peak_allocated_mib=torch.cuda.max_memory_allocated() / 2**20,
                        peak_reserved_mib=torch.cuda.max_memory_reserved() / 2**20,
                        gpu_used_mib_sampled=gpu_used / 2**20), timing_path)
+
+    if trace_path:
+        if len(set(tokens)) != len(dataset) or len(tokens) != len(dataset):
+            raise ValueError("Unexpected token count or duplicates in evaluation stream")
+        digest = hashlib.sha256("\n".join(tokens).encode()).hexdigest()
+        mmcv.dump(dict(tokens=tokens, sequence_sha256=digest), trace_path)
 
     # collect results from all ranks
     if gpu_collect:

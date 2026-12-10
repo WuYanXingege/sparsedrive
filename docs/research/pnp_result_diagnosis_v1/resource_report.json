@@ -1,0 +1,57 @@
+{
+  "start_free_bytes": 22996529152,
+  "end_free_bytes": 22319411200,
+  "free_space_floor_bytes": 12884901888,
+  "product_budget_bytes": 2147483648,
+  "new_run_tree_bytes": 676835353,
+  "new_run_tree_files": 21,
+  "code_and_reports_bytes_excluding_resource_json": 142882,
+  "total_product_bytes_upper_bound": 676994619,
+  "accounting": "Logical file bytes in the dedicated work directory, scripts/trace and reports. The bound counts the full edited API file and reserves 16 KiB for this report. Existing inputs, external volume activity, Git object compression and shared runtime caches are excluded.",
+  "inference_started_utc": "2026-12-10T03:07:32.470561+00:00",
+  "inference_wall_s": 178.63690608972684,
+  "native_scoring_wall_s": 371.9215112789534,
+  "inference_loop": {
+    "frames": 765,
+    "elapsed_s": 149.98745109001175,
+    "mean_ms_per_frame": 196.0620275686428,
+    "peak_allocated_mib": 1634.326171875,
+    "peak_reserved_mib": 1926.0,
+    "gpu_used_mib_sampled": 3423.4375
+  },
+  "hardware": {
+    "cpu": "Intel(R) Core(TM) i9-10900K CPU @ 3.70GHz",
+    "os": "Linux-5.15.0-139-generic-x86_64-with-glibc2.31",
+    "ram_kib": {
+      "MemTotal": 32755300,
+      "MemAvailable": 20727564
+    },
+    "gpu": "NVIDIA GeForce RTX 5070 Ti",
+    "driver": "570.133.07",
+    "gpu_total_mib": 16303,
+    "gpu_source": "nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv,noheader,nounits",
+    "sampled_at": "2026-12-10T11:08:29.883515+08:00"
+  },
+  "new_training_runs": 0,
+  "new_training_checkpoints": 0,
+  "data_download_bytes": 0,
+  "new_successful_full_s1_inferences": 1,
+  "large_outputs": [
+    {
+      "path": "work_dirs/pnp_result_diagnosis_v1/official/evaluation/results.pkl",
+      "bytes": 300147482
+    },
+    {
+      "path": "work_dirs/pnp_result_diagnosis_v1/official/evaluation/results_nusc.json",
+      "bytes": 9034565
+    },
+    {
+      "path": "work_dirs/pnp_result_diagnosis_v1/official/evaluation/submission_vector.json",
+      "bytes": 66379815
+    },
+    {
+      "path": "work_dirs/pnp_result_diagnosis_v1/official/inference/predictions.pkl",
+      "bytes": 300149777
+    }
+  ]
+}
