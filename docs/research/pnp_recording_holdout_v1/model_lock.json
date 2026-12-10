@@ -1,0 +1,45 @@
+{
+  "base": "aafe80c0c301aaf6f104dfb79945cddc95009515",
+  "models": {
+    "A0_H1": {
+      "source_checkpoint": {
+        "path": "ckpt/sparsedrive_stage2.pth",
+        "sha256": "a9786bd3398907666ef436b287b465d6de8c424467413648e4614e0b884db7ad",
+        "bytes": 1033678905
+      },
+      "training_seed": null,
+      "inference_rng_seed": 0
+    },
+    "A384_S0_H1": {
+      "source_checkpoint": {
+        "path": "work_dirs/pnp_joint_refinement_v1/seed0/a_long/iter_18432.pth",
+        "sha256": "195d1a63731363309d970a41c7d2d5110d879cff26f61a8ac08a8c346b810346",
+        "bytes": 1033716085
+      },
+      "training_seed": 0,
+      "inference_rng_seed": 0
+    },
+    "A384_S1_H1": {
+      "source_checkpoint": {
+        "path": "work_dirs/pnp_joint_refinement_v1/seed1/a_long/iter_18432.pth",
+        "sha256": "4d9a678dcd0025d825ac2ef70c207a167e846827cea0e336eb25250b0013df97",
+        "bytes": 1033716085
+      },
+      "training_seed": 1,
+      "inference_rng_seed": 1
+    }
+  },
+  "config": {
+    "path": "projects/configs/pnp_recording_holdout/h1.py",
+    "bytes": 574,
+    "sha256": "a29e60aa03b4f2f1e5a221b0d21667975112416e77ffbae762f7929a3394e733"
+  },
+  "role": "frozen inference only",
+  "bn": "unchanged checkpoint buffers",
+  "primary_metric": "(car_EPA + pedestrian_EPA)/2",
+  "deltas": [
+    "A384_S0_H1",
+    "A384_S1_H1"
+  ],
+  "reference": "A0_H1"
+}
