@@ -894,7 +894,8 @@ def run(workers, direct=False, range_bytes=RANGE):
     if any("bytes" not in o for o in objects.values()):
         raise ValueError("Incomplete HEAD plan")
     selection = json.loads((ROOT / "selection.json").read_text())
-    scenes = [s["name"] for s in selection["splits"]["val"]["scenes"]]
+    acquisition_split = selection.get("acquisition_split", "val")
+    scenes = [s["name"] for s in selection["splits"][acquisition_split]["scenes"]]
     whitelist = ROOT / "required_sensor_files.txt"
     if sha(whitelist) != selection["required_sensor_files_sha256"]:
         raise ValueError("Filename whitelist differs from the model-blind selection")
