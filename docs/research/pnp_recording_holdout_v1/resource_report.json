@@ -1,0 +1,148 @@
+{
+  "start_utc": "2026-12-10T05:44:12.645437+00:00",
+  "start_free_bytes": 20442312704,
+  "hardware_and_runtime": {
+    "checked_utc": "2026-12-10T05:55:02.994638+00:00",
+    "gpu_nvidia_smi": "NVIDIA GeForce RTX 5070 Ti, 16303, 570.133.07",
+    "torch_gpu_capability": [
+      12,
+      0
+    ],
+    "cpu": "Intel(R) Core(TM) i9-10900K CPU @ 3.70GHz",
+    "mem_total_proc_meminfo": "MemTotal:       32755300 kB",
+    "os": "Ubuntu 20.04.6 LTS",
+    "kernel": "5.15.0-139-generic",
+    "python": "3.10.20",
+    "pytorch": "2.8.0+cu128",
+    "torch_cuda": "12.8",
+    "mmcv": "1.7.1",
+    "nuscenes_devkit": "1.1.10"
+  },
+  "end_free_bytes": 17988030464,
+  "min_sampled_free_bytes": 17988030464,
+  "peak_sampled_work_volume_increase_bytes": 2454282240,
+  "sampling_interval_seconds": 2,
+  "accounting": "Peak is sampled change in free space on the work volume, which can include external changes. Dedicated logical bytes exclude symbolic links to existing metadata, maps and checkpoints.",
+  "new_payload_bytes": 1248267292,
+  "new_sensors_only_bytes": 1239738767,
+  "actual_http_body_bytes_including_failed_attempts": 43350837076,
+  "unresolved_network_reservations_upper_bound": 191747043,
+  "known_to_maximum_http_body_bytes": [
+    43350837076,
+    43542584119
+  ],
+  "network_accounting": "HEAD checks are response-body free. Bytes count all HTTP bodies read, including partial failures. An interrupted open reservation is charged in full. TCP/TLS and control headers are not measured; one GiB left unused for transport overhead. No full new archive persisted. Archive ETags treated as opaque.",
+  "disk_budget_bytes": 6442450944,
+  "free_floor_bytes": 12884901888,
+  "network_budget_bytes": 48318382080,
+  "local_resource_samples": {
+    "path": "work_dirs/pnp_recording_holdout_v1/volume_samples.json",
+    "bytes": 623,
+    "sha256": "b3686517676e3b7b38d6d49fe355c2dc8f46ca8cd1c0ca4b09651007b783b409"
+  },
+  "host_interface_bytes": {},
+  "host_interface_monitor_started": "2026-12-10T05:47:11.610587+00:00",
+  "http_payload_count_at_monitor_start": 2758575,
+  "host_interface_scope": "RX/TX include protocol overhead and all other host traffic from monitor start.",
+  "keyframe_archive_scan_window_seconds": 82642.189185,
+  "data_preparation_wall_seconds": 82987.069454,
+  "acquisition_and_preregistration_before_first_inference_elapsed_s": 82989.475571,
+  "inventory_verification_seconds": 4.811224882025272,
+  "dataset_acceptance_seconds": 10.251967607997358,
+  "retained_dataset_files_bytes": 1318649974,
+  "retained_run_files_bytes": 1119430998,
+  "retained_data_runs_and_report_bytes_before_this_report": 2439397528,
+  "model_stage_wall_times": {
+    "A0_H1": {
+      "inference_s": 172.3997420403175,
+      "native_scoring_s": 517.0897207651287,
+      "native_inference_profile": {
+        "frames": 761,
+        "elapsed_s": 141.46101932879537,
+        "mean_ms_per_frame": 185.88833026122913,
+        "peak_allocated_mib": 1634.31640625,
+        "peak_reserved_mib": 1926.0,
+        "gpu_used_mib_sampled": 3446.3125
+      }
+    },
+    "A384_S0_H1": {
+      "inference_s": 186.11471431469545,
+      "native_scoring_s": 345.89242899697274,
+      "native_inference_profile": {
+        "frames": 761,
+        "elapsed_s": 153.30550343729556,
+        "mean_ms_per_frame": 201.45269834073002,
+        "peak_allocated_mib": 1634.31640625,
+        "peak_reserved_mib": 1926.0,
+        "gpu_used_mib_sampled": 3450.1875
+      }
+    },
+    "A384_S1_H1": {
+      "inference_s": 306.014662113972,
+      "native_scoring_s": 384.4038705509156,
+      "native_inference_profile": {
+        "frames": 761,
+        "elapsed_s": 269.35244627157226,
+        "mean_ms_per_frame": 353.94539588905684,
+        "peak_allocated_mib": 1634.31640625,
+        "peak_reserved_mib": 1926.0,
+        "gpu_used_mib_sampled": 3452.75
+      }
+    }
+  },
+  "analysis_wall_time": {
+    "preregistration": "2b3bd654596652d8be8497295962f41650c7f4ef",
+    "started_utc": "2026-12-11T05:08:40.902709+00:00",
+    "finished_utc": "2026-12-11T05:09:03.025854+00:00",
+    "elapsed_s": 22.123160488903522
+  },
+  "data_preparation_stage_records": {
+    "../reproduction_assets/pnp_recording_holdout_v1/converter_receipt.json": {
+      "argv": [
+        "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/.venv/bin/python",
+        "-u",
+        "tools/data_converter/nuscenes_converter.py",
+        "nuscenes",
+        "--root-path",
+        "/media/ee615/0F590B2C0F590B2C/sparsedrive/reproduction_assets/pnp_recording_holdout_v1/nuscenes",
+        "--canbus",
+        "/media/ee615/0F590B2C0F590B2C/sparsedrive/reproduction_assets/pnp_recording_holdout_v1/nuscenes",
+        "--version",
+        "v1.0",
+        "--out-dir",
+        "/media/ee615/0F590B2C0F590B2C/sparsedrive/reproduction_assets/pnp_recording_holdout_v1/infos",
+        "--extra-tag",
+        "nuscenes",
+        "--skip-test"
+      ],
+      "seconds": 128.31015728600323,
+      "started_utc": "2026-12-11T04:45:01.119890+00:00",
+      "finished_utc": "2026-12-11T04:47:09.430047+00:00",
+      "outputs": {
+        "nuscenes_infos_val.pkl": "6db6e3b0516b5bf255353d8749ac711857551df4fd87c3534c6accffddb83ea3",
+        "nuscenes_infos_train.pkl": "ff315b1192f618572065cd862a9d3540f457b9aec1e80cdb9c486defe68226b6"
+      }
+    },
+    "../reproduction_assets/pnp_recording_holdout_v1/metadata_receipt.json": {
+      "selection_sha256": "756d35578d02ca75938b0d0c324649826617161b2813c883b2a02f8d59d71e93",
+      "source_metadata": "/tmp/eb-pnp-trainval-metadata.EYNuUOGd/v1.0-trainval",
+      "scene_count": 19,
+      "sample_count": 761,
+      "original_sample_data_rows": 58508,
+      "sweep_metadata_rows": 49376,
+      "sample_annotations": 18589,
+      "linked_complete_global_tables": [
+        "attribute",
+        "calibrated_sensor",
+        "category",
+        "instance",
+        "log",
+        "map",
+        "sensor",
+        "visibility"
+      ],
+      "maps_source": "/media/ee615/0F590B2C0F590B2C/sparsedrive/reproduction_assets/trainval06_eb_pnp_s1/nuscenes/maps",
+      "built_utc": "2026-12-10T05:46:49.257374+00:00"
+    }
+  }
+}

@@ -1,0 +1,583 @@
+{
+  "status": "NEW_RECORDING_HOLDOUT_EVALUATED",
+  "base_commit": "aafe80c0c301aaf6f104dfb79945cddc95009515",
+  "branch": "research/pnp-recording-holdout-v1",
+  "preregistration_commit": "2b3bd654596652d8be8497295962f41650c7f4ef",
+  "measurement_role": "Fixed-weight evaluation on project-held-out recording logs, official val subset.",
+  "models": {
+    "A0_H1": {
+      "source_checkpoint": {
+        "path": "ckpt/sparsedrive_stage2.pth",
+        "sha256": "a9786bd3398907666ef436b287b465d6de8c424467413648e4614e0b884db7ad",
+        "bytes": 1033678905
+      },
+      "training_seed": null,
+      "inference_rng_seed": 0
+    },
+    "A384_S0_H1": {
+      "source_checkpoint": {
+        "path": "work_dirs/pnp_joint_refinement_v1/seed0/a_long/iter_18432.pth",
+        "sha256": "195d1a63731363309d970a41c7d2d5110d879cff26f61a8ac08a8c346b810346",
+        "bytes": 1033716085
+      },
+      "training_seed": 0,
+      "inference_rng_seed": 0
+    },
+    "A384_S1_H1": {
+      "source_checkpoint": {
+        "path": "work_dirs/pnp_joint_refinement_v1/seed1/a_long/iter_18432.pth",
+        "sha256": "4d9a678dcd0025d825ac2ef70c207a167e846827cea0e336eb25250b0013df97",
+        "bytes": 1033716085
+      },
+      "training_seed": 1,
+      "inference_rng_seed": 1
+    }
+  },
+  "runs": {
+    "A0_H1": {
+      "source_checkpoint": {
+        "path": "ckpt/sparsedrive_stage2.pth",
+        "sha256": "a9786bd3398907666ef436b287b465d6de8c424467413648e4614e0b884db7ad",
+        "bytes": 1033678905
+      },
+      "training_seed": null,
+      "inference_rng_seed": 0,
+      "strict_load": "Checkpoint audit /media/ee615/0F590B2C0F590B2C/sparsedrive/reproduction_assets/sparsedrive_stage2.pth: 1324 tensors; missing=[]; unexpected=[]; shapes={}",
+      "bn_intervention": false,
+      "predictions": {
+        "path": "work_dirs/pnp_recording_holdout_v1/A0_H1/inference/predictions.pkl",
+        "bytes": 296324594,
+        "sha256": "e800c29043a3efaba16034bbf446a19a524a5372f48b90609681f2722bee0a42"
+      },
+      "inference": {
+        "argv": [
+          "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/.venv/bin/python",
+          "scripts/eval_nuscenes_keyframe_subset.py",
+          "projects/configs/pnp_recording_holdout/h1.py",
+          "ckpt/sparsedrive_stage2.pth",
+          "--manifest",
+          "docs/research/pnp_recording_holdout_v1/holdout_manifest.json",
+          "--dataset-root",
+          "../reproduction_assets/pnp_recording_holdout_v1/nuscenes",
+          "--val-infos",
+          "../reproduction_assets/pnp_recording_holdout_v1/infos/nuscenes_infos_val.pkl",
+          "--seed",
+          "0",
+          "--strict-checkpoint",
+          "--trusted-checkpoint-sha256",
+          "a9786bd3398907666ef436b287b465d6de8c424467413648e4614e0b884db7ad",
+          "--work-dir",
+          "work_dirs/pnp_recording_holdout_v1/A0_H1/inference",
+          "--inference-only"
+        ],
+        "preregistration": "2b3bd654596652d8be8497295962f41650c7f4ef",
+        "started_utc": "2026-12-11T04:47:22.121008+00:00",
+        "free_bytes_before": 19102199808,
+        "exit_code": 0,
+        "elapsed_s": 172.3997420403175,
+        "finished_utc": "2026-12-11T04:50:14.520750+00:00",
+        "free_bytes_after": 18805678080
+      },
+      "evaluation": {
+        "argv": [
+          "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/.venv/bin/python",
+          "scripts/eval_nuscenes_keyframe_subset.py",
+          "projects/configs/pnp_recording_holdout/h1.py",
+          "ckpt/sparsedrive_stage2.pth",
+          "--manifest",
+          "docs/research/pnp_recording_holdout_v1/holdout_manifest.json",
+          "--dataset-root",
+          "../reproduction_assets/pnp_recording_holdout_v1/nuscenes",
+          "--val-infos",
+          "../reproduction_assets/pnp_recording_holdout_v1/infos/nuscenes_infos_val.pkl",
+          "--seed",
+          "0",
+          "--strict-checkpoint",
+          "--trusted-checkpoint-sha256",
+          "a9786bd3398907666ef436b287b465d6de8c424467413648e4614e0b884db7ad",
+          "--work-dir",
+          "work_dirs/pnp_recording_holdout_v1/A0_H1/evaluation",
+          "--predictions",
+          "work_dirs/pnp_recording_holdout_v1/A0_H1/inference/predictions.pkl"
+        ],
+        "preregistration": "2b3bd654596652d8be8497295962f41650c7f4ef",
+        "started_utc": "2026-12-11T04:50:15.591170+00:00",
+        "free_bytes_before": 18805665792,
+        "exit_code": 0,
+        "elapsed_s": 517.0897207651287,
+        "finished_utc": "2026-12-11T04:58:52.680893+00:00",
+        "free_bytes_after": 18137116672
+      },
+      "sequence_sha256": "03cb14a783f652537bed9825e455a536c388974a17a0d22512972d9352acb778",
+      "resolved_inference_config": {
+        "path": "work_dirs/pnp_recording_holdout_v1/A0_H1/inference/resolved_config.py",
+        "bytes": 29696,
+        "sha256": "86c56f9cb1f4c5190c9c13e7db2d8699801e5c8361be4fab6b857fa65023731d"
+      },
+      "resolved_native_score_config": {
+        "path": "work_dirs/pnp_recording_holdout_v1/A0_H1/evaluation/resolved_config.py",
+        "bytes": 29698,
+        "sha256": "7b3ed517518515d34ccff02176459c07457a390708685793831d35967cf289f7"
+      },
+      "delivered_order": {
+        "path": "work_dirs/pnp_recording_holdout_v1/A0_H1/inference/actual_sample_order.json",
+        "bytes": 27495,
+        "sha256": "203271ec02fec7d8d7f7240f490d1adda3a44910dfd58648247ade69eff96e77"
+      },
+      "scene_boundaries": {
+        "path": "work_dirs/pnp_recording_holdout_v1/A0_H1/inference/scene_audit.json",
+        "bytes": 49607,
+        "sha256": "e43a16687465893fcc1976810d90130da1a71ae71e0200b2c961098d4efdd6f0"
+      },
+      "inference_provenance": {
+        "path": "work_dirs/pnp_recording_holdout_v1/A0_H1/inference/subset_provenance.json",
+        "bytes": 1132,
+        "sha256": "ae5f051c8d4bca54d7c61e8c97107044285813fd165bd07302bd86e57a65b5e1"
+      },
+      "inference_log": {
+        "path": "work_dirs/pnp_recording_holdout_v1/A0_H1/inference/eval.log",
+        "bytes": 63020,
+        "sha256": "5a082b635e520407cfd9f62874b7600c08050cff795697b3c29ba8b31455c7a7"
+      },
+      "native_scoring_log": {
+        "path": "work_dirs/pnp_recording_holdout_v1/A0_H1/evaluation/eval.log",
+        "bytes": 967519,
+        "sha256": "64258397ce85a7b9c68a15ce54354585aec3f282fc0e976ffc6780dd1d9b50ad"
+      },
+      "native_metrics": {
+        "path": "work_dirs/pnp_recording_holdout_v1/A0_H1/evaluation/metrics.json",
+        "bytes": 7702,
+        "sha256": "104d81b6fd4a83ff38a6a048e624de5b3d3b2a499929a37fd10c604509227b6b"
+      },
+      "native_score_outputs": [
+        {
+          "path": "work_dirs/pnp_recording_holdout_v1/A0_H1/evaluation/metrics_details.json",
+          "bytes": 75769,
+          "sha256": "aa0b17385470b43303dce599cdcfeaac6ede742dbd3e2b70232c042286cd17f3"
+        },
+        {
+          "path": "work_dirs/pnp_recording_holdout_v1/A0_H1/evaluation/metrics_summary.json",
+          "bytes": 5639,
+          "sha256": "187c5147b21aa8d4443d194237a44432a4ee369239d97c35678e73ac62ce82f6"
+        },
+        {
+          "path": "work_dirs/pnp_recording_holdout_v1/A0_H1/evaluation/results_nusc.json",
+          "bytes": 7840735,
+          "sha256": "75f04e78c2265246692264755aae26d9254c202a51669b15cf4fd1eba3ae30ed"
+        },
+        {
+          "path": "work_dirs/pnp_recording_holdout_v1/A0_H1/evaluation/submission_vector.json",
+          "bytes": 65973774,
+          "sha256": "c72b557f81bd6d1b8b1da99532195ab0cd37fde2d703cedfb1f7b27aa8b5e1b5"
+        }
+      ]
+    },
+    "A384_S0_H1": {
+      "source_checkpoint": {
+        "path": "work_dirs/pnp_joint_refinement_v1/seed0/a_long/iter_18432.pth",
+        "sha256": "195d1a63731363309d970a41c7d2d5110d879cff26f61a8ac08a8c346b810346",
+        "bytes": 1033716085
+      },
+      "training_seed": 0,
+      "inference_rng_seed": 0,
+      "strict_load": "Checkpoint audit /media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/work_dirs/pnp_joint_refinement_v1/seed0/a_long/iter_18432.pth: 1324 tensors; missing=[]; unexpected=[]; shapes={}",
+      "bn_intervention": false,
+      "predictions": {
+        "path": "work_dirs/pnp_recording_holdout_v1/A384_S0_H1/inference/predictions.pkl",
+        "bytes": 296774231,
+        "sha256": "894ff71abf558bbb094e5db1032ebbebaec0eda70be7226687282a414796cca6"
+      },
+      "inference": {
+        "argv": [
+          "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/.venv/bin/python",
+          "scripts/eval_nuscenes_keyframe_subset.py",
+          "projects/configs/pnp_recording_holdout/h1.py",
+          "work_dirs/pnp_joint_refinement_v1/seed0/a_long/iter_18432.pth",
+          "--manifest",
+          "docs/research/pnp_recording_holdout_v1/holdout_manifest.json",
+          "--dataset-root",
+          "../reproduction_assets/pnp_recording_holdout_v1/nuscenes",
+          "--val-infos",
+          "../reproduction_assets/pnp_recording_holdout_v1/infos/nuscenes_infos_val.pkl",
+          "--seed",
+          "0",
+          "--strict-checkpoint",
+          "--trusted-checkpoint-sha256",
+          "195d1a63731363309d970a41c7d2d5110d879cff26f61a8ac08a8c346b810346",
+          "--work-dir",
+          "work_dirs/pnp_recording_holdout_v1/A384_S0_H1/inference",
+          "--inference-only"
+        ],
+        "preregistration": "2b3bd654596652d8be8497295962f41650c7f4ef",
+        "started_utc": "2026-12-11T04:50:15.066305+00:00",
+        "free_bytes_before": 18805669888,
+        "exit_code": 0,
+        "elapsed_s": 186.11471431469545,
+        "finished_utc": "2026-12-11T04:53:21.181021+00:00",
+        "free_bytes_after": 18499706880
+      },
+      "evaluation": {
+        "argv": [
+          "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/.venv/bin/python",
+          "scripts/eval_nuscenes_keyframe_subset.py",
+          "projects/configs/pnp_recording_holdout/h1.py",
+          "work_dirs/pnp_joint_refinement_v1/seed0/a_long/iter_18432.pth",
+          "--manifest",
+          "docs/research/pnp_recording_holdout_v1/holdout_manifest.json",
+          "--dataset-root",
+          "../reproduction_assets/pnp_recording_holdout_v1/nuscenes",
+          "--val-infos",
+          "../reproduction_assets/pnp_recording_holdout_v1/infos/nuscenes_infos_val.pkl",
+          "--seed",
+          "0",
+          "--strict-checkpoint",
+          "--trusted-checkpoint-sha256",
+          "195d1a63731363309d970a41c7d2d5110d879cff26f61a8ac08a8c346b810346",
+          "--work-dir",
+          "work_dirs/pnp_recording_holdout_v1/A384_S0_H1/evaluation",
+          "--predictions",
+          "work_dirs/pnp_recording_holdout_v1/A384_S0_H1/inference/predictions.pkl"
+        ],
+        "preregistration": "2b3bd654596652d8be8497295962f41650c7f4ef",
+        "started_utc": "2026-12-11T04:58:54.687095+00:00",
+        "free_bytes_before": 18137112576,
+        "exit_code": 0,
+        "elapsed_s": 345.89242899697274,
+        "finished_utc": "2026-12-11T05:04:40.579525+00:00",
+        "free_bytes_after": 18054270976
+      },
+      "sequence_sha256": "03cb14a783f652537bed9825e455a536c388974a17a0d22512972d9352acb778",
+      "resolved_inference_config": {
+        "path": "work_dirs/pnp_recording_holdout_v1/A384_S0_H1/inference/resolved_config.py",
+        "bytes": 29706,
+        "sha256": "4478b785cbf6b47a8c1d793fac1f235759fc99e7f7f4d8c83a83ec6f105cdcb1"
+      },
+      "resolved_native_score_config": {
+        "path": "work_dirs/pnp_recording_holdout_v1/A384_S0_H1/evaluation/resolved_config.py",
+        "bytes": 29708,
+        "sha256": "9d9f6d040295ce02ec0d0938980ee4db2e68389c1500da53c7718ebd8acb5595"
+      },
+      "delivered_order": {
+        "path": "work_dirs/pnp_recording_holdout_v1/A384_S0_H1/inference/actual_sample_order.json",
+        "bytes": 27495,
+        "sha256": "203271ec02fec7d8d7f7240f490d1adda3a44910dfd58648247ade69eff96e77"
+      },
+      "scene_boundaries": {
+        "path": "work_dirs/pnp_recording_holdout_v1/A384_S0_H1/inference/scene_audit.json",
+        "bytes": 49607,
+        "sha256": "e43a16687465893fcc1976810d90130da1a71ae71e0200b2c961098d4efdd6f0"
+      },
+      "inference_provenance": {
+        "path": "work_dirs/pnp_recording_holdout_v1/A384_S0_H1/inference/subset_provenance.json",
+        "bytes": 1163,
+        "sha256": "3632d46643394eb8524d63e5b65afa9253351ecd81f21a8b99a1b8d08e17345d"
+      },
+      "inference_log": {
+        "path": "work_dirs/pnp_recording_holdout_v1/A384_S0_H1/inference/eval.log",
+        "bytes": 63061,
+        "sha256": "1da40382228884eeb48af37257b5645a2be65a176e3c421da6ffc51f0e4475c2"
+      },
+      "native_scoring_log": {
+        "path": "work_dirs/pnp_recording_holdout_v1/A384_S0_H1/evaluation/eval.log",
+        "bytes": 932444,
+        "sha256": "e9c66fe940930d686273eb48a9755edca1541058342e74393bf6af3777c69441"
+      },
+      "native_metrics": {
+        "path": "work_dirs/pnp_recording_holdout_v1/A384_S0_H1/evaluation/metrics.json",
+        "bytes": 7735,
+        "sha256": "3befab24ec23b6ef91d4f278ae980b05968587875b70ffc8d48212e13c43c1a4"
+      },
+      "native_score_outputs": [
+        {
+          "path": "work_dirs/pnp_recording_holdout_v1/A384_S0_H1/evaluation/metrics_details.json",
+          "bytes": 74334,
+          "sha256": "57ca08bb46d1d07eb59532db7e63e78270ccbdc4d8d27b5578f1848394008043"
+        },
+        {
+          "path": "work_dirs/pnp_recording_holdout_v1/A384_S0_H1/evaluation/metrics_summary.json",
+          "bytes": 5639,
+          "sha256": "52ecd8e6019205a26eb37ba253a07d9136e63ac601cebb60628fc37d8663e88b"
+        },
+        {
+          "path": "work_dirs/pnp_recording_holdout_v1/A384_S0_H1/evaluation/results_nusc.json",
+          "bytes": 7460602,
+          "sha256": "d0e1c87e8090681bc703e1417d5d4bea335c0be6d2e2ef1089cfac30be81be94"
+        },
+        {
+          "path": "work_dirs/pnp_recording_holdout_v1/A384_S0_H1/evaluation/submission_vector.json",
+          "bytes": 66001827,
+          "sha256": "ed765c02a38b67babeafec17da9216438143f3eabb1c17db943aaac457199f0c"
+        }
+      ]
+    },
+    "A384_S1_H1": {
+      "source_checkpoint": {
+        "path": "work_dirs/pnp_joint_refinement_v1/seed1/a_long/iter_18432.pth",
+        "sha256": "4d9a678dcd0025d825ac2ef70c207a167e846827cea0e336eb25250b0013df97",
+        "bytes": 1033716085
+      },
+      "training_seed": 1,
+      "inference_rng_seed": 1,
+      "strict_load": "Checkpoint audit /media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/work_dirs/pnp_joint_refinement_v1/seed1/a_long/iter_18432.pth: 1324 tensors; missing=[]; unexpected=[]; shapes={}",
+      "bn_intervention": false,
+      "predictions": {
+        "path": "work_dirs/pnp_recording_holdout_v1/A384_S1_H1/inference/predictions.pkl",
+        "bytes": 296435244,
+        "sha256": "dbe8fc8551bd8812fb7ddb8e20f47ad9288bcf2bb174164f9a2d5514a32681d9"
+      },
+      "inference": {
+        "argv": [
+          "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/.venv/bin/python",
+          "scripts/eval_nuscenes_keyframe_subset.py",
+          "projects/configs/pnp_recording_holdout/h1.py",
+          "work_dirs/pnp_joint_refinement_v1/seed1/a_long/iter_18432.pth",
+          "--manifest",
+          "docs/research/pnp_recording_holdout_v1/holdout_manifest.json",
+          "--dataset-root",
+          "../reproduction_assets/pnp_recording_holdout_v1/nuscenes",
+          "--val-infos",
+          "../reproduction_assets/pnp_recording_holdout_v1/infos/nuscenes_infos_val.pkl",
+          "--seed",
+          "1",
+          "--strict-checkpoint",
+          "--trusted-checkpoint-sha256",
+          "4d9a678dcd0025d825ac2ef70c207a167e846827cea0e336eb25250b0013df97",
+          "--work-dir",
+          "work_dirs/pnp_recording_holdout_v1/A384_S1_H1/inference",
+          "--inference-only"
+        ],
+        "preregistration": "2b3bd654596652d8be8497295962f41650c7f4ef",
+        "started_utc": "2026-12-11T04:53:21.723657+00:00",
+        "free_bytes_before": 18499686400,
+        "exit_code": 0,
+        "elapsed_s": 306.014662113972,
+        "finished_utc": "2026-12-11T04:58:27.738324+00:00",
+        "free_bytes_after": 18137165824
+      },
+      "evaluation": {
+        "argv": [
+          "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/.venv/bin/python",
+          "scripts/eval_nuscenes_keyframe_subset.py",
+          "projects/configs/pnp_recording_holdout/h1.py",
+          "work_dirs/pnp_joint_refinement_v1/seed1/a_long/iter_18432.pth",
+          "--manifest",
+          "docs/research/pnp_recording_holdout_v1/holdout_manifest.json",
+          "--dataset-root",
+          "../reproduction_assets/pnp_recording_holdout_v1/nuscenes",
+          "--val-infos",
+          "../reproduction_assets/pnp_recording_holdout_v1/infos/nuscenes_infos_val.pkl",
+          "--seed",
+          "1",
+          "--strict-checkpoint",
+          "--trusted-checkpoint-sha256",
+          "4d9a678dcd0025d825ac2ef70c207a167e846827cea0e336eb25250b0013df97",
+          "--work-dir",
+          "work_dirs/pnp_recording_holdout_v1/A384_S1_H1/evaluation",
+          "--predictions",
+          "work_dirs/pnp_recording_holdout_v1/A384_S1_H1/inference/predictions.pkl"
+        ],
+        "preregistration": "2b3bd654596652d8be8497295962f41650c7f4ef",
+        "started_utc": "2026-12-11T05:02:16.294968+00:00",
+        "free_bytes_before": 18062651392,
+        "exit_code": 0,
+        "elapsed_s": 384.4038705509156,
+        "finished_utc": "2026-12-11T05:08:40.698838+00:00",
+        "free_bytes_after": 17988096000
+      },
+      "sequence_sha256": "03cb14a783f652537bed9825e455a536c388974a17a0d22512972d9352acb778",
+      "resolved_inference_config": {
+        "path": "work_dirs/pnp_recording_holdout_v1/A384_S1_H1/inference/resolved_config.py",
+        "bytes": 29706,
+        "sha256": "eca3c055a10320e116b93b7a62ba8e42129c349431e421d44042666acc2671d6"
+      },
+      "resolved_native_score_config": {
+        "path": "work_dirs/pnp_recording_holdout_v1/A384_S1_H1/evaluation/resolved_config.py",
+        "bytes": 29708,
+        "sha256": "111b1b29a36a19738b56eeccb5a36abc1d1ee0a5d91e7a7b2bb4de51627bd7e8"
+      },
+      "delivered_order": {
+        "path": "work_dirs/pnp_recording_holdout_v1/A384_S1_H1/inference/actual_sample_order.json",
+        "bytes": 27495,
+        "sha256": "203271ec02fec7d8d7f7240f490d1adda3a44910dfd58648247ade69eff96e77"
+      },
+      "scene_boundaries": {
+        "path": "work_dirs/pnp_recording_holdout_v1/A384_S1_H1/inference/scene_audit.json",
+        "bytes": 49607,
+        "sha256": "e43a16687465893fcc1976810d90130da1a71ae71e0200b2c961098d4efdd6f0"
+      },
+      "inference_provenance": {
+        "path": "work_dirs/pnp_recording_holdout_v1/A384_S1_H1/inference/subset_provenance.json",
+        "bytes": 1163,
+        "sha256": "b07eed3c0b0f2a37561227661db3a375d3ad6bea373c97e141df99fd4bbf3621"
+      },
+      "inference_log": {
+        "path": "work_dirs/pnp_recording_holdout_v1/A384_S1_H1/inference/eval.log",
+        "bytes": 63061,
+        "sha256": "8084f14745bf3ac9ffd7dcbd4ad9c4b741ba6df427d55b7c7c0e601a0e8a434c"
+      },
+      "native_scoring_log": {
+        "path": "work_dirs/pnp_recording_holdout_v1/A384_S1_H1/evaluation/eval.log",
+        "bytes": 932908,
+        "sha256": "ca5f5046653d167fe6802abb4ce28c7f95561567a9fac6a268f32eada26fc556"
+      },
+      "native_metrics": {
+        "path": "work_dirs/pnp_recording_holdout_v1/A384_S1_H1/evaluation/metrics.json",
+        "bytes": 7730,
+        "sha256": "8a4c006a22d60fd52e1d515547117b9d9f67f9a22c160f289e45d100f70ff266"
+      },
+      "native_score_outputs": [
+        {
+          "path": "work_dirs/pnp_recording_holdout_v1/A384_S1_H1/evaluation/metrics_details.json",
+          "bytes": 74219,
+          "sha256": "0a494f45a77f5f70cf04ff6d29e4a4a5b9fe4f0a7f71e4eb2c201d4dd4c4f417"
+        },
+        {
+          "path": "work_dirs/pnp_recording_holdout_v1/A384_S1_H1/evaluation/metrics_summary.json",
+          "bytes": 5657,
+          "sha256": "8ad7dafaebdab42ff818394b20398e7d1cd9a47dfa0ce2e29a267014175d2d90"
+        },
+        {
+          "path": "work_dirs/pnp_recording_holdout_v1/A384_S1_H1/evaluation/results_nusc.json",
+          "bytes": 7333241,
+          "sha256": "ee56647e24f83cf2f455972908c5ac0bbc3d69d58ca1b43711a15341e05cced0"
+        },
+        {
+          "path": "work_dirs/pnp_recording_holdout_v1/A384_S1_H1/evaluation/submission_vector.json",
+          "bytes": 66052693,
+          "sha256": "f9f12b85d179405c93962a41a17bceb155684d2624d3f684b0a3f736d6b442b2"
+        }
+      ]
+    }
+  },
+  "input_data": {
+    "path": "docs/research/pnp_recording_holdout_v1/holdout_manifest.json",
+    "bytes": 1212795,
+    "sha256": "fb86240d6240a02a6964536673b89477d3b5f8345c9abb4fb5053e3644485552"
+  },
+  "download": {
+    "path": "docs/research/pnp_recording_holdout_v1/download_manifest.json",
+    "bytes": 43070,
+    "sha256": "1a9849d99906a1afdf41c82868f318ea7eb927e93fe1fdfa8c6402ff80f1bc3c"
+  },
+  "resolved_config_signature_excluding_workdir": "a60ca5bb1adb474a9ce49381bac19d7da2e72890852522b7368010a4a916a750",
+  "primary_metric": "(car_EPA + pedestrian_EPA)/2; A384_S0_H1 - A0_H1 and A384_S1_H1 - A0_H1",
+  "native_metric_table": {
+    "path": "docs/research/pnp_recording_holdout_v1/metrics.csv",
+    "bytes": 9363,
+    "sha256": "cfd6acecf89e716067f87d39c4b2fda236cdb0508ea9601a0499558175115b43"
+  },
+  "paired_forecasts": {
+    "path": "docs/research/pnp_recording_holdout_v1/paired_forecast_results.json",
+    "bytes": 10392,
+    "sha256": "9877dde1f85fc6f4fb8db237e9eb4cee7f658279128928f367c996b46a5a38e4"
+  },
+  "report": {
+    "path": "docs/research/pnp_recording_holdout_v1/README.md",
+    "bytes": 6304,
+    "sha256": "6f2a401a20a62fad342045f8c2a478aadc91ad153e090d479d601975f7e28752"
+  },
+  "protocol": {
+    "path": "docs/research/pnp_recording_holdout_v1/protocol.md",
+    "bytes": 8364,
+    "sha256": "847daf84726ec4acddd93546327a1b03a93bfb6cab6734df281455c7128a082f"
+  },
+  "config": {
+    "path": "projects/configs/pnp_recording_holdout/h1.py",
+    "bytes": 574,
+    "sha256": "a29e60aa03b4f2f1e5a221b0d21667975112416e77ffbae762f7929a3394e733"
+  },
+  "implementation": [
+    {
+      "path": "projects/configs/pnp_recording_holdout/h1.py",
+      "bytes": 574,
+      "sha256": "a29e60aa03b4f2f1e5a221b0d21667975112416e77ffbae762f7929a3394e733"
+    },
+    {
+      "path": "reproduction/h1_archive.py",
+      "bytes": 9010,
+      "sha256": "186eacf4c10fc3fd766e6b771c72bab51da8e0422fa8b2f36a5689fbc64a8a31"
+    },
+    {
+      "path": "reproduction/h1_data.py",
+      "bytes": 22476,
+      "sha256": "338dfd00578ed10a0b677a81e4d3e26e04c277b6285b537f7b0f2e16c52c65a6"
+    },
+    {
+      "path": "reproduction/h1_fetch.py",
+      "bytes": 42041,
+      "sha256": "0b843eee0a516a2d3d6a541471de94d2624f60935ae701acca56462935a703b1"
+    },
+    {
+      "path": "reproduction/h1_resources.py",
+      "bytes": 2470,
+      "sha256": "cfd473046cb5225f0a9ef64808e585d780c03e651160d58c56ab9b5cce71d9ae"
+    },
+    {
+      "path": "reproduction/h1_select.py",
+      "bytes": 13197,
+      "sha256": "a0bcdc0c238af49be8594b566c3ae55d7fffff003c9a093242af911b95342cd0"
+    },
+    {
+      "path": "reproduction/h1_stats.py",
+      "bytes": 16560,
+      "sha256": "f502fda512f120f7911c6bd87518004ba7f0d6ecfad4037af5773060b467beda"
+    },
+    {
+      "path": "reproduction/run_h1.py",
+      "bytes": 11982,
+      "sha256": "7dd5bfa473f7423a46f7dc262dbee02a966e6aa5f2a7359d0e85d767cccf4f08"
+    },
+    {
+      "path": "scripts/audit_nuscenes_keyframe_subset.py",
+      "bytes": 7453,
+      "sha256": "11ebf07692c2f3fad2720f8f276f83eb9ed5cb3a9fe3d42a1bd3eb9ab6cc712d"
+    },
+    {
+      "path": "scripts/eval_nuscenes_keyframe_subset.py",
+      "bytes": 9791,
+      "sha256": "3113a5aa5c9b8ddf8406951d70c2141d9c060505eeca82227face21067321d0d"
+    }
+  ],
+  "official_anchor_files": [
+    {
+      "path": "data/kmeans_eval/kmeans_det_900.npy",
+      "bytes": 39728,
+      "sha256": "ee499cd401d1308ceab829e2a1bd641de7c5aa5027e43f2368eec67ecdf0c5a5"
+    },
+    {
+      "path": "data/kmeans_eval/kmeans_map_100.npy",
+      "bytes": 16128,
+      "sha256": "405353e450b806eb191acc98de5efe5132351f211c5a20c582c7a3afb18e363f"
+    },
+    {
+      "path": "data/kmeans_eval/kmeans_motion_6.npy",
+      "bytes": 5888,
+      "sha256": "b343adc2fc84d10e556bf7698ce840887ab25111c999563088982f05236a97cb"
+    },
+    {
+      "path": "data/kmeans_eval/kmeans_plan_6.npy",
+      "bytes": 992,
+      "sha256": "eba94f7656ee90dfce22b1f95217f757fbcc6950988a968017f713c9b956efc6"
+    }
+  ],
+  "new_training_runs": 0,
+  "new_optimizer_updates": 0,
+  "new_full_checkpoints": 0,
+  "new_successful_full_h1_inferences": 3,
+  "new_s1_inferences": 0,
+  "new_h1_native_evaluations": 3,
+  "model_stage_failures": {},
+  "source_project_decisions": [
+    "TASK_UTILITY_HYPOTHESIS_NOT_ESTABLISHED",
+    "STRUCTURAL_HYPOTHESIS_NOT_ESTABLISHED",
+    "INDEPENDENT_HOLDOUT_NOT_AVAILABLE"
+  ],
+  "holdout_reuse_disclosure_required": true,
+  "command": [
+    ".venv/bin/python",
+    "-m",
+    "reproduction.run_h1",
+    "--stage",
+    "suite"
+  ]
+}

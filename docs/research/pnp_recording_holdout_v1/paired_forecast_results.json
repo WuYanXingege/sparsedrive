@@ -1,0 +1,290 @@
+{
+  "scope": "RECORDING_HOLDOUT_RESULTS",
+  "status": "BOTH_DIRECT_RECORDING_PAIRS_COMPUTED",
+  "shared_reference": "A0_H1",
+  "frames": 761,
+  "scenes": 19,
+  "logs": 10,
+  "holdout_manifest": {
+    "path": "docs/research/pnp_recording_holdout_v1/holdout_manifest.json",
+    "bytes": 1212795,
+    "sha256": "fb86240d6240a02a6964536673b89477d3b5f8345c9abb4fb5053e3644485552"
+  },
+  "sample_sequence_sha256": "03cb14a783f652537bed9825e455a536c388974a17a0d22512972d9352acb778",
+  "inputs": {
+    "A0_H1": {
+      "predictions": {
+        "path": "work_dirs/pnp_recording_holdout_v1/A0_H1/inference/predictions.pkl",
+        "bytes": 296324594,
+        "sha256": "e800c29043a3efaba16034bbf446a19a524a5372f48b90609681f2722bee0a42"
+      },
+      "checkpoint_sha256": "a9786bd3398907666ef436b287b465d6de8c424467413648e4614e0b884db7ad"
+    },
+    "A384_S0_H1": {
+      "predictions": {
+        "path": "work_dirs/pnp_recording_holdout_v1/A384_S0_H1/inference/predictions.pkl",
+        "bytes": 296774231,
+        "sha256": "894ff71abf558bbb094e5db1032ebbebaec0eda70be7226687282a414796cca6"
+      },
+      "checkpoint_sha256": "195d1a63731363309d970a41c7d2d5110d879cff26f61a8ac08a8c346b810346"
+    },
+    "A384_S1_H1": {
+      "predictions": {
+        "path": "work_dirs/pnp_recording_holdout_v1/A384_S1_H1/inference/predictions.pkl",
+        "bytes": 296435244,
+        "sha256": "dbe8fc8551bd8812fb7ddb8e20f47ad9288bcf2bb174164f9a2d5514a32681d9"
+      },
+      "checkpoint_sha256": "4d9a678dcd0025d825ac2ef70c207a167e846827cea0e336eb25250b0013df97"
+    }
+  },
+  "matching": "Independently match same-class decoded centers (score >=0.2; XY <=2 m) for each model. Intersect the same sample token and GT row. Require a complete 12-step future.",
+  "error": "Six decoded 12-step planar modes. minADE and minFDE use independent minimum-error modes. GT future displacements accumulated once. Difference = treatment minus A0, metres.",
+  "bootstrap": {
+    "cluster": "log_token",
+    "paired": true,
+    "draw_unit": "represented recording, all of its contributing scenes",
+    "draws": 2000,
+    "rng_seed": 0,
+    "estimator": "pooled target-weighted mean of paired errors",
+    "interval": "percentile [2.5%,97.5%]; unavailable below two contributing recording logs",
+    "limits": "Conditional on frozen model weights and common GT. No EPA or training-seed interval."
+  },
+  "pairs": {
+    "A384_S0_H1": {
+      "treatment": "A384_S0_H1",
+      "reference": "A0_H1",
+      "classes": {
+        "car": {
+          "eligible": 2883,
+          "matched": {
+            "A384_S0_H1": 1994,
+            "A0_H1": 2013
+          },
+          "common": 1922,
+          "common_over_eligible": 0.6666666666666666,
+          "common_over_union_matched": 0.9218225419664269,
+          "common_frames": 444,
+          "common_means": {
+            "A384_S0_H1": {
+              "min_ade_m": 1.0414598981630068,
+              "min_fde_m": 1.6590395666780622
+            },
+            "A0_H1": {
+              "min_ade_m": 0.9089583859146187,
+              "min_fde_m": 1.4423740401783498
+            }
+          },
+          "difference": {
+            "min_ade_m": {
+              "mean": 0.13250151224838794,
+              "ci95_low": 0.06962460670876794,
+              "ci95_high": 0.2436879865180464,
+              "targets": 1922,
+              "logs": 10,
+              "ci_status": "ESTIMATED"
+            },
+            "min_fde_m": {
+              "mean": 0.21666552649971238,
+              "ci95_low": 0.07504696620567991,
+              "ci95_high": 0.44779864447245776,
+              "targets": 1922,
+              "logs": 10,
+              "ci_status": "ESTIMATED"
+            }
+          },
+          "treatment_only": 72,
+          "reference_only": 91,
+          "union_matched": 2085,
+          "common_scenes": 19,
+          "common_logs": 10,
+          "common_targets_by_log": {
+            "485a0831e0964529b0b45d476139c68b": 518,
+            "783683d957054175bda1b326453a13f4": 79,
+            "8c66d9d518c54aed98dce7e3095501bc": 146,
+            "a5bb7f9dd1884f1ea0de299caefe7ef4": 119,
+            "bd38be48fba140f1941bf7c84a33255d": 408,
+            "ca6d14b008ed4e0bb6b1eaaedadbd6c1": 292,
+            "d31dc715d1c34b99bd5afb0e3aea26ed": 59,
+            "e55205b1f2894b49957905d7ddfdb96d": 72,
+            "e60234ec7c324789ac7c8441a5e49731": 106,
+            "f61e86a4241b484484da143725dce8fc": 123
+          }
+        },
+        "pedestrian": {
+          "eligible": 1233,
+          "matched": {
+            "A384_S0_H1": 739,
+            "A0_H1": 743
+          },
+          "common": 683,
+          "common_over_eligible": 0.5539334955393349,
+          "common_over_union_matched": 0.8548185231539425,
+          "common_frames": 230,
+          "common_means": {
+            "A384_S0_H1": {
+              "min_ade_m": 1.270049249884605,
+              "min_fde_m": 2.089773425532019
+            },
+            "A0_H1": {
+              "min_ade_m": 1.1089536622397547,
+              "min_fde_m": 1.8432631290801726
+            }
+          },
+          "difference": {
+            "min_ade_m": {
+              "mean": 0.16109558764485016,
+              "ci95_low": -0.06884521855753299,
+              "ci95_high": 0.6117269125449696,
+              "targets": 683,
+              "logs": 10,
+              "ci_status": "ESTIMATED"
+            },
+            "min_fde_m": {
+              "mean": 0.24651029645184624,
+              "ci95_low": -0.1964669145889827,
+              "ci95_high": 1.0646373326131982,
+              "targets": 683,
+              "logs": 10,
+              "ci_status": "ESTIMATED"
+            }
+          },
+          "treatment_only": 56,
+          "reference_only": 60,
+          "union_matched": 799,
+          "common_scenes": 13,
+          "common_logs": 10,
+          "common_targets_by_log": {
+            "485a0831e0964529b0b45d476139c68b": 80,
+            "783683d957054175bda1b326453a13f4": 7,
+            "8c66d9d518c54aed98dce7e3095501bc": 27,
+            "a5bb7f9dd1884f1ea0de299caefe7ef4": 181,
+            "bd38be48fba140f1941bf7c84a33255d": 16,
+            "ca6d14b008ed4e0bb6b1eaaedadbd6c1": 41,
+            "d31dc715d1c34b99bd5afb0e3aea26ed": 194,
+            "e55205b1f2894b49957905d7ddfdb96d": 10,
+            "e60234ec7c324789ac7c8441a5e49731": 40,
+            "f61e86a4241b484484da143725dce8fc": 87
+          }
+        }
+      }
+    },
+    "A384_S1_H1": {
+      "treatment": "A384_S1_H1",
+      "reference": "A0_H1",
+      "classes": {
+        "car": {
+          "eligible": 2883,
+          "matched": {
+            "A384_S1_H1": 1985,
+            "A0_H1": 2013
+          },
+          "common": 1934,
+          "common_over_eligible": 0.6708289975719737,
+          "common_over_union_matched": 0.937015503875969,
+          "common_frames": 439,
+          "common_means": {
+            "A384_S1_H1": {
+              "min_ade_m": 0.975343187445556,
+              "min_fde_m": 1.5970824937083767
+            },
+            "A0_H1": {
+              "min_ade_m": 0.895372034986715,
+              "min_fde_m": 1.420530231230026
+            }
+          },
+          "difference": {
+            "min_ade_m": {
+              "mean": 0.079971152458841,
+              "ci95_low": 0.017788698160686647,
+              "ci95_high": 0.13805028035651554,
+              "targets": 1934,
+              "logs": 10,
+              "ci_status": "ESTIMATED"
+            },
+            "min_fde_m": {
+              "mean": 0.17655226247835093,
+              "ci95_low": 0.03995647550223896,
+              "ci95_high": 0.33733663439420253,
+              "targets": 1934,
+              "logs": 10,
+              "ci_status": "ESTIMATED"
+            }
+          },
+          "treatment_only": 51,
+          "reference_only": 79,
+          "union_matched": 2064,
+          "common_scenes": 19,
+          "common_logs": 10,
+          "common_targets_by_log": {
+            "485a0831e0964529b0b45d476139c68b": 521,
+            "783683d957054175bda1b326453a13f4": 87,
+            "8c66d9d518c54aed98dce7e3095501bc": 146,
+            "a5bb7f9dd1884f1ea0de299caefe7ef4": 119,
+            "bd38be48fba140f1941bf7c84a33255d": 411,
+            "ca6d14b008ed4e0bb6b1eaaedadbd6c1": 296,
+            "d31dc715d1c34b99bd5afb0e3aea26ed": 54,
+            "e55205b1f2894b49957905d7ddfdb96d": 74,
+            "e60234ec7c324789ac7c8441a5e49731": 105,
+            "f61e86a4241b484484da143725dce8fc": 121
+          }
+        },
+        "pedestrian": {
+          "eligible": 1233,
+          "matched": {
+            "A384_S1_H1": 746,
+            "A0_H1": 743
+          },
+          "common": 694,
+          "common_over_eligible": 0.5628548256285483,
+          "common_over_union_matched": 0.8729559748427673,
+          "common_frames": 235,
+          "common_means": {
+            "A384_S1_H1": {
+              "min_ade_m": 1.2819714437306007,
+              "min_fde_m": 2.1610660915752185
+            },
+            "A0_H1": {
+              "min_ade_m": 1.1238400551012477,
+              "min_fde_m": 1.8707845862066852
+            }
+          },
+          "difference": {
+            "min_ade_m": {
+              "mean": 0.15813138862935291,
+              "ci95_low": -0.0453082062546137,
+              "ci95_high": 0.47634753925284246,
+              "targets": 694,
+              "logs": 10,
+              "ci_status": "ESTIMATED"
+            },
+            "min_fde_m": {
+              "mean": 0.2902815053685332,
+              "ci95_low": -0.08770037661038252,
+              "ci95_high": 0.8747949922253638,
+              "targets": 694,
+              "logs": 10,
+              "ci_status": "ESTIMATED"
+            }
+          },
+          "treatment_only": 52,
+          "reference_only": 49,
+          "union_matched": 795,
+          "common_scenes": 14,
+          "common_logs": 10,
+          "common_targets_by_log": {
+            "485a0831e0964529b0b45d476139c68b": 77,
+            "783683d957054175bda1b326453a13f4": 5,
+            "8c66d9d518c54aed98dce7e3095501bc": 27,
+            "a5bb7f9dd1884f1ea0de299caefe7ef4": 189,
+            "bd38be48fba140f1941bf7c84a33255d": 22,
+            "ca6d14b008ed4e0bb6b1eaaedadbd6c1": 35,
+            "d31dc715d1c34b99bd5afb0e3aea26ed": 194,
+            "e55205b1f2894b49957905d7ddfdb96d": 10,
+            "e60234ec7c324789ac7c8441a5e49731": 48,
+            "f61e86a4241b484484da143725dce8fc": 87
+          }
+        }
+      }
+    }
+  }
+}
