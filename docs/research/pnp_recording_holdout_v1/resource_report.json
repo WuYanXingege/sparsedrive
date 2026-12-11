@@ -144,5 +144,9 @@
       "maps_source": "/media/ee615/0F590B2C0F590B2C/sparsedrive/reproduction_assets/trainval06_eb_pnp_s1/nuscenes/maps",
       "built_utc": "2026-12-10T05:46:49.257374+00:00"
     }
-  }
+  },
+  "physical_network_measurement_status": "INCOMPLETE_INTERFACE_COVERAGE",
+  "physical_network_measurement_limit": "The host changed network interfaces. Interface deltas do not cover the entire transfer; HTTP bodies are metered and a 1 GiB allowance was reserved for transport/control overhead.",
+  "disk_sampling_limit": "The sampled peak excludes unobserved transient changes during process/session interruptions.",
+  "parallel_native_scoring": "A384 seed 0 and seed 1 CPU scoring overlapped using existing predictions. No additional model inference."
 }

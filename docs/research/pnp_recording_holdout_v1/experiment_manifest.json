@@ -473,8 +473,8 @@
   },
   "report": {
     "path": "docs/research/pnp_recording_holdout_v1/README.md",
-    "bytes": 6304,
-    "sha256": "6f2a401a20a62fad342045f8c2a478aadc91ad153e090d479d601975f7e28752"
+    "bytes": 8069,
+    "sha256": "c7cbe40bb5ef523a7dbaa50fdc6d72760e839ea4a2985b283668de5e2f5f7a3f"
   },
   "protocol": {
     "path": "docs/research/pnp_recording_holdout_v1/protocol.md",
@@ -579,5 +579,10 @@
     "reproduction.run_h1",
     "--stage",
     "suite"
-  ]
+  ],
+  "resource_report": {
+    "path": "docs/research/pnp_recording_holdout_v1/resource_report.json",
+    "bytes": 6638,
+    "sha256": "d23ccbae6a0b3d45c4026b46ff029b1905afd1df33e6803692c14e98a589c186"
+  }
 }
