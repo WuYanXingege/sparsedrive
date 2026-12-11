@@ -132,7 +132,13 @@ def main():
         if r["sample_token"] in wanted and r["is_key_frame"] and Path(r["filename"]).parts[1] in CHANNELS)
     assert len(whitelist)==7*len(tokens) and len(whitelist)==len(set(whitelist))
     ROOT.mkdir(parents=True,exist_ok=True)
-    (ROOT/"required_sensor_files.txt").write_text("\n".join(whitelist)+"\n")
+    whitelist_path=ROOT/"required_sensor_files.txt"
+    whitelist_text="\n".join(whitelist)+"\n"
+    if whitelist_path.exists():
+        if whitelist_path.read_text()!=whitelist_text:
+            raise ValueError("Existing acquisition filename whitelist differs")
+    else:
+        whitelist_path.write_text(whitelist_text)
     old_train = old["S1"]["splits"]["train"]["scenes"]
     out = dict(status="BLIND_ACQUISITION_SELECTION",acquisition_split="train",dataset_name="T2_expanded_train_v1",base_commit=BASE,
         metadata_root=str(metadata),metadata_table_sha256=h1["selection_audit"]["metadata_table_sha256"],
@@ -155,10 +161,14 @@ def main():
         used_log_tokens=sorted(excluded_logs),used_scene_tokens=sorted(excluded_scenes),
         splits={"train":dict(scene_count=len(selected),sample_count=len(tokens),scenes=selected)})
     path=ROOT/"selection.json"
-    if path.exists() and read(path)!=out:
-        assert read(path)["status"] == "BLIND_ACQUISITION_SELECTION"
-    path.write_text(json.dumps(out,indent=2)+"\n")
-    (REPORT/"dataset_manifest.json").write_text(json.dumps(out,indent=2)+"\n")
+    if path.exists():
+        if read(path)!=out:
+            raise ValueError("Existing acquisition selection differs")
+    else:
+        path.write_text(json.dumps(out,indent=2)+"\n")
+    manifest=REPORT/"dataset_manifest.json"
+    if not manifest.exists() or read(manifest).get("status")!="DATA_ACCEPTED":
+        manifest.write_text(json.dumps(out,indent=2)+"\n")
     print({k:out[k] for k in ("candidate_scene_count","candidate_log_count","scene_count","log_count","sample_count","location_scenes","location_logs","s1_train_retained_after_recording_check","resource_plan")})
 
 

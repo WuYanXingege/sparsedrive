@@ -120,12 +120,17 @@ def main():
     (REPORT/"training_state_audit.json").write_text(json.dumps(state,indent=2)+"\n")
     manifest=dict(status="EXPANDED_STAGE2_BASELINE_TRAINED",base_commit=BASE,
         protocol_freeze=read(WORK/"protocol_freeze.json"),new_formal_training_runs=2,
-        smoke_runs=1,new_successful_complete_inferences=4,training=training,runs=runs,
+        smoke_runs=1,smoke=read(WORK/"smoke/completed.json"),
+        new_successful_complete_inferences=4,training=training,runs=runs,
         dataset=artifact(REPORT/"dataset_manifest.json"),initialization=artifact(REPORT/"initialization_audit.json"),
+        schedule_preflight=read(WORK/"schedule_check.json"),
+        preparation_recovery_events=read(WORK/"preparation_recovery_events.json"),
+        protocol=artifact(REPORT/"training_protocol.md"),
         paired_forecasts=artifact(REPORT/"paired_forecast_results.json"))
     (REPORT/"experiment_manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
     # Rendering and resource finalization are intentionally data driven after all fixed runs.
     print("T2 complete: two final checkpoints and four native evaluations; statistics written",flush=True)
+    subprocess.run([".venv/bin/python","-m","reproduction.t2_report"],check=True)
 
 
 if __name__=="__main__":

@@ -1,5 +1,5 @@
 """Build a train-only T2 subset with original nuScenes metadata and SparseDrive converter."""
-from collections import Counter
+from collections import Counter, defaultdict
 import json
 import os
 from pathlib import Path
@@ -75,6 +75,13 @@ def main():
     with (INFOS/"nuscenes_infos_val.pkl").open("rb") as f:
         assert not pickle.load(f)["infos"]
     validation=Counter()
+    grouped=defaultdict(list)
+    for i,r in enumerate(rows):
+        grouped[int(ds.flag[i])].append((i,r["scene_token"]))
+    for group in grouped.values():
+        assert len({scene for _,scene in group})==1
+        assert [i for i,_ in group]==list(range(group[0][0],group[-1][0]+1))
+    validation["native_sequence_groups"]=len(grouped)
     for i,r in enumerate(rows):
         ann=ds.get_ann_info(i)
         assert len(ann["gt_agent_fut_trajs"])==len(ann["gt_labels_3d"])
@@ -95,7 +102,7 @@ def main():
         original_converter_receipt=read(ROOT/"converter_receipt.json"),
         all_seven_keyframes_verified=True,train_val_log_overlap=[],
         sensor_file_receipts=records)
-    (REPORT/"dataset_manifest.json").write_text(json.dumps(result,indent=2)+"\n")
+    data.write(REPORT/"dataset_manifest.json",result)
     print("T2 DATA_ACCEPTED",len(ds),selection["scene_count"],selection["log_count"],flush=True)
 
 

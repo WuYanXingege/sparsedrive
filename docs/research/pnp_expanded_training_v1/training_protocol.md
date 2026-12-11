@@ -50,3 +50,21 @@ microbatch 为 1，累积 48，AdamW 基础 LR 3e-4、backbone 倍率 0.1、weig
 .venv/bin/python -m reproduction.t2_initialization
 .venv/bin/python -m reproduction.run_t2
 ```
+
+### 检查和恢复命令
+
+长任务由本轮专用临时用户服务执行。服务完成后自动回收，日志和本轮资产持续保存在运行目录。下载交接发生在已完成包的 CRC 收据之后，交接时尚未闭合的 HTTP 请求继续计入上界。
+
+```bash
+systemctl --user status sparsedrive-t2-keyframes.service
+systemctl --user status sparsedrive-t2-pipeline.service
+systemctl --user status sparsedrive-t2-resources.service
+tail -f work_dirs/pnp_expanded_training_v1/acquisition.log
+tail -f work_dirs/pnp_expanded_training_v1/pipeline.log
+tail -f work_dirs/pnp_expanded_training_v1/seed0/train-0.log
+tail -f work_dirs/pnp_expanded_training_v1/seed1/train-0.log
+```
+
+下载失败时，先核查 download_manifest.json 的响应体、未决预约、缺失成员与预算，再执行同一 t2_fetch fetch 入口。训练中断时，检查对应 seed 的 latest_checkpoint.json，使用 run_t2 入口继续；它将向原生训练 CLI 传入已登记 checkpoint 的 --resume-from。已完成的短跑、正式训练和评测阶段通过本轮完成收据跳过。遇到未登记的中断预测目录时先检查完整性，保留可验证的成功产物后继续。
+
+正式日程的独立 hook 核对已实际完成，未调用 optimizer.step。840 个更新位置、40320 微步预算和 72 次 warmup 均通过核对；重复相同成功更新计数时 LR 恒定。具体数值保存在运行目录的 schedule_check.json，最终实验清单登记该项证据。

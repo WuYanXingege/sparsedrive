@@ -8,7 +8,7 @@ import sys
 import time
 
 from reproduction.t2_select import ROOT, REPORT, WORK
-from reproduction.h1_select import read
+from reproduction.h1_fetch import read_changing_json as read
 from reproduction.checkpoints import sha256 as digest
 from reproduction.pnp_diagnosis_manifest import artifact
 
@@ -53,6 +53,8 @@ def train(seed,smoke=False):
     audit=read(directory/"training_state_audit.json")
     expected=192 if smoke else 40320
     assert audit["state"]["micro_iters"]==expected
+    assert audit["state"]["optimizer_attempts"]==expected//48
+    assert audit["state"]["successful_updates"]>0
     assert audit["motion_gradient"] and audit["pretrained_backbone_bn_running_statistics_unchanged"]
     record.update(actual_microsteps=expected,state_audit=artifact(directory/"training_state_audit.json"),
                   actual_successful_updates=audit["state"]["successful_updates"],
@@ -105,6 +107,8 @@ def main():
     while read(manifest).get("status")!="DATA_ACCEPTED":
         time.sleep(15)
     accepted=read(manifest)
+    assert subprocess.check_output(["git","branch","--show-current"],text=True).strip()=="research/pnp-expanded-training-v1"
+    assert subprocess.check_output(["git","merge-base",BASE,"HEAD"],text=True).strip()==BASE
     assert accepted["sample_count"]==4034 and accepted["scene_count"]==100
     assert digest(accepted["train_infos"])==accepted["train_infos_sha256"]
     frozen=WORK/"protocol_freeze.json"

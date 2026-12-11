@@ -37,9 +37,10 @@ def main():
             Path(cfg.model.head.motion_plan_head.motion_anchor),
             Path(cfg.model.head.motion_plan_head.plan_anchor)]})
     (REPORT/"initialization_audit.json").write_text(json.dumps(out,indent=2)+"\n")
-    text=config.read_text()
-    if 'stage1_sha256=' not in text:
+    if cfg.single_gpu_stage2.get("stage1_sha256") is None:
         with config.open("a") as f:f.write("\nsingle_gpu_stage2['stage1_sha256'] = "+repr(signature)+"\n")
+    else:
+        assert cfg.single_gpu_stage2["stage1_sha256"]==signature
     print("Stage1 audit",len(state),len(missing),"new original Stage2 tensors",signature,flush=True)
 
 if __name__=="__main__":
