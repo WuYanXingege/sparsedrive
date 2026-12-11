@@ -13,6 +13,7 @@ from nuscenes.utils import splits
 
 
 SCOPE = "DEVELOPMENT_SUBSET_RESULTS"
+HOLDOUT_SCOPE = "RECORDING_HOLDOUT_RESULTS"
 
 
 def read_json(path):
@@ -28,8 +29,14 @@ def sha256(path):
 
 
 def verify_split(raw_root, infos_path, selection):
-    if selection["scope"] != SCOPE:
-        raise ValueError("Expected a development subset manifest")
+    holdout = selection["scope"] == HOLDOUT_SCOPE
+    if holdout:
+        if (selection.get("dataset_name") != "H1_recording_holdout_v1"
+                or selection.get("status") != "DATA_ACCEPTED" or selection["version"] != "v1.0-trainval"
+                or selection["splits"]["train"]["sample_count"] != 0):
+            raise ValueError("H1 requires an accepted, val-only official trainval subset")
+    elif selection["scope"] != SCOPE:
+        raise ValueError("Unknown subset data role")
     version = selection["version"]
     official = {"v1.0-mini": set(splits.mini_val), "v1.0-trainval": set(splits.val)}
     val = selection["splits"]["val"]
@@ -61,6 +68,20 @@ def verify_split(raw_root, infos_path, selection):
     digest = sha256(infos_path)
     if val.get("infos_sha256", digest) != digest:
         raise ValueError("Validation infos SHA256 does not match the manifest")
+    if holdout:
+        rows = sorted(infos["infos"], key=lambda r: r["timestamp"])
+        order = hashlib.sha256("\n".join(r["token"] for r in rows).encode()).hexdigest()
+        blocks = [r["scene_token"] for i, r in enumerate(rows)
+                  if not i or r["scene_token"] != rows[i - 1]["scene_token"]]
+        scene_logs = {s["token"]: s["log_token"] for s in val["scenes"]}
+        official_logs = {s["token"]: s["log_token"] for s in read_json(table_root / "scene.json")}
+        historical_logs = set(selection["selection_audit"]["used_log_tokens"])
+        if (digest != val["infos_sha256"] or order != selection["sample_sequence_sha256"]
+                or len(blocks) != len(expected) or set(blocks) != set(expected)
+                or scene_logs != official_logs or historical_logs.intersection(scene_logs.values())
+                or selection["previously_used_log_overlap"]
+                or any(b["timestamp"] <= a["timestamp"] for a, b in zip(rows, rows[1:]))):
+            raise ValueError("H1 raw scene logs, ordered blocks or timestamps disagree with the lock")
     return version, val["sample_count"], sorted(scene["name"] for scene in val["scenes"]), digest
 
 
@@ -89,7 +110,7 @@ def main():
         selection = selection["validation"]
     version, sample_count, scenes, digest = verify_split(args.dataset_root, args.val_infos, selection)
     provenance = {
-        "scope": SCOPE, "version": version, "scene_count": len(scenes), "scenes": scenes,
+        "scope": selection["scope"], "version": version, "scene_count": len(scenes), "scenes": scenes,
         "sample_count": sample_count, "infos_sha256": digest, "manifest": str(args.manifest.resolve()),
     }
     print(json.dumps(provenance), flush=True)
@@ -115,7 +136,7 @@ def main():
                 "--deterministic", "--resolved-config", str(work_dir / "resolved_config.py")]
     if args.predictions:
         original = read_json(args.predictions.parent / "subset_provenance.json")
-        for key in ("version", "sample_count", "infos_sha256", "checkpoint_sha256", "config", "seed"):
+        for key in ("scope", "version", "sample_count", "infos_sha256", "checkpoint_sha256", "config", "seed"):
             if original.get(key) != provenance.get(key):
                 raise ValueError(f"Prediction provenance differs at {key}")
         prediction_digest = sha256(args.predictions)

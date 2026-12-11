@@ -12,7 +12,7 @@ from nuscenes.can_bus.can_bus_api import NuScenesCanBus
 from nuscenes.utils import splits
 
 from build_nuscenes_keyframe_subset import CHANNELS, read_rows
-from eval_nuscenes_keyframe_subset import sha256, verify_split
+from eval_nuscenes_keyframe_subset import HOLDOUT_SCOPE, sha256, verify_split
 
 
 def nearest(rows, timestamps, timestamp):
@@ -24,6 +24,9 @@ def nearest(rows, timestamps, timestamp):
 
 def audit(args):
     selection = json.loads(args.manifest.read_text())
+    val_only = selection["scope"] == HOLDOUT_SCOPE
+    if val_only and (selection["splits"]["train"]["scenes"] or selection["splits"]["train"]["sample_count"]):
+        raise ValueError("A recording holdout must have an empty training split")
     metadata = args.dataset / selection["version"]
     samples = {row["token"]: row for row in read_rows(metadata / "sample.json")}
     scene_names = {scene["token"]: scene["name"] for scene in read_rows(metadata / "scene.json")}
@@ -88,6 +91,9 @@ def audit(args):
         assert converted["metadata"]["version"] == selection["version"]
         assert len(converted["infos"]) == part["sample_count"] == len(expected_tokens)
         assert {info["token"] for info in converted["infos"]} == expected_tokens
+        if split == "train" and val_only:
+            result["splits"][split] = {"sample_count": 0, "infos_sha256": sha256(info_path)}
+            continue
         counts = Counter()
         for item in converted["infos"]:
             sample = samples[item["token"]]
