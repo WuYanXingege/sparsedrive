@@ -3,6 +3,9 @@ custom_imports = dict(imports=['reproduction.t2_training'], allow_failed_imports
 t2_root = '../reproduction_assets/pnp_expanded_training_v1/'
 s1_root = '../reproduction_assets/trainval06_eb_pnp_s1/'
 train_samples = 4034
+# Nominal epoch length; the runner ends at a complete accumulation boundary.
+num_iters_per_epoch = train_samples
+updates_per_epoch = train_samples // 48
 target_updates = 10 * train_samples // 48
 target_microsteps = target_updates * 48
 warmup_updates = max(1, round(target_updates * 500 / 5860))

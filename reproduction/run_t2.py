@@ -3,11 +3,12 @@ from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import time
 
-from reproduction.t2_select import ROOT, REPORT, WORK
+from reproduction.t2_select import ROOT, REPORT, WORK, BASE
 from reproduction.h1_fetch import read_changing_json as read
 from reproduction.checkpoints import sha256 as digest
 from reproduction.pnp_diagnosis_manifest import artifact
@@ -20,7 +21,7 @@ def write(path,record):
     path.write_text(json.dumps(record,indent=2)+"\n")
 
 
-def execute(command,log):
+def execute(command,log,context=None):
     started=datetime.now(timezone.utc).isoformat()
     begin=time.monotonic()
     env=dict(os.environ,PYTHONPATH=str(Path.cwd()),OMP_NUM_THREADS="1",OPENBLAS_NUM_THREADS="1",
@@ -29,6 +30,7 @@ def execute(command,log):
         result=subprocess.run(command,env=env,stdout=stream,stderr=subprocess.STDOUT)
     record=dict(argv=command,started_utc=started,finished_utc=datetime.now(timezone.utc).isoformat(),
                 elapsed_s=time.monotonic()-begin,returncode=result.returncode,log=artifact(log))
+    record.update(context or {})
     write(log.with_suffix(".run.json"),record)
     if result.returncode:
         raise RuntimeError(f"Failed stage, inspect {log}")
@@ -41,15 +43,22 @@ def train(seed,smoke=False):
     completed=directory/"completed.json"
     if completed.exists():
         return read(completed)
+    frozen=read(WORK/"protocol_freeze.json")
+    for entry in (frozen["dataset"],frozen["configuration"]):
+        assert digest(entry["path"])==entry["sha256"]
     config="projects/configs/pnp_expanded_training/smoke.py" if smoke else str(CONFIG)
     command=[PYTHON,"-u","-m","torch.distributed.run","--standalone","--nproc-per-node=1",
              "tools/train.py",config,"--launcher","pytorch","--deterministic","--seed",str(seed),
              "--no-validate","--work-dir",str(directory)]
     checkpoint=directory/"latest_checkpoint.json"
-    if checkpoint.exists():
-        command+=["--resume-from",read(checkpoint)["path"]]
+    resume_record=read(checkpoint) if checkpoint.exists() else None
+    if resume_record:
+        assert digest(resume_record["path"])==resume_record["sha256"]
+        command+=["--resume-from",resume_record["path"]]
     attempt=len(list(directory.glob("train-*.run.json")))
-    record=execute(command,directory/f"train-{attempt}.log")
+    record=execute(command,directory/f"train-{attempt}.log",
+                   context=dict(seed=seed,smoke=smoke,resume_checkpoint=resume_record,
+                                configuration=artifact(config),protocol_freeze=frozen))
     audit=read(directory/"training_state_audit.json")
     expected=192 if smoke else 40320
     assert audit["state"]["micro_iters"]==expected
@@ -88,6 +97,11 @@ def evaluate(seed,split,checkpoint):
         target=directory/stage
         if target.exists():
             raise RuntimeError(f"Inspect interrupted output before resuming {target}")
+        budget=read(WORK/"start.json")
+        floor=max(budget["free_floor_bytes"],budget["first_free_bytes"]-budget["disk_limit_bytes"])
+        reserve=(400 if stage=="inference" else 160)*2**20
+        if shutil.disk_usage(".").free-reserve<floor:
+            raise RuntimeError(f"Insufficient T2 disk headroom for {seed}/{split}/{stage}")
         command=args+["--work-dir",str(target)]
         if stage=="inference":
             command+=["--inference-only"]

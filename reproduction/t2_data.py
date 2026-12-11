@@ -8,6 +8,7 @@ import subprocess
 import sys
 import time
 
+import numpy as np
 from nuscenes.utils import splits
 from reproduction import h1_data as data
 from reproduction.t2_select import ROOT, REPORT, WORK
@@ -45,6 +46,13 @@ def configure():
 
 
 def main():
+    existing=REPORT/"dataset_manifest.json"
+    if existing.exists() and read(existing).get("status")=="DATA_ACCEPTED":
+        accepted=read(existing)
+        assert digest(Path(accepted["train_infos"]))==accepted["train_infos_sha256"]
+        assert digest(ROOT/"selection.json")==read(ROOT/"metadata_receipt.json")["selection_sha256"]
+        print("T2 DATA_ACCEPTED; existing infos and selection hashes verified",flush=True)
+        return
     configure()
     selection=read(ROOT/"selection.json")
     data.build_metadata(selection)
@@ -84,7 +92,11 @@ def main():
     validation["native_sequence_groups"]=len(grouped)
     for i,r in enumerate(rows):
         ann=ds.get_ann_info(i)
-        assert len(ann["gt_agent_fut_trajs"])==len(ann["gt_labels_3d"])
+        assert ann["gt_agent_fut_trajs"].shape==(len(ann["gt_labels_3d"]),12,2)
+        assert ann["gt_agent_fut_masks"].shape==ann["gt_agent_fut_trajs"].shape[:2]
+        assert np.isfinite(ann["gt_agent_fut_trajs"]).all() and np.isfinite(ann["gt_ego_fut_trajs"]).all()
+        validation["agent_valid_future_steps"]+=int(ann["gt_agent_fut_masks"].sum())
+        validation["ego_valid_future_steps"]+=int(ann["gt_ego_fut_masks"].sum())
         validation["agent_rows_complete_future"]+=int((ann["gt_agent_fut_masks"]>0).all(axis=1).sum())
         validation["frames_with_agent_future"]+=int(ann["gt_agent_fut_masks"].any())
         validation["frames_with_ego_future"]+=int(ann["gt_ego_fut_masks"].any())

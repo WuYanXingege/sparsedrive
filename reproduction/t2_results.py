@@ -71,6 +71,18 @@ def paired(split,selection):
     test=cfg.data.test.copy()
     test.pop("samples_per_gpu",None)
     test.pop("work_dir",None)
+    assert digest(test.ann_file)==selection["infos_sha256"]
+    reference_provenance=read(reference_dir/"subset_provenance.json")
+    assert reference_provenance["infos_sha256"]==selection["infos_sha256"]
+    assert reference_provenance["checkpoint_sha256"]=="a9786bd3398907666ef436b287b465d6de8c424467413648e4614e0b884db7ad"
+    assert read(reference_dir/"scene_audit.json")["policy"]=="scene_reset"
+    previous_manifest=Path("docs/research/pnp_state_protocol_v1/experiment_manifest.json") if split=="S1" else Path("docs/research/pnp_recording_holdout_v1/experiment_manifest.json")
+    previous_arm="A0_SCENE" if split=="S1" else "A0_H1"
+    expected_reference=read(previous_manifest)["runs"][previous_arm]["predictions"]
+    actual_reference=artifact(reference_dir/"predictions.pkl")
+    assert actual_reference["sha256"]==expected_reference["sha256"]
+    assert actual_reference["bytes"]==expected_reference["bytes"]
+    assert Path(actual_reference["path"]).resolve()==Path(expected_reference["path"]).resolve()
     dataset=build_dataset(test)
     scenes,eligible,total=eligible_targets(dataset,selection)
     timeline={r["token"]:r["scene_token"] for r in dataset.data_infos}

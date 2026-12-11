@@ -71,7 +71,7 @@ def main():
             for line in path.read_text().splitlines():
                 row=json.loads(line)
                 if row.get("mode")=="train":
-                    loss_rows.append(dict(seed=seed,**row))
+                    loss_rows.append(dict(seed=seed,source_log=str(path),**row))
     paragraphs.append(table(["seed","微步","计数样本","有效更新","AMP 跳步","实际场景","实际录制"],training_rows))
     paragraphs.append("每个 seed 固定 40,320 个微步、840 次更新尝试，名义样本预算为约十个 epoch。"
         "microbatch 1、累积 48，按成功更新计数执行 cosine 和 72 次 warmup。图像 backbone BN 统计固定，"
@@ -84,6 +84,10 @@ def main():
             writer=csv.DictWriter(stream,fieldnames=columns)
             writer.writeheader()
             writer.writerows(loss_rows)
+        subprocess.run([".venv/bin/python","-m","reproduction.t2_loss_plot"],check=True)
+        paragraphs.append("![两组正式训练的原生日志损失曲线](loss_curves.png)")
+        paragraphs.append("每条线对应一个正式 seed 的原生日志总损失，横轴为微步；日志按原窗口平均记录。"
+                          "全部原始分任务损失保留在 loss_curves.csv。曲线未平滑，训练曲线本身无法证明验证性能改善。")
     for split in ("S1","H1"):
         with (REPORT/f"metrics_{split.lower()}.csv").open() as stream:
             rows=list(csv.DictReader(stream))

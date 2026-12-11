@@ -38,8 +38,14 @@ class T2TrainingStateHook(Hook):
         self.motion_bn_start = [m.num_batches_tracked.item() for m in self.motion_bn]
         self.backbone_gradients={}
         self.parameter_handles=[]
+        self.initial_parameters={}
+        self.observed_parameters={}
+        optimizer_ids={id(p) for group in runner.optimizer.param_groups for p in group["params"]}
         for name,param in [("img_backbone.conv1.weight",self.model.img_backbone.conv1.weight),
                            ("img_backbone.bn1.weight",self.model.img_backbone.bn1.weight)]:
+            assert id(param) in optimizer_ids and param.requires_grad
+            self.initial_parameters[name]=param.detach().cpu().float().clone()
+            self.observed_parameters[name]=param
             def observe(grad, name=name):
                 finite=bool(torch.isfinite(grad).all())
                 record=self.backbone_gradients.setdefault(name,dict(finite_nonzero=False,nonfinite_calls=0))
@@ -141,6 +147,9 @@ class T2TrainingStateHook(Hook):
             scene_visits=dict(self.visits),reset_events=dict(self.resets),
             continuous_frames=self.frames-sum(self.resets.values()),motion_gradient=self.gradient_evidence,
             backbone_and_bn_affine_gradients=self.backbone_gradients,
+            backbone_and_bn_affine_max_parameter_changes={
+                name:(param.detach().cpu().float()-self.initial_parameters[name]).abs().max().item()
+                for name,param in self.observed_parameters.items()},
             pretrained_backbone_bn_running_statistics_unchanged=True,
             backbone_bn_affine_trainable=True,motion_bn_in_training=True,
             motion_bn_batches=[m.num_batches_tracked.item()-v for m,v in zip(self.motion_bn,self.motion_bn_start)],
