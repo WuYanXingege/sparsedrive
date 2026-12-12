@@ -1,0 +1,163 @@
+{
+  "training": {
+    "0": {
+      "seconds": 3145.7007155120373,
+      "peak_allocated_mib": 1270.015625,
+      "peak_reserved_mib": 1780.0,
+      "forwards": 20160
+    },
+    "1": {
+      "seconds": 3098.60526931379,
+      "peak_allocated_mib": 1270.015625,
+      "peak_reserved_mib": 1778.0,
+      "forwards": 20160
+    }
+  },
+  "inference": {
+    "S1": {
+      "A0": {
+        "frames": 765,
+        "elapsed_s": 139.33306599827483,
+        "mean_ms_per_frame": 182.1347267951305,
+        "peak_allocated_mib": 1634.326171875,
+        "peak_reserved_mib": 1926.0,
+        "gpu_used_mib_sampled": 3415.4375
+      },
+      "R0": {
+        "frames": 765,
+        "elapsed_s": 130.89494912186638,
+        "mean_ms_per_frame": 171.10450865603448,
+        "peak_allocated_mib": 1583.5732421875,
+        "peak_reserved_mib": 1912.0,
+        "gpu_used_mib_sampled": 3427.3125
+      },
+      "G0": {
+        "frames": 765,
+        "elapsed_s": 130.38298344798386,
+        "mean_ms_per_frame": 170.43527248102467,
+        "peak_allocated_mib": 1583.5732421875,
+        "peak_reserved_mib": 1912.0,
+        "gpu_used_mib_sampled": 3427.25
+      },
+      "R1": {
+        "frames": 765,
+        "elapsed_s": 125.94935658201575,
+        "mean_ms_per_frame": 164.63968180655655,
+        "peak_allocated_mib": 1583.5732421875,
+        "peak_reserved_mib": 1912.0,
+        "gpu_used_mib_sampled": 3427.25
+      },
+      "G1": {
+        "frames": 765,
+        "elapsed_s": 129.07112581515685,
+        "mean_ms_per_frame": 168.7204259021658,
+        "peak_allocated_mib": 1583.5732421875,
+        "peak_reserved_mib": 1912.0,
+        "gpu_used_mib_sampled": 3427.25
+      }
+    },
+    "H1": {
+      "A0": {
+        "frames": 761,
+        "elapsed_s": 141.46101932879537,
+        "mean_ms_per_frame": 185.88833026122913,
+        "peak_allocated_mib": 1634.31640625,
+        "peak_reserved_mib": 1926.0,
+        "gpu_used_mib_sampled": 3446.3125
+      },
+      "R0": {
+        "frames": 761,
+        "elapsed_s": 132.20416818792,
+        "mean_ms_per_frame": 173.7242683152694,
+        "peak_allocated_mib": 1583.5634765625,
+        "peak_reserved_mib": 1912.0,
+        "gpu_used_mib_sampled": 3429.3125
+      },
+      "G0": {
+        "frames": 761,
+        "elapsed_s": 128.29116046987474,
+        "mean_ms_per_frame": 168.58233964503907,
+        "peak_allocated_mib": 1583.5634765625,
+        "peak_reserved_mib": 1912.0,
+        "gpu_used_mib_sampled": 3427.25
+      },
+      "R1": {
+        "frames": 761,
+        "elapsed_s": 130.53999880887568,
+        "mean_ms_per_frame": 171.5374491575239,
+        "peak_allocated_mib": 1583.5634765625,
+        "peak_reserved_mib": 1912.0,
+        "gpu_used_mib_sampled": 3427.25
+      },
+      "G1": {
+        "frames": 761,
+        "elapsed_s": 129.42688400810584,
+        "mean_ms_per_frame": 170.07474902510623,
+        "peak_allocated_mib": 1583.5634765625,
+        "peak_reserved_mib": 1912.0,
+        "gpu_used_mib_sampled": 3427.25
+      }
+    }
+  },
+  "download_bytes": 0,
+  "work_volume": {
+    "start_free_bytes": 9770770432,
+    "minimum_free_bytes": 8963850240,
+    "measurement": "Start df plus 5 s samples from shortly after seed 0 began. Includes other volume activity.",
+    "samples": 2082,
+    "started": 1797066911.0085216,
+    "latest": 1797077332.864622,
+    "latest_free_bytes": 9649954816
+  },
+  "free_bytes": 9649623040,
+  "temporary_disk": "/tmp on separate filesystem for prediction and native scoring. Native rank gather uses a short-lived .dist_test part on the work volume before serializing the prediction.",
+  "max_observed_scoring_directory_bytes": 774106558,
+  "permanent_work_bytes": 119880585,
+  "device": "single NVIDIA GeForce RTX 5070 Ti, 16 GB",
+  "stages": {
+    "S1": {
+      "R0": {
+        "inference_wall_s": 165.14568376541138,
+        "scoring_wall_s": 346.1416027545929,
+        "delta_ms_per_frame_vs_historical_A0": -11.030218139096007
+      },
+      "G0": {
+        "inference_wall_s": 163.79414224624634,
+        "scoring_wall_s": 344.00682830810547,
+        "delta_ms_per_frame_vs_historical_A0": -11.699454314105822
+      },
+      "R1": {
+        "inference_wall_s": 158.4981062412262,
+        "scoring_wall_s": 342.1992623806,
+        "delta_ms_per_frame_vs_historical_A0": -17.495044988573937
+      },
+      "G1": {
+        "inference_wall_s": 161.86464309692383,
+        "scoring_wall_s": 349.85098361968994,
+        "delta_ms_per_frame_vs_historical_A0": -13.41430089296469
+      }
+    },
+    "H1": {
+      "R0": {
+        "inference_wall_s": 178.5406529903412,
+        "scoring_wall_s": 327.39726400375366,
+        "delta_ms_per_frame_vs_historical_A0": -12.16406194595973
+      },
+      "G0": {
+        "inference_wall_s": 163.17940711975098,
+        "scoring_wall_s": 324.44721579551697,
+        "delta_ms_per_frame_vs_historical_A0": -17.30599061619006
+      },
+      "R1": {
+        "inference_wall_s": 171.38905954360962,
+        "scoring_wall_s": 324.35314655303955,
+        "delta_ms_per_frame_vs_historical_A0": -14.350881103705234
+      },
+      "G1": {
+        "inference_wall_s": 162.1254484653473,
+        "scoring_wall_s": 319.77817463874817,
+        "delta_ms_per_frame_vs_historical_A0": -15.8135812361229
+      }
+    }
+  }
+}

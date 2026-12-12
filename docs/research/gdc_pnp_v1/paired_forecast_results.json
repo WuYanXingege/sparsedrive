@@ -1,0 +1,1328 @@
+{
+  "protocol": "Same sample and GT row, independent same-class one-to-one matches score >=0.2 and XY <=2 m, full 12-step mask. Separate 6-mode minima. Left minus right. Origin is forecast-only.",
+  "bootstrap": "2000 paired recording-log resamples, target-weighted, seed 0, percentile 95%. S1 has 3 logs. H1 is a previously evaluated holdout.",
+  "S1": {
+    "R0-A0": {
+      "car": {
+        "eligible": 3398,
+        "matched_left": 2215,
+        "matched_right": 2215,
+        "common": 2213,
+        "left_only": 2,
+        "right_only": 2,
+        "common_over_eligible": 0.6512654502648617,
+        "common_over_union": 0.9981957600360848,
+        "logs": 3,
+        "scenes": 19,
+        "left": {
+          "minADE_m": 0.7685833697319868,
+          "minFDE_m": 1.1207303376799789,
+          "det_center_m": 0.5070706109417513,
+          "forecast_origin_m": 0.5113420229488591
+        },
+        "right": {
+          "minADE_m": 0.8242628247666327,
+          "minFDE_m": 1.160294600254744,
+          "det_center_m": 0.5064163671299056,
+          "forecast_origin_m": 0.5064163671299056
+        },
+        "difference": {
+          "minADE_m": {
+            "mean": -0.0556794550346455,
+            "ci95_low": -0.08270152506120859,
+            "ci95_high": -0.02750151933973535,
+            "targets": 2213,
+            "logs": 3
+          },
+          "minFDE_m": {
+            "mean": -0.03956426257476657,
+            "ci95_low": -0.07106008966831433,
+            "ci95_high": -0.0070869918626983806,
+            "targets": 2213,
+            "logs": 3
+          },
+          "det_center_m": {
+            "mean": 0.0006542438118455986,
+            "ci95_low": 0.00015895665349475633,
+            "ci95_high": 0.0023047137855062125,
+            "targets": 2213,
+            "logs": 3
+          },
+          "forecast_origin_m": {
+            "mean": 0.004925655818954375,
+            "ci95_low": -0.0025713734152763373,
+            "ci95_high": 0.011906468795528835,
+            "targets": 2213,
+            "logs": 3
+          }
+        }
+      },
+      "pedestrian": {
+        "eligible": 952,
+        "matched_left": 460,
+        "matched_right": 466,
+        "common": 459,
+        "left_only": 1,
+        "right_only": 7,
+        "common_over_eligible": 0.48214285714285715,
+        "common_over_union": 0.9828693790149893,
+        "logs": 3,
+        "scenes": 14,
+        "left": {
+          "minADE_m": 1.1392447982930334,
+          "minFDE_m": 1.684722526175558,
+          "det_center_m": 0.7538635851998485,
+          "forecast_origin_m": 0.7466470310173139
+        },
+        "right": {
+          "minADE_m": 1.1698100216231644,
+          "minFDE_m": 1.7174936457636225,
+          "det_center_m": 0.7400788079156307,
+          "forecast_origin_m": 0.7400788079156307
+        },
+        "difference": {
+          "minADE_m": {
+            "mean": -0.03056522333013004,
+            "ci95_low": -0.0357502866743195,
+            "ci95_high": -0.010144637800998788,
+            "targets": 459,
+            "logs": 3
+          },
+          "minFDE_m": {
+            "mean": -0.032771119588062836,
+            "ci95_low": -0.041743824268109395,
+            "ci95_high": 0.024336083860951933,
+            "targets": 459,
+            "logs": 3
+          },
+          "det_center_m": {
+            "mean": 0.013784777284216655,
+            "ci95_low": -0.0053255297525695855,
+            "ci95_high": 0.01652933595226837,
+            "targets": 459,
+            "logs": 3
+          },
+          "forecast_origin_m": {
+            "mean": 0.0065682231016831304,
+            "ci95_low": -0.022601116152559723,
+            "ci95_high": 0.010674481674115756,
+            "targets": 459,
+            "logs": 3
+          }
+        }
+      }
+    },
+    "G0-A0": {
+      "car": {
+        "eligible": 3398,
+        "matched_left": 2209,
+        "matched_right": 2215,
+        "common": 2208,
+        "left_only": 1,
+        "right_only": 7,
+        "common_over_eligible": 0.6497939964685109,
+        "common_over_union": 0.9963898916967509,
+        "logs": 3,
+        "scenes": 19,
+        "left": {
+          "minADE_m": 0.7792807826574457,
+          "minFDE_m": 1.1360688108191772,
+          "det_center_m": 0.5066275515911677,
+          "forecast_origin_m": 0.5060991159218681
+        },
+        "right": {
+          "minADE_m": 0.8210985334849488,
+          "minFDE_m": 1.1565570995112022,
+          "det_center_m": 0.5055077154947959,
+          "forecast_origin_m": 0.5055077154947959
+        },
+        "difference": {
+          "minADE_m": {
+            "mean": -0.04181775082750206,
+            "ci95_low": -0.06672668069359113,
+            "ci95_high": -0.014976917734194408,
+            "targets": 2208,
+            "logs": 3
+          },
+          "minFDE_m": {
+            "mean": -0.02048828869202319,
+            "ci95_low": -0.04773837377042507,
+            "ci95_high": 0.009143593586709596,
+            "targets": 2208,
+            "logs": 3
+          },
+          "det_center_m": {
+            "mean": 0.0011198360963723998,
+            "ci95_low": -5.530826570130992e-05,
+            "ci95_high": 0.0021809139458048386,
+            "targets": 2208,
+            "logs": 3
+          },
+          "forecast_origin_m": {
+            "mean": 0.0005914004270708262,
+            "ci95_low": -0.003390847962305303,
+            "ci95_high": 0.0044599966271812695,
+            "targets": 2208,
+            "logs": 3
+          }
+        }
+      },
+      "pedestrian": {
+        "eligible": 952,
+        "matched_left": 461,
+        "matched_right": 466,
+        "common": 458,
+        "left_only": 3,
+        "right_only": 8,
+        "common_over_eligible": 0.4810924369747899,
+        "common_over_union": 0.976545842217484,
+        "logs": 3,
+        "scenes": 14,
+        "left": {
+          "minADE_m": 1.1402837083189707,
+          "minFDE_m": 1.6942738965535928,
+          "det_center_m": 0.7385929268041334,
+          "forecast_origin_m": 0.7312395651720363
+        },
+        "right": {
+          "minADE_m": 1.170051689496411,
+          "minFDE_m": 1.717786542761191,
+          "det_center_m": 0.7399806220166802,
+          "forecast_origin_m": 0.7399806220166802
+        },
+        "difference": {
+          "minADE_m": {
+            "mean": -0.029767981177441116,
+            "ci95_low": -0.034073811208482165,
+            "ci95_high": -0.013796608795672882,
+            "targets": 458,
+            "logs": 3
+          },
+          "minFDE_m": {
+            "mean": -0.023512646207596893,
+            "ci95_low": -0.0279446239997272,
+            "ci95_high": -0.005152975485887557,
+            "targets": 458,
+            "logs": 3
+          },
+          "det_center_m": {
+            "mean": -0.0013876952125483788,
+            "ci95_low": -0.0031525604354860496,
+            "ci95_high": 0.0005328292328379175,
+            "targets": 458,
+            "logs": 3
+          },
+          "forecast_origin_m": {
+            "mean": -0.008741056844644985,
+            "ci95_low": -0.019431502331787722,
+            "ci95_high": -0.00695923084066551,
+            "targets": 458,
+            "logs": 3
+          }
+        }
+      }
+    },
+    "G0-R0": {
+      "car": {
+        "eligible": 3398,
+        "matched_left": 2209,
+        "matched_right": 2215,
+        "common": 2207,
+        "left_only": 2,
+        "right_only": 8,
+        "common_over_eligible": 0.6494997057092408,
+        "common_over_union": 0.995489400090212,
+        "logs": 3,
+        "scenes": 19,
+        "left": {
+          "minADE_m": 0.7790874100914876,
+          "minFDE_m": 1.1360432867051264,
+          "det_center_m": 0.5061134370129966,
+          "forecast_origin_m": 0.5055609066575417
+        },
+        "right": {
+          "minADE_m": 0.7650255787475216,
+          "minFDE_m": 1.1165626592771547,
+          "det_center_m": 0.5056933519010637,
+          "forecast_origin_m": 0.5097490369899977
+        },
+        "difference": {
+          "minADE_m": {
+            "mean": 0.014061831343966503,
+            "ci95_low": 0.010834921599120098,
+            "ci95_high": 0.016141110803692814,
+            "targets": 2207,
+            "logs": 3
+          },
+          "minFDE_m": {
+            "mean": 0.0194806274279749,
+            "ci95_low": 0.013770316005695612,
+            "ci95_high": 0.02310025313931557,
+            "targets": 2207,
+            "logs": 3
+          },
+          "det_center_m": {
+            "mean": 0.00042008511193383763,
+            "ci95_low": -0.0008300701144049463,
+            "ci95_high": 0.0013506819427781148,
+            "targets": 2207,
+            "logs": 3
+          },
+          "forecast_origin_m": {
+            "mean": -0.004188130332458231,
+            "ci95_low": -0.007234488531980843,
+            "ci95_high": 0.00287697714825474,
+            "targets": 2207,
+            "logs": 3
+          }
+        }
+      },
+      "pedestrian": {
+        "eligible": 952,
+        "matched_left": 461,
+        "matched_right": 460,
+        "common": 458,
+        "left_only": 3,
+        "right_only": 2,
+        "common_over_eligible": 0.4810924369747899,
+        "common_over_union": 0.9892008639308856,
+        "logs": 3,
+        "scenes": 14,
+        "left": {
+          "minADE_m": 1.1416258747940629,
+          "minFDE_m": 1.6960309975951953,
+          "det_center_m": 0.7380975405625909,
+          "forecast_origin_m": 0.7307713633290801
+        },
+        "right": {
+          "minADE_m": 1.1403408614821604,
+          "minFDE_m": 1.6873488540821755,
+          "det_center_m": 0.7532647797021439,
+          "forecast_origin_m": 0.7461419274001585
+        },
+        "difference": {
+          "minADE_m": {
+            "mean": 0.00128501331190096,
+            "ci95_low": -0.00916788303421115,
+            "ci95_high": 0.006222918384215899,
+            "targets": 458,
+            "logs": 3
+          },
+          "minFDE_m": {
+            "mean": 0.00868214351301955,
+            "ci95_low": -0.031151633020887252,
+            "ci95_high": 0.01495395051965566,
+            "targets": 458,
+            "logs": 3
+          },
+          "det_center_m": {
+            "mean": -0.01516723913955331,
+            "ci95_low": -0.019822749216758966,
+            "ci95_high": 0.005858358985407503,
+            "targets": 458,
+            "logs": 3
+          },
+          "forecast_origin_m": {
+            "mean": -0.015370564071079673,
+            "ci95_low": -0.018259544802329324,
+            "ci95_high": 0.003169613820771998,
+            "targets": 458,
+            "logs": 3
+          }
+        }
+      }
+    },
+    "R1-A0": {
+      "car": {
+        "eligible": 3398,
+        "matched_left": 2213,
+        "matched_right": 2215,
+        "common": 2212,
+        "left_only": 1,
+        "right_only": 3,
+        "common_over_eligible": 0.6509711595055915,
+        "common_over_union": 0.9981949458483754,
+        "logs": 3,
+        "scenes": 19,
+        "left": {
+          "minADE_m": 0.7662707529456101,
+          "minFDE_m": 1.1205864242875763,
+          "det_center_m": 0.5066499162130911,
+          "forecast_origin_m": 0.5114272308105866
+        },
+        "right": {
+          "minADE_m": 0.8238165076617422,
+          "minFDE_m": 1.160297001558709,
+          "det_center_m": 0.5062371110023485,
+          "forecast_origin_m": 0.5062371110023485
+        },
+        "difference": {
+          "minADE_m": {
+            "mean": -0.05754575471613147,
+            "ci95_low": -0.08972479859083762,
+            "ci95_high": -0.02440290897055327,
+            "targets": 2212,
+            "logs": 3
+          },
+          "minFDE_m": {
+            "mean": -0.039710577271136645,
+            "ci95_low": -0.07471468203581823,
+            "ci95_high": -0.0059822970546836995,
+            "targets": 2212,
+            "logs": 3
+          },
+          "det_center_m": {
+            "mean": 0.00041280521074214425,
+            "ci95_low": -0.00034389455459177184,
+            "ci95_high": 0.0033950971824146204,
+            "targets": 2212,
+            "logs": 3
+          },
+          "forecast_origin_m": {
+            "mean": 0.005190119808238318,
+            "ci95_low": -0.0019971289376365213,
+            "ci95_high": 0.011684503110610525,
+            "targets": 2212,
+            "logs": 3
+          }
+        }
+      },
+      "pedestrian": {
+        "eligible": 952,
+        "matched_left": 457,
+        "matched_right": 466,
+        "common": 454,
+        "left_only": 3,
+        "right_only": 12,
+        "common_over_eligible": 0.47689075630252103,
+        "common_over_union": 0.9680170575692963,
+        "logs": 3,
+        "scenes": 14,
+        "left": {
+          "minADE_m": 1.1454442535135911,
+          "minFDE_m": 1.706781851162118,
+          "det_center_m": 0.751386656172099,
+          "forecast_origin_m": 0.7439930802123327
+        },
+        "right": {
+          "minADE_m": 1.1706510128695904,
+          "minFDE_m": 1.7213746170919042,
+          "det_center_m": 0.7360642502846858,
+          "forecast_origin_m": 0.7360642502846858
+        },
+        "difference": {
+          "minADE_m": {
+            "mean": -0.02520675935599886,
+            "ci95_low": -0.03582348101866339,
+            "ci95_high": -0.023265247435310554,
+            "targets": 454,
+            "logs": 3
+          },
+          "minFDE_m": {
+            "mean": -0.01459276592978432,
+            "ci95_low": -0.04874473931195796,
+            "ci95_high": -0.008952277379147305,
+            "targets": 454,
+            "logs": 3
+          },
+          "det_center_m": {
+            "mean": 0.01532240588741341,
+            "ci95_low": 0.00023894703082636405,
+            "ci95_high": 0.020001327777107118,
+            "targets": 454,
+            "logs": 3
+          },
+          "forecast_origin_m": {
+            "mean": 0.007928829927646338,
+            "ci95_low": -0.02269094751772353,
+            "ci95_high": 0.015422110507621767,
+            "targets": 454,
+            "logs": 3
+          }
+        }
+      }
+    },
+    "G1-A0": {
+      "car": {
+        "eligible": 3398,
+        "matched_left": 2208,
+        "matched_right": 2215,
+        "common": 2208,
+        "left_only": 0,
+        "right_only": 7,
+        "common_over_eligible": 0.6497939964685109,
+        "common_over_union": 0.9968397291196388,
+        "logs": 3,
+        "scenes": 19,
+        "left": {
+          "minADE_m": 0.7800488867998326,
+          "minFDE_m": 1.1366587214076116,
+          "det_center_m": 0.5043099750905833,
+          "forecast_origin_m": 0.5055647209480731
+        },
+        "right": {
+          "minADE_m": 0.8227130789364079,
+          "minFDE_m": 1.159448568296986,
+          "det_center_m": 0.5037236999180045,
+          "forecast_origin_m": 0.5037236999180045
+        },
+        "difference": {
+          "minADE_m": {
+            "mean": -0.0426641921365757,
+            "ci95_low": -0.07185407546443931,
+            "ci95_high": -0.01161825573163571,
+            "targets": 2208,
+            "logs": 3
+          },
+          "minFDE_m": {
+            "mean": -0.022789846889377685,
+            "ci95_low": -0.05208630373626767,
+            "ci95_high": 0.00675656340859874,
+            "targets": 2208,
+            "logs": 3
+          },
+          "det_center_m": {
+            "mean": 0.0005862751725787515,
+            "ci95_low": -6.971275950447061e-05,
+            "ci95_high": 0.0012683332809697322,
+            "targets": 2208,
+            "logs": 3
+          },
+          "forecast_origin_m": {
+            "mean": 0.0018410210300682244,
+            "ci95_low": -0.0005583892251787158,
+            "ci95_high": 0.0038120875727750392,
+            "targets": 2208,
+            "logs": 3
+          }
+        }
+      },
+      "pedestrian": {
+        "eligible": 952,
+        "matched_left": 459,
+        "matched_right": 466,
+        "common": 457,
+        "left_only": 2,
+        "right_only": 9,
+        "common_over_eligible": 0.4800420168067227,
+        "common_over_union": 0.9764957264957265,
+        "logs": 3,
+        "scenes": 14,
+        "left": {
+          "minADE_m": 1.1418192225897632,
+          "minFDE_m": 1.6979398166508073,
+          "det_center_m": 0.7472559666889249,
+          "forecast_origin_m": 0.7410773541629551
+        },
+        "right": {
+          "minADE_m": 1.1702535580383933,
+          "minFDE_m": 1.717784742371639,
+          "det_center_m": 0.7386396228924654,
+          "forecast_origin_m": 0.7386396228924654
+        },
+        "difference": {
+          "minADE_m": {
+            "mean": -0.028434335448630294,
+            "ci95_low": -0.03032694869211129,
+            "ci95_high": -0.02011103326190925,
+            "targets": 457,
+            "logs": 3
+          },
+          "minFDE_m": {
+            "mean": -0.019844925720828573,
+            "ci95_low": -0.03327562329468542,
+            "ci95_high": -0.0077181005906282445,
+            "targets": 457,
+            "logs": 3
+          },
+          "det_center_m": {
+            "mean": 0.008616343796459319,
+            "ci95_low": 3.5230243688355295e-05,
+            "ci95_high": 0.011300169113341238,
+            "targets": 457,
+            "logs": 3
+          },
+          "forecast_origin_m": {
+            "mean": 0.0024377312704893365,
+            "ci95_low": -0.019172176622974442,
+            "ci95_high": 0.00700587276366588,
+            "targets": 457,
+            "logs": 3
+          }
+        }
+      }
+    },
+    "G1-R1": {
+      "car": {
+        "eligible": 3398,
+        "matched_left": 2208,
+        "matched_right": 2213,
+        "common": 2207,
+        "left_only": 1,
+        "right_only": 6,
+        "common_over_eligible": 0.6494997057092408,
+        "common_over_union": 0.9968383017163505,
+        "logs": 3,
+        "scenes": 19,
+        "left": {
+          "minADE_m": 0.7798974186076156,
+          "minFDE_m": 1.136668670885903,
+          "det_center_m": 0.5038011436398964,
+          "forecast_origin_m": 0.5050408484731698
+        },
+        "right": {
+          "minADE_m": 0.765319353827638,
+          "minFDE_m": 1.1203758621665947,
+          "det_center_m": 0.5036632132317181,
+          "forecast_origin_m": 0.5083842672091183
+        },
+        "difference": {
+          "minADE_m": {
+            "mean": 0.014578064779976732,
+            "ci95_low": 0.01110684479732315,
+            "ci95_high": 0.017693899456192166,
+            "targets": 2207,
+            "logs": 3
+          },
+          "minFDE_m": {
+            "mean": 0.016292808719308945,
+            "ci95_low": 0.010577432458524962,
+            "ci95_high": 0.022591724004709764,
+            "targets": 2207,
+            "logs": 3
+          },
+          "det_center_m": {
+            "mean": 0.00013793040817823183,
+            "ci95_low": -0.003094289762932708,
+            "ci95_high": 0.0006243155522658237,
+            "targets": 2207,
+            "logs": 3
+          },
+          "forecast_origin_m": {
+            "mean": -0.003343418735949805,
+            "ci95_low": -0.007872415537835489,
+            "ci95_high": 0.0014443318795471583,
+            "targets": 2207,
+            "logs": 3
+          }
+        }
+      },
+      "pedestrian": {
+        "eligible": 952,
+        "matched_left": 459,
+        "matched_right": 457,
+        "common": 456,
+        "left_only": 3,
+        "right_only": 1,
+        "common_over_eligible": 0.4789915966386555,
+        "common_over_union": 0.991304347826087,
+        "logs": 3,
+        "scenes": 14,
+        "left": {
+          "minADE_m": 1.1423834711680367,
+          "minFDE_m": 1.7003325984892808,
+          "det_center_m": 0.7459377533128294,
+          "forecast_origin_m": 0.7397533738741624
+        },
+        "right": {
+          "minADE_m": 1.145726509164013,
+          "minFDE_m": 1.7057296780085263,
+          "det_center_m": 0.7525593288410466,
+          "forecast_origin_m": 0.7450924183391411
+        },
+        "difference": {
+          "minADE_m": {
+            "mean": -0.0033430379959767027,
+            "ci95_low": -0.007464572493827953,
+            "ci95_high": 0.012081373649983015,
+            "targets": 456,
+            "logs": 3
+          },
+          "minFDE_m": {
+            "mean": -0.005397079519244889,
+            "ci95_low": -0.011689744206725437,
+            "ci95_high": 0.01546911601727254,
+            "targets": 456,
+            "logs": 3
+          },
+          "det_center_m": {
+            "mean": -0.006621575528217797,
+            "ci95_low": -0.00858451669328775,
+            "ci95_high": -0.00016857894965622953,
+            "targets": 456,
+            "logs": 3
+          },
+          "forecast_origin_m": {
+            "mean": -0.005339044464978437,
+            "ci95_low": -0.008187588677469276,
+            "ci95_high": 0.003518770894749089,
+            "targets": 456,
+            "logs": 3
+          }
+        }
+      }
+    }
+  },
+  "H1": {
+    "R0-A0": {
+      "car": {
+        "eligible": 2883,
+        "matched_left": 2015,
+        "matched_right": 2013,
+        "common": 2012,
+        "left_only": 3,
+        "right_only": 1,
+        "common_over_eligible": 0.697884148456469,
+        "common_over_union": 0.998015873015873,
+        "logs": 10,
+        "scenes": 19,
+        "left": {
+          "minADE_m": 0.8715511415647758,
+          "minFDE_m": 1.4125186551843913,
+          "det_center_m": 0.511794226003593,
+          "forecast_origin_m": 0.5133117065462535
+        },
+        "right": {
+          "minADE_m": 0.9251633266108817,
+          "minFDE_m": 1.4526392597278674,
+          "det_center_m": 0.5120698629166829,
+          "forecast_origin_m": 0.5120698629166829
+        },
+        "difference": {
+          "minADE_m": {
+            "mean": -0.053612185046105994,
+            "ci95_low": -0.07816973772232333,
+            "ci95_high": -0.027437395935384835,
+            "targets": 2012,
+            "logs": 10
+          },
+          "minFDE_m": {
+            "mean": -0.040120604543478475,
+            "ci95_low": -0.07240392344228298,
+            "ci95_high": -0.007743208729850837,
+            "targets": 2012,
+            "logs": 10
+          },
+          "det_center_m": {
+            "mean": -0.000275636913090249,
+            "ci95_low": -0.0007800469271923661,
+            "ci95_high": 0.0002526599048381852,
+            "targets": 2012,
+            "logs": 10
+          },
+          "forecast_origin_m": {
+            "mean": 0.0012418436295717327,
+            "ci95_low": -0.00839017016468163,
+            "ci95_high": 0.010771104921234424,
+            "targets": 2012,
+            "logs": 10
+          }
+        }
+      },
+      "pedestrian": {
+        "eligible": 1233,
+        "matched_left": 744,
+        "matched_right": 743,
+        "common": 739,
+        "left_only": 5,
+        "right_only": 4,
+        "common_over_eligible": 0.5993511759935117,
+        "common_over_union": 0.9879679144385026,
+        "logs": 10,
+        "scenes": 14,
+        "left": {
+          "minADE_m": 1.093854647326081,
+          "minFDE_m": 1.827006034082653,
+          "det_center_m": 0.5780504493313378,
+          "forecast_origin_m": 0.5787686716799683
+        },
+        "right": {
+          "minADE_m": 1.1242119267483748,
+          "minFDE_m": 1.8474207661933129,
+          "det_center_m": 0.5748849313709712,
+          "forecast_origin_m": 0.5748849313709712
+        },
+        "difference": {
+          "minADE_m": {
+            "mean": -0.03035727942229516,
+            "ci95_low": -0.05934134272863581,
+            "ci95_high": -0.01623274134889046,
+            "targets": 739,
+            "logs": 10
+          },
+          "minFDE_m": {
+            "mean": -0.020414732110658546,
+            "ci95_low": -0.06158949284016336,
+            "ci95_high": -0.0037596872392329627,
+            "targets": 739,
+            "logs": 10
+          },
+          "det_center_m": {
+            "mean": 0.0031655179603665004,
+            "ci95_low": -0.0023205833022166274,
+            "ci95_high": 0.009933429327309657,
+            "targets": 739,
+            "logs": 10
+          },
+          "forecast_origin_m": {
+            "mean": 0.003883740308996275,
+            "ci95_low": -0.007706444017639406,
+            "ci95_high": 0.011848488122540142,
+            "targets": 739,
+            "logs": 10
+          }
+        }
+      }
+    },
+    "G0-A0": {
+      "car": {
+        "eligible": 2883,
+        "matched_left": 2012,
+        "matched_right": 2013,
+        "common": 2012,
+        "left_only": 0,
+        "right_only": 1,
+        "common_over_eligible": 0.697884148456469,
+        "common_over_union": 0.9995032290114257,
+        "logs": 10,
+        "scenes": 19,
+        "left": {
+          "minADE_m": 0.8799295223444614,
+          "minFDE_m": 1.4212316250414028,
+          "det_center_m": 0.512108840974547,
+          "forecast_origin_m": 0.5107050207169398
+        },
+        "right": {
+          "minADE_m": 0.9251633266108817,
+          "minFDE_m": 1.4526392597278674,
+          "det_center_m": 0.5120698629166829,
+          "forecast_origin_m": 0.5120698629166829
+        },
+        "difference": {
+          "minADE_m": {
+            "mean": -0.04523380426642028,
+            "ci95_low": -0.0681883685710337,
+            "ci95_high": -0.021137044282704926,
+            "targets": 2012,
+            "logs": 10
+          },
+          "minFDE_m": {
+            "mean": -0.03140763468646626,
+            "ci95_low": -0.05768840610228225,
+            "ci95_high": -0.004794498732595994,
+            "targets": 2012,
+            "logs": 10
+          },
+          "det_center_m": {
+            "mean": 3.897805786503717e-05,
+            "ci95_low": -0.00034615031823822476,
+            "ci95_high": 0.00033327299879687243,
+            "targets": 2012,
+            "logs": 10
+          },
+          "forecast_origin_m": {
+            "mean": -0.0013648421997422872,
+            "ci95_low": -0.008965626357468084,
+            "ci95_high": 0.00401167006067827,
+            "targets": 2012,
+            "logs": 10
+          }
+        }
+      },
+      "pedestrian": {
+        "eligible": 1233,
+        "matched_left": 744,
+        "matched_right": 743,
+        "common": 737,
+        "left_only": 7,
+        "right_only": 6,
+        "common_over_eligible": 0.5977291159772912,
+        "common_over_union": 0.9826666666666667,
+        "logs": 10,
+        "scenes": 14,
+        "left": {
+          "minADE_m": 1.0977453674200581,
+          "minFDE_m": 1.837677599801962,
+          "det_center_m": 0.5743445833993074,
+          "forecast_origin_m": 0.5705248098276838
+        },
+        "right": {
+          "minADE_m": 1.1232821845461882,
+          "minFDE_m": 1.8472796398609734,
+          "det_center_m": 0.5738993960382199,
+          "forecast_origin_m": 0.5738993960382199
+        },
+        "difference": {
+          "minADE_m": {
+            "mean": -0.025536817126131248,
+            "ci95_low": -0.05261181986565926,
+            "ci95_high": -0.01129214577849842,
+            "targets": 737,
+            "logs": 10
+          },
+          "minFDE_m": {
+            "mean": -0.009602040059010887,
+            "ci95_low": -0.050872004630138766,
+            "ci95_high": 0.017968654749541017,
+            "targets": 737,
+            "logs": 10
+          },
+          "det_center_m": {
+            "mean": 0.00044518736108776,
+            "ci95_low": -0.006307913144039368,
+            "ci95_high": 0.009354985642368994,
+            "targets": 737,
+            "logs": 10
+          },
+          "forecast_origin_m": {
+            "mean": -0.003374586210536027,
+            "ci95_low": -0.014973232934149445,
+            "ci95_high": 0.008775291300654459,
+            "targets": 737,
+            "logs": 10
+          }
+        }
+      }
+    },
+    "G0-R0": {
+      "car": {
+        "eligible": 2883,
+        "matched_left": 2012,
+        "matched_right": 2015,
+        "common": 2012,
+        "left_only": 0,
+        "right_only": 3,
+        "common_over_eligible": 0.697884148456469,
+        "common_over_union": 0.9985111662531018,
+        "logs": 10,
+        "scenes": 19,
+        "left": {
+          "minADE_m": 0.8799295223444614,
+          "minFDE_m": 1.4212316250414028,
+          "det_center_m": 0.512108840974547,
+          "forecast_origin_m": 0.5107050207169398
+        },
+        "right": {
+          "minADE_m": 0.8715511415647758,
+          "minFDE_m": 1.4125186551843913,
+          "det_center_m": 0.511794226003593,
+          "forecast_origin_m": 0.5133117065462535
+        },
+        "difference": {
+          "minADE_m": {
+            "mean": 0.008378380779685713,
+            "ci95_low": 0.0039981488875269295,
+            "ci95_high": 0.010814634013090905,
+            "targets": 2012,
+            "logs": 10
+          },
+          "minFDE_m": {
+            "mean": 0.008712969857012203,
+            "ci95_low": 0.00031016780850513467,
+            "ci95_high": 0.015129447734927803,
+            "targets": 2012,
+            "logs": 10
+          },
+          "det_center_m": {
+            "mean": 0.00031461497095528607,
+            "ci95_low": -0.00028500717853174277,
+            "ci95_high": 0.0007975589701876642,
+            "targets": 2012,
+            "logs": 10
+          },
+          "forecast_origin_m": {
+            "mean": -0.0026066858293140207,
+            "ci95_low": -0.009105425052412576,
+            "ci95_high": 0.0021623499354388666,
+            "targets": 2012,
+            "logs": 10
+          }
+        }
+      },
+      "pedestrian": {
+        "eligible": 1233,
+        "matched_left": 744,
+        "matched_right": 744,
+        "common": 741,
+        "left_only": 3,
+        "right_only": 3,
+        "common_over_eligible": 0.6009732360097324,
+        "common_over_union": 0.9919678714859438,
+        "logs": 10,
+        "scenes": 14,
+        "left": {
+          "minADE_m": 1.1016114223848879,
+          "minFDE_m": 1.840651284280601,
+          "det_center_m": 0.5773695690254343,
+          "forecast_origin_m": 0.5736183618231343
+        },
+        "right": {
+          "minADE_m": 1.0975691927306443,
+          "minFDE_m": 1.8318212957484028,
+          "det_center_m": 0.5797733390870761,
+          "forecast_origin_m": 0.5803992613414444
+        },
+        "difference": {
+          "minADE_m": {
+            "mean": 0.004042229654243913,
+            "ci95_low": -0.01044829218544756,
+            "ci95_high": 0.01806189149112187,
+            "targets": 741,
+            "logs": 10
+          },
+          "minFDE_m": {
+            "mean": 0.008829988532197524,
+            "ci95_low": -0.016296059109974493,
+            "ci95_high": 0.03393058849463093,
+            "targets": 741,
+            "logs": 10
+          },
+          "det_center_m": {
+            "mean": -0.0024037700616411314,
+            "ci95_low": -0.0057500649513449005,
+            "ci95_high": 0.0004361605852124373,
+            "targets": 741,
+            "logs": 10
+          },
+          "forecast_origin_m": {
+            "mean": -0.006780899518308824,
+            "ci95_low": -0.011380769210617024,
+            "ci95_high": 0.0007790329774624542,
+            "targets": 741,
+            "logs": 10
+          }
+        }
+      }
+    },
+    "R1-A0": {
+      "car": {
+        "eligible": 2883,
+        "matched_left": 2013,
+        "matched_right": 2013,
+        "common": 2012,
+        "left_only": 1,
+        "right_only": 1,
+        "common_over_eligible": 0.697884148456469,
+        "common_over_union": 0.9990069513406157,
+        "logs": 10,
+        "scenes": 19,
+        "left": {
+          "minADE_m": 0.8726185806393167,
+          "minFDE_m": 1.4101486291309833,
+          "det_center_m": 0.5113908743343125,
+          "forecast_origin_m": 0.513062049558746
+        },
+        "right": {
+          "minADE_m": 0.9251633266108817,
+          "minFDE_m": 1.4526392597278674,
+          "det_center_m": 0.5120698629166829,
+          "forecast_origin_m": 0.5120698629166829
+        },
+        "difference": {
+          "minADE_m": {
+            "mean": -0.052544745971564034,
+            "ci95_low": -0.07883908123511577,
+            "ci95_high": -0.025348359165006728,
+            "targets": 2012,
+            "logs": 10
+          },
+          "minFDE_m": {
+            "mean": -0.04249063059689004,
+            "ci95_low": -0.07872076151887149,
+            "ci95_high": -0.007799678141099527,
+            "targets": 2012,
+            "logs": 10
+          },
+          "det_center_m": {
+            "mean": -0.0006789885823693368,
+            "ci95_low": -0.0023581260226810774,
+            "ci95_high": 0.0010500138226887403,
+            "targets": 2012,
+            "logs": 10
+          },
+          "forecast_origin_m": {
+            "mean": 0.0009921866420643296,
+            "ci95_low": -0.00985179586975525,
+            "ci95_high": 0.010824100818572834,
+            "targets": 2012,
+            "logs": 10
+          }
+        }
+      },
+      "pedestrian": {
+        "eligible": 1233,
+        "matched_left": 745,
+        "matched_right": 743,
+        "common": 741,
+        "left_only": 4,
+        "right_only": 2,
+        "common_over_eligible": 0.6009732360097324,
+        "common_over_union": 0.9919678714859438,
+        "logs": 10,
+        "scenes": 14,
+        "left": {
+          "minADE_m": 1.095913707252226,
+          "minFDE_m": 1.830046974682466,
+          "det_center_m": 0.5785226485244152,
+          "forecast_origin_m": 0.5773461274057065
+        },
+        "right": {
+          "minADE_m": 1.1252388954379011,
+          "minFDE_m": 1.848712478260404,
+          "det_center_m": 0.576627399145184,
+          "forecast_origin_m": 0.576627399145184
+        },
+        "difference": {
+          "minADE_m": {
+            "mean": -0.02932518818567629,
+            "ci95_low": -0.05295489449340021,
+            "ci95_high": -0.018178170858748736,
+            "targets": 741,
+            "logs": 10
+          },
+          "minFDE_m": {
+            "mean": -0.01866550357793753,
+            "ci95_low": -0.056307430165405806,
+            "ci95_high": -0.003206597114198985,
+            "targets": 741,
+            "logs": 10
+          },
+          "det_center_m": {
+            "mean": 0.0018952493792310963,
+            "ci95_low": -0.0031525578677517882,
+            "ci95_high": 0.004965193784498359,
+            "targets": 741,
+            "logs": 10
+          },
+          "forecast_origin_m": {
+            "mean": 0.0007187282605227433,
+            "ci95_low": -0.013527941610670738,
+            "ci95_high": 0.009799036999468477,
+            "targets": 741,
+            "logs": 10
+          }
+        }
+      }
+    },
+    "G1-A0": {
+      "car": {
+        "eligible": 2883,
+        "matched_left": 2014,
+        "matched_right": 2013,
+        "common": 2012,
+        "left_only": 2,
+        "right_only": 1,
+        "common_over_eligible": 0.697884148456469,
+        "common_over_union": 0.9985111662531018,
+        "logs": 10,
+        "scenes": 19,
+        "left": {
+          "minADE_m": 0.8805652071424108,
+          "minFDE_m": 1.420167790828188,
+          "det_center_m": 0.5121770373741374,
+          "forecast_origin_m": 0.5110513205775884
+        },
+        "right": {
+          "minADE_m": 0.9251633266108817,
+          "minFDE_m": 1.4526392597278674,
+          "det_center_m": 0.5120698629166829,
+          "forecast_origin_m": 0.5120698629166829
+        },
+        "difference": {
+          "minADE_m": {
+            "mean": -0.0445981194684708,
+            "ci95_low": -0.0691792000283847,
+            "ci95_high": -0.021350409015951227,
+            "targets": 2012,
+            "logs": 10
+          },
+          "minFDE_m": {
+            "mean": -0.03247146889968071,
+            "ci95_low": -0.06224417769313678,
+            "ci95_high": -0.0043450262928350905,
+            "targets": 2012,
+            "logs": 10
+          },
+          "det_center_m": {
+            "mean": 0.00010717445745454633,
+            "ci95_low": -0.00048430571947865887,
+            "ci95_high": 0.0004655775087463569,
+            "targets": 2012,
+            "logs": 10
+          },
+          "forecast_origin_m": {
+            "mean": -0.001018542339093647,
+            "ci95_low": -0.00872614688945823,
+            "ci95_high": 0.004415801032606586,
+            "targets": 2012,
+            "logs": 10
+          }
+        }
+      },
+      "pedestrian": {
+        "eligible": 1233,
+        "matched_left": 746,
+        "matched_right": 743,
+        "common": 739,
+        "left_only": 7,
+        "right_only": 4,
+        "common_over_eligible": 0.5993511759935117,
+        "common_over_union": 0.9853333333333333,
+        "logs": 10,
+        "scenes": 14,
+        "left": {
+          "minADE_m": 1.1041611176846517,
+          "minFDE_m": 1.8455789958610445,
+          "det_center_m": 0.572600573549268,
+          "forecast_origin_m": 0.5671540655641063
+        },
+        "right": {
+          "minADE_m": 1.1239827634316533,
+          "minFDE_m": 1.8480377722072279,
+          "det_center_m": 0.5734321025269449,
+          "forecast_origin_m": 0.5734321025269449
+        },
+        "difference": {
+          "minADE_m": {
+            "mean": -0.019821645747001664,
+            "ci95_low": -0.037181123047951715,
+            "ci95_high": -0.011164501542637671,
+            "targets": 739,
+            "logs": 10
+          },
+          "minFDE_m": {
+            "mean": -0.0024587763461831154,
+            "ci95_low": -0.03956227450740765,
+            "ci95_high": 0.01558291041409798,
+            "targets": 739,
+            "logs": 10
+          },
+          "det_center_m": {
+            "mean": -0.0008315289776761064,
+            "ci95_low": -0.007426221822220344,
+            "ci95_high": 0.006529905881901234,
+            "targets": 739,
+            "logs": 10
+          },
+          "forecast_origin_m": {
+            "mean": -0.006278036962838538,
+            "ci95_low": -0.017715524912874342,
+            "ci95_high": 0.005377561084998415,
+            "targets": 739,
+            "logs": 10
+          }
+        }
+      }
+    },
+    "G1-R1": {
+      "car": {
+        "eligible": 2883,
+        "matched_left": 2014,
+        "matched_right": 2013,
+        "common": 2013,
+        "left_only": 1,
+        "right_only": 0,
+        "common_over_eligible": 0.6982310093652445,
+        "common_over_union": 0.9995034756703078,
+        "logs": 10,
+        "scenes": 19,
+        "left": {
+          "minADE_m": 0.8817331219182303,
+          "minFDE_m": 1.423261704132974,
+          "det_center_m": 0.5126576170967598,
+          "forecast_origin_m": 0.511581448641276
+        },
+        "right": {
+          "minADE_m": 0.8737377334020302,
+          "minFDE_m": 1.4132053073028181,
+          "det_center_m": 0.5118726961946951,
+          "forecast_origin_m": 0.5135761736684555
+        },
+        "difference": {
+          "minADE_m": {
+            "mean": 0.00799538851619927,
+            "ci95_low": 0.0009208913419824886,
+            "ci95_high": 0.013154831337528233,
+            "targets": 2013,
+            "logs": 10
+          },
+          "minFDE_m": {
+            "mean": 0.010056396830160325,
+            "ci95_low": 0.0008268679573638745,
+            "ci95_high": 0.018087039370000238,
+            "targets": 2013,
+            "logs": 10
+          },
+          "det_center_m": {
+            "mean": 0.0007849209020638106,
+            "ci95_low": -0.0009352833458890393,
+            "ci95_high": 0.0025639990605769935,
+            "targets": 2013,
+            "logs": 10
+          },
+          "forecast_origin_m": {
+            "mean": -0.001994725027180035,
+            "ci95_low": -0.008275801608653238,
+            "ci95_high": 0.003493655655657585,
+            "targets": 2013,
+            "logs": 10
+          }
+        }
+      },
+      "pedestrian": {
+        "eligible": 1233,
+        "matched_left": 746,
+        "matched_right": 745,
+        "common": 740,
+        "left_only": 6,
+        "right_only": 5,
+        "common_over_eligible": 0.6001622060016221,
+        "common_over_union": 0.9853528628495339,
+        "logs": 10,
+        "scenes": 14,
+        "left": {
+          "minADE_m": 1.108615370889344,
+          "minFDE_m": 1.8512851781079016,
+          "det_center_m": 0.5754583020727493,
+          "forecast_origin_m": 0.5699104444298666
+        },
+        "right": {
+          "minADE_m": 1.0993262463468676,
+          "minFDE_m": 1.8364827403382833,
+          "det_center_m": 0.5781834179009848,
+          "forecast_origin_m": 0.5768953392969529
+        },
+        "difference": {
+          "minADE_m": {
+            "mean": 0.009289124542476783,
+            "ci95_low": 0.002847596736373761,
+            "ci95_high": 0.01692241661962115,
+            "targets": 740,
+            "logs": 10
+          },
+          "minFDE_m": {
+            "mean": 0.014802437769617835,
+            "ci95_low": -0.001351162132772104,
+            "ci95_high": 0.03230380265667719,
+            "targets": 740,
+            "logs": 10
+          },
+          "det_center_m": {
+            "mean": -0.0027251158282350736,
+            "ci95_low": -0.007041556773461828,
+            "ci95_high": 0.005503209898378899,
+            "targets": 740,
+            "logs": 10
+          },
+          "forecast_origin_m": {
+            "mean": -0.006984894867086748,
+            "ci95_low": -0.013901606696697572,
+            "ci95_high": 0.005258934036362487,
+            "targets": 740,
+            "logs": 10
+          }
+        }
+      }
+    }
+  }
+}
