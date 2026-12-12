@@ -228,6 +228,17 @@ def main():
         training_configuration=artifact("projects/configs/pnp_expanded_training/train.py"),
         coverage=artifact(REPORT/"coverage.json"),finished_utc=datetime.now(timezone.utc).isoformat())
     experiment["scheme_comparisons"]=artifact(REPORT/"scheme_comparisons.json")
+    experiment["loss_figure_notes"]=artifact(REPORT/"loss_figure_notes.json")
+    experiment["loss_artifacts"]=[artifact(REPORT/("loss_curves."+ext))
+                                  for ext in ("csv","pdf","svg","png")]
+    # Regenerated PDF metadata can change its digest. A previous visual review
+    # applies only to the exact PDF it inspected, not to every later render.
+    if (REPORT/"figure_qa.json").exists():
+        qa=read(REPORT/"figure_qa.json")
+        if qa["pdf"]["sha256"]==artifact(REPORT/"loss_curves.pdf")["sha256"]:
+            experiment["figure_qa"]=artifact(REPORT/"figure_qa.json")
+        else:
+            experiment.pop("figure_qa",None)
     experiment["postprocessing_recovery_events"]=[dict(
         event="git_whitespace_check_rejected_generated_exports",
         effect="Two trainings and all four inferences/scores had already succeeded; final report commit was not made.",
