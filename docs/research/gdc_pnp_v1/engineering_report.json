@@ -1,0 +1,92 @@
+{
+  "seed": 0,
+  "smoke": true,
+  "microsteps": 96,
+  "attempts": 2,
+  "updates": {
+    "R": 2,
+    "G": 2
+  },
+  "adapter_parameters": 140186,
+  "initial": {
+    "R": "1b35be1d61c188ec4d5c7aac4d47ca949734c98076a3d6b3a772e2cb843eb6ec",
+    "G": "1b35be1d61c188ec4d5c7aac4d47ca949734c98076a3d6b3a772e2cb843eb6ec"
+  },
+  "base_parameters_buffers_before": [
+    "4aaf22f582e9d978d1c53be36ce154991ca76ca0d6d00cfa14dcfc41bfaf99bf",
+    "78614e48d70b19d3c37d63b1359a874f547c327eee18e57cdb47a0ca26a4189c"
+  ],
+  "base_parameters_buffers_after": [
+    "4aaf22f582e9d978d1c53be36ce154991ca76ca0d6d00cfa14dcfc41bfaf99bf",
+    "78614e48d70b19d3c37d63b1359a874f547c327eee18e57cdb47a0ca26a4189c"
+  ],
+  "reset_events": {
+    "start": 1,
+    "scene": 4
+  },
+  "cache_calls": {
+    "det_get": 96,
+    "det_cache": 96,
+    "map_get": 96,
+    "map_cache": 96,
+    "get": 96,
+    "cache_motion": 96,
+    "cache_planning": 96
+  },
+  "forwards": 96,
+  "first_gradients_origin_motion": {
+    "R": [
+      0.09270590543746948,
+      0.046016477048397064
+    ],
+    "G": [
+      0.10623730719089508,
+      0.05157104879617691
+    ]
+  },
+  "seconds": 20.6765082529746,
+  "peak_allocated_mib": 1270.013671875,
+  "peak_reserved_mib": 1776.0,
+  "checkpoints": {
+    "R": {
+      "path": "work_dirs/gdc_pnp_v1/smoke/R-96.pth",
+      "sha256": "68ac0b9869d811e9aa6cac1cbbd33d06f80d47af7b7261e183f0207ef4a78ef5",
+      "bytes": 1712575
+    },
+    "G": {
+      "path": "work_dirs/gdc_pnp_v1/smoke/G-96.pth",
+      "sha256": "c8d72a146c2cab090b3b3ee92838024500c6ab99d14b88f50b5d2722b3da9f0b",
+      "bytes": 1712575
+    }
+  },
+  "session_start_step": 0,
+  "sampler_skip": 0,
+  "augmentation": {
+    "resize_lim": [
+      0.4,
+      0.47
+    ],
+    "final_dim": [
+      256,
+      704
+    ],
+    "bot_pct_lim": [
+      0.0,
+      0.0
+    ],
+    "rot_lim": [
+      -5.4,
+      5.4
+    ],
+    "H": 900,
+    "W": 1600,
+    "rand_flip": true,
+    "rot3d_range": [
+      0,
+      0
+    ]
+  },
+  "real_augmented_coordinates_checked": 96,
+  "zero_identity_checked": 48,
+  "composition_checked": 96
+}
