@@ -1,0 +1,1011 @@
+{
+  "hardware": {
+    "observed_utc": "2026-12-11T08:45:30.753106+00:00",
+    "phase": "T2 data preparation before any training",
+    "cpu": "Intel(R) Core(TM) i9-10900K CPU @ 3.70GHz",
+    "kernel": "5.15.0-139-generic",
+    "os": "NAME=\"Ubuntu\"\nVERSION=\"20.04.6 LTS (Focal Fossa)\"\nID=ubuntu\nID_LIKE=debian\nPRETTY_NAME=\"Ubuntu 20.04.6 LTS\"\nVERSION_ID=\"20.04\"\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nVERSION_CODENAME=focal\nUBUNTU_CODENAME=focal\n",
+    "memory": {
+      "MemTotal": "32755300 kB",
+      "MemAvailable": "25909008 kB",
+      "SwapTotal": "15999996 kB",
+      "SwapFree": "12408588 kB"
+    },
+    "gpu": "NVIDIA GeForce RTX 5070 Ti, 16303, 15164, 570.133.07"
+  },
+  "training_benchmarks": {
+    "0": {
+      "warmup": "48",
+      "samples": "40272",
+      "elapsed_s": "16844.130",
+      "samples_per_s": "2.391",
+      "dataloader_wait_s": "462.575",
+      "peak_allocated_mib": "3669.29",
+      "peak_reserved_mib": "4262.00",
+      "gpu_used_mib_sampled": "5804.69",
+      "trainer_peak_rss_mib": "5420.52"
+    },
+    "1": {
+      "warmup": "48",
+      "samples": "40272",
+      "elapsed_s": "16501.251",
+      "samples_per_s": "2.441",
+      "dataloader_wait_s": "461.032",
+      "peak_allocated_mib": "3669.26",
+      "peak_reserved_mib": "4262.00",
+      "gpu_used_mib_sampled": "5804.69",
+      "trainer_peak_rss_mib": "5746.43"
+    }
+  },
+  "inference_profiles": {
+    "0": {
+      "S1": {
+        "frames": 765,
+        "elapsed_s": 143.9066895940341,
+        "mean_ms_per_frame": 188.11331973076355,
+        "peak_allocated_mib": 1634.326171875,
+        "peak_reserved_mib": 1926.0,
+        "gpu_used_mib_sampled": 3447.375
+      },
+      "H1": {
+        "frames": 761,
+        "elapsed_s": 137.9640365038067,
+        "mean_ms_per_frame": 181.29308344784062,
+        "peak_allocated_mib": 1634.31640625,
+        "peak_reserved_mib": 1926.0,
+        "gpu_used_mib_sampled": 3444.875
+      }
+    },
+    "1": {
+      "S1": {
+        "frames": 765,
+        "elapsed_s": 140.07523185294122,
+        "mean_ms_per_frame": 183.10487823913886,
+        "peak_allocated_mib": 1634.326171875,
+        "peak_reserved_mib": 1926.0,
+        "gpu_used_mib_sampled": 3444.875
+      },
+      "H1": {
+        "frames": 761,
+        "elapsed_s": 113.73656960297376,
+        "mean_ms_per_frame": 149.45672746777103,
+        "peak_allocated_mib": 1634.31640625,
+        "peak_reserved_mib": 1926.0,
+        "gpu_used_mib_sampled": 3437.6875
+      }
+    }
+  },
+  "trainable_parameters": 85910169,
+  "start": {
+    "start_utc": "2026-12-11T07:49:10.714098+00:00",
+    "first_free_bytes": 17987923968,
+    "disk_limit_bytes": 8589934592,
+    "free_floor_bytes": 8589934592,
+    "network_limit_bytes": 48318382080
+  },
+  "end_free_bytes": 9771311104,
+  "peak_sampled_volume_increase_bytes": 8216645632,
+  "dedicated_logical_new_bytes": 8162416585,
+  "http_body_confirmed_bytes": 41264234779,
+  "http_body_upper_bound_bytes": 41398452507,
+  "new_sensor_payload_bytes": 4119521822,
+  "network_measurement": "HTTP response bodies plus conservative unresolved request reservations; transport bytes separate.",
+  "disk_measurement": "Sampled free-space change and dedicated logical files, symlinks excluded.",
+  "training": {
+    "0": {
+      "argv": [
+        "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/.venv/bin/python",
+        "-u",
+        "-m",
+        "torch.distributed.run",
+        "--standalone",
+        "--nproc-per-node=1",
+        "tools/train.py",
+        "projects/configs/pnp_expanded_training/train.py",
+        "--launcher",
+        "pytorch",
+        "--deterministic",
+        "--seed",
+        "0",
+        "--no-validate",
+        "--work-dir",
+        "work_dirs/pnp_expanded_training_v1/seed0"
+      ],
+      "started_utc": "2026-12-11T09:21:46.590430+00:00",
+      "finished_utc": "2026-12-11T14:03:16.936530+00:00",
+      "elapsed_s": 16890.346124968957,
+      "returncode": 0,
+      "log": {
+        "path": "work_dirs/pnp_expanded_training_v1/seed0/train-0.log",
+        "bytes": 1516458,
+        "sha256": "54686e8c7ba3e6af800813df5b8a31861228078c282fc8464e72a73060fc5410"
+      },
+      "seed": 0,
+      "smoke": false,
+      "resume_checkpoint": null,
+      "configuration": {
+        "path": "projects/configs/pnp_expanded_training/train.py",
+        "bytes": 2398,
+        "sha256": "9523cc9617035df96d3b201d389d7e1f51682fd3044580acd20371a2b386f19b"
+      },
+      "protocol_freeze": {
+        "commit": "93d4c70ea980462ba6db1acd6da6aa5b7f798720",
+        "dataset": {
+          "path": "docs/research/pnp_expanded_training_v1/dataset_manifest.json",
+          "bytes": 11806559,
+          "sha256": "f9426964c717975d180ffcfbcf2fb8e8031b23e39fa799b6daca3c7cbc6be41e"
+        },
+        "configuration": {
+          "path": "projects/configs/pnp_expanded_training/train.py",
+          "bytes": 2398,
+          "sha256": "9523cc9617035df96d3b201d389d7e1f51682fd3044580acd20371a2b386f19b"
+        }
+      },
+      "actual_microsteps": 40320,
+      "state_audit": {
+        "path": "work_dirs/pnp_expanded_training_v1/seed0/training_state_audit.json",
+        "bytes": 5746,
+        "sha256": "beb58315a3d9633df5abcf6338be15bcbe0afb86f373e68df8985ec3c1f6ade8"
+      },
+      "actual_successful_updates": 840,
+      "amp_skipped_updates": 0,
+      "checkpoint": {
+        "task": "pnp_expanded_training_v1",
+        "path": "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/work_dirs/pnp_expanded_training_v1/seed0/iter_40320.pth",
+        "sha256": "22dae4934a1fc0c235982fd7a2f97bf34a36f7e664087e580455277ce80a8b4e",
+        "bytes": 1033726197,
+        "microstep": 40320,
+        "save_and_verification_seconds": 7.557162159588188
+      }
+    },
+    "1": {
+      "argv": [
+        "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/.venv/bin/python",
+        "-u",
+        "-m",
+        "torch.distributed.run",
+        "--standalone",
+        "--nproc-per-node=1",
+        "tools/train.py",
+        "projects/configs/pnp_expanded_training/train.py",
+        "--launcher",
+        "pytorch",
+        "--deterministic",
+        "--seed",
+        "1",
+        "--no-validate",
+        "--work-dir",
+        "work_dirs/pnp_expanded_training_v1/seed1"
+      ],
+      "started_utc": "2026-12-11T14:03:17.168166+00:00",
+      "finished_utc": "2026-12-11T18:39:12.885323+00:00",
+      "elapsed_s": 16555.71715448983,
+      "returncode": 0,
+      "log": {
+        "path": "work_dirs/pnp_expanded_training_v1/seed1/train-0.log",
+        "bytes": 1516445,
+        "sha256": "c82a810e1f1d7cfbfaddcebfeebbbcd4e7224c5a76bb4c179cb37abedf1624c4"
+      },
+      "seed": 1,
+      "smoke": false,
+      "resume_checkpoint": null,
+      "configuration": {
+        "path": "projects/configs/pnp_expanded_training/train.py",
+        "bytes": 2398,
+        "sha256": "9523cc9617035df96d3b201d389d7e1f51682fd3044580acd20371a2b386f19b"
+      },
+      "protocol_freeze": {
+        "commit": "93d4c70ea980462ba6db1acd6da6aa5b7f798720",
+        "dataset": {
+          "path": "docs/research/pnp_expanded_training_v1/dataset_manifest.json",
+          "bytes": 11806559,
+          "sha256": "f9426964c717975d180ffcfbcf2fb8e8031b23e39fa799b6daca3c7cbc6be41e"
+        },
+        "configuration": {
+          "path": "projects/configs/pnp_expanded_training/train.py",
+          "bytes": 2398,
+          "sha256": "9523cc9617035df96d3b201d389d7e1f51682fd3044580acd20371a2b386f19b"
+        }
+      },
+      "actual_microsteps": 40320,
+      "state_audit": {
+        "path": "work_dirs/pnp_expanded_training_v1/seed1/training_state_audit.json",
+        "bytes": 5750,
+        "sha256": "13f622d70a1ca83fcc0d6f28cb3bfc9435975151b045825e5a7208d2f57d69a0"
+      },
+      "actual_successful_updates": 840,
+      "amp_skipped_updates": 0,
+      "checkpoint": {
+        "task": "pnp_expanded_training_v1",
+        "path": "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/work_dirs/pnp_expanded_training_v1/seed1/iter_40320.pth",
+        "sha256": "429acc9b84e18685a1795819ae0ddb66f9a6954d75193d29423cc43b0b38d7ab",
+        "bytes": 1033726197,
+        "microstep": 40320,
+        "save_and_verification_seconds": 7.536305990070105
+      }
+    }
+  },
+  "evaluations": {
+    "0": {
+      "S1": {
+        "checkpoint": {
+          "task": "pnp_expanded_training_v1",
+          "path": "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/work_dirs/pnp_expanded_training_v1/seed0/iter_40320.pth",
+          "sha256": "22dae4934a1fc0c235982fd7a2f97bf34a36f7e664087e580455277ce80a8b4e",
+          "bytes": 1033726197,
+          "microstep": 40320,
+          "save_and_verification_seconds": 7.557162159588188
+        },
+        "predictions": {
+          "path": "work_dirs/pnp_expanded_training_v1/seed0/S1/inference/predictions.pkl",
+          "bytes": 298309631,
+          "sha256": "ea1de148dd35d42938e77af2012d002d519753cd93cdc3e0b1c3c01dfa4b3722"
+        },
+        "artifacts": [
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed0/S1/evaluation.console.log",
+            "bytes": 732,
+            "sha256": "a444b665cf7f78f3ce17ebb25764e7d1c21b8fc8c313e2f400550237e255a748"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed0/S1/evaluation.console.run.json",
+            "bytes": 1287,
+            "sha256": "34fc6022e4652e47c5ec4654289c2196b2b9e0b4ba629de5b852b2bfafdf0d31"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed0/S1/evaluation_completed.json",
+            "bytes": 1287,
+            "sha256": "34fc6022e4652e47c5ec4654289c2196b2b9e0b4ba629de5b852b2bfafdf0d31"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed0/S1/inference.console.log",
+            "bytes": 731,
+            "sha256": "8381875653c64fa33cb997b35730bafb18c53fe67aaf1f395e7e8bea2abbaf29"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed0/S1/inference.console.run.json",
+            "bytes": 1210,
+            "sha256": "3b73df4a89acd56ebfeea947e70f38037d4ed841408b5b915c7620949bcd11e7"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed0/S1/inference_completed.json",
+            "bytes": 1210,
+            "sha256": "3b73df4a89acd56ebfeea947e70f38037d4ed841408b5b915c7620949bcd11e7"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed0/S1/evaluation/eval.log",
+            "bytes": 848625,
+            "sha256": "014c987da0402bca78da353d79c8b5c31b45d520ba8a816202ffb7eb0389e69b"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed0/S1/evaluation/metrics.json",
+            "bytes": 7693,
+            "sha256": "ae020cb84bad5e4ea20030ea58dfba3a76f92cf651a5adefd709a4dee62fee95"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed0/S1/evaluation/metrics_details.json",
+            "bytes": 69927,
+            "sha256": "3ba03d9e924447d35914925a27622f7f0e8005075f1abe043863c170d24fa3f0"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed0/S1/evaluation/metrics_summary.json",
+            "bytes": 5496,
+            "sha256": "03ef047a0f4948ccba9f1242a9cb4a1f7dceb573b1a87f71b909445751318ee4"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed0/S1/evaluation/resolved_config.py",
+            "bytes": 32205,
+            "sha256": "2d96a0443c2c439273d7d0203ab6bd17f542e9e93f358653ecefba733d493c63"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed0/S1/evaluation/results_nusc.json",
+            "bytes": 9028686,
+            "sha256": "a376d41bf389785241bcc28484d3f34c543afe33e77433c145f04b9932442dc0"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed0/S1/evaluation/submission_vector.json",
+            "bytes": 66363118,
+            "sha256": "9434a11ea52160a898a97bab0228d42a762e6eeed90373eb41cef68e57927e93"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed0/S1/evaluation/subset_provenance.json",
+            "bytes": 1290,
+            "sha256": "b002e5a17bf7a4733ad05b1fcab3e4aacdfa673772a63a869b28e9ff2be12dc4"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed0/S1/inference/actual_sample_order.json",
+            "bytes": 27639,
+            "sha256": "d6af74f7488faa3d2dc8861b3fb8d4ff2afc5d2454dc606151b70334e2041b00"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed0/S1/inference/eval.log",
+            "bytes": 63371,
+            "sha256": "c63c4f72e9b94ee477a17bd8903a2dd0f6c6e9185f7437d7a62b0e1deeaaecfc"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed0/S1/inference/inference_timing.json",
+            "bytes": 189,
+            "sha256": "b9637ec25225b3dae106d1c11252c2a407c0af670309bfba8f29f7b4789b0072"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed0/S1/inference/predictions.pkl",
+            "bytes": 298309631,
+            "sha256": "ea1de148dd35d42938e77af2012d002d519753cd93cdc3e0b1c3c01dfa4b3722"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed0/S1/inference/resolved_config.py",
+            "bytes": 32203,
+            "sha256": "09be2d255988742328275e54735c0033a8716d34b0b64be2963a9e4c6eb26ad6"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed0/S1/inference/scene_audit.json",
+            "bytes": 49607,
+            "sha256": "01c6c4b9496e64c0bc7994d485c395fd99e8c1888059e6444203051914500d3e"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed0/S1/inference/subset_provenance.json",
+            "bytes": 1146,
+            "sha256": "0330a808a42a1aab1a503fbadc442d41d86d276736760786fda32e210564e488"
+          }
+        ],
+        "inference": {
+          "argv": [
+            "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/.venv/bin/python",
+            "scripts/eval_nuscenes_keyframe_subset.py",
+            "projects/configs/pnp_expanded_training/train.py",
+            "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/work_dirs/pnp_expanded_training_v1/seed0/iter_40320.pth",
+            "--manifest",
+            "docs/research/eb_pnp_v1/dataset_manifest.json",
+            "--stage",
+            "S1",
+            "--dataset-root",
+            "../reproduction_assets/trainval06_eb_pnp_s1/nuscenes",
+            "--val-infos",
+            "../reproduction_assets/trainval06_eb_pnp_s1/infos/nuscenes_infos_val.pkl",
+            "--seed",
+            "0",
+            "--strict-checkpoint",
+            "--trusted-checkpoint-sha256",
+            "22dae4934a1fc0c235982fd7a2f97bf34a36f7e664087e580455277ce80a8b4e",
+            "--work-dir",
+            "work_dirs/pnp_expanded_training_v1/seed0/S1/inference",
+            "--inference-only"
+          ],
+          "started_utc": "2026-12-11T18:39:12.935932+00:00",
+          "finished_utc": "2026-12-11T18:42:21.522120+00:00",
+          "elapsed_s": 188.5861884043552,
+          "returncode": 0,
+          "log": {
+            "path": "work_dirs/pnp_expanded_training_v1/seed0/S1/inference.console.log",
+            "bytes": 731,
+            "sha256": "8381875653c64fa33cb997b35730bafb18c53fe67aaf1f395e7e8bea2abbaf29"
+          }
+        },
+        "native_scoring": {
+          "argv": [
+            "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/.venv/bin/python",
+            "scripts/eval_nuscenes_keyframe_subset.py",
+            "projects/configs/pnp_expanded_training/train.py",
+            "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/work_dirs/pnp_expanded_training_v1/seed0/iter_40320.pth",
+            "--manifest",
+            "docs/research/eb_pnp_v1/dataset_manifest.json",
+            "--stage",
+            "S1",
+            "--dataset-root",
+            "../reproduction_assets/trainval06_eb_pnp_s1/nuscenes",
+            "--val-infos",
+            "../reproduction_assets/trainval06_eb_pnp_s1/infos/nuscenes_infos_val.pkl",
+            "--seed",
+            "0",
+            "--strict-checkpoint",
+            "--trusted-checkpoint-sha256",
+            "22dae4934a1fc0c235982fd7a2f97bf34a36f7e664087e580455277ce80a8b4e",
+            "--work-dir",
+            "work_dirs/pnp_expanded_training_v1/seed0/S1/evaluation",
+            "--predictions",
+            "work_dirs/pnp_expanded_training_v1/seed0/S1/inference/predictions.pkl"
+          ],
+          "started_utc": "2026-12-11T18:42:21.523196+00:00",
+          "finished_utc": "2026-12-11T18:48:06.979122+00:00",
+          "elapsed_s": 345.45593773620203,
+          "returncode": 0,
+          "log": {
+            "path": "work_dirs/pnp_expanded_training_v1/seed0/S1/evaluation.console.log",
+            "bytes": 732,
+            "sha256": "a444b665cf7f78f3ce17ebb25764e7d1c21b8fc8c313e2f400550237e255a748"
+          }
+        }
+      },
+      "H1": {
+        "checkpoint": {
+          "task": "pnp_expanded_training_v1",
+          "path": "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/work_dirs/pnp_expanded_training_v1/seed0/iter_40320.pth",
+          "sha256": "22dae4934a1fc0c235982fd7a2f97bf34a36f7e664087e580455277ce80a8b4e",
+          "bytes": 1033726197,
+          "microstep": 40320,
+          "save_and_verification_seconds": 7.557162159588188
+        },
+        "predictions": {
+          "path": "work_dirs/pnp_expanded_training_v1/seed0/H1/inference/predictions.pkl",
+          "bytes": 295727411,
+          "sha256": "dc59895f5db70fb957d9682fc86fdc2c9bea05ac80fbd59d9181f5c454fd7f3c"
+        },
+        "artifacts": [
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed0/H1/evaluation.console.log",
+            "bytes": 746,
+            "sha256": "231ee68e043b1007031a58548ea10014ba413b274f1ca697cc33009cec5b60c2"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed0/H1/evaluation.console.run.json",
+            "bytes": 1284,
+            "sha256": "bdab560c7a573175ba693f05f53493762b1cd4984adb42a7932893295210fb60"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed0/H1/evaluation_completed.json",
+            "bytes": 1284,
+            "sha256": "bdab560c7a573175ba693f05f53493762b1cd4984adb42a7932893295210fb60"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed0/H1/inference.console.log",
+            "bytes": 745,
+            "sha256": "bbfd5f3c56ed6198273307994274f5726e7538d3a301f319c2c122b4fea90f5e"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed0/H1/inference.console.run.json",
+            "bytes": 1209,
+            "sha256": "b0f5299361a1968a9fe0aa0102fbcb2b054ed005fd2ce1e4f7441abf67053122"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed0/H1/inference_completed.json",
+            "bytes": 1209,
+            "sha256": "b0f5299361a1968a9fe0aa0102fbcb2b054ed005fd2ce1e4f7441abf67053122"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed0/H1/evaluation/eval.log",
+            "bytes": 970671,
+            "sha256": "5fbd2297d8522c8b86399e24752df185b28025fc397e8dd43d68ce46650f3d66"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed0/H1/evaluation/metrics.json",
+            "bytes": 7720,
+            "sha256": "a6fdfebaa031fb5f76938746e611881f7a8a8d3b904f08875953b607e40aab4c"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed0/H1/evaluation/metrics_details.json",
+            "bytes": 74715,
+            "sha256": "bc175ddb10f11d787d5292684a8e80d503a3ee30fa3f02ff8aacd94bbf6f13f3"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed0/H1/evaluation/metrics_summary.json",
+            "bytes": 5619,
+            "sha256": "9968180b036088e62e9f4ebf16e717db6418c9a2726e70f3910e85af334bbf75"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed0/H1/evaluation/resolved_config.py",
+            "bytes": 32221,
+            "sha256": "2f16ae4a601e2969c061e85a9794f43620b6f5530110b8c0adb190a2e312e3c0"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed0/H1/evaluation/results_nusc.json",
+            "bytes": 7699004,
+            "sha256": "adfd36df1285ba184c5a881708d6a5018409f004d9a8ef24a191e75c3f9e723a"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed0/H1/evaluation/submission_vector.json",
+            "bytes": 65916220,
+            "sha256": "ccbe3f945df4541888282b2a802f5a7dd8c2b84dff8ab325df9aa6fa1713179d"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed0/H1/evaluation/subset_provenance.json",
+            "bytes": 1304,
+            "sha256": "d83bfebf989ee52314cddb83399ab3338f036fa2eaf4905550ccd49f8654de78"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed0/H1/inference/actual_sample_order.json",
+            "bytes": 27495,
+            "sha256": "203271ec02fec7d8d7f7240f490d1adda3a44910dfd58648247ade69eff96e77"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed0/H1/inference/eval.log",
+            "bytes": 63051,
+            "sha256": "e0a11e2559062deb01bb157e282f890900c8c280c8d69c61dbaa476138a0504f"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed0/H1/inference/inference_timing.json",
+            "bytes": 188,
+            "sha256": "34a7dc49b7941f7afe2b105b99d558cbb64727e35cbcfa0a0316561d7e626c19"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed0/H1/inference/predictions.pkl",
+            "bytes": 295727411,
+            "sha256": "dc59895f5db70fb957d9682fc86fdc2c9bea05ac80fbd59d9181f5c454fd7f3c"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed0/H1/inference/resolved_config.py",
+            "bytes": 32219,
+            "sha256": "9248e9fbb778164cfa8d65b0e659a3c1446877a874c24d172e2aef054c56c150"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed0/H1/inference/scene_audit.json",
+            "bytes": 49607,
+            "sha256": "e43a16687465893fcc1976810d90130da1a71ae71e0200b2c961098d4efdd6f0"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed0/H1/inference/subset_provenance.json",
+            "bytes": 1160,
+            "sha256": "884866d3dd4c104d26616e73f2fb5293777bd96000a66af8df5cbf23057ca1ff"
+          }
+        ],
+        "inference": {
+          "argv": [
+            "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/.venv/bin/python",
+            "scripts/eval_nuscenes_keyframe_subset.py",
+            "projects/configs/pnp_expanded_training/train.py",
+            "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/work_dirs/pnp_expanded_training_v1/seed0/iter_40320.pth",
+            "--manifest",
+            "docs/research/pnp_recording_holdout_v1/holdout_manifest.json",
+            "--dataset-root",
+            "../reproduction_assets/pnp_recording_holdout_v1/nuscenes",
+            "--val-infos",
+            "../reproduction_assets/pnp_recording_holdout_v1/infos/nuscenes_infos_val.pkl",
+            "--seed",
+            "0",
+            "--strict-checkpoint",
+            "--trusted-checkpoint-sha256",
+            "22dae4934a1fc0c235982fd7a2f97bf34a36f7e664087e580455277ce80a8b4e",
+            "--work-dir",
+            "work_dirs/pnp_expanded_training_v1/seed0/H1/inference",
+            "--inference-only"
+          ],
+          "started_utc": "2026-12-11T18:57:00.465131+00:00",
+          "finished_utc": "2026-12-11T18:59:47.028381+00:00",
+          "elapsed_s": 166.56325851520523,
+          "returncode": 0,
+          "log": {
+            "path": "work_dirs/pnp_expanded_training_v1/seed0/H1/inference.console.log",
+            "bytes": 745,
+            "sha256": "bbfd5f3c56ed6198273307994274f5726e7538d3a301f319c2c122b4fea90f5e"
+          }
+        },
+        "native_scoring": {
+          "argv": [
+            "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/.venv/bin/python",
+            "scripts/eval_nuscenes_keyframe_subset.py",
+            "projects/configs/pnp_expanded_training/train.py",
+            "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/work_dirs/pnp_expanded_training_v1/seed0/iter_40320.pth",
+            "--manifest",
+            "docs/research/pnp_recording_holdout_v1/holdout_manifest.json",
+            "--dataset-root",
+            "../reproduction_assets/pnp_recording_holdout_v1/nuscenes",
+            "--val-infos",
+            "../reproduction_assets/pnp_recording_holdout_v1/infos/nuscenes_infos_val.pkl",
+            "--seed",
+            "0",
+            "--strict-checkpoint",
+            "--trusted-checkpoint-sha256",
+            "22dae4934a1fc0c235982fd7a2f97bf34a36f7e664087e580455277ce80a8b4e",
+            "--work-dir",
+            "work_dirs/pnp_expanded_training_v1/seed0/H1/evaluation",
+            "--predictions",
+            "work_dirs/pnp_expanded_training_v1/seed0/H1/inference/predictions.pkl"
+          ],
+          "started_utc": "2026-12-11T18:59:47.046617+00:00",
+          "finished_utc": "2026-12-11T19:04:38.254760+00:00",
+          "elapsed_s": 291.2081523388624,
+          "returncode": 0,
+          "log": {
+            "path": "work_dirs/pnp_expanded_training_v1/seed0/H1/evaluation.console.log",
+            "bytes": 746,
+            "sha256": "231ee68e043b1007031a58548ea10014ba413b274f1ca697cc33009cec5b60c2"
+          }
+        }
+      }
+    },
+    "1": {
+      "S1": {
+        "checkpoint": {
+          "task": "pnp_expanded_training_v1",
+          "path": "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/work_dirs/pnp_expanded_training_v1/seed1/iter_40320.pth",
+          "sha256": "429acc9b84e18685a1795819ae0ddb66f9a6954d75193d29423cc43b0b38d7ab",
+          "bytes": 1033726197,
+          "microstep": 40320,
+          "save_and_verification_seconds": 7.536305990070105
+        },
+        "predictions": {
+          "path": "work_dirs/pnp_expanded_training_v1/seed1/S1/inference/predictions.pkl",
+          "bytes": 298821043,
+          "sha256": "05b9ff02cfefedfd4ce25362e4a54b652962fe1629ec8fc37c009a72baeb5522"
+        },
+        "artifacts": [
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed1/S1/evaluation.console.log",
+            "bytes": 732,
+            "sha256": "80a4004f5d2ee909147c81c1e26f52635990beb20aff72e0d7e36e0520f68c80"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed1/S1/evaluation.console.run.json",
+            "bytes": 1286,
+            "sha256": "5004846104af10aaa5396171900e89b95f44698aa5383558d73808ad4dc01596"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed1/S1/evaluation_completed.json",
+            "bytes": 1286,
+            "sha256": "5004846104af10aaa5396171900e89b95f44698aa5383558d73808ad4dc01596"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed1/S1/inference.console.log",
+            "bytes": 731,
+            "sha256": "ecd7413a0713e54513b9d122999b663422bb63189cb2fbc92795b3d35d8da7de"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed1/S1/inference.console.run.json",
+            "bytes": 1211,
+            "sha256": "c8386b939198a4ac242ac70b5d26ddaeeeb482a6c2757fe64ff48bc7ea3b2220"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed1/S1/inference_completed.json",
+            "bytes": 1211,
+            "sha256": "c8386b939198a4ac242ac70b5d26ddaeeeb482a6c2757fe64ff48bc7ea3b2220"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed1/S1/evaluation/eval.log",
+            "bytes": 854781,
+            "sha256": "f24009d9457bce530312e929c2bd6298292f7afff9ea95061c095796334f06a8"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed1/S1/evaluation/metrics.json",
+            "bytes": 7683,
+            "sha256": "ad8f94356a756bade033878d5800e642f83e5b3fbfd6fa505cd14200339d15e7"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed1/S1/evaluation/metrics_details.json",
+            "bytes": 69641,
+            "sha256": "1eb0d6b5eed1e1b207e3ac92ab0f49f2146f56ba0b1466d4d212ce1148e82ff0"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed1/S1/evaluation/metrics_summary.json",
+            "bytes": 5508,
+            "sha256": "956c274fe7bc61464bee8f4e381a052378319c3027ae4b1ca65b53dba544cbe7"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed1/S1/evaluation/resolved_config.py",
+            "bytes": 32205,
+            "sha256": "26b230db300fb4a818ca49981efa84699b2d7b661eecb020af089c6a1f9cf46b"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed1/S1/evaluation/results_nusc.json",
+            "bytes": 8691020,
+            "sha256": "0169153b8b8a990fd9582aa7eef3d17901283a5c25f9110f4e026ee7742b42a3"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed1/S1/evaluation/submission_vector.json",
+            "bytes": 66388871,
+            "sha256": "0c8b26f419b6085d4e54a42dbb500b3c9ea323d16a5d87df1498e142a1f6a580"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed1/S1/evaluation/subset_provenance.json",
+            "bytes": 1290,
+            "sha256": "8fd76c96c886e7eca0ec46224adf544086ba961e3f9785343951e1678350d2f4"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed1/S1/inference/actual_sample_order.json",
+            "bytes": 27639,
+            "sha256": "d6af74f7488faa3d2dc8861b3fb8d4ff2afc5d2454dc606151b70334e2041b00"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed1/S1/inference/eval.log",
+            "bytes": 63371,
+            "sha256": "3dbb3c118875d6896af57c840059e4f404b928c81ffe763fc49a353dbdd3a964"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed1/S1/inference/inference_timing.json",
+            "bytes": 190,
+            "sha256": "cef3c493412933a45956c61c4e75bc7baf6d008e74abb3175c8fb1f9e7a16695"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed1/S1/inference/predictions.pkl",
+            "bytes": 298821043,
+            "sha256": "05b9ff02cfefedfd4ce25362e4a54b652962fe1629ec8fc37c009a72baeb5522"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed1/S1/inference/resolved_config.py",
+            "bytes": 32203,
+            "sha256": "d10970a52774def65b58fdc93109f1954c30df8ccaeac4fe53ec1f6797b1dada"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed1/S1/inference/scene_audit.json",
+            "bytes": 49607,
+            "sha256": "01c6c4b9496e64c0bc7994d485c395fd99e8c1888059e6444203051914500d3e"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed1/S1/inference/subset_provenance.json",
+            "bytes": 1146,
+            "sha256": "fa088da049e93e3fe4604df0ccfdacbfaad009026a822366b5b6c8cd53cb1553"
+          }
+        ],
+        "inference": {
+          "argv": [
+            "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/.venv/bin/python",
+            "scripts/eval_nuscenes_keyframe_subset.py",
+            "projects/configs/pnp_expanded_training/train.py",
+            "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/work_dirs/pnp_expanded_training_v1/seed1/iter_40320.pth",
+            "--manifest",
+            "docs/research/eb_pnp_v1/dataset_manifest.json",
+            "--stage",
+            "S1",
+            "--dataset-root",
+            "../reproduction_assets/trainval06_eb_pnp_s1/nuscenes",
+            "--val-infos",
+            "../reproduction_assets/trainval06_eb_pnp_s1/infos/nuscenes_infos_val.pkl",
+            "--seed",
+            "1",
+            "--strict-checkpoint",
+            "--trusted-checkpoint-sha256",
+            "429acc9b84e18685a1795819ae0ddb66f9a6954d75193d29423cc43b0b38d7ab",
+            "--work-dir",
+            "work_dirs/pnp_expanded_training_v1/seed1/S1/inference",
+            "--inference-only"
+          ],
+          "started_utc": "2026-12-11T18:48:07.022441+00:00",
+          "finished_utc": "2026-12-11T18:51:21.007490+00:00",
+          "elapsed_s": 193.98506671003997,
+          "returncode": 0,
+          "log": {
+            "path": "work_dirs/pnp_expanded_training_v1/seed1/S1/inference.console.log",
+            "bytes": 731,
+            "sha256": "ecd7413a0713e54513b9d122999b663422bb63189cb2fbc92795b3d35d8da7de"
+          }
+        },
+        "native_scoring": {
+          "argv": [
+            "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/.venv/bin/python",
+            "scripts/eval_nuscenes_keyframe_subset.py",
+            "projects/configs/pnp_expanded_training/train.py",
+            "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/work_dirs/pnp_expanded_training_v1/seed1/iter_40320.pth",
+            "--manifest",
+            "docs/research/eb_pnp_v1/dataset_manifest.json",
+            "--stage",
+            "S1",
+            "--dataset-root",
+            "../reproduction_assets/trainval06_eb_pnp_s1/nuscenes",
+            "--val-infos",
+            "../reproduction_assets/trainval06_eb_pnp_s1/infos/nuscenes_infos_val.pkl",
+            "--seed",
+            "1",
+            "--strict-checkpoint",
+            "--trusted-checkpoint-sha256",
+            "429acc9b84e18685a1795819ae0ddb66f9a6954d75193d29423cc43b0b38d7ab",
+            "--work-dir",
+            "work_dirs/pnp_expanded_training_v1/seed1/S1/evaluation",
+            "--predictions",
+            "work_dirs/pnp_expanded_training_v1/seed1/S1/inference/predictions.pkl"
+          ],
+          "started_utc": "2026-12-11T18:51:21.008697+00:00",
+          "finished_utc": "2026-12-11T18:57:00.446095+00:00",
+          "elapsed_s": 339.4374087639153,
+          "returncode": 0,
+          "log": {
+            "path": "work_dirs/pnp_expanded_training_v1/seed1/S1/evaluation.console.log",
+            "bytes": 732,
+            "sha256": "80a4004f5d2ee909147c81c1e26f52635990beb20aff72e0d7e36e0520f68c80"
+          }
+        }
+      },
+      "H1": {
+        "checkpoint": {
+          "task": "pnp_expanded_training_v1",
+          "path": "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/work_dirs/pnp_expanded_training_v1/seed1/iter_40320.pth",
+          "sha256": "429acc9b84e18685a1795819ae0ddb66f9a6954d75193d29423cc43b0b38d7ab",
+          "bytes": 1033726197,
+          "microstep": 40320,
+          "save_and_verification_seconds": 7.536305990070105
+        },
+        "predictions": {
+          "path": "work_dirs/pnp_expanded_training_v1/seed1/H1/inference/predictions.pkl",
+          "bytes": 296064069,
+          "sha256": "12c3e9d62800dde2c76a5a44e4ba7b1c9b7e75687a7e4a3f1c25a68c31620863"
+        },
+        "artifacts": [
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed1/H1/evaluation.console.log",
+            "bytes": 746,
+            "sha256": "abeb2cd2385c4974f63fe4b0074c23e7bdabd25ff23ac73d604ff1db503dc6f5"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed1/H1/evaluation.console.run.json",
+            "bytes": 1285,
+            "sha256": "e4c81741680a718f9a0a2345bb2742964965d7dda38e728df1f82143e4d0406d"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed1/H1/evaluation_completed.json",
+            "bytes": 1285,
+            "sha256": "e4c81741680a718f9a0a2345bb2742964965d7dda38e728df1f82143e4d0406d"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed1/H1/inference.console.log",
+            "bytes": 745,
+            "sha256": "b441735bf468ec519c2084dfbc5084b852315b96579f0e9dd3377423a0e5276a"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed1/H1/inference.console.run.json",
+            "bytes": 1208,
+            "sha256": "d1271b05173f835def1b344a65a96f5fada563abc5c653d41c0ddc7716d76915"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed1/H1/inference_completed.json",
+            "bytes": 1208,
+            "sha256": "d1271b05173f835def1b344a65a96f5fada563abc5c653d41c0ddc7716d76915"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed1/H1/evaluation/eval.log",
+            "bytes": 954484,
+            "sha256": "1a2ee7aee7e7f191705203061a9f0bda501a8f384ae0984717bcbb54e6f21252"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed1/H1/evaluation/metrics.json",
+            "bytes": 7724,
+            "sha256": "f41f1ffcffb4f3d77878905626f4622f5b51f67f15c0f985a74d9a80de2d6b6d"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed1/H1/evaluation/metrics_details.json",
+            "bytes": 74364,
+            "sha256": "791dcaa01c0280414a6f5005422a2ff21cf52ee49a1654baad9caee09574704e"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed1/H1/evaluation/metrics_summary.json",
+            "bytes": 5595,
+            "sha256": "c4772c725ed5b07fc78f04b87ca3e8e2ddeba7ec8abd1c8913ca7056d4c1d7f9"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed1/H1/evaluation/resolved_config.py",
+            "bytes": 32221,
+            "sha256": "8072f9fc9f93dfa301e68cbab59cde6714eb4f76a2cad183924b953e6765a114"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed1/H1/evaluation/results_nusc.json",
+            "bytes": 7619697,
+            "sha256": "0b9828fc1a7a3ff65ffd3fd0c1540c429dd905d63fe3e36d72d96891bd038bb4"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed1/H1/evaluation/submission_vector.json",
+            "bytes": 65911118,
+            "sha256": "93f4cd17d003f0869ec28a9edf241ed9f6e111fb163a1ac2d94961c2bd48d54d"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed1/H1/evaluation/subset_provenance.json",
+            "bytes": 1304,
+            "sha256": "376c9bcc8e64681d0d56fbf47eebcbce8a705be4ff7f5b159e4032013c75f0df"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed1/H1/inference/actual_sample_order.json",
+            "bytes": 27495,
+            "sha256": "203271ec02fec7d8d7f7240f490d1adda3a44910dfd58648247ade69eff96e77"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed1/H1/inference/eval.log",
+            "bytes": 63051,
+            "sha256": "56e7c665140c5af700d5d504b48305abafcadcff59ca12bdcb06d0522b751a9d"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed1/H1/inference/inference_timing.json",
+            "bytes": 190,
+            "sha256": "76f1c14e6fa81b9a1669990e0826dedc29b619faa8388499666011aa1fcb9d1a"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed1/H1/inference/predictions.pkl",
+            "bytes": 296064069,
+            "sha256": "12c3e9d62800dde2c76a5a44e4ba7b1c9b7e75687a7e4a3f1c25a68c31620863"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed1/H1/inference/resolved_config.py",
+            "bytes": 32219,
+            "sha256": "ef8a5f63104f8531fd9a06a4555ddfeb180abd166463ebaf42851c8235dd98c2"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed1/H1/inference/scene_audit.json",
+            "bytes": 49607,
+            "sha256": "e43a16687465893fcc1976810d90130da1a71ae71e0200b2c961098d4efdd6f0"
+          },
+          {
+            "path": "work_dirs/pnp_expanded_training_v1/seed1/H1/inference/subset_provenance.json",
+            "bytes": 1160,
+            "sha256": "c1266b08a86b695717aa17a4e83a246a2077c26569744e64da3e0456b601fd82"
+          }
+        ],
+        "inference": {
+          "argv": [
+            "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/.venv/bin/python",
+            "scripts/eval_nuscenes_keyframe_subset.py",
+            "projects/configs/pnp_expanded_training/train.py",
+            "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/work_dirs/pnp_expanded_training_v1/seed1/iter_40320.pth",
+            "--manifest",
+            "docs/research/pnp_recording_holdout_v1/holdout_manifest.json",
+            "--dataset-root",
+            "../reproduction_assets/pnp_recording_holdout_v1/nuscenes",
+            "--val-infos",
+            "../reproduction_assets/pnp_recording_holdout_v1/infos/nuscenes_infos_val.pkl",
+            "--seed",
+            "1",
+            "--strict-checkpoint",
+            "--trusted-checkpoint-sha256",
+            "429acc9b84e18685a1795819ae0ddb66f9a6954d75193d29423cc43b0b38d7ab",
+            "--work-dir",
+            "work_dirs/pnp_expanded_training_v1/seed1/H1/inference",
+            "--inference-only"
+          ],
+          "started_utc": "2026-12-11T19:04:38.256273+00:00",
+          "finished_utc": "2026-12-11T19:06:59.140543+00:00",
+          "elapsed_s": 140.8842803630978,
+          "returncode": 0,
+          "log": {
+            "path": "work_dirs/pnp_expanded_training_v1/seed1/H1/inference.console.log",
+            "bytes": 745,
+            "sha256": "b441735bf468ec519c2084dfbc5084b852315b96579f0e9dd3377423a0e5276a"
+          }
+        },
+        "native_scoring": {
+          "argv": [
+            "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/.venv/bin/python",
+            "scripts/eval_nuscenes_keyframe_subset.py",
+            "projects/configs/pnp_expanded_training/train.py",
+            "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/work_dirs/pnp_expanded_training_v1/seed1/iter_40320.pth",
+            "--manifest",
+            "docs/research/pnp_recording_holdout_v1/holdout_manifest.json",
+            "--dataset-root",
+            "../reproduction_assets/pnp_recording_holdout_v1/nuscenes",
+            "--val-infos",
+            "../reproduction_assets/pnp_recording_holdout_v1/infos/nuscenes_infos_val.pkl",
+            "--seed",
+            "1",
+            "--strict-checkpoint",
+            "--trusted-checkpoint-sha256",
+            "429acc9b84e18685a1795819ae0ddb66f9a6954d75193d29423cc43b0b38d7ab",
+            "--work-dir",
+            "work_dirs/pnp_expanded_training_v1/seed1/H1/evaluation",
+            "--predictions",
+            "work_dirs/pnp_expanded_training_v1/seed1/H1/inference/predictions.pkl"
+          ],
+          "started_utc": "2026-12-11T19:06:59.141600+00:00",
+          "finished_utc": "2026-12-11T19:11:51.890256+00:00",
+          "elapsed_s": 292.74866564711556,
+          "returncode": 0,
+          "log": {
+            "path": "work_dirs/pnp_expanded_training_v1/seed1/H1/evaluation.console.log",
+            "bytes": 746,
+            "sha256": "abeb2cd2385c4974f63fe4b0074c23e7bdabd25ff23ac73d604ff1db503dc6f5"
+          }
+        }
+      }
+    }
+  },
+  "converter": {
+    "argv": [
+      "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/.venv/bin/python",
+      "-u",
+      "tools/data_converter/nuscenes_converter.py",
+      "nuscenes",
+      "--root-path",
+      "/media/ee615/0F590B2C0F590B2C/sparsedrive/reproduction_assets/pnp_expanded_training_v1/nuscenes",
+      "--canbus",
+      "/media/ee615/0F590B2C0F590B2C/sparsedrive/reproduction_assets/pnp_expanded_training_v1/nuscenes",
+      "--version",
+      "v1.0",
+      "--out-dir",
+      "/media/ee615/0F590B2C0F590B2C/sparsedrive/reproduction_assets/pnp_expanded_training_v1/infos",
+      "--extra-tag",
+      "nuscenes",
+      "--skip-test"
+    ],
+    "seconds": 731.045982867945,
+    "started_utc": "2026-12-11T09:05:44.580955+00:00",
+    "finished_utc": "2026-12-11T09:17:55.626936+00:00",
+    "outputs": {
+      "nuscenes_infos_val.pkl": "ff315b1192f618572065cd862a9d3540f457b9aec1e80cdb9c486defe68226b6",
+      "nuscenes_infos_train.pkl": "c869c82ac45a1d18d9be0fccba97ea4250b758be38c4a684e167b37e90a4bf1f"
+    }
+  },
+  "new_can_payload_bytes": 28341144,
+  "final_archive_check_free_bytes": 9771278336,
+  "final_archive_check_utc": "2026-12-12T08:58:32.752110+00:00"
+}

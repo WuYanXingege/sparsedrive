@@ -1,0 +1,514 @@
+{
+  "S1": {
+    "split": "S1",
+    "reference": "A0",
+    "scenes": 19,
+    "logs": 3,
+    "inputs": {
+      "A0": {
+        "path": "work_dirs/pnp_state_protocol_v1/A0_SCENE/inference/predictions.pkl",
+        "bytes": 298498499,
+        "sha256": "a9c4305e7d3f21789174687351bf6d2bb92bda6880d61ea4ea4c5d1f2cb23f0a"
+      },
+      "A_T2_S0": {
+        "path": "work_dirs/pnp_expanded_training_v1/seed0/S1/inference/predictions.pkl",
+        "bytes": 298309631,
+        "sha256": "ea1de148dd35d42938e77af2012d002d519753cd93cdc3e0b1c3c01dfa4b3722"
+      },
+      "A_T2_S1": {
+        "path": "work_dirs/pnp_expanded_training_v1/seed1/S1/inference/predictions.pkl",
+        "bytes": 298821043,
+        "sha256": "05b9ff02cfefedfd4ce25362e4a54b652962fe1629ec8fc37c009a72baeb5522"
+      }
+    },
+    "pairs": {
+      "A_T2_S0": {
+        "treatment": "A_T2_S0",
+        "reference": "A0",
+        "classes": {
+          "car": {
+            "eligible": 3398,
+            "matched": {
+              "A_T2_S0": 2184,
+              "A0": 2215
+            },
+            "common": 2045,
+            "common_over_eligible": 0.601824602707475,
+            "common_over_union_matched": 0.8687340696686491,
+            "common_frames": 448,
+            "common_means": {
+              "A_T2_S0": {
+                "min_ade_m": 0.9263598847960743,
+                "min_fde_m": 1.486211684053733
+              },
+              "A0": {
+                "min_ade_m": 0.7668389215520568,
+                "min_fde_m": 1.1169193852591066
+              }
+            },
+            "difference": {
+              "min_ade_m": {
+                "mean": 0.15952096324401746,
+                "ci95_low": 0.1491522404872333,
+                "ci95_high": 0.24988779897432947,
+                "targets": 2045,
+                "logs": 3,
+                "ci_status": "ESTIMATED"
+              },
+              "min_fde_m": {
+                "mean": 0.3692922987946258,
+                "ci95_low": 0.33956856553947734,
+                "ci95_high": 0.5985474126133538,
+                "targets": 2045,
+                "logs": 3,
+                "ci_status": "ESTIMATED"
+              }
+            },
+            "treatment_only": 139,
+            "reference_only": 170,
+            "union_matched": 2354,
+            "common_logs": 3,
+            "common_scenes": 19,
+            "common_targets_by_log": {
+              "0d68b81100a640129a185cca5aa1edd7": 979,
+              "01ebe4444f624b4699ec6bf58837b153": 886,
+              "881dd2f8aaec49b681eb54be5bf3b3e2": 180
+            }
+          },
+          "pedestrian": {
+            "eligible": 952,
+            "matched": {
+              "A_T2_S0": 428,
+              "A0": 466
+            },
+            "common": 386,
+            "common_over_eligible": 0.4054621848739496,
+            "common_over_union_matched": 0.7598425196850394,
+            "common_frames": 204,
+            "common_means": {
+              "A_T2_S0": {
+                "min_ade_m": 1.2016588697540418,
+                "min_fde_m": 1.925563617692377
+              },
+              "A0": {
+                "min_ade_m": 1.1010985119449521,
+                "min_fde_m": 1.6655238958564267
+              }
+            },
+            "difference": {
+              "min_ade_m": {
+                "mean": 0.10056035780908966,
+                "ci95_low": 0.014200644522729003,
+                "ci95_high": 0.5771405162924274,
+                "targets": 386,
+                "logs": 3,
+                "ci_status": "ESTIMATED"
+              },
+              "min_fde_m": {
+                "mean": 0.2600397218359503,
+                "ci95_low": 0.07634585607505869,
+                "ci95_high": 1.2272704892639017,
+                "targets": 386,
+                "logs": 3,
+                "ci_status": "ESTIMATED"
+              }
+            },
+            "treatment_only": 42,
+            "reference_only": 80,
+            "union_matched": 508,
+            "common_logs": 3,
+            "common_scenes": 14,
+            "common_targets_by_log": {
+              "881dd2f8aaec49b681eb54be5bf3b3e2": 47,
+              "0d68b81100a640129a185cca5aa1edd7": 295,
+              "01ebe4444f624b4699ec6bf58837b153": 44
+            }
+          }
+        }
+      },
+      "A_T2_S1": {
+        "treatment": "A_T2_S1",
+        "reference": "A0",
+        "classes": {
+          "car": {
+            "eligible": 3398,
+            "matched": {
+              "A_T2_S1": 2143,
+              "A0": 2215
+            },
+            "common": 2022,
+            "common_over_eligible": 0.5950559152442614,
+            "common_over_union_matched": 0.865582191780822,
+            "common_frames": 446,
+            "common_means": {
+              "A_T2_S1": {
+                "min_ade_m": 0.8951657236610725,
+                "min_fde_m": 1.340673059146724
+              },
+              "A0": {
+                "min_ade_m": 0.7672526419317734,
+                "min_fde_m": 1.1085184149614336
+              }
+            },
+            "difference": {
+              "min_ade_m": {
+                "mean": 0.12791308172929913,
+                "ci95_low": 0.09712591855286838,
+                "ci95_high": 0.3740081544252469,
+                "targets": 2022,
+                "logs": 3,
+                "ci_status": "ESTIMATED"
+              },
+              "min_fde_m": {
+                "mean": 0.2321546441852905,
+                "ci95_low": 0.15775712745346956,
+                "ci95_high": 0.8811005273606233,
+                "targets": 2022,
+                "logs": 3,
+                "ci_status": "ESTIMATED"
+              }
+            },
+            "treatment_only": 121,
+            "reference_only": 193,
+            "union_matched": 2336,
+            "common_logs": 3,
+            "common_scenes": 19,
+            "common_targets_by_log": {
+              "0d68b81100a640129a185cca5aa1edd7": 974,
+              "01ebe4444f624b4699ec6bf58837b153": 871,
+              "881dd2f8aaec49b681eb54be5bf3b3e2": 177
+            }
+          },
+          "pedestrian": {
+            "eligible": 952,
+            "matched": {
+              "A_T2_S1": 458,
+              "A0": 466
+            },
+            "common": 419,
+            "common_over_eligible": 0.44012605042016806,
+            "common_over_union_matched": 0.8297029702970297,
+            "common_frames": 203,
+            "common_means": {
+              "A_T2_S1": {
+                "min_ade_m": 1.2572166493797898,
+                "min_fde_m": 2.0330302344337916
+              },
+              "A0": {
+                "min_ade_m": 1.074238013430006,
+                "min_fde_m": 1.5880882015708877
+              }
+            },
+            "difference": {
+              "min_ade_m": {
+                "mean": 0.1829786359497839,
+                "ci95_low": 0.15474048499745924,
+                "ci95_high": 0.34707750802068327,
+                "targets": 419,
+                "logs": 3,
+                "ci_status": "ESTIMATED"
+              },
+              "min_fde_m": {
+                "mean": 0.44494203286290374,
+                "ci95_low": 0.4103167149386839,
+                "ci95_high": 0.6632034394930946,
+                "targets": 419,
+                "logs": 3,
+                "ci_status": "ESTIMATED"
+              }
+            },
+            "treatment_only": 39,
+            "reference_only": 47,
+            "union_matched": 505,
+            "common_logs": 3,
+            "common_scenes": 14,
+            "common_targets_by_log": {
+              "0d68b81100a640129a185cca5aa1edd7": 325,
+              "01ebe4444f624b4699ec6bf58837b153": 50,
+              "881dd2f8aaec49b681eb54be5bf3b3e2": 44
+            }
+          }
+        }
+      }
+    },
+    "bootstrap": {
+      "unit": "recording log",
+      "draws": 2000,
+      "seed": 0,
+      "paired": true,
+      "target_weighted": true
+    },
+    "data_role": "previously used development validation",
+    "matching": "Same sample and GT row, same class; independent one-to-one score>=0.2 and XY<=2m; complete 12-step future, 6 modes, independent ADE/FDE minima."
+  },
+  "H1": {
+    "split": "H1",
+    "reference": "A0",
+    "scenes": 19,
+    "logs": 10,
+    "inputs": {
+      "A0": {
+        "path": "work_dirs/pnp_recording_holdout_v1/A0_H1/inference/predictions.pkl",
+        "bytes": 296324594,
+        "sha256": "e800c29043a3efaba16034bbf446a19a524a5372f48b90609681f2722bee0a42"
+      },
+      "A_T2_S0": {
+        "path": "work_dirs/pnp_expanded_training_v1/seed0/H1/inference/predictions.pkl",
+        "bytes": 295727411,
+        "sha256": "dc59895f5db70fb957d9682fc86fdc2c9bea05ac80fbd59d9181f5c454fd7f3c"
+      },
+      "A_T2_S1": {
+        "path": "work_dirs/pnp_expanded_training_v1/seed1/H1/inference/predictions.pkl",
+        "bytes": 296064069,
+        "sha256": "12c3e9d62800dde2c76a5a44e4ba7b1c9b7e75687a7e4a3f1c25a68c31620863"
+      }
+    },
+    "pairs": {
+      "A_T2_S0": {
+        "treatment": "A_T2_S0",
+        "reference": "A0",
+        "classes": {
+          "car": {
+            "eligible": 2883,
+            "matched": {
+              "A_T2_S0": 1947,
+              "A0": 2013
+            },
+            "common": 1913,
+            "common_over_eligible": 0.6635449184876865,
+            "common_over_union_matched": 0.9345383488031265,
+            "common_frames": 441,
+            "common_means": {
+              "A_T2_S0": {
+                "min_ade_m": 1.1474277652771356,
+                "min_fde_m": 1.8500434055426387
+              },
+              "A0": {
+                "min_ade_m": 0.9043603793991275,
+                "min_fde_m": 1.4420270856451514
+              }
+            },
+            "difference": {
+              "min_ade_m": {
+                "mean": 0.24306738587800825,
+                "ci95_low": 0.14989174057254812,
+                "ci95_high": 0.4330563229525462,
+                "targets": 1913,
+                "logs": 10,
+                "ci_status": "ESTIMATED"
+              },
+              "min_fde_m": {
+                "mean": 0.4080163198974872,
+                "ci95_low": 0.1906679590406406,
+                "ci95_high": 0.8522155647116086,
+                "targets": 1913,
+                "logs": 10,
+                "ci_status": "ESTIMATED"
+              }
+            },
+            "treatment_only": 34,
+            "reference_only": 100,
+            "union_matched": 2047,
+            "common_logs": 10,
+            "common_scenes": 19,
+            "common_targets_by_log": {
+              "e60234ec7c324789ac7c8441a5e49731": 106,
+              "bd38be48fba140f1941bf7c84a33255d": 411,
+              "485a0831e0964529b0b45d476139c68b": 514,
+              "a5bb7f9dd1884f1ea0de299caefe7ef4": 120,
+              "f61e86a4241b484484da143725dce8fc": 121,
+              "8c66d9d518c54aed98dce7e3095501bc": 143,
+              "d31dc715d1c34b99bd5afb0e3aea26ed": 57,
+              "783683d957054175bda1b326453a13f4": 71,
+              "ca6d14b008ed4e0bb6b1eaaedadbd6c1": 295,
+              "e55205b1f2894b49957905d7ddfdb96d": 75
+            }
+          },
+          "pedestrian": {
+            "eligible": 1233,
+            "matched": {
+              "A_T2_S0": 735,
+              "A0": 743
+            },
+            "common": 672,
+            "common_over_eligible": 0.5450121654501217,
+            "common_over_union_matched": 0.8337468982630273,
+            "common_frames": 228,
+            "common_means": {
+              "A_T2_S0": {
+                "min_ade_m": 1.3095880769019983,
+                "min_fde_m": 2.233499014737904
+              },
+              "A0": {
+                "min_ade_m": 1.0841783497974502,
+                "min_fde_m": 1.8015340231136359
+              }
+            },
+            "difference": {
+              "min_ade_m": {
+                "mean": 0.22540972710454815,
+                "ci95_low": 0.1200940177420277,
+                "ci95_high": 0.3120258047572561,
+                "targets": 672,
+                "logs": 10,
+                "ci_status": "ESTIMATED"
+              },
+              "min_fde_m": {
+                "mean": 0.43196499162426816,
+                "ci95_low": 0.27214963917120394,
+                "ci95_high": 0.5714199234899262,
+                "targets": 672,
+                "logs": 10,
+                "ci_status": "ESTIMATED"
+              }
+            },
+            "treatment_only": 63,
+            "reference_only": 71,
+            "union_matched": 806,
+            "common_logs": 10,
+            "common_scenes": 13,
+            "common_targets_by_log": {
+              "a5bb7f9dd1884f1ea0de299caefe7ef4": 179,
+              "d31dc715d1c34b99bd5afb0e3aea26ed": 184,
+              "e60234ec7c324789ac7c8441a5e49731": 48,
+              "485a0831e0964529b0b45d476139c68b": 84,
+              "ca6d14b008ed4e0bb6b1eaaedadbd6c1": 37,
+              "f61e86a4241b484484da143725dce8fc": 86,
+              "bd38be48fba140f1941bf7c84a33255d": 19,
+              "e55205b1f2894b49957905d7ddfdb96d": 9,
+              "8c66d9d518c54aed98dce7e3095501bc": 23,
+              "783683d957054175bda1b326453a13f4": 3
+            }
+          }
+        }
+      },
+      "A_T2_S1": {
+        "treatment": "A_T2_S1",
+        "reference": "A0",
+        "classes": {
+          "car": {
+            "eligible": 2883,
+            "matched": {
+              "A_T2_S1": 1985,
+              "A0": 2013
+            },
+            "common": 1926,
+            "common_over_eligible": 0.668054110301769,
+            "common_over_union_matched": 0.9295366795366795,
+            "common_frames": 442,
+            "common_means": {
+              "A_T2_S1": {
+                "min_ade_m": 1.1007214934535068,
+                "min_fde_m": 1.7964566811874114
+              },
+              "A0": {
+                "min_ade_m": 0.8990395965485938,
+                "min_fde_m": 1.4306801922613286
+              }
+            },
+            "difference": {
+              "min_ade_m": {
+                "mean": 0.2016818969049131,
+                "ci95_low": 0.08680074106727605,
+                "ci95_high": 0.42414882511510776,
+                "targets": 1926,
+                "logs": 10,
+                "ci_status": "ESTIMATED"
+              },
+              "min_fde_m": {
+                "mean": 0.3657764889260827,
+                "ci95_low": 0.13794851804484495,
+                "ci95_high": 0.8161666303788596,
+                "targets": 1926,
+                "logs": 10,
+                "ci_status": "ESTIMATED"
+              }
+            },
+            "treatment_only": 59,
+            "reference_only": 87,
+            "union_matched": 2072,
+            "common_logs": 10,
+            "common_scenes": 19,
+            "common_targets_by_log": {
+              "e60234ec7c324789ac7c8441a5e49731": 107,
+              "bd38be48fba140f1941bf7c84a33255d": 403,
+              "485a0831e0964529b0b45d476139c68b": 520,
+              "a5bb7f9dd1884f1ea0de299caefe7ef4": 119,
+              "f61e86a4241b484484da143725dce8fc": 123,
+              "8c66d9d518c54aed98dce7e3095501bc": 144,
+              "d31dc715d1c34b99bd5afb0e3aea26ed": 57,
+              "783683d957054175bda1b326453a13f4": 81,
+              "ca6d14b008ed4e0bb6b1eaaedadbd6c1": 295,
+              "e55205b1f2894b49957905d7ddfdb96d": 77
+            }
+          },
+          "pedestrian": {
+            "eligible": 1233,
+            "matched": {
+              "A_T2_S1": 714,
+              "A0": 743
+            },
+            "common": 657,
+            "common_over_eligible": 0.5328467153284672,
+            "common_over_union_matched": 0.82125,
+            "common_frames": 230,
+            "common_means": {
+              "A_T2_S1": {
+                "min_ade_m": 1.4037121278681035,
+                "min_fde_m": 2.460383752909825
+              },
+              "A0": {
+                "min_ade_m": 1.079389348738746,
+                "min_fde_m": 1.8009680358161282
+              }
+            },
+            "difference": {
+              "min_ade_m": {
+                "mean": 0.32432277912935764,
+                "ci95_low": 0.13645991726312567,
+                "ci95_high": 0.6872839948869336,
+                "targets": 657,
+                "logs": 10,
+                "ci_status": "ESTIMATED"
+              },
+              "min_fde_m": {
+                "mean": 0.6594157170936967,
+                "ci95_low": 0.3657405194012099,
+                "ci95_high": 1.3613305777154199,
+                "targets": 657,
+                "logs": 10,
+                "ci_status": "ESTIMATED"
+              }
+            },
+            "treatment_only": 57,
+            "reference_only": 86,
+            "union_matched": 800,
+            "common_logs": 10,
+            "common_scenes": 13,
+            "common_targets_by_log": {
+              "a5bb7f9dd1884f1ea0de299caefe7ef4": 182,
+              "d31dc715d1c34b99bd5afb0e3aea26ed": 177,
+              "e60234ec7c324789ac7c8441a5e49731": 40,
+              "485a0831e0964529b0b45d476139c68b": 79,
+              "ca6d14b008ed4e0bb6b1eaaedadbd6c1": 35,
+              "f61e86a4241b484484da143725dce8fc": 86,
+              "bd38be48fba140f1941bf7c84a33255d": 19,
+              "e55205b1f2894b49957905d7ddfdb96d": 10,
+              "8c66d9d518c54aed98dce7e3095501bc": 26,
+              "783683d957054175bda1b326453a13f4": 3
+            }
+          }
+        }
+      }
+    },
+    "bootstrap": {
+      "unit": "recording log",
+      "draws": 2000,
+      "seed": 0,
+      "paired": true,
+      "target_weighted": true
+    },
+    "data_role": "previously evaluated holdout",
+    "matching": "Same sample and GT row, same class; independent one-to-one score>=0.2 and XY<=2m; complete 12-step future, 6 modes, independent ADE/FDE minima."
+  }
+}

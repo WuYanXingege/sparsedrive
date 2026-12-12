@@ -1,0 +1,39 @@
+{
+  "backend": "Python matplotlib",
+  "source": {
+    "path": "docs/research/pnp_expanded_training_v1/loss_curves.csv",
+    "bytes": 768458,
+    "sha256": "f9baacdf22be0f02293bb48b300eac672266442873e7d1ef18f61690a52cf7b2"
+  },
+  "logged_points_by_seed": {
+    "0": 840,
+    "1": 840
+  },
+  "figure_question": "Describe the actual native total training loss at logged microsteps for each formal seed.",
+  "displayed_statistic": "Each seed shown separately; values are native logger window averages.",
+  "exclusions": 0,
+  "smoothing": false,
+  "interpolation": "Straight segments joining actual logged points",
+  "inference": "Training traces describe optimization; they do not establish validation gains.",
+  "uncertainty": "No seed aggregate or uncertainty interval is plotted.",
+  "layout": "One plotting panel; multi-panel alignment not applicable.",
+  "pdf_collision_audit": {
+    "status": "NOT_AUDITABLE",
+    "reason": "PyMuPDF is not installed; command exited with code 2. Existing training environment was preserved."
+  },
+  "manual_pdf_review": {
+    "status": "PASS",
+    "method": "pdftoppm PDF rasterization inspected at 1400px width; labels, ticks and legend visible without clipping or collisions",
+    "journal_submission_claim": false
+  },
+  "pdf_font_audit": {
+    "pdf": "docs/research/pnp_expanded_training_v1/loss_curves.pdf",
+    "auditable": true,
+    "minimum_required_pt": 7.0,
+    "minimum_found_pt": 9.0,
+    "text_run_count": 17,
+    "below_minimum_count": 0,
+    "below_minimum": [],
+    "warnings": []
+  }
+}

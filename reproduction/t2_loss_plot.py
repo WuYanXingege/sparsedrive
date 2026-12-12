@@ -37,6 +37,8 @@ def main():
     fig.canvas.draw()
     fig.savefig(REPORT/"loss_curves.pdf")
     fig.savefig(REPORT/"loss_curves.svg")
+    svg=REPORT/"loss_curves.svg"
+    svg.write_text("\n".join(line.rstrip() for line in svg.read_text().splitlines())+"\n")
     fig.savefig(REPORT/"loss_curves.png",dpi=600)
     plt.close(fig)
     notes=dict(backend="Python matplotlib",source=artifact(source),logged_points_by_seed=counts,

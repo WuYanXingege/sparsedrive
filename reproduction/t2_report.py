@@ -1,5 +1,6 @@
 """Render the completed T2 evidence and archive only its small reports and manifests."""
 from collections import Counter
+import argparse
 from datetime import datetime,timezone
 import csv
 import json
@@ -24,6 +25,9 @@ def git(*args):
 
 
 def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--render-only",action="store_true",help="Refresh reports without committing or pushing.")
+    args=parser.parse_args()
     experiment=read(REPORT/"experiment_manifest.json")
     assert experiment["status"]=="EXPANDED_STAGE2_BASELINE_TRAINED"
     dataset=read(REPORT/"dataset_manifest.json")
@@ -81,13 +85,14 @@ def main():
     if loss_rows:
         columns=list(dict.fromkeys(k for row in loss_rows for k in row))
         with (REPORT/"loss_curves.csv").open("w",newline="") as stream:
-            writer=csv.DictWriter(stream,fieldnames=columns)
+            writer=csv.DictWriter(stream,fieldnames=columns,lineterminator="\n")
             writer.writeheader()
             writer.writerows(loss_rows)
         subprocess.run([".venv/bin/python","-m","reproduction.t2_loss_plot"],check=True)
         paragraphs.append("![两组正式训练的原生日志损失曲线](loss_curves.png)")
         paragraphs.append("每条线对应一个正式 seed 的原生日志总损失，横轴为微步；日志按原窗口平均记录。"
                           "全部原始分任务损失保留在 loss_curves.csv。曲线未平滑，训练曲线本身无法证明验证性能改善。")
+    comparisons={}
     for split in ("S1","H1"):
         with (REPORT/f"metrics_{split.lower()}.csv").open() as stream:
             rows=list(csv.DictReader(stream))
@@ -95,14 +100,27 @@ def main():
         paragraphs+=["## "+split+" 完整原生评分",
             table(["模型",*keys],[[r["model"],*[f"{float(r[k]):.5f}" for k in keys]] for r in rows])]
         official=next(r for r in rows if r["model"].startswith("A0"))
+        comparisons[split]={}
         for seed in (0,1):
             trained=next(r for r in rows if r["model"]==f"A_T2_S{seed}")
             old=next(r for r in rows if r["model"].startswith(f"A384_S{seed}"))
+            comparisons[split][str(seed)]={
+                "versus_A0":{k:float(trained[k])-float(official[k]) for k in keys},
+                "versus_same_seed_A384":{k:float(trained[k])-float(old[k]) for k in keys}}
             paragraphs.append(f"seed {seed} 的 EPA_macro 相对 A0 差值为 "
                 f"{float(trained['EPA_macro'])-float(official['EPA_macro']):+.5f}，相对旧 A_384 差值为 "
                 f"{float(trained['EPA_macro'])-float(old['EPA_macro']):+.5f}。"
                 f"相对 A0 的 NDS/AMOTA/地图 mAP/规划 L2 差值分别为 "
                 +"/".join(f"{float(trained[k])-float(official[k]):+.5f}" for k in ("NDS","AMOTA","map_mAP","planning_L2"))+"。")
+        for detail in (("mATE","mASE","mAOE","mAVE","mAAE"),
+                       ("AMOTP","IDS","car_minADE","car_minFDE","car_MR",
+                        "pedestrian_minADE","pedestrian_minFDE","pedestrian_MR"),
+                       ("obj_col","obj_box_col")):
+            paragraphs.append(table(["模型",*detail],[
+                [r["model"],*[f"{float(r[k]):.6f}" for k in detail]] for r in rows]))
+        paragraphs.append("检测误差、AMOTP、预测位移误差和 MR 越低越好；IDS 为身份切换次数。"
+            "规划 obj_col/obj_box_col 为绝对比例，分时距的原生显示值与完整类别指标见 "
+            f"[metrics_{split.lower()}.csv](metrics_{split.lower()}.csv)。")
         intervals=[]
         for arm,pair in paired[split]["pairs"].items():
             for cls,r in pair["classes"].items():
@@ -114,6 +132,38 @@ def main():
                 intervals.append([arm,cls,r["common"],r["eligible"],r["common_logs"],r["common_scenes"],*values])
         paragraphs.append(table(["比较模型减 A0","类别","共同数","有效 GT","贡献录制","贡献场景",
                                  "ΔminADE [95%] m","ΔminFDE [95%] m"],intervals))
+        coverage_rows=[]
+        absolute_rows=[]
+        for arm,pair in paired[split]["pairs"].items():
+            for cls,r in pair["classes"].items():
+                coverage_rows.append([arm,cls,r["matched"][arm],r["matched"]["A0"],
+                    r["treatment_only"],r["reference_only"],
+                    f"{100*r['common_over_eligible']:.2f}%",f"{100*r['common_over_union_matched']:.2f}%"])
+                absolute_rows.append([arm,cls,*[
+                    f"{r['common_means'][model][metric]:.4f}" for model in (arm,"A0")
+                    for metric in ("min_ade_m","min_fde_m")]])
+        paragraphs.append(table(["模型","类别","本模型匹配","A0 匹配","本模型独有","A0 独有",
+                                 "共同/有效 GT","共同/匹配并集"],coverage_rows))
+        paragraphs.append(table(["模型","类别","本模型 ADE m","本模型 FDE m","A0 ADE m","A0 FDE m"],absolute_rows))
+    (REPORT/"scheme_comparisons.json").write_text(json.dumps(comparisons,indent=2)+"\n")
+    paragraphs += ["## 本轮判断与停止位置",
+        "两个正式 seed 均完成预算、严格初始化核对、时序/梯度/BN 审计和 S1/H1 全任务评分，"
+        "因此已建立可以固定数据、配置和随机种子进行下一轮结构比较的工程基线。"
+        "性能没有随工程完成而得到成功判定。",
+        "S1 的 EPA_macro 相对旧 A_384，seed 0 降低 0.00994，seed 1 提高 0.01092；"
+        "H1 相对旧 A_384 分别降低 0.00017、0.01044。没有出现两个 seed、两个子集一致的预测收益。"
+        "相对 A0，两个子集的两个 seed 的车辆/行人 EPA 和 EPA_macro 均较低，规划 L2 均较高。",
+        "存在任务权衡：S1 的两个 seed 的 AMOTA 均高于 A0，但检测 NDS、地图 mAP 和预测 EPA 较低；"
+        "H1 的 seed 1 检测 mAP 比 A0 高 0.00199，但 NDS、AMOTA、地图和预测较低。"
+        "相对旧 A_384，两个子集两个 seed 的检测 mAP 和 AMOTA 均提高，规划 L2 均恶化。"
+        "规划 obj_box_col 在两个子集的两个 seed 上均高于 A0 和对应旧 A_384；"
+        "原生 obj_col 列在每个子集各模型间相同，不能将其解释为模型改善证据。",
+        "共同 GT 中两类的 minADE/minFDE 差值均为正，录制级 95% 区间均高于零，支持这些共同目标上的误差增大方向。"
+        "S1 仅有 3 个贡献录制，其区间分辨能力有限；H1 为 10 个贡献录制。"
+        "这些区间条件于固定匹配与权重，不能代替整体 EPA 的不确定性。",
+        "当前基线可以作为预设训练协议的可复现比较对象，但其预测和规划性能仍弱于官方参照；"
+        "后续结果需同时保留 A0 与该子集训练基线，并披露训练覆盖和预算限制。"
+        "本轮到此停止，不追加训练、调参或旧方法成功判定。"]
     paragraphs+=["## 解释范围",
         "各指标比较不同的完整训练方案。Stage 1 初始化、训练覆盖、更新预算、BN 和训练边界协议同时变化，"
         "无法把性能差异单独归因于其中某一因素。共同目标区间以 recording log 为簇，固定权重和匹配，"
@@ -147,14 +197,47 @@ def main():
         disk_measurement="Sampled free-space change and dedicated logical files, symlinks excluded.",
         training=experiment["training"],evaluations=experiment["runs"])
     (REPORT/"resource_report.json").write_text(json.dumps(resource,indent=2)+"\n")
+    paragraphs += ["## 资源与本地资产",
+        f"新增 HTTP 响应体已确认 {resource['http_body_confirmed_bytes']/2**30:.3f} GiB，"
+        f"含未闭合请求预约的保守上界 {net_upper/2**30:.3f} GiB；"
+        f"新传感器有效载荷 {resource['new_sensor_payload_bytes']/2**30:.3f} GiB。"
+        "响应体与落盘字节分别计量；传输层开销未逐连接计量。官方对象的长度、gzip CRC、"
+        "multipart ETag 与公开 MD5 差异见 [download_manifest.json](download_manifest.json)。",
+        f"工作盘采样新增峰值 {delta/2**30:.3f} GiB，专用目录逻辑字节 {dedicated/2**30:.3f} GiB，"
+        f"资源终验剩余 {free/2**30:.3f} GiB。峰值来自 2 秒采样，并非连续测量。",
+        table(["seed","正式训练 h","训练帧/s","峰值已分配 MiB","峰值保留 MiB"],[
+            [seed,f"{experiment['training'][str(seed)]['elapsed_s']/3600:.3f}",
+             benchmarks[str(seed)]['samples_per_s'],benchmarks[str(seed)]['peak_allocated_mib'],
+             benchmarks[str(seed)]['peak_reserved_mib']] for seed in (0,1)]),
+        table(["seed","子集","帧数","整段推理均帧耗时 ms"],[
+            [seed,split,inference_profiles[str(seed)][split]['frames'],
+             f"{inference_profiles[str(seed)][split]['mean_ms_per_frame']:.3f}"]
+            for seed in (0,1) for split in ("S1","H1")]),
+        "可学习参数为 85,910,169。训练与推理的 GPU 峰值、CPU/内存和完整计时见 "
+        "[resource_report.json](resource_report.json)。",
+        "本地训练和评分目录为 `work_dirs/pnp_expanded_training_v1/`，数据为 "
+        "`../reproduction_assets/pnp_expanded_training_v1/`。最终权重为各 seed 的 `iter_40320.pth`；"
+        "预测、配置、日志、infos 和权重的大小与 SHA256 登记于 "
+        "[experiment_manifest.json](experiment_manifest.json)。",
+        "训练和四次推理无故障重试、无训练恢复。最终归档曾因 CSV CRLF 和 SVG 行尾空格触发 Git 检查；"
+        "修复仅涉及报告导出，未重新执行模型。"]
+    (REPORT/"README.md").write_text("\n\n".join(paragraphs)+"\n")
     experiment.update(report=artifact(REPORT/"README.md"),resources=artifact(REPORT/"resource_report.json"),
         native_metric_tables={split:artifact(REPORT/f"metrics_{split.lower()}.csv") for split in ("S1","H1")},
         implementation=[artifact(p) for p in sorted(Path("reproduction").glob("t2_*.py"))]+[artifact("reproduction/run_t2.py")],
         training_configuration=artifact("projects/configs/pnp_expanded_training/train.py"),
         coverage=artifact(REPORT/"coverage.json"),finished_utc=datetime.now(timezone.utc).isoformat())
+    experiment["scheme_comparisons"]=artifact(REPORT/"scheme_comparisons.json")
+    experiment["postprocessing_recovery_events"]=[dict(
+        event="git_whitespace_check_rejected_generated_exports",
+        effect="Two trainings and all four inferences/scores had already succeeded; final report commit was not made.",
+        recovery="Export LF-only CSV and trim SVG line ends; refresh only reports and archive without model reruns.")]
     (REPORT/"experiment_manifest.json").write_text(json.dumps(experiment,indent=2)+"\n")
+    if args.render_only:
+        return
     assert git("branch","--show-current")==BRANCH
-    subprocess.run(["git","add","--",str(REPORT)],check=True)
+    subprocess.run(["git","add","--",str(REPORT),"reproduction/t2_report.py",
+                    "reproduction/t2_loss_plot.py","reproduction/t2_verify.py"],check=True)
     subprocess.run(["git","diff","--cached","--check"],check=True)
     subprocess.run(["git","commit","-m","Archive expanded Stage-2 baseline training and unified S1 H1 evidence"],check=True)
     previous=read(Path("docs/research/pnp_state_protocol_v1/experiment_manifest.json"))["protected_references"]

@@ -1,0 +1,31 @@
+{
+  "pdf": {
+    "path": "docs/research/pnp_expanded_training_v1/loss_curves.pdf",
+    "bytes": 25175,
+    "sha256": "df0f713b7886aec4c9153cd6e3f2a8784166da21c548b02f4172c41da395e08b"
+  },
+  "png": {
+    "path": "docs/research/pnp_expanded_training_v1/loss_curves.png",
+    "bytes": 612871,
+    "sha256": "64435e04db6fd7c0d49a1377a8c6c0e0d5c80c08e8c706fd26e46b2f3962b6a8"
+  },
+  "pdf_font_audit": {
+    "pdf": "docs/research/pnp_expanded_training_v1/loss_curves.pdf",
+    "auditable": true,
+    "minimum_required_pt": 7.0,
+    "minimum_found_pt": 9.0,
+    "text_run_count": 17,
+    "below_minimum_count": 0,
+    "below_minimum": [],
+    "warnings": []
+  },
+  "manual_rendered_pdf_review": {
+    "status": "PASS",
+    "method": "pdftoppm PDF rasterization inspected at 1400px width; labels, ticks and legend visible without clipping or collisions",
+    "journal_submission_claim": false
+  },
+  "automated_pdf_collision_audit": {
+    "status": "NOT_AUDITABLE",
+    "reason": "PyMuPDF is not installed; command exited with code 2. Existing training environment was preserved."
+  }
+}

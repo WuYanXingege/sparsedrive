@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "data_and_configuration_freeze_unchanged": true,
+  "train_validation_scene_and_log_disjoint": true,
+  "native_csv_values_exact": true,
+  "final_checkpoint_and_prediction_hashes_verified": true,
+  "actual_input_order_matches_A0": true,
+  "training_trace_boundary_reconstruction": true,
+  "training": [
+    {
+      "seed": 0,
+      "checkpoint": {
+        "task": "pnp_expanded_training_v1",
+        "path": "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/work_dirs/pnp_expanded_training_v1/seed0/iter_40320.pth",
+        "sha256": "22dae4934a1fc0c235982fd7a2f97bf34a36f7e664087e580455277ce80a8b4e",
+        "bytes": 1033726197,
+        "microstep": 40320,
+        "save_and_verification_seconds": 7.557162159588188
+      },
+      "microsteps": 40320,
+      "unique_samples": 4034,
+      "continuous_frames": 38320,
+      "rolling_verified_saves": 9
+    },
+    {
+      "seed": 1,
+      "checkpoint": {
+        "task": "pnp_expanded_training_v1",
+        "path": "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/work_dirs/pnp_expanded_training_v1/seed1/iter_40320.pth",
+        "sha256": "429acc9b84e18685a1795819ae0ddb66f9a6954d75193d29423cc43b0b38d7ab",
+        "bytes": 1033726197,
+        "microstep": 40320,
+        "save_and_verification_seconds": 7.536305990070105
+      },
+      "microsteps": 40320,
+      "unique_samples": 4034,
+      "continuous_frames": 38321,
+      "rolling_verified_saves": 9
+    }
+  ],
+  "free_bytes": 9771290624,
+  "verification_code": {
+    "path": "reproduction/t2_verify.py",
+    "bytes": 5665,
+    "sha256": "9dde4b7d83d88fb6f3cfefbfbd7465003677a9a3fbff567a0f706400132b2ea6"
+  }
+}
