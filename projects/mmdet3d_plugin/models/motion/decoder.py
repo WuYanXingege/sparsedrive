@@ -92,6 +92,13 @@ class SparseBox3DMotionDecoder(SparseBox3DDecoder):
                 }
             )
 
+            if "gdc" in motion_output:
+                # Carry only decoded rows through the temporary prediction file.
+                rows = indices[i] // num_cls
+                if self.score_threshold is not None:
+                    rows = rows[mask[i]]
+                for key in ("dp", "dd", "base"):
+                    output[-1]["gdc_" + key] = motion_output["gdc"][key][i, rows].cpu()
             temp_anchor = anchor_queue[i, indices[i] // num_cls]
             temp_period = period[i, indices[i] // num_cls]
             if self.score_threshold is not None:

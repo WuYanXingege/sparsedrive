@@ -302,6 +302,15 @@ def main():
             device_ids=[torch.cuda.current_device()],
             broadcast_buffers=False,
         )
+        if os.environ.get("SPARSEDRIVE_GDC_ADAPTER"):
+            from reproduction.gdc import install
+            from reproduction.gdc_geometry import A0
+            from reproduction.checkpoints import sha256
+            adapter = os.environ["SPARSEDRIVE_GDC_ADAPTER"]
+            assert args.strict_checkpoint and args.trusted_checkpoint_sha256 == A0
+            assert boundary_policy == "scene_reset" and not bn_source and not args.fuse_conv_bn
+            assert sha256(adapter) == os.environ["SPARSEDRIVE_GDC_SHA256"]
+            install(model.module, adapter)
         if bn_source:
             from reproduction.pnp_state_bn import restore_official_bn, verify_after_inference
 

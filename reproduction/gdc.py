@@ -82,19 +82,28 @@ class Capture:
 def install(model,path):
     """Called only after strict A0 loading, before the first inference."""
     from reproduction.gdc_geometry import A0
+    model.requires_grad_(False).eval()
     state=torch.load(path,map_location='cpu',weights_only=False)
     assert state['a0']==A0 and state['micro']==20160
     adapter=GDC()
     adapter.load_state_dict(state['adapter'],strict=True)
     adapter.cuda().eval().requires_grad_(False)
     capture=Capture(model)
+    counts=[0]
     def correct(module,args,outputs):
+        assert not torch.is_grad_enabled() and not model.training
         det,mp,motion,plan=outputs
+        counts[0]+=1
+        assert capture.count==counts[0]
+        protected=[det['prediction'][-1],det['classification'][-1],det['instance_id'],
+                   motion['classification'][-1],motion['prediction'][-1],plan['prediction'][-1]]
+        versions=[x._version for x in protected]
         out=adapter(det,motion,capture.query)
+        assert versions==[x._version for x in protected]
         anchor=det['prediction'][-1]
         decoded=out['inc'].cumsum(-2)+anchor[:,:,None,None,:2]
         torch.testing.assert_close(decoded,out['absolute'],atol=4e-5,rtol=2e-6)
         new=dict(motion,prediction=[*motion['prediction'][:-1],out['inc']],gdc=out)
+        assert new['classification'] is motion['classification']
         return det,mp,new,plan
     model.head.register_forward_hook(correct)
-

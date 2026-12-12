@@ -11,4 +11,3 @@ if __name__=='__main__':
                 subprocess.run([sys.executable,'-u','-m','reproduction.gdc_train','--seed',str(seed)],
                     stdout=log,stderr=subprocess.STDOUT,check=True)
         print('Finished paired seed',seed,flush=True)
-
