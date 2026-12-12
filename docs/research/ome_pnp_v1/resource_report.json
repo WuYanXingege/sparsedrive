@@ -1,0 +1,90 @@
+{
+  "gpu": "NVIDIA GeForce RTX 5070 Ti 16GB",
+  "new_data_bytes": 0,
+  "streams": {
+    "seed0_S1": {
+      "profiling_s": 190.48844900680706,
+      "mean_ms_per_shared_frame": 249.00450850563016,
+      "peak_allocated_mib": 1260.45361328125,
+      "peak_reserved_mib": 1686.0,
+      "inference_process_s": 209.71660614013672,
+      "score_process_s": {
+        "A0": 324.75817799568176,
+        "R": 333.5628800392151,
+        "C": 326.28090500831604,
+        "O": 325.97596621513367
+      },
+      "four_prediction_bytes": 837226184,
+      "observed_scratch_bytes": 1142132422
+    },
+    "seed1_S1": {
+      "profiling_s": 183.06027516303584,
+      "mean_ms_per_shared_frame": 239.29447733730174,
+      "peak_allocated_mib": 1260.45361328125,
+      "peak_reserved_mib": 1686.0,
+      "inference_process_s": 201.86346673965454,
+      "score_process_s": {
+        "A0": 328.49356865882874,
+        "R": 322.88833141326904,
+        "C": 323.8339970111847,
+        "O": 325.5720603466034
+      },
+      "four_prediction_bytes": 837226184,
+      "observed_scratch_bytes": 1142245872
+    },
+    "seed0_H1": {
+      "profiling_s": 192.43513326300308,
+      "mean_ms_per_shared_frame": 252.8713971918569,
+      "peak_allocated_mib": 1260.45361328125,
+      "peak_reserved_mib": 1686.0,
+      "inference_process_s": 211.4612798690796,
+      "score_process_s": {
+        "A0": 306.56992626190186,
+        "R": 302.8148424625397,
+        "C": 302.9935359954834,
+        "O": 304.1033968925476
+      },
+      "four_prediction_bytes": 832819832,
+      "observed_scratch_bytes": 1132519400
+    },
+    "seed1_H1": {
+      "profiling_s": 180.7749015702866,
+      "mean_ms_per_shared_frame": 237.5491479241611,
+      "peak_allocated_mib": 1260.45361328125,
+      "peak_reserved_mib": 1686.0,
+      "inference_process_s": 199.50210189819336,
+      "score_process_s": {
+        "A0": 306.1368887424469,
+        "R": 307.37488770484924,
+        "C": 306.08036518096924,
+        "O": 307.51528096199036
+      },
+      "four_prediction_bytes": 832819832,
+      "observed_scratch_bytes": 1132472444
+    }
+  },
+  "training": {
+    "0": {
+      "seconds": 3118.5296631669626,
+      "peak_allocated_mib": 1269.55126953125,
+      "peak_reserved_mib": 1776.0
+    },
+    "1": {
+      "seconds": 3105.147596067749,
+      "peak_allocated_mib": 1269.55126953125,
+      "peak_reserved_mib": 1776.0
+    }
+  },
+  "volume": {
+    "start_free_bytes": 9649471488,
+    "minimum_free_bytes": 9534361600,
+    "measurement": "Start df plus 5 s samples from before the short run. Includes other volume activity.",
+    "samples": 2440,
+    "started": 1797079711.7938898,
+    "latest": 1797091922.3363922,
+    "latest_free_bytes": 9534361600
+  },
+  "end_free_bytes": 9534210048,
+  "permanent_work_bytes": 113864250,
+  "scratch": "Separate /tmp volume. Initial free 5131022336 bytes, guard 3 GiB. Four prior-size predictions projected at ~1.1 GiB per stream. Observed directory size after the last score excludes transient files."
+}

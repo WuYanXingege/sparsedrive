@@ -1,0 +1,290 @@
+{
+  "seed0_S1": {
+    "order": "7c86a5f810337452e8bfcf4dda48cf3716a301d7d90a4b4d4337fa9544b82aff",
+    "infos": "6dac20b19711c241c98de9916c74c77e1f2f04a47fe94184f4ab05b8142c08f7",
+    "frames": 765,
+    "calls": {
+      "det_get": 765,
+      "det_cache": 765,
+      "map_get": 765,
+      "map_cache": 765,
+      "get": 765,
+      "cache_motion": 765,
+      "cache_planning": 765,
+      "native_head": 765
+    },
+    "queue_reads": 765,
+    "scenes": 19,
+    "shared_fields_sha256": {
+      "A0": "d22e5fe80d49976e4a7355ec255f87577445acb27e22ef5138820bfb20306601",
+      "R": "d22e5fe80d49976e4a7355ec255f87577445acb27e22ef5138820bfb20306601",
+      "C": "d22e5fe80d49976e4a7355ec255f87577445acb27e22ef5138820bfb20306601",
+      "O": "d22e5fe80d49976e4a7355ec255f87577445acb27e22ef5138820bfb20306601"
+    },
+    "allowed_differences": [
+      "final_planning",
+      "planning_score",
+      "trajs_3d"
+    ],
+    "planning_changes_vs_A0": {
+      "A0": 0,
+      "R": 5,
+      "C": 5,
+      "O": 5
+    },
+    "decoded_history_counts": [
+      203299,
+      6194,
+      3183,
+      16824
+    ],
+    "equal_frozen_hashes_before_after": {
+      "A0": [
+        "4aaf22f582e9d978d1c53be36ce154991ca76ca0d6d00cfa14dcfc41bfaf99bf",
+        "78614e48d70b19d3c37d63b1359a874f547c327eee18e57cdb47a0ca26a4189c"
+      ],
+      "R": [
+        "0c845d85e3af50174a7abe902bc70be61ad72007b69f2ed79aad18df293c5803",
+        "5c9499dbb5cbcf2edbe4fedf5e7e560bfcaab4b333af997e45b284f876f00163"
+      ],
+      "C": [
+        "b9797f4e1986feaa2df79356814f5c7e23c583e0372a7f94eb8282e862a4ea3a",
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "O": [
+        "b2961458262b16e397251a4e1c2a4d910fb29c9ff4df6eca30afe6ea633277f6",
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ]
+    },
+    "exact_native_metrics": [
+      "NDS",
+      "det_mAP",
+      "mATE",
+      "mASE",
+      "mAOE",
+      "mAVE",
+      "mAAE",
+      "AMOTA",
+      "AMOTP",
+      "IDS",
+      "map_mAP"
+    ],
+    "same_order_and_scene_audit_as_reference": true
+  },
+  "seed1_S1": {
+    "order": "7c86a5f810337452e8bfcf4dda48cf3716a301d7d90a4b4d4337fa9544b82aff",
+    "infos": "6dac20b19711c241c98de9916c74c77e1f2f04a47fe94184f4ab05b8142c08f7",
+    "frames": 765,
+    "calls": {
+      "det_get": 765,
+      "det_cache": 765,
+      "map_get": 765,
+      "map_cache": 765,
+      "get": 765,
+      "cache_motion": 765,
+      "cache_planning": 765,
+      "native_head": 765
+    },
+    "queue_reads": 765,
+    "scenes": 19,
+    "shared_fields_sha256": {
+      "A0": "6d3465a93f212a68ac4c3ea3e5e9f22dd869c086249e4954851e9d3d7616f1ee",
+      "R": "6d3465a93f212a68ac4c3ea3e5e9f22dd869c086249e4954851e9d3d7616f1ee",
+      "C": "6d3465a93f212a68ac4c3ea3e5e9f22dd869c086249e4954851e9d3d7616f1ee",
+      "O": "6d3465a93f212a68ac4c3ea3e5e9f22dd869c086249e4954851e9d3d7616f1ee"
+    },
+    "allowed_differences": [
+      "final_planning",
+      "planning_score",
+      "trajs_3d"
+    ],
+    "planning_changes_vs_A0": {
+      "A0": 0,
+      "R": 3,
+      "C": 2,
+      "O": 2
+    },
+    "decoded_history_counts": [
+      203258,
+      6184,
+      3189,
+      16869
+    ],
+    "equal_frozen_hashes_before_after": {
+      "A0": [
+        "4aaf22f582e9d978d1c53be36ce154991ca76ca0d6d00cfa14dcfc41bfaf99bf",
+        "78614e48d70b19d3c37d63b1359a874f547c327eee18e57cdb47a0ca26a4189c"
+      ],
+      "R": [
+        "2048dad0ddd6d262487f26e580b2c8a08eb82477b655b1c7b418910f49e7d7a8",
+        "5c9499dbb5cbcf2edbe4fedf5e7e560bfcaab4b333af997e45b284f876f00163"
+      ],
+      "C": [
+        "6eb0cd2736aa251786db6678cee40815901221899b50702c5d8b9b4782e2f4bb",
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "O": [
+        "b7184ca682c71a788527f5d531ae920f0ae1f31fb404a2f12d3b855af4ee45b0",
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ]
+    },
+    "exact_native_metrics": [
+      "NDS",
+      "det_mAP",
+      "mATE",
+      "mASE",
+      "mAOE",
+      "mAVE",
+      "mAAE",
+      "AMOTA",
+      "AMOTP",
+      "IDS",
+      "map_mAP"
+    ],
+    "same_order_and_scene_audit_as_reference": true
+  },
+  "seed0_H1": {
+    "order": "03cb14a783f652537bed9825e455a536c388974a17a0d22512972d9352acb778",
+    "infos": "6db6e3b0516b5bf255353d8749ac711857551df4fd87c3534c6accffddb83ea3",
+    "frames": 761,
+    "calls": {
+      "det_get": 761,
+      "det_cache": 761,
+      "map_get": 761,
+      "map_cache": 761,
+      "get": 761,
+      "cache_motion": 761,
+      "cache_planning": 761,
+      "native_head": 761
+    },
+    "queue_reads": 761,
+    "scenes": 19,
+    "shared_fields_sha256": {
+      "A0": "dc81110e816c3eb9e92ad5d0e4f235598f38eeed2cd1570088ddde903a495503",
+      "R": "dc81110e816c3eb9e92ad5d0e4f235598f38eeed2cd1570088ddde903a495503",
+      "C": "dc81110e816c3eb9e92ad5d0e4f235598f38eeed2cd1570088ddde903a495503",
+      "O": "dc81110e816c3eb9e92ad5d0e4f235598f38eeed2cd1570088ddde903a495503"
+    },
+    "allowed_differences": [
+      "final_planning",
+      "planning_score",
+      "trajs_3d"
+    ],
+    "planning_changes_vs_A0": {
+      "A0": 0,
+      "R": 5,
+      "C": 5,
+      "O": 5
+    },
+    "decoded_history_counts": [
+      207863,
+      5565,
+      2593,
+      12279
+    ],
+    "equal_frozen_hashes_before_after": {
+      "A0": [
+        "4aaf22f582e9d978d1c53be36ce154991ca76ca0d6d00cfa14dcfc41bfaf99bf",
+        "78614e48d70b19d3c37d63b1359a874f547c327eee18e57cdb47a0ca26a4189c"
+      ],
+      "R": [
+        "0c845d85e3af50174a7abe902bc70be61ad72007b69f2ed79aad18df293c5803",
+        "5c9499dbb5cbcf2edbe4fedf5e7e560bfcaab4b333af997e45b284f876f00163"
+      ],
+      "C": [
+        "b9797f4e1986feaa2df79356814f5c7e23c583e0372a7f94eb8282e862a4ea3a",
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "O": [
+        "b2961458262b16e397251a4e1c2a4d910fb29c9ff4df6eca30afe6ea633277f6",
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ]
+    },
+    "exact_native_metrics": [
+      "NDS",
+      "det_mAP",
+      "mATE",
+      "mASE",
+      "mAOE",
+      "mAVE",
+      "mAAE",
+      "AMOTA",
+      "AMOTP",
+      "IDS",
+      "map_mAP"
+    ],
+    "same_order_and_scene_audit_as_reference": true
+  },
+  "seed1_H1": {
+    "order": "03cb14a783f652537bed9825e455a536c388974a17a0d22512972d9352acb778",
+    "infos": "6db6e3b0516b5bf255353d8749ac711857551df4fd87c3534c6accffddb83ea3",
+    "frames": 761,
+    "calls": {
+      "det_get": 761,
+      "det_cache": 761,
+      "map_get": 761,
+      "map_cache": 761,
+      "get": 761,
+      "cache_motion": 761,
+      "cache_planning": 761,
+      "native_head": 761
+    },
+    "queue_reads": 761,
+    "scenes": 19,
+    "shared_fields_sha256": {
+      "A0": "8aef6074b9f2fd84e59801a301a03113c00430280819a060eb44e52f2d2c8dc3",
+      "R": "8aef6074b9f2fd84e59801a301a03113c00430280819a060eb44e52f2d2c8dc3",
+      "C": "8aef6074b9f2fd84e59801a301a03113c00430280819a060eb44e52f2d2c8dc3",
+      "O": "8aef6074b9f2fd84e59801a301a03113c00430280819a060eb44e52f2d2c8dc3"
+    },
+    "allowed_differences": [
+      "final_planning",
+      "planning_score",
+      "trajs_3d"
+    ],
+    "planning_changes_vs_A0": {
+      "A0": 0,
+      "R": 3,
+      "C": 6,
+      "O": 6
+    },
+    "decoded_history_counts": [
+      207894,
+      5560,
+      2598,
+      12248
+    ],
+    "equal_frozen_hashes_before_after": {
+      "A0": [
+        "4aaf22f582e9d978d1c53be36ce154991ca76ca0d6d00cfa14dcfc41bfaf99bf",
+        "78614e48d70b19d3c37d63b1359a874f547c327eee18e57cdb47a0ca26a4189c"
+      ],
+      "R": [
+        "2048dad0ddd6d262487f26e580b2c8a08eb82477b655b1c7b418910f49e7d7a8",
+        "5c9499dbb5cbcf2edbe4fedf5e7e560bfcaab4b333af997e45b284f876f00163"
+      ],
+      "C": [
+        "6eb0cd2736aa251786db6678cee40815901221899b50702c5d8b9b4782e2f4bb",
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "O": [
+        "b7184ca682c71a788527f5d531ae920f0ae1f31fb404a2f12d3b855af4ee45b0",
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ]
+    },
+    "exact_native_metrics": [
+      "NDS",
+      "det_mAP",
+      "mATE",
+      "mASE",
+      "mAOE",
+      "mAVE",
+      "mAAE",
+      "AMOTA",
+      "AMOTP",
+      "IDS",
+      "map_mAP"
+    ],
+    "same_order_and_scene_audit_as_reference": true
+  }
+}
