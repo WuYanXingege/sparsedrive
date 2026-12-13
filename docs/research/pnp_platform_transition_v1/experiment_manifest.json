@@ -1,0 +1,1327 @@
+{
+  "base": "68694b77ad35ac62b28b3fc57b3ebf65de5533c2",
+  "branch": "research/pnp-platform-transition-v1",
+  "training_runs": 0,
+  "new_scenes": 0,
+  "successful_full_inferences": 2,
+  "complete_scene_checks": 1,
+  "upstream": "https://github.com/adept-thu/MomAD",
+  "revision": "7d2247605364e1aba8d7ba4e99f57d01fc452f8c",
+  "config": {
+    "path": "/home/ee615/momad_transition_v1/MomAD/open_loop/projects/configs/MomAD_small_stage2_roboAD.py",
+    "bytes": 22728,
+    "sha256": "6f1d55d5fa62bf083a73479ed1e1a0697b9c134343ae4378141798adca958c31"
+  },
+  "hf": {
+    "_id": "68b6e1e61fe5fb524d251cf0",
+    "id": "ZI-YING/MomAD_nuScenes_stage2_planing_3s",
+    "private": false,
+    "tags": [
+      "region:us"
+    ],
+    "downloads": 0,
+    "likes": 1,
+    "modelId": "ZI-YING/MomAD_nuScenes_stage2_planing_3s",
+    "author": "ZI-YING",
+    "sha": "cf1d8a203bdc89cebad766cbf466d8f130126ede",
+    "lastModified": "2025-09-02T12:27:26.000Z",
+    "gated": false,
+    "disabled": false,
+    "config": {},
+    "siblings": [
+      {
+        "rfilename": ".gitattributes",
+        "blobId": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+        "size": 1519
+      },
+      {
+        "rfilename": "iter_29300.pth",
+        "blobId": "fa6b646318bf8e9460dd661361dd2b5181b6af19",
+        "size": 1037425791,
+        "lfs": {
+          "sha256": "2ff1cf97d3a421e275b4b44ad567a8a2eb526c0987db2574bd8acbee68873a8c",
+          "size": 1037425791,
+          "pointerSize": 135
+        }
+      }
+    ],
+    "spaces": [],
+    "createdAt": "2025-09-02T12:24:06.000Z",
+    "usedStorage": 1037425791
+  },
+  "checkpoint": {
+    "path": "/home/ee615/momad_transition_v1/iter_29300.pth",
+    "bytes": 1037425791,
+    "sha256": "2ff1cf97d3a421e275b4b44ad567a8a2eb526c0987db2574bd8acbee68873a8c"
+  },
+  "diagnosis": {
+    "config_fields": [
+      "model",
+      "test_pipeline",
+      "fut_ts",
+      "ego_fut_ts",
+      "fut_mode",
+      "ego_fut_mode",
+      "class_names",
+      "img_norm_cfg",
+      "input_shape"
+    ],
+    "checkpoint_vs_inference": {
+      "model.head.det_head.type": [
+        "Sparse4DHead",
+        "Sparse4DHead_roboAD"
+      ],
+      "model.img_backbone.pretrained": [
+        "ckpt/resnet50-19c8e357.pth",
+        null
+      ]
+    },
+    "lstm_keys": [],
+    "S1": {
+      "median_top_score": 0.24254685640335083,
+      "mean_per_frame_score_ge_02": 5.296732026143791,
+      "mean_per_frame_cls_score_ge_02": 95.55032679738562,
+      "noninitial_score_ge_02": 3905,
+      "also_in_previous_frame_above_threshold": 533
+    },
+    "H1": {
+      "median_top_score": 0.25250008702278137,
+      "mean_per_frame_score_ge_02": 5.97503285151117,
+      "mean_per_frame_cls_score_ge_02": 80.58869908015768,
+      "noninitial_score_ge_02": 4420,
+      "also_in_previous_frame_above_threshold": 768
+    }
+  },
+  "decoded": {
+    "scene": {
+      "eligible_planning_frames": 35,
+      "final_plan_in_command_candidates": 41,
+      "singleton_queue_exactly_on_scene_starts": 1
+    },
+    "S1": {
+      "eligible_planning_frames": 651,
+      "final_plan_in_command_candidates": 765,
+      "singleton_queue_exactly_on_scene_starts": 19
+    },
+    "H1": {
+      "eligible_planning_frames": 647,
+      "final_plan_in_command_candidates": 761,
+      "singleton_queue_exactly_on_scene_starts": 19
+    }
+  },
+  "compatibility": {
+    "revision": "7d2247605364e1aba8d7ba4e99f57d01fc452f8c",
+    "clone": "/home/ee615/momad_transition_v1/MomAD",
+    "runtime": "/tmp/momad-research-68694b77/runtime",
+    "changes": {
+      "projects/mmdet3d_plugin/datasets/nuscenes_3d_dataset.py": {
+        "source": "8dab54ea57b1ad4e7c1b3d7e25ac5c81b56475174b364129a8996d919a105602",
+        "runtime": "a0184572828c6ae409efce40e78617c28520f11ed30e4a1712124b4ed32e42ed"
+      },
+      "projects/mmdet3d_plugin/datasets/nuscenes_3d_dataset_roboAD.py": {
+        "source": "04afb0c79fb62c4c0f2a019345fd0dc1f84490453bdd417a8ecac1055ec0e978",
+        "runtime": "3afe8fe12026825d8ba223576dcffb7e044b04d3a5f4ad990197d48399091aaf"
+      },
+      "projects/mmdet3d_plugin/datasets/nuscenes_3d_dataset_roboAD_6s.py": {
+        "source": "654e680f3593c15667977987d412bec62b84d3f8214db510163246f2deed0b03",
+        "runtime": "f751155723815bc942429b6050f68f419d16f46895fef6b5906e7d7986d51649"
+      },
+      "projects/mmdet3d_plugin/models/attention.py": {
+        "source": "d3b9fdf870b0b684721507510b69d0b46d025f5583e5d543923ddc6517fcdd0e",
+        "runtime": "700d54134eab1131507e7dd1a5678d4a7524759c7ce09c4d3c2c6a9047b4715f"
+      },
+      "projects/mmdet3d_plugin/models/motion/motion_planning_head_roboAD.py": {
+        "source": "57e7a2c0de52711709255b01c1ccc37fe514b551dc8642aae941babec55e04db",
+        "runtime": "8ae9d4b06d2e89ce93560f1244e4c9607add1cf91b0bc2bd789b80acd40c698a"
+      },
+      "projects/mmdet3d_plugin/models/motion/motion_planning_head_roboAD_6s.py": {
+        "source": "ea856ecc8fdda240f7d7a9c4d68a9fad18a2a1f9023510c39f35bf344ddbc4b6",
+        "runtime": "f4210e3c6c390b2dd25cb0f99d523fab9f0e557bb23658da221b432ee09d5b30"
+      }
+    },
+    "original_op_equal_to_ffebeb4": {
+      "src/deformable_aggregation_cuda.cu": true,
+      "src/deformable_aggregation.cpp": true,
+      "deformable_aggregation.py": true
+    },
+    "extension": "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/projects/mmdet3d_plugin/ops/deformable_aggregation_ext.cpython-310-x86_64-linux-gnu.so",
+    "extension_sha256": "d3a8fd142f7a79b643a8f00bced89e51c18f25f5b6e6b8ebacae70be3f790279"
+  },
+  "formula_audit": {
+    "nuscenes_3d_dataset_roboAD.py": {
+      "sparsedrive_sha256": "e313441f1fd2e79a07ff1efd11dbe2de499338d27695ac796e64aff834b54c9e",
+      "runtime_sha256": "3afe8fe12026825d8ba223576dcffb7e044b04d3a5f4ad990197d48399091aaf",
+      "ast_equal": false,
+      "different_functions": [
+        "evaluate",
+        "get_data_info"
+      ]
+    },
+    "evaluation/planning/planning_eval_roboAD.py": {
+      "sparsedrive_sha256": "5fc39267c05ae05fc3caa74ae427ec09ddd062baa46fd20ac0f30e449a9de915",
+      "runtime_sha256": "701fb12f2ff31095c1e35a8e4d305d8740d3462c03b3aae60891690a638702bb",
+      "ast_equal": false,
+      "different_functions": [
+        "compute",
+        "compute_Consist",
+        "planning_eval",
+        "reset",
+        "update"
+      ]
+    },
+    "evaluation/motion/motion_utils.py": {
+      "sparsedrive_sha256": "4d86bfe2280307d221e36e6c7fd841726b0d818cdf5d220f155ab1b931ba679c",
+      "runtime_sha256": "aae34904f3524e0006cb7a2c9bb51155974f96938eceec819307553a412cbb9f",
+      "ast_equal": true,
+      "different_functions": []
+    },
+    "evaluation/motion/motion_eval_uniad.py": {
+      "sparsedrive_sha256": "b95320d6586d4747bb7982606a732a0114dd15f0aa86dd4a07d2bb508fcf71c3",
+      "runtime_sha256": "b95320d6586d4747bb7982606a732a0114dd15f0aa86dd4a07d2bb508fcf71c3",
+      "ast_equal": true,
+      "different_functions": []
+    },
+    "evaluation/map/AP.py": {
+      "sparsedrive_sha256": "df1a585a40703ec5a4124a0a75fa67e00977220bbd0104e2af2b2bd730aefa76",
+      "runtime_sha256": "df1a585a40703ec5a4124a0a75fa67e00977220bbd0104e2af2b2bd730aefa76",
+      "ast_equal": true,
+      "different_functions": []
+    },
+    "evaluation/map/distance.py": {
+      "sparsedrive_sha256": "5ee04c62283b5b32192f75793c1b89d0f08362061a1f1e1c096ff02df31952af",
+      "runtime_sha256": "5ee04c62283b5b32192f75793c1b89d0f08362061a1f1e1c096ff02df31952af",
+      "ast_equal": true,
+      "different_functions": []
+    },
+    "evaluation/map/vector_eval.py": {
+      "sparsedrive_sha256": "51fe988e68155b7f58097fe1444aa33e320b16afcc26f2e2a8504f72653602b7",
+      "runtime_sha256": "51fe988e68155b7f58097fe1444aa33e320b16afcc26f2e2a8504f72653602b7",
+      "ast_equal": true,
+      "different_functions": []
+    },
+    "utils.py": {
+      "sparsedrive_sha256": "68c5640b579385d49786fc721efe856cfbd525f12aef2b66a4b1ee87a9d52b2f",
+      "runtime_sha256": "68c5640b579385d49786fc721efe856cfbd525f12aef2b66a4b1ee87a9d52b2f",
+      "ast_equal": true,
+      "different_functions": []
+    },
+    "pipelines/augment.py": {
+      "sparsedrive_sha256": "0ad11de22b61d918a3a1c1e4aced2faf2e8dc6f04597b362acfed0b4d8601bf0",
+      "runtime_sha256": "0ad11de22b61d918a3a1c1e4aced2faf2e8dc6f04597b362acfed0b4d8601bf0",
+      "ast_equal": true,
+      "different_functions": []
+    },
+    "pipelines/loading.py": {
+      "sparsedrive_sha256": "39a17fac38f3a23898d9f757d9f2d5af5f830be17c484889d9d0b1e719b75382",
+      "runtime_sha256": "39a17fac38f3a23898d9f757d9f2d5af5f830be17c484889d9d0b1e719b75382",
+      "ast_equal": true,
+      "different_functions": []
+    },
+    "pipelines/transform.py": {
+      "sparsedrive_sha256": "f2afb29e2f6d3d6e7ba2a241a5d7e595957abe41e2972521b3cbb21d1bacb15b",
+      "runtime_sha256": "f2afb29e2f6d3d6e7ba2a241a5d7e595957abe41e2972521b3cbb21d1bacb15b",
+      "ast_equal": true,
+      "different_functions": []
+    },
+    "pipelines/vectorize.py": {
+      "sparsedrive_sha256": "1dee740579624d82384dec349dce7423a2519fac92c584e2aa3793ad443aeae6",
+      "runtime_sha256": "1dee740579624d82384dec349dce7423a2519fac92c584e2aa3793ad443aeae6",
+      "ast_equal": true,
+      "different_functions": []
+    }
+  },
+  "identical_detection_decoder_sha256": "58da177d94c89bf97ef76466b1dc75ecdff5ab98ceb42b39d420e09d5f62d09f",
+  "scripts": [
+    {
+      "path": "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/reproduction/transition/compare.py",
+      "bytes": 2029,
+      "sha256": "c107a2f9ef022a84938d1aad5be99434f799c134fdf5835684ea79f758cebcab"
+    },
+    {
+      "path": "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/reproduction/transition/diagnose.py",
+      "bytes": 3430,
+      "sha256": "3297ae3e9cc6994705ee429efa818b75bfbcfdbcf5e78c91d38162fbacd687e3"
+    },
+    {
+      "path": "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/reproduction/transition/prepare.py",
+      "bytes": 4073,
+      "sha256": "3979ae8f8fbfe1f443a2daf27d25980ffd30f6b4e5a54c3b902414805932cbeb"
+    },
+    {
+      "path": "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/reproduction/transition/report.py",
+      "bytes": 6703,
+      "sha256": "e34e869cb3ec5e2c91e8139f3c81c35e642f9a482d6ae601949e064bdad69cbd"
+    },
+    {
+      "path": "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/reproduction/transition/run.py",
+      "bytes": 12578,
+      "sha256": "83a0b0f0618819f103110d14cd47775622588f22a1608e63a274b07bc875f9bf"
+    },
+    {
+      "path": "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/reproduction/transition/suite.py",
+      "bytes": 2475,
+      "sha256": "4e911680018fd5fbcc0a113668735388f2614888a6d6095dd73e3d46d2c6faab"
+    },
+    {
+      "path": "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/reproduction/transition/verify_outputs.py",
+      "bytes": 1618,
+      "sha256": "cb5cfaf4be094a22b312aac39fa76d42c59f855804111218ddddf433f24d0d1c"
+    }
+  ],
+  "runs": {
+    "scene": {
+      "config": {
+        "path": "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/work_dirs/pnp_platform_transition_v1/scene/resolved_config.py",
+        "bytes": 30702,
+        "sha256": "5d0737a3f9f7d0ce5ad3226865aefaf2c85461ea68f33dfc63694c4b8a617c4c"
+      },
+      "load": {
+        "checkpoint": "/home/ee615/momad_transition_v1/iter_29300.pth",
+        "sha256": "2ff1cf97d3a421e275b4b44ad567a8a2eb526c0987db2574bd8acbee68873a8c",
+        "bytes": 1037425791,
+        "revision": "7d2247605364e1aba8d7ba4e99f57d01fc452f8c",
+        "tensors": 1342,
+        "missing": [],
+        "unexpected": [],
+        "metadata_iter": 29299,
+        "checkpoint_config_sha256": "d33627b8af74caab29f60653f1c05c7d64bcaf6e71127b1f52a9b76e2d21f81d",
+        "anchors": {
+          "det_head.instance_bank.anchor": {
+            "shape": [
+              900,
+              11
+            ],
+            "sha256": "00133ad9b737d4c739fa46e3e46fc821989d9d6c8d78e83f78196a325fd91a6a"
+          },
+          "map_head.instance_bank.anchor": {
+            "shape": [
+              100,
+              40
+            ],
+            "sha256": "322e5016db45081f1dfc943f49154aacbe9e3bf79a1adfad205f821ac434d001"
+          },
+          "motion_plan_head.motion_anchor": {
+            "shape": [
+              10,
+              6,
+              12,
+              2
+            ],
+            "sha256": "b343adc2fc84d10e556bf7698ce840887ab25111c999563088982f05236a97cb"
+          },
+          "motion_plan_head.plan_anchor": {
+            "shape": [
+              3,
+              6,
+              6,
+              2
+            ],
+            "sha256": "eba94f7656ee90dfce22b1f95217f757fbcc6950988a968017f713c9b956efc6"
+          }
+        },
+        "env": {
+          "torch": "2.8.0+cu128",
+          "numpy": "1.23.5",
+          "mmdet": "2.28.2",
+          "nuscenes-devkit": "1.1.10",
+          "mmcv-full": "1.7.1"
+        },
+        "cuda": "12.8",
+        "gpu": "NVIDIA GeForce RTX 5070 Ti",
+        "python": "3.10.20 | packaged by conda-forge | (main, Mar  5 2026, 16:42:22) [GCC 14.3.0]",
+        "interpreter": "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/.venv/bin/python",
+        "plugin_root": "/tmp/momad-research-68694b77/runtime",
+        "isolated": 1,
+        "parameters": 86477748
+      },
+      "data": {
+        "path": "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/work_dirs/pnp_platform_transition_v1/scene/data.json",
+        "bytes": 2232,
+        "sha256": "57f5d608fde653c1e9bf5f817aaa561d4d4619c4fb4470fe55d34c630a492e6f"
+      },
+      "blocks": [
+        {
+          "scene": "16e50a63b809463099cb4c378fe0641e",
+          "name": "scene-0552",
+          "start": 0,
+          "count": 41
+        }
+      ],
+      "infos": {
+        "path": "/media/ee615/0F590B2C0F590B2C/sparsedrive/reproduction_assets/trainval06_eb_pnp_s1/infos/nuscenes_infos_val.pkl",
+        "bytes": 21503362,
+        "sha256": "6dac20b19711c241c98de9916c74c77e1f2f04a47fe94184f4ab05b8142c08f7"
+      },
+      "raw": "/media/ee615/0F590B2C0F590B2C/sparsedrive/reproduction_assets/trainval06_eb_pnp_s1/nuscenes",
+      "inference": {
+        "frames": 41,
+        "scene_resets": 1,
+        "calls": {
+          "det_get": 41,
+          "det_cache": 41,
+          "map_get": 41,
+          "map_cache": 41,
+          "get": 41,
+          "cache_motion": 41,
+          "cache_planning": 41,
+          "dynamic_predictor": 40
+        },
+        "plan_tensor_equal_frames": {
+          "prediction": 41,
+          "prediction_refined": 0
+        },
+        "sequence_sha256": "15b9c935caca8cbc694a16cc35ded9777d4e9131ca687f06d80356616fe1487e",
+        "elapsed_s": 9.117584111634642,
+        "ms_per_frame": 222.38010028377175,
+        "peak_allocated_mib": 1248.68017578125,
+        "peak_reserved_mib": 1676.0,
+        "sampled_device_used_mib": 2744.625,
+        "weights_before": "958c6eca831aa8ad43a3cf4ab4f5e62f21429648fe3af01ab53933b805a26414",
+        "weights_after": "958c6eca831aa8ad43a3cf4ab4f5e62f21429648fe3af01ab53933b805a26414",
+        "prediction": {
+          "path": "/home/ee615/momad_transition_v1/runs/scene/predictions.pkl",
+          "bytes": 11219438,
+          "sha256": "85f2a5c7e8fd67f4e30f421a0fdb9d918eb36b7454c81ffd9f0f060519e4ef77"
+        }
+      },
+      "attempts": [
+        {
+          "command": [
+            "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/.venv/bin/python",
+            "-I",
+            "-u",
+            "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/reproduction/transition/run.py",
+            "scene",
+            "infer"
+          ],
+          "started": 1797140787.5958116,
+          "wall_s": 28.039578676223755,
+          "code": 0,
+          "min_free_bytes": [
+            9533849600,
+            5150265344,
+            165760184320
+          ],
+          "log": {
+            "path": "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/work_dirs/pnp_platform_transition_v1/scene/infer-1797140787595812526.log",
+            "bytes": 5346,
+            "sha256": "496c6332cd2b0430fb75e662974f0b3302c0b2e4ac04fe42778c1ea6a3488500"
+          }
+        }
+      ]
+    },
+    "S1": {
+      "config": {
+        "path": "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/work_dirs/pnp_platform_transition_v1/S1/resolved_config.py",
+        "bytes": 30699,
+        "sha256": "6d62c7e33365779b48c7d7bd66012a7a27e7400f43b81479784bc5ad4e3115b8"
+      },
+      "load": {
+        "checkpoint": "/home/ee615/momad_transition_v1/iter_29300.pth",
+        "sha256": "2ff1cf97d3a421e275b4b44ad567a8a2eb526c0987db2574bd8acbee68873a8c",
+        "bytes": 1037425791,
+        "revision": "7d2247605364e1aba8d7ba4e99f57d01fc452f8c",
+        "tensors": 1342,
+        "missing": [],
+        "unexpected": [],
+        "metadata_iter": 29299,
+        "checkpoint_config_sha256": "d33627b8af74caab29f60653f1c05c7d64bcaf6e71127b1f52a9b76e2d21f81d",
+        "anchors": {
+          "det_head.instance_bank.anchor": {
+            "shape": [
+              900,
+              11
+            ],
+            "sha256": "00133ad9b737d4c739fa46e3e46fc821989d9d6c8d78e83f78196a325fd91a6a"
+          },
+          "map_head.instance_bank.anchor": {
+            "shape": [
+              100,
+              40
+            ],
+            "sha256": "322e5016db45081f1dfc943f49154aacbe9e3bf79a1adfad205f821ac434d001"
+          },
+          "motion_plan_head.motion_anchor": {
+            "shape": [
+              10,
+              6,
+              12,
+              2
+            ],
+            "sha256": "b343adc2fc84d10e556bf7698ce840887ab25111c999563088982f05236a97cb"
+          },
+          "motion_plan_head.plan_anchor": {
+            "shape": [
+              3,
+              6,
+              6,
+              2
+            ],
+            "sha256": "eba94f7656ee90dfce22b1f95217f757fbcc6950988a968017f713c9b956efc6"
+          }
+        },
+        "env": {
+          "torch": "2.8.0+cu128",
+          "numpy": "1.23.5",
+          "mmdet": "2.28.2",
+          "nuscenes-devkit": "1.1.10",
+          "mmcv-full": "1.7.1"
+        },
+        "cuda": "12.8",
+        "gpu": "NVIDIA GeForce RTX 5070 Ti",
+        "python": "3.10.20 | packaged by conda-forge | (main, Mar  5 2026, 16:42:22) [GCC 14.3.0]",
+        "interpreter": "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/.venv/bin/python",
+        "plugin_root": "/tmp/momad-research-68694b77/runtime",
+        "isolated": 1,
+        "parameters": 86477748
+      },
+      "data": {
+        "path": "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/work_dirs/pnp_platform_transition_v1/S1/data.json",
+        "bytes": 33527,
+        "sha256": "797d5d62a9d9a4bddd5dd36480c9d082f9b1bccc4ada8a4c391b8825c8319e79"
+      },
+      "blocks": [
+        {
+          "scene": "16e50a63b809463099cb4c378fe0641e",
+          "name": "scene-0552",
+          "start": 0,
+          "count": 41
+        },
+        {
+          "scene": "3363f396bb43405fbdd17d65dc123d4e",
+          "name": "scene-0555",
+          "start": 41,
+          "count": 40
+        },
+        {
+          "scene": "b94fbf78579f4ff5ab5dbd897d5e3199",
+          "name": "scene-0556",
+          "start": 81,
+          "count": 40
+        },
+        {
+          "scene": "3f90afe9f7dc49399347ae1626502aed",
+          "name": "scene-0557",
+          "start": 121,
+          "count": 40
+        },
+        {
+          "scene": "952cb0bcd89b4ca4b904cdcbbf595523",
+          "name": "scene-0558",
+          "start": 161,
+          "count": 41
+        },
+        {
+          "scene": "0e7ede02718341558414865d5c604745",
+          "name": "scene-0559",
+          "start": 202,
+          "count": 41
+        },
+        {
+          "scene": "ed242d80ccb34b139aaf9ab89859332e",
+          "name": "scene-0561",
+          "start": 243,
+          "count": 40
+        },
+        {
+          "scene": "30a1a4ccd60047b4a22ee3bf0645f3ad",
+          "name": "scene-0562",
+          "start": 283,
+          "count": 40
+        },
+        {
+          "scene": "8e3364691ee94c698458e0913a29af78",
+          "name": "scene-0563",
+          "start": 323,
+          "count": 40
+        },
+        {
+          "scene": "54f56f80350b4c07af598ee87cf3886a",
+          "name": "scene-0565",
+          "start": 363,
+          "count": 40
+        },
+        {
+          "scene": "3ada261efee347cba2e7557794f1aec8",
+          "name": "scene-0626",
+          "start": 403,
+          "count": 40
+        },
+        {
+          "scene": "5301151d8b6a42b0b252e95634bd3995",
+          "name": "scene-0627",
+          "start": 443,
+          "count": 41
+        },
+        {
+          "scene": "991d65cab952449a821deb32e971ff19",
+          "name": "scene-0629",
+          "start": 484,
+          "count": 40
+        },
+        {
+          "scene": "9068766ee9374872a380fe75fcfb299e",
+          "name": "scene-0630",
+          "start": 524,
+          "count": 41
+        },
+        {
+          "scene": "b789de07180846cc972118ee6d1fb027",
+          "name": "scene-0632",
+          "start": 565,
+          "count": 40
+        },
+        {
+          "scene": "9088db17416043e5880a53178bfa461c",
+          "name": "scene-0633",
+          "start": 605,
+          "count": 40
+        },
+        {
+          "scene": "7bd098ac88cb4221addd19202a7ea5de",
+          "name": "scene-0635",
+          "start": 645,
+          "count": 40
+        },
+        {
+          "scene": "19d97841d6f64eba9f6eb9b6e8c257dc",
+          "name": "scene-0636",
+          "start": 685,
+          "count": 40
+        },
+        {
+          "scene": "3045ed93c2534ec2a5cabea89b186bd9",
+          "name": "scene-0637",
+          "start": 725,
+          "count": 40
+        }
+      ],
+      "infos": {
+        "path": "/media/ee615/0F590B2C0F590B2C/sparsedrive/reproduction_assets/trainval06_eb_pnp_s1/infos/nuscenes_infos_val.pkl",
+        "bytes": 21503362,
+        "sha256": "6dac20b19711c241c98de9916c74c77e1f2f04a47fe94184f4ab05b8142c08f7"
+      },
+      "raw": "/media/ee615/0F590B2C0F590B2C/sparsedrive/reproduction_assets/trainval06_eb_pnp_s1/nuscenes",
+      "inference": {
+        "frames": 765,
+        "scene_resets": 19,
+        "calls": {
+          "det_get": 765,
+          "det_cache": 765,
+          "map_get": 765,
+          "map_cache": 765,
+          "get": 765,
+          "cache_motion": 765,
+          "cache_planning": 765,
+          "dynamic_predictor": 746
+        },
+        "plan_tensor_equal_frames": {
+          "prediction": 765,
+          "prediction_refined": 0
+        },
+        "sequence_sha256": "7c86a5f810337452e8bfcf4dda48cf3716a301d7d90a4b4d4337fa9544b82aff",
+        "elapsed_s": 134.7060624412261,
+        "ms_per_frame": 176.0863561323217,
+        "peak_allocated_mib": 1248.68017578125,
+        "peak_reserved_mib": 1676.0,
+        "sampled_device_used_mib": 2742.3125,
+        "weights_before": "958c6eca831aa8ad43a3cf4ab4f5e62f21429648fe3af01ab53933b805a26414",
+        "weights_after": "958c6eca831aa8ad43a3cf4ab4f5e62f21429648fe3af01ab53933b805a26414",
+        "prediction": {
+          "path": "/home/ee615/momad_transition_v1/runs/S1/predictions.pkl",
+          "bytes": 209306546,
+          "sha256": "bade04e98affd4eb863348dc70dd7f26a833c02ea8ba39e4332b0a967a2688b5"
+        }
+      },
+      "attempts": [
+        {
+          "command": [
+            "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/.venv/bin/python",
+            "-I",
+            "-u",
+            "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/reproduction/transition/run.py",
+            "S1",
+            "infer"
+          ],
+          "started": 1797140822.4179318,
+          "wall_s": 152.15040731430054,
+          "code": 0,
+          "min_free_bytes": [
+            9533726720,
+            5150199808,
+            165550125056
+          ],
+          "log": {
+            "path": "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/work_dirs/pnp_platform_transition_v1/S1/infer-1797140822417932430.log",
+            "bytes": 5685,
+            "sha256": "6fd4f5a6c0f8985ac71be2d22237b08bef3aa36b848edf469f01ac5277066d13"
+          }
+        },
+        {
+          "command": [
+            "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/.venv/bin/python",
+            "-I",
+            "-u",
+            "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/reproduction/transition/run.py",
+            "S1",
+            "score"
+          ],
+          "started": 1797141126.7261646,
+          "wall_s": 328.66640758514404,
+          "code": 0,
+          "min_free_bytes": [
+            9533194240,
+            5150138368,
+            165252358144
+          ],
+          "log": {
+            "path": "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/work_dirs/pnp_platform_transition_v1/S1/score-1797141126726164814.log",
+            "bytes": 397629,
+            "sha256": "185c3a3954a331ea01a430c7437c215674d1ffa14e0a52cece16d54ea77fee66"
+          }
+        }
+      ],
+      "score": {
+        "path": "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/work_dirs/pnp_platform_transition_v1/S1/metrics.json",
+        "bytes": 6955,
+        "sha256": "897bdb1de3addb499bf8a7e879902337d845c62b6f99b99895c0b1e7401b8b51"
+      },
+      "mode": {
+        "with_det": true,
+        "with_tracking": true,
+        "with_map": true,
+        "with_motion": true,
+        "with_planning": true,
+        "tracking_threshold": 0.2,
+        "motion_threshhold": 0.2
+      },
+      "native_metrics": {
+        "img_bbox_NuScenes/car_AP_dist_0.5": 0.0039,
+        "img_bbox_NuScenes/car_AP_dist_1.0": 0.0724,
+        "img_bbox_NuScenes/car_AP_dist_2.0": 0.1555,
+        "img_bbox_NuScenes/car_AP_dist_4.0": 0.2146,
+        "img_bbox_NuScenes/car_trans_err": 0.918,
+        "img_bbox_NuScenes/car_scale_err": 0.2523,
+        "img_bbox_NuScenes/car_orient_err": 0.4024,
+        "img_bbox_NuScenes/car_vel_err": 1.2324,
+        "img_bbox_NuScenes/car_attr_err": 0.2733,
+        "img_bbox_NuScenes/mATE": 1.0318,
+        "img_bbox_NuScenes/mASE": 0.4823,
+        "img_bbox_NuScenes/mAOE": 0.855,
+        "img_bbox_NuScenes/mAVE": 0.9632,
+        "img_bbox_NuScenes/mAAE": 0.4203,
+        "img_bbox_NuScenes/truck_AP_dist_0.5": 0.0,
+        "img_bbox_NuScenes/truck_AP_dist_1.0": 0.001,
+        "img_bbox_NuScenes/truck_AP_dist_2.0": 0.0158,
+        "img_bbox_NuScenes/truck_AP_dist_4.0": 0.0406,
+        "img_bbox_NuScenes/truck_trans_err": 1.1077,
+        "img_bbox_NuScenes/truck_scale_err": 0.4084,
+        "img_bbox_NuScenes/truck_orient_err": 0.5553,
+        "img_bbox_NuScenes/truck_vel_err": 1.299,
+        "img_bbox_NuScenes/truck_attr_err": 0.3515,
+        "img_bbox_NuScenes/construction_vehicle_AP_dist_0.5": 0.0,
+        "img_bbox_NuScenes/construction_vehicle_AP_dist_1.0": 0.0,
+        "img_bbox_NuScenes/construction_vehicle_AP_dist_2.0": 0.0,
+        "img_bbox_NuScenes/construction_vehicle_AP_dist_4.0": 0.0034,
+        "img_bbox_NuScenes/construction_vehicle_trans_err": 1.0696,
+        "img_bbox_NuScenes/construction_vehicle_scale_err": 0.586,
+        "img_bbox_NuScenes/construction_vehicle_orient_err": 1.446,
+        "img_bbox_NuScenes/construction_vehicle_vel_err": 0.2227,
+        "img_bbox_NuScenes/construction_vehicle_attr_err": 0.4469,
+        "img_bbox_NuScenes/bus_AP_dist_0.5": 0.0,
+        "img_bbox_NuScenes/bus_AP_dist_1.0": 0.0006,
+        "img_bbox_NuScenes/bus_AP_dist_2.0": 0.0167,
+        "img_bbox_NuScenes/bus_AP_dist_4.0": 0.0291,
+        "img_bbox_NuScenes/bus_trans_err": 1.2025,
+        "img_bbox_NuScenes/bus_scale_err": 0.3918,
+        "img_bbox_NuScenes/bus_orient_err": 0.7537,
+        "img_bbox_NuScenes/bus_vel_err": 2.5448,
+        "img_bbox_NuScenes/bus_attr_err": 0.586,
+        "img_bbox_NuScenes/trailer_AP_dist_0.5": 0.0,
+        "img_bbox_NuScenes/trailer_AP_dist_1.0": 0.0,
+        "img_bbox_NuScenes/trailer_AP_dist_2.0": 0.0,
+        "img_bbox_NuScenes/trailer_AP_dist_4.0": 0.017,
+        "img_bbox_NuScenes/trailer_trans_err": 1.255,
+        "img_bbox_NuScenes/trailer_scale_err": 0.4319,
+        "img_bbox_NuScenes/trailer_orient_err": 0.4218,
+        "img_bbox_NuScenes/trailer_vel_err": 0.2701,
+        "img_bbox_NuScenes/trailer_attr_err": 0.0795,
+        "img_bbox_NuScenes/barrier_AP_dist_0.5": 0.0062,
+        "img_bbox_NuScenes/barrier_AP_dist_1.0": 0.0968,
+        "img_bbox_NuScenes/barrier_AP_dist_2.0": 0.2168,
+        "img_bbox_NuScenes/barrier_AP_dist_4.0": 0.3226,
+        "img_bbox_NuScenes/barrier_trans_err": 0.9972,
+        "img_bbox_NuScenes/barrier_scale_err": 0.4387,
+        "img_bbox_NuScenes/barrier_orient_err": 0.2764,
+        "img_bbox_NuScenes/barrier_vel_err": null,
+        "img_bbox_NuScenes/barrier_attr_err": null,
+        "img_bbox_NuScenes/motorcycle_AP_dist_0.5": 0.0,
+        "img_bbox_NuScenes/motorcycle_AP_dist_1.0": 0.0,
+        "img_bbox_NuScenes/motorcycle_AP_dist_2.0": 0.0,
+        "img_bbox_NuScenes/motorcycle_AP_dist_4.0": 0.0,
+        "img_bbox_NuScenes/motorcycle_trans_err": 1.0,
+        "img_bbox_NuScenes/motorcycle_scale_err": 1.0,
+        "img_bbox_NuScenes/motorcycle_orient_err": 1.0,
+        "img_bbox_NuScenes/motorcycle_vel_err": 1.0,
+        "img_bbox_NuScenes/motorcycle_attr_err": 1.0,
+        "img_bbox_NuScenes/bicycle_AP_dist_0.5": 0.0019,
+        "img_bbox_NuScenes/bicycle_AP_dist_1.0": 0.0222,
+        "img_bbox_NuScenes/bicycle_AP_dist_2.0": 0.0398,
+        "img_bbox_NuScenes/bicycle_AP_dist_4.0": 0.0664,
+        "img_bbox_NuScenes/bicycle_trans_err": 0.8876,
+        "img_bbox_NuScenes/bicycle_scale_err": 0.5233,
+        "img_bbox_NuScenes/bicycle_orient_err": 1.619,
+        "img_bbox_NuScenes/bicycle_vel_err": 0.1193,
+        "img_bbox_NuScenes/bicycle_attr_err": 0.0224,
+        "img_bbox_NuScenes/pedestrian_AP_dist_0.5": 0.0053,
+        "img_bbox_NuScenes/pedestrian_AP_dist_1.0": 0.0623,
+        "img_bbox_NuScenes/pedestrian_AP_dist_2.0": 0.1586,
+        "img_bbox_NuScenes/pedestrian_AP_dist_4.0": 0.2212,
+        "img_bbox_NuScenes/pedestrian_trans_err": 0.9651,
+        "img_bbox_NuScenes/pedestrian_scale_err": 0.3522,
+        "img_bbox_NuScenes/pedestrian_orient_err": 1.2206,
+        "img_bbox_NuScenes/pedestrian_vel_err": 1.0169,
+        "img_bbox_NuScenes/pedestrian_attr_err": 0.6029,
+        "img_bbox_NuScenes/traffic_cone_AP_dist_0.5": 0.0114,
+        "img_bbox_NuScenes/traffic_cone_AP_dist_1.0": 0.0924,
+        "img_bbox_NuScenes/traffic_cone_AP_dist_2.0": 0.1909,
+        "img_bbox_NuScenes/traffic_cone_AP_dist_4.0": 0.2644,
+        "img_bbox_NuScenes/traffic_cone_trans_err": 0.9149,
+        "img_bbox_NuScenes/traffic_cone_scale_err": 0.4388,
+        "img_bbox_NuScenes/traffic_cone_orient_err": null,
+        "img_bbox_NuScenes/traffic_cone_vel_err": null,
+        "img_bbox_NuScenes/traffic_cone_attr_err": null,
+        "img_bbox_NuScenes/NDS": 0.15728843895015926,
+        "img_bbox_NuScenes/mAP": 0.05874358016557624,
+        "img_bbox_NuScenes/amota": 0.0,
+        "img_bbox_NuScenes/amotp": 1.9354429072542703,
+        "img_bbox_NuScenes/recall": 0.20598179128892416,
+        "img_bbox_NuScenes/motar": 0.0,
+        "img_bbox_NuScenes/gt": 1892.5714285714287,
+        "img_bbox_NuScenes/mota": 0.0,
+        "img_bbox_NuScenes/motp": 1.4651091115360073,
+        "img_bbox_NuScenes/mt": 182.0,
+        "img_bbox_NuScenes/ml": 311.0,
+        "img_bbox_NuScenes/faf": 1029.0276042849573,
+        "img_bbox_NuScenes/tp": 2594.0,
+        "img_bbox_NuScenes/fp": 35704.0,
+        "img_bbox_NuScenes/fn": 7271.0,
+        "img_bbox_NuScenes/ids": 3383.0,
+        "img_bbox_NuScenes/frag": 393.0,
+        "img_bbox_NuScenes/tid": 12.335918580570535,
+        "img_bbox_NuScenes/lgd": 12.637088378514525,
+        "ped_crossing": 0.3501870086389048,
+        "divider": 0.4596229227421324,
+        "boundary": 0.3869957527228733,
+        "mAP_normal": 0.3989352280346369,
+        "car_EPA": 0.04215156235682214,
+        "pedestrian_EPA": 0.04596100278551532,
+        "car_min_ade_err": 1.3254462073133453,
+        "car_min_fde_err": 1.9275644513734538,
+        "car_miss_rate_err": 0.22068408867850808,
+        "pedestrian_min_ade_err": 1.1171708796893398,
+        "pedestrian_min_fde_err": 1.5605028808469719,
+        "pedestrian_miss_rate_err": 0.3275575592994511,
+        "obj_col": 0.001621437103797992,
+        "obj_box_col": 0.009003242917565836,
+        "L2": 1.4600770125786464,
+        "Consist": 0.7636283006932999
+      },
+      "undefined_metrics": [
+        "img_bbox_NuScenes/barrier_vel_err",
+        "img_bbox_NuScenes/barrier_attr_err",
+        "img_bbox_NuScenes/traffic_cone_orient_err",
+        "img_bbox_NuScenes/traffic_cone_vel_err",
+        "img_bbox_NuScenes/traffic_cone_attr_err"
+      ],
+      "matched_configs_and_order": [
+        {
+          "path": "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/work_dirs/ome_pnp_v1/seed0_S1/resolved_config.py",
+          "bytes": 32282,
+          "sha256": "647aae1ffd11a0b90d1b05df094550a7382287c6efb7eda7a865d6aac2ebc48c"
+        },
+        {
+          "path": "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/work_dirs/ome_pnp_v1/seed1_S1/resolved_config.py",
+          "bytes": 32282,
+          "sha256": "2e424e367b9b1cb709cd1f75c4a7c595988c8e721c261bfd1915adbaa6acfa01"
+        }
+      ]
+    },
+    "H1": {
+      "config": {
+        "path": "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/work_dirs/pnp_platform_transition_v1/H1/resolved_config.py",
+        "bytes": 30715,
+        "sha256": "2b90eec63b5f3d2ec9bdb7cb1160f03106c536e639d9de20d7f466986a284764"
+      },
+      "load": {
+        "checkpoint": "/home/ee615/momad_transition_v1/iter_29300.pth",
+        "sha256": "2ff1cf97d3a421e275b4b44ad567a8a2eb526c0987db2574bd8acbee68873a8c",
+        "bytes": 1037425791,
+        "revision": "7d2247605364e1aba8d7ba4e99f57d01fc452f8c",
+        "tensors": 1342,
+        "missing": [],
+        "unexpected": [],
+        "metadata_iter": 29299,
+        "checkpoint_config_sha256": "d33627b8af74caab29f60653f1c05c7d64bcaf6e71127b1f52a9b76e2d21f81d",
+        "anchors": {
+          "det_head.instance_bank.anchor": {
+            "shape": [
+              900,
+              11
+            ],
+            "sha256": "00133ad9b737d4c739fa46e3e46fc821989d9d6c8d78e83f78196a325fd91a6a"
+          },
+          "map_head.instance_bank.anchor": {
+            "shape": [
+              100,
+              40
+            ],
+            "sha256": "322e5016db45081f1dfc943f49154aacbe9e3bf79a1adfad205f821ac434d001"
+          },
+          "motion_plan_head.motion_anchor": {
+            "shape": [
+              10,
+              6,
+              12,
+              2
+            ],
+            "sha256": "b343adc2fc84d10e556bf7698ce840887ab25111c999563088982f05236a97cb"
+          },
+          "motion_plan_head.plan_anchor": {
+            "shape": [
+              3,
+              6,
+              6,
+              2
+            ],
+            "sha256": "eba94f7656ee90dfce22b1f95217f757fbcc6950988a968017f713c9b956efc6"
+          }
+        },
+        "env": {
+          "torch": "2.8.0+cu128",
+          "numpy": "1.23.5",
+          "mmdet": "2.28.2",
+          "nuscenes-devkit": "1.1.10",
+          "mmcv-full": "1.7.1"
+        },
+        "cuda": "12.8",
+        "gpu": "NVIDIA GeForce RTX 5070 Ti",
+        "python": "3.10.20 | packaged by conda-forge | (main, Mar  5 2026, 16:42:22) [GCC 14.3.0]",
+        "interpreter": "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/.venv/bin/python",
+        "plugin_root": "/tmp/momad-research-68694b77/runtime",
+        "isolated": 1,
+        "parameters": 86477748
+      },
+      "data": {
+        "path": "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/work_dirs/pnp_platform_transition_v1/H1/data.json",
+        "bytes": 33375,
+        "sha256": "dbadaeb1f9bd478f121499cedd99a599a9f199168469374c84300fca554e45ba"
+      },
+      "blocks": [
+        {
+          "scene": "080a52cb8f59489b9cddc7b721808088",
+          "name": "scene-0272",
+          "start": 0,
+          "count": 39
+        },
+        {
+          "scene": "848ac962547c4508b8f3b0fcc8d53270",
+          "name": "scene-0277",
+          "start": 39,
+          "count": 40
+        },
+        {
+          "scene": "acc29386502047339e1ec6b9c7e512d2",
+          "name": "scene-0221",
+          "start": 79,
+          "count": 39
+        },
+        {
+          "scene": "813213458a214a39a1d1fc77fa52fa34",
+          "name": "scene-0015",
+          "start": 118,
+          "count": 40
+        },
+        {
+          "scene": "efa5c96f05594f41a2498eb9f2e7ad99",
+          "name": "scene-0016",
+          "start": 158,
+          "count": 40
+        },
+        {
+          "scene": "3dd2be428534403ba150a0b60abc6a0a",
+          "name": "scene-0035",
+          "start": 198,
+          "count": 40
+        },
+        {
+          "scene": "5a0dd8908a3a459b83ec5eb6ac7d0f82",
+          "name": "scene-0036",
+          "start": 238,
+          "count": 40
+        },
+        {
+          "scene": "3927699fa562451a98bb13bf8405361d",
+          "name": "scene-0330",
+          "start": 278,
+          "count": 39
+        },
+        {
+          "scene": "93608f0d57794ba6b014314c488e2b4a",
+          "name": "scene-0332",
+          "start": 317,
+          "count": 40
+        },
+        {
+          "scene": "4962cb207a824e57bd10a2af49354b16",
+          "name": "scene-0521",
+          "start": 357,
+          "count": 40
+        },
+        {
+          "scene": "6a24a80e2ea3493c81f5fdb9fe78c28a",
+          "name": "scene-0524",
+          "start": 397,
+          "count": 41
+        },
+        {
+          "scene": "4bb9626f13184da7a67ba1b241c19558",
+          "name": "scene-0777",
+          "start": 438,
+          "count": 40
+        },
+        {
+          "scene": "7061c08f7eec4495979a0cf68ab6bb79",
+          "name": "scene-0782",
+          "start": 478,
+          "count": 41
+        },
+        {
+          "scene": "d3b86ca0a17840109e9e049b3dd40037",
+          "name": "scene-0905",
+          "start": 519,
+          "count": 40
+        },
+        {
+          "scene": "d01e7279da2649ef896dc42f6b9ee7ab",
+          "name": "scene-0908",
+          "start": 559,
+          "count": 41
+        },
+        {
+          "scene": "696a45dbd11346b794fdce43fa0a1770",
+          "name": "scene-0925",
+          "start": 600,
+          "count": 40
+        },
+        {
+          "scene": "c4df079d260241ff8015218e29b42ea7",
+          "name": "scene-0926",
+          "start": 640,
+          "count": 41
+        },
+        {
+          "scene": "bd338b912ce9434995b29b6dac9fbf1d",
+          "name": "scene-1065",
+          "start": 681,
+          "count": 40
+        },
+        {
+          "scene": "16be583c31a2403caa6c158bb55ae616",
+          "name": "scene-1067",
+          "start": 721,
+          "count": 40
+        }
+      ],
+      "infos": {
+        "path": "/media/ee615/0F590B2C0F590B2C/sparsedrive/reproduction_assets/pnp_recording_holdout_v1/infos/nuscenes_infos_val.pkl",
+        "bytes": 18135858,
+        "sha256": "6db6e3b0516b5bf255353d8749ac711857551df4fd87c3534c6accffddb83ea3"
+      },
+      "raw": "/media/ee615/0F590B2C0F590B2C/sparsedrive/reproduction_assets/pnp_recording_holdout_v1/nuscenes",
+      "inference": {
+        "frames": 761,
+        "scene_resets": 19,
+        "calls": {
+          "det_get": 761,
+          "det_cache": 761,
+          "map_get": 761,
+          "map_cache": 761,
+          "get": 761,
+          "cache_motion": 761,
+          "cache_planning": 761,
+          "dynamic_predictor": 742
+        },
+        "plan_tensor_equal_frames": {
+          "prediction": 761,
+          "prediction_refined": 0
+        },
+        "sequence_sha256": "03cb14a783f652537bed9825e455a536c388974a17a0d22512972d9352acb778",
+        "elapsed_s": 134.96749386703596,
+        "ms_per_frame": 177.35544529176866,
+        "peak_allocated_mib": 1248.68017578125,
+        "peak_reserved_mib": 1678.0,
+        "sampled_device_used_mib": 2744.3125,
+        "weights_before": "958c6eca831aa8ad43a3cf4ab4f5e62f21429648fe3af01ab53933b805a26414",
+        "weights_after": "958c6eca831aa8ad43a3cf4ab4f5e62f21429648fe3af01ab53933b805a26414",
+        "prediction": {
+          "path": "/home/ee615/momad_transition_v1/runs/H1/predictions.pkl",
+          "bytes": 208204958,
+          "sha256": "aa315517aa1bad58519b994ec6af8963ddeb87607cc1f54a5dbdb412e76cd953"
+        }
+      },
+      "attempts": [
+        {
+          "command": [
+            "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/.venv/bin/python",
+            "-I",
+            "-u",
+            "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/reproduction/transition/run.py",
+            "H1",
+            "infer"
+          ],
+          "started": 1797140974.5695126,
+          "wall_s": 152.15334916114807,
+          "code": 0,
+          "min_free_bytes": [
+            9533616128,
+            5150179328,
+            165341077504
+          ],
+          "log": {
+            "path": "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/work_dirs/pnp_platform_transition_v1/H1/infer-1797140974569513214.log",
+            "bytes": 5684,
+            "sha256": "9bf48e05bb9f66800bee216530a5d89b69a37dcc5abd4e180d625482f801399f"
+          }
+        },
+        {
+          "command": [
+            "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/.venv/bin/python",
+            "-I",
+            "-u",
+            "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/reproduction/transition/run.py",
+            "H1",
+            "score"
+          ],
+          "started": 1797141455.3954341,
+          "wall_s": 316.3113236427307,
+          "code": 0,
+          "min_free_bytes": [
+            9532715008,
+            5150081024,
+            165174480896
+          ],
+          "log": {
+            "path": "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/work_dirs/pnp_platform_transition_v1/H1/score-1797141455395435533.log",
+            "bytes": 466296,
+            "sha256": "138c1be21844c22fac1a4a239f1f42980dea05786d25924b5a99b2ada36490c9"
+          }
+        }
+      ],
+      "score": {
+        "path": "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/work_dirs/pnp_platform_transition_v1/H1/metrics.json",
+        "bytes": 6989,
+        "sha256": "7c7647f5144a40c0a5c8ddd0c19457b7f08d1bf8dd68178081316bd1bdb0b2ca"
+      },
+      "mode": {
+        "with_det": true,
+        "with_tracking": true,
+        "with_map": true,
+        "with_motion": true,
+        "with_planning": true,
+        "tracking_threshold": 0.2,
+        "motion_threshhold": 0.2
+      },
+      "native_metrics": {
+        "img_bbox_NuScenes/car_AP_dist_0.5": 0.0118,
+        "img_bbox_NuScenes/car_AP_dist_1.0": 0.0855,
+        "img_bbox_NuScenes/car_AP_dist_2.0": 0.1703,
+        "img_bbox_NuScenes/car_AP_dist_4.0": 0.2277,
+        "img_bbox_NuScenes/car_trans_err": 0.8827,
+        "img_bbox_NuScenes/car_scale_err": 0.2559,
+        "img_bbox_NuScenes/car_orient_err": 0.4231,
+        "img_bbox_NuScenes/car_vel_err": 1.2331,
+        "img_bbox_NuScenes/car_attr_err": 0.2346,
+        "img_bbox_NuScenes/mATE": 0.9678,
+        "img_bbox_NuScenes/mASE": 0.4192,
+        "img_bbox_NuScenes/mAOE": 0.997,
+        "img_bbox_NuScenes/mAVE": 1.4814,
+        "img_bbox_NuScenes/mAAE": 0.3924,
+        "img_bbox_NuScenes/truck_AP_dist_0.5": 0.0,
+        "img_bbox_NuScenes/truck_AP_dist_1.0": 0.0099,
+        "img_bbox_NuScenes/truck_AP_dist_2.0": 0.0343,
+        "img_bbox_NuScenes/truck_AP_dist_4.0": 0.0569,
+        "img_bbox_NuScenes/truck_trans_err": 0.8761,
+        "img_bbox_NuScenes/truck_scale_err": 0.3233,
+        "img_bbox_NuScenes/truck_orient_err": 0.6525,
+        "img_bbox_NuScenes/truck_vel_err": 1.2567,
+        "img_bbox_NuScenes/truck_attr_err": 0.2034,
+        "img_bbox_NuScenes/construction_vehicle_AP_dist_0.5": 0.0,
+        "img_bbox_NuScenes/construction_vehicle_AP_dist_1.0": 0.0,
+        "img_bbox_NuScenes/construction_vehicle_AP_dist_2.0": 0.0,
+        "img_bbox_NuScenes/construction_vehicle_AP_dist_4.0": 0.0121,
+        "img_bbox_NuScenes/construction_vehicle_trans_err": 1.2275,
+        "img_bbox_NuScenes/construction_vehicle_scale_err": 0.6829,
+        "img_bbox_NuScenes/construction_vehicle_orient_err": 1.4834,
+        "img_bbox_NuScenes/construction_vehicle_vel_err": 0.1767,
+        "img_bbox_NuScenes/construction_vehicle_attr_err": 0.4102,
+        "img_bbox_NuScenes/bus_AP_dist_0.5": 0.0,
+        "img_bbox_NuScenes/bus_AP_dist_1.0": 0.0027,
+        "img_bbox_NuScenes/bus_AP_dist_2.0": 0.0296,
+        "img_bbox_NuScenes/bus_AP_dist_4.0": 0.0695,
+        "img_bbox_NuScenes/bus_trans_err": 1.0745,
+        "img_bbox_NuScenes/bus_scale_err": 0.3932,
+        "img_bbox_NuScenes/bus_orient_err": 0.7719,
+        "img_bbox_NuScenes/bus_vel_err": 3.6212,
+        "img_bbox_NuScenes/bus_attr_err": 0.7274,
+        "img_bbox_NuScenes/trailer_AP_dist_0.5": 0.0,
+        "img_bbox_NuScenes/trailer_AP_dist_1.0": 0.0,
+        "img_bbox_NuScenes/trailer_AP_dist_2.0": 0.0022,
+        "img_bbox_NuScenes/trailer_AP_dist_4.0": 0.0134,
+        "img_bbox_NuScenes/trailer_trans_err": 1.1091,
+        "img_bbox_NuScenes/trailer_scale_err": 0.5358,
+        "img_bbox_NuScenes/trailer_orient_err": 1.1629,
+        "img_bbox_NuScenes/trailer_vel_err": 2.7242,
+        "img_bbox_NuScenes/trailer_attr_err": 0.4368,
+        "img_bbox_NuScenes/barrier_AP_dist_0.5": 0.0015,
+        "img_bbox_NuScenes/barrier_AP_dist_1.0": 0.0908,
+        "img_bbox_NuScenes/barrier_AP_dist_2.0": 0.2252,
+        "img_bbox_NuScenes/barrier_AP_dist_4.0": 0.3591,
+        "img_bbox_NuScenes/barrier_trans_err": 1.0023,
+        "img_bbox_NuScenes/barrier_scale_err": 0.3748,
+        "img_bbox_NuScenes/barrier_orient_err": 0.4582,
+        "img_bbox_NuScenes/barrier_vel_err": null,
+        "img_bbox_NuScenes/barrier_attr_err": null,
+        "img_bbox_NuScenes/motorcycle_AP_dist_0.5": 0.0047,
+        "img_bbox_NuScenes/motorcycle_AP_dist_1.0": 0.0322,
+        "img_bbox_NuScenes/motorcycle_AP_dist_2.0": 0.0523,
+        "img_bbox_NuScenes/motorcycle_AP_dist_4.0": 0.0682,
+        "img_bbox_NuScenes/motorcycle_trans_err": 0.7983,
+        "img_bbox_NuScenes/motorcycle_scale_err": 0.4909,
+        "img_bbox_NuScenes/motorcycle_orient_err": 1.1705,
+        "img_bbox_NuScenes/motorcycle_vel_err": 1.6708,
+        "img_bbox_NuScenes/motorcycle_attr_err": 0.3647,
+        "img_bbox_NuScenes/bicycle_AP_dist_0.5": 0.0016,
+        "img_bbox_NuScenes/bicycle_AP_dist_1.0": 0.0345,
+        "img_bbox_NuScenes/bicycle_AP_dist_2.0": 0.0737,
+        "img_bbox_NuScenes/bicycle_AP_dist_4.0": 0.0942,
+        "img_bbox_NuScenes/bicycle_trans_err": 0.8079,
+        "img_bbox_NuScenes/bicycle_scale_err": 0.3723,
+        "img_bbox_NuScenes/bicycle_orient_err": 1.3913,
+        "img_bbox_NuScenes/bicycle_vel_err": 0.1364,
+        "img_bbox_NuScenes/bicycle_attr_err": 0.0335,
+        "img_bbox_NuScenes/pedestrian_AP_dist_0.5": 0.0131,
+        "img_bbox_NuScenes/pedestrian_AP_dist_1.0": 0.0993,
+        "img_bbox_NuScenes/pedestrian_AP_dist_2.0": 0.2032,
+        "img_bbox_NuScenes/pedestrian_AP_dist_4.0": 0.2755,
+        "img_bbox_NuScenes/pedestrian_trans_err": 0.9451,
+        "img_bbox_NuScenes/pedestrian_scale_err": 0.3777,
+        "img_bbox_NuScenes/pedestrian_orient_err": 1.4594,
+        "img_bbox_NuScenes/pedestrian_vel_err": 1.0322,
+        "img_bbox_NuScenes/pedestrian_attr_err": 0.7286,
+        "img_bbox_NuScenes/traffic_cone_AP_dist_0.5": 0.0156,
+        "img_bbox_NuScenes/traffic_cone_AP_dist_1.0": 0.1132,
+        "img_bbox_NuScenes/traffic_cone_AP_dist_2.0": 0.2593,
+        "img_bbox_NuScenes/traffic_cone_AP_dist_4.0": 0.3608,
+        "img_bbox_NuScenes/traffic_cone_trans_err": 0.9541,
+        "img_bbox_NuScenes/traffic_cone_scale_err": 0.3852,
+        "img_bbox_NuScenes/traffic_cone_orient_err": null,
+        "img_bbox_NuScenes/traffic_cone_vel_err": null,
+        "img_bbox_NuScenes/traffic_cone_attr_err": null,
+        "img_bbox_NuScenes/NDS": 0.16115865336654456,
+        "img_bbox_NuScenes/mAP": 0.07760307879058807,
+        "img_bbox_NuScenes/amota": 0.0,
+        "img_bbox_NuScenes/amotp": 1.877040816610085,
+        "img_bbox_NuScenes/recall": 0.3411556559555042,
+        "img_bbox_NuScenes/motar": 0.0,
+        "img_bbox_NuScenes/gt": 1629.2857142857142,
+        "img_bbox_NuScenes/mota": 0.0,
+        "img_bbox_NuScenes/motp": 1.1120616113537034,
+        "img_bbox_NuScenes/mt": 264.0,
+        "img_bbox_NuScenes/ml": 254.0,
+        "img_bbox_NuScenes/faf": 1061.4044161518489,
+        "img_bbox_NuScenes/tp": 3239.0,
+        "img_bbox_NuScenes/fp": 41530.0,
+        "img_bbox_NuScenes/fn": 4399.0,
+        "img_bbox_NuScenes/ids": 3767.0,
+        "img_bbox_NuScenes/frag": 358.0,
+        "img_bbox_NuScenes/tid": 6.583150658502079,
+        "img_bbox_NuScenes/lgd": 7.480561817681791,
+        "ped_crossing": 0.41825316462344553,
+        "divider": 0.4853488382222177,
+        "boundary": 0.4970085029498863,
+        "mAP_normal": 0.4668701685985165,
+        "car_EPA": 0.042735042735042736,
+        "pedestrian_EPA": 0.004864864864864865,
+        "car_min_ade_err": 1.542696136221091,
+        "car_min_fde_err": 2.431707593610209,
+        "car_miss_rate_err": 0.32790307984324246,
+        "pedestrian_min_ade_err": 1.4925322985445912,
+        "pedestrian_min_fde_err": 2.2485025523839797,
+        "pedestrian_miss_rate_err": 0.5212694161534993,
+        "obj_col": 0.03786707855761051,
+        "obj_box_col": 0.010561566178997358,
+        "L2": 1.5903748008939953,
+        "Consist": 0.794637031853199
+      },
+      "undefined_metrics": [
+        "img_bbox_NuScenes/barrier_vel_err",
+        "img_bbox_NuScenes/barrier_attr_err",
+        "img_bbox_NuScenes/traffic_cone_orient_err",
+        "img_bbox_NuScenes/traffic_cone_vel_err",
+        "img_bbox_NuScenes/traffic_cone_attr_err"
+      ],
+      "matched_configs_and_order": [
+        {
+          "path": "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/work_dirs/ome_pnp_v1/seed0_H1/resolved_config.py",
+          "bytes": 29542,
+          "sha256": "7b8d5ba6b8eb7eb37c158baa806b8444f1a273264ce0ec519db8e62513e20175"
+        },
+        {
+          "path": "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/work_dirs/ome_pnp_v1/seed1_H1/resolved_config.py",
+          "bytes": 29542,
+          "sha256": "09f7e9b2305960d46ee3fba1ad765a16bcdeab2744e98880bf507f0492806436"
+        }
+      ]
+    }
+  },
+  "preserved_assets_matched": [
+    {
+      "path": "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/ckpt/sparsedrive_stage2.pth",
+      "bytes": 1033678905,
+      "sha256": "a9786bd3398907666ef436b287b465d6de8c424467413648e4614e0b884db7ad"
+    },
+    {
+      "path": "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/work_dirs/gdc_pnp_v1/seed0/R-20160.pth",
+      "bytes": 1715034,
+      "sha256": "e4dbc79c79d14eeb11ab192f60028712d002fff7c23b876958802f333d11b089"
+    },
+    {
+      "path": "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/work_dirs/gdc_pnp_v1/seed1/R-20160.pth",
+      "bytes": 1715098,
+      "sha256": "dc8d87e8a81ff37d11c19c0f8051b7bbfae092b8602afca7e06d144400dc295a"
+    },
+    {
+      "path": "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/docs/research/pnp_expanded_training_v1/dataset_manifest.json",
+      "bytes": 11806559,
+      "sha256": "f9426964c717975d180ffcfbcf2fb8e8031b23e39fa799b6daca3c7cbc6be41e"
+    },
+    {
+      "path": "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/../reproduction_assets/pnp_expanded_training_v1/infos/nuscenes_infos_train.pkl",
+      "bytes": 112915364,
+      "sha256": "c869c82ac45a1d18d9be0fccba97ea4250b758be38c4a684e167b37e90a4bf1f"
+    }
+  ],
+  "historical_sources": [
+    {
+      "path": "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/docs/research/ome_pnp_v1/metrics_s1.csv",
+      "bytes": 4591,
+      "sha256": "c400e78c9f379af3d099d22ca7c6d2ed4061c2c2eddbcb5ec2cb1fa7137a4aec"
+    },
+    {
+      "path": "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive/docs/research/ome_pnp_v1/metrics_h1.csv",
+      "bytes": 4577,
+      "sha256": "fba3767a664ff8e5a8a7e1e0d7dba56ced3c56f45f6afca6aa4362ddcbd293c2"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "cpu_ram_gib_approx": 31,
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "gpu_total_mib": 16303,
+  "gpu_free_initial_mib": 15161,
+  "driver": "570.133.07",
+  "weights_get": {
+    "status": 200,
+    "seconds": 364.301207,
+    "bytes": 1037425791
+  },
+  "new_nuscenes_bytes": 0,
+  "disk_order": [
+    "/media/ee615/0F590B2C0F590B2C/sparsedrive/SparseDrive",
+    "/tmp/momad-research-68694b77",
+    "/home/ee615/momad_transition_v1"
+  ],
+  "initial_free_bytes": [
+    9534025728,
+    5155540992,
+    167049555968
+  ],
+  "work_floor_gib": 8,
+  "sampling": "df every 2s during suite + initial/final. GPU allocator maxima and per-frame device samples",
+  "runs": {
+    "scene": {
+      "frames": 41,
+      "elapsed_s": 9.117584111634642,
+      "ms_per_frame": 222.38010028377175,
+      "peak_allocated_mib": 1248.68017578125,
+      "peak_reserved_mib": 1676.0,
+      "sampled_device_used_mib": 2744.625
+    },
+    "S1": {
+      "frames": 765,
+      "elapsed_s": 134.7060624412261,
+      "ms_per_frame": 176.0863561323217,
+      "peak_allocated_mib": 1248.68017578125,
+      "peak_reserved_mib": 1676.0,
+      "sampled_device_used_mib": 2742.3125,
+      "scoring_s": 317.2321246112697
+    },
+    "H1": {
+      "frames": 761,
+      "elapsed_s": 134.96749386703596,
+      "ms_per_frame": 177.35544529176866,
+      "peak_allocated_mib": 1248.68017578125,
+      "peak_reserved_mib": 1678.0,
+      "sampled_device_used_mib": 2744.3125,
+      "scoring_s": 303.9300503018312
+    }
+  },
+  "free_bytes_at_export": [
+    9532649472,
+    5150068736,
+    165174235136
+  ],
+  "min_observed_free_bytes": [
+    9532649472,
+    5150068736,
+    165174235136
+  ]
+}
