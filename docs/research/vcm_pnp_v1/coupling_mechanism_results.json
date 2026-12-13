@@ -1,0 +1,2990 @@
+{
+  "A0_S1": {
+    "strata": {
+      "class_trailer": {
+        "gt": 1278,
+        "logs": 3,
+        "matched": 134,
+        "matched_logs": 2,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "class_bus": {
+        "gt": 476,
+        "logs": 3,
+        "matched": 207,
+        "matched_logs": 3,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "class_car": {
+        "gt": 7799,
+        "logs": 3,
+        "matched": 4958,
+        "matched_logs": 3,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "car": {
+        "gt": 3398,
+        "logs": 3,
+        "matched": 2211,
+        "matched_logs": 3,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "car_high": {
+        "gt": 2656,
+        "logs": 3,
+        "matched": 1932,
+        "matched_logs": 3,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "class_pedestrian": {
+        "gt": 2379,
+        "logs": 3,
+        "matched": 1137,
+        "matched_logs": 3,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "small": {
+        "gt": 6535,
+        "logs": 3,
+        "matched": 3758,
+        "matched_logs": 3,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "pedestrian": {
+        "gt": 952,
+        "logs": 3,
+        "matched": 472,
+        "matched_logs": 3,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "pedestrian_high": {
+        "gt": 725,
+        "logs": 3,
+        "matched": 391,
+        "matched_logs": 3,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "class_truck": {
+        "gt": 2713,
+        "logs": 3,
+        "matched": 1215,
+        "matched_logs": 3,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "class_construction_vehicle": {
+        "gt": 545,
+        "logs": 3,
+        "matched": 87,
+        "matched_logs": 2,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "car_low": {
+        "gt": 742,
+        "logs": 3,
+        "matched": 279,
+        "matched_logs": 3,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "class_traffic_cone": {
+        "gt": 1441,
+        "logs": 3,
+        "matched": 1015,
+        "matched_logs": 3,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "turn": {
+        "gt": 71,
+        "logs": 3,
+        "matched": 51,
+        "matched_logs": 2,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "speed": {
+        "gt": 414,
+        "logs": 3,
+        "matched": 268,
+        "matched_logs": 3,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "class_barrier": {
+        "gt": 3440,
+        "logs": 3,
+        "matched": 2049,
+        "matched_logs": 3,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "pedestrian_low": {
+        "gt": 227,
+        "logs": 3,
+        "matched": 81,
+        "matched_logs": 3,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "class_bicycle": {
+        "gt": 117,
+        "logs": 2,
+        "matched": 43,
+        "matched_logs": 2,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "class_motorcycle": {
+        "gt": 2,
+        "logs": 1,
+        "matched": 0,
+        "matched_logs": 0,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": null
+      }
+    },
+    "statistics": null
+  },
+  "I0_S1": {
+    "strata": {
+      "class_trailer": {
+        "gt": 1278,
+        "logs": 3,
+        "matched": 122,
+        "matched_logs": 2,
+        "selected": 122,
+        "evidence": 122,
+        "unselected_gt_fraction": 0.9045383411580594,
+        "evidence_fraction_matched": 1.0
+      },
+      "class_bus": {
+        "gt": 476,
+        "logs": 3,
+        "matched": 201,
+        "matched_logs": 3,
+        "selected": 201,
+        "evidence": 199,
+        "unselected_gt_fraction": 0.5777310924369747,
+        "evidence_fraction_matched": 0.9900497512437811
+      },
+      "class_car": {
+        "gt": 7799,
+        "logs": 3,
+        "matched": 5017,
+        "matched_logs": 3,
+        "selected": 5017,
+        "evidence": 4900,
+        "unselected_gt_fraction": 0.3567123990255161,
+        "evidence_fraction_matched": 0.9766792904125972
+      },
+      "car": {
+        "gt": 3398,
+        "logs": 3,
+        "matched": 2240,
+        "matched_logs": 3,
+        "selected": 2240,
+        "evidence": 2163,
+        "unselected_gt_fraction": 0.340788699234844,
+        "evidence_fraction_matched": 0.965625
+      },
+      "car_high": {
+        "gt": 2656,
+        "logs": 3,
+        "matched": 1957,
+        "matched_logs": 3,
+        "selected": 1957,
+        "evidence": 1884,
+        "unselected_gt_fraction": 0.2631777108433735,
+        "evidence_fraction_matched": 0.9626980071538068
+      },
+      "class_pedestrian": {
+        "gt": 2379,
+        "logs": 3,
+        "matched": 1130,
+        "matched_logs": 3,
+        "selected": 1130,
+        "evidence": 1102,
+        "unselected_gt_fraction": 0.525010508617066,
+        "evidence_fraction_matched": 0.9752212389380531
+      },
+      "small": {
+        "gt": 6535,
+        "logs": 3,
+        "matched": 3749,
+        "matched_logs": 3,
+        "selected": 3748,
+        "evidence": 3543,
+        "unselected_gt_fraction": 0.42647283856159146,
+        "evidence_fraction_matched": 0.9450520138703654
+      },
+      "pedestrian": {
+        "gt": 952,
+        "logs": 3,
+        "matched": 474,
+        "matched_logs": 3,
+        "selected": 474,
+        "evidence": 453,
+        "unselected_gt_fraction": 0.5021008403361344,
+        "evidence_fraction_matched": 0.9556962025316456
+      },
+      "pedestrian_high": {
+        "gt": 725,
+        "logs": 3,
+        "matched": 392,
+        "matched_logs": 3,
+        "selected": 392,
+        "evidence": 373,
+        "unselected_gt_fraction": 0.45931034482758626,
+        "evidence_fraction_matched": 0.951530612244898
+      },
+      "class_truck": {
+        "gt": 2713,
+        "logs": 3,
+        "matched": 1177,
+        "matched_logs": 3,
+        "selected": 1177,
+        "evidence": 1153,
+        "unselected_gt_fraction": 0.5661629192775526,
+        "evidence_fraction_matched": 0.9796091758708582
+      },
+      "class_construction_vehicle": {
+        "gt": 545,
+        "logs": 3,
+        "matched": 84,
+        "matched_logs": 2,
+        "selected": 84,
+        "evidence": 84,
+        "unselected_gt_fraction": 0.8458715596330275,
+        "evidence_fraction_matched": 1.0
+      },
+      "car_low": {
+        "gt": 742,
+        "logs": 3,
+        "matched": 283,
+        "matched_logs": 3,
+        "selected": 283,
+        "evidence": 279,
+        "unselected_gt_fraction": 0.6185983827493262,
+        "evidence_fraction_matched": 0.9858657243816255
+      },
+      "class_traffic_cone": {
+        "gt": 1441,
+        "logs": 3,
+        "matched": 1011,
+        "matched_logs": 3,
+        "selected": 1011,
+        "evidence": 934,
+        "unselected_gt_fraction": 0.2984038861901457,
+        "evidence_fraction_matched": 0.923837784371909
+      },
+      "turn": {
+        "gt": 71,
+        "logs": 3,
+        "matched": 51,
+        "matched_logs": 2,
+        "selected": 51,
+        "evidence": 48,
+        "unselected_gt_fraction": 0.2816901408450704,
+        "evidence_fraction_matched": 0.9411764705882353
+      },
+      "speed": {
+        "gt": 414,
+        "logs": 3,
+        "matched": 269,
+        "matched_logs": 3,
+        "selected": 269,
+        "evidence": 260,
+        "unselected_gt_fraction": 0.3502415458937198,
+        "evidence_fraction_matched": 0.966542750929368
+      },
+      "class_barrier": {
+        "gt": 3440,
+        "logs": 3,
+        "matched": 2045,
+        "matched_logs": 3,
+        "selected": 2044,
+        "evidence": 1920,
+        "unselected_gt_fraction": 0.4058139534883721,
+        "evidence_fraction_matched": 0.9388753056234719
+      },
+      "pedestrian_low": {
+        "gt": 227,
+        "logs": 3,
+        "matched": 82,
+        "matched_logs": 3,
+        "selected": 82,
+        "evidence": 80,
+        "unselected_gt_fraction": 0.6387665198237886,
+        "evidence_fraction_matched": 0.975609756097561
+      },
+      "class_bicycle": {
+        "gt": 117,
+        "logs": 2,
+        "matched": 42,
+        "matched_logs": 2,
+        "selected": 42,
+        "evidence": 42,
+        "unselected_gt_fraction": 0.641025641025641,
+        "evidence_fraction_matched": 1.0
+      },
+      "class_motorcycle": {
+        "gt": 2,
+        "logs": 1,
+        "matched": 0,
+        "matched_logs": 0,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": null
+      }
+    },
+    "statistics": {
+      "active": 95051,
+      "selected": 97920,
+      "max_residual": 2.384185791015625e-07,
+      "mean": {
+        "mi": 0.000630211376119405,
+        "l1": 0.02112092450261116,
+        "entropy_a": 3.8732545375823975,
+        "entropy_b": 1.7884124517440796,
+        "null": 0.024472013115882874,
+        "support": 48.24528937096927,
+        "mean_std": 1.8535915025097438e-09,
+        "variance_std": 2.1439550135227137e-09,
+        "offset_std": 0.017022578045725822,
+        "similarity": 0.9989146590232849,
+        "error": 7.537713742067353e-08,
+        "reorder": 0.027479984429411578,
+        "cost": 11.983219146728516,
+        "yaw": 0.038419947028160095,
+        "coarse": 3.3730207993603436,
+        "final": 3.377944471915077,
+        "class_change": 0.021819865125038137
+      }
+    }
+  },
+  "J0_S1": {
+    "strata": {
+      "class_trailer": {
+        "gt": 1278,
+        "logs": 3,
+        "matched": 120,
+        "matched_logs": 2,
+        "selected": 120,
+        "evidence": 120,
+        "unselected_gt_fraction": 0.9061032863849765,
+        "evidence_fraction_matched": 1.0
+      },
+      "class_bus": {
+        "gt": 476,
+        "logs": 3,
+        "matched": 200,
+        "matched_logs": 3,
+        "selected": 200,
+        "evidence": 197,
+        "unselected_gt_fraction": 0.5798319327731092,
+        "evidence_fraction_matched": 0.985
+      },
+      "class_car": {
+        "gt": 7799,
+        "logs": 3,
+        "matched": 4986,
+        "matched_logs": 3,
+        "selected": 4986,
+        "evidence": 4868,
+        "unselected_gt_fraction": 0.3606872675984101,
+        "evidence_fraction_matched": 0.9763337344564781
+      },
+      "car": {
+        "gt": 3398,
+        "logs": 3,
+        "matched": 2221,
+        "matched_logs": 3,
+        "selected": 2221,
+        "evidence": 2144,
+        "unselected_gt_fraction": 0.3463802236609771,
+        "evidence_fraction_matched": 0.9653309320126069
+      },
+      "car_high": {
+        "gt": 2656,
+        "logs": 3,
+        "matched": 1942,
+        "matched_logs": 3,
+        "selected": 1942,
+        "evidence": 1869,
+        "unselected_gt_fraction": 0.2688253012048193,
+        "evidence_fraction_matched": 0.962409886714727
+      },
+      "class_pedestrian": {
+        "gt": 2379,
+        "logs": 3,
+        "matched": 1143,
+        "matched_logs": 3,
+        "selected": 1143,
+        "evidence": 1117,
+        "unselected_gt_fraction": 0.519546027742749,
+        "evidence_fraction_matched": 0.9772528433945756
+      },
+      "small": {
+        "gt": 6535,
+        "logs": 3,
+        "matched": 3745,
+        "matched_logs": 3,
+        "selected": 3745,
+        "evidence": 3545,
+        "unselected_gt_fraction": 0.42693190512624335,
+        "evidence_fraction_matched": 0.9465954606141522
+      },
+      "pedestrian": {
+        "gt": 952,
+        "logs": 3,
+        "matched": 471,
+        "matched_logs": 3,
+        "selected": 471,
+        "evidence": 450,
+        "unselected_gt_fraction": 0.5052521008403361,
+        "evidence_fraction_matched": 0.9554140127388535
+      },
+      "pedestrian_high": {
+        "gt": 725,
+        "logs": 3,
+        "matched": 392,
+        "matched_logs": 3,
+        "selected": 392,
+        "evidence": 374,
+        "unselected_gt_fraction": 0.45931034482758626,
+        "evidence_fraction_matched": 0.9540816326530612
+      },
+      "class_truck": {
+        "gt": 2713,
+        "logs": 3,
+        "matched": 1174,
+        "matched_logs": 3,
+        "selected": 1174,
+        "evidence": 1151,
+        "unselected_gt_fraction": 0.5672687062292665,
+        "evidence_fraction_matched": 0.9804088586030665
+      },
+      "class_construction_vehicle": {
+        "gt": 545,
+        "logs": 3,
+        "matched": 87,
+        "matched_logs": 2,
+        "selected": 87,
+        "evidence": 86,
+        "unselected_gt_fraction": 0.8403669724770642,
+        "evidence_fraction_matched": 0.9885057471264368
+      },
+      "car_low": {
+        "gt": 742,
+        "logs": 3,
+        "matched": 279,
+        "matched_logs": 3,
+        "selected": 279,
+        "evidence": 275,
+        "unselected_gt_fraction": 0.6239892183288409,
+        "evidence_fraction_matched": 0.985663082437276
+      },
+      "class_traffic_cone": {
+        "gt": 1441,
+        "logs": 3,
+        "matched": 1007,
+        "matched_logs": 3,
+        "selected": 1007,
+        "evidence": 931,
+        "unselected_gt_fraction": 0.3011797362942401,
+        "evidence_fraction_matched": 0.9245283018867925
+      },
+      "turn": {
+        "gt": 71,
+        "logs": 3,
+        "matched": 55,
+        "matched_logs": 2,
+        "selected": 55,
+        "evidence": 52,
+        "unselected_gt_fraction": 0.22535211267605637,
+        "evidence_fraction_matched": 0.9454545454545454
+      },
+      "speed": {
+        "gt": 414,
+        "logs": 3,
+        "matched": 274,
+        "matched_logs": 3,
+        "selected": 274,
+        "evidence": 265,
+        "unselected_gt_fraction": 0.3381642512077294,
+        "evidence_fraction_matched": 0.9671532846715328
+      },
+      "class_barrier": {
+        "gt": 3440,
+        "logs": 3,
+        "matched": 2043,
+        "matched_logs": 3,
+        "selected": 2043,
+        "evidence": 1923,
+        "unselected_gt_fraction": 0.4061046511627907,
+        "evidence_fraction_matched": 0.9412628487518355
+      },
+      "pedestrian_low": {
+        "gt": 227,
+        "logs": 3,
+        "matched": 79,
+        "matched_logs": 3,
+        "selected": 79,
+        "evidence": 76,
+        "unselected_gt_fraction": 0.6519823788546255,
+        "evidence_fraction_matched": 0.9620253164556962
+      },
+      "class_bicycle": {
+        "gt": 117,
+        "logs": 2,
+        "matched": 43,
+        "matched_logs": 2,
+        "selected": 43,
+        "evidence": 43,
+        "unselected_gt_fraction": 0.6324786324786325,
+        "evidence_fraction_matched": 1.0
+      },
+      "class_motorcycle": {
+        "gt": 2,
+        "logs": 1,
+        "matched": 0,
+        "matched_logs": 0,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": null
+      }
+    },
+    "statistics": {
+      "active": 95064,
+      "selected": 97920,
+      "max_residual": 2.384185791015625e-07,
+      "mean": {
+        "mi": 0.001509022549726069,
+        "l1": 0.030628109350800514,
+        "entropy_a": 3.8661441802978516,
+        "entropy_b": 1.787693977355957,
+        "null": 0.0197365153580904,
+        "support": 48.26382226710427,
+        "mean_std": 0.004010691307485104,
+        "variance_std": 0.0009860862046480179,
+        "offset_std": 0.01276104524731636,
+        "similarity": 0.9992430210113525,
+        "error": 7.405954249861679e-08,
+        "change_mu": 0.0028735636733472347,
+        "change_var": 0.0007051380816847086,
+        "change_offset": 0.0002249144745292142,
+        "change_h": 0.0001117105275625363,
+        "change_det": 7.204176313280186e-07,
+        "change_motion": 5.334131856216118e-06,
+        "change_visual": 0.00040611493750475347,
+        "reorder": 0.028391399478246235,
+        "cost": 11.999467849731445,
+        "yaw": 0.03903554007411003,
+        "coarse": 3.381090633678364,
+        "final": 3.3839729024657075,
+        "class_change": 0.0223744004039384
+      }
+    }
+  },
+  "A1_S1": {
+    "strata": {
+      "class_trailer": {
+        "gt": 1278,
+        "logs": 3,
+        "matched": 150,
+        "matched_logs": 2,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "class_bus": {
+        "gt": 476,
+        "logs": 3,
+        "matched": 209,
+        "matched_logs": 3,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "class_car": {
+        "gt": 7799,
+        "logs": 3,
+        "matched": 5013,
+        "matched_logs": 3,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "car": {
+        "gt": 3398,
+        "logs": 3,
+        "matched": 2224,
+        "matched_logs": 3,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "car_high": {
+        "gt": 2656,
+        "logs": 3,
+        "matched": 1935,
+        "matched_logs": 3,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "class_pedestrian": {
+        "gt": 2379,
+        "logs": 3,
+        "matched": 1154,
+        "matched_logs": 3,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "small": {
+        "gt": 6535,
+        "logs": 3,
+        "matched": 3763,
+        "matched_logs": 3,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "pedestrian": {
+        "gt": 952,
+        "logs": 3,
+        "matched": 482,
+        "matched_logs": 3,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "pedestrian_high": {
+        "gt": 725,
+        "logs": 3,
+        "matched": 397,
+        "matched_logs": 3,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "class_truck": {
+        "gt": 2713,
+        "logs": 3,
+        "matched": 1179,
+        "matched_logs": 3,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "class_construction_vehicle": {
+        "gt": 545,
+        "logs": 3,
+        "matched": 86,
+        "matched_logs": 2,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "car_low": {
+        "gt": 742,
+        "logs": 3,
+        "matched": 289,
+        "matched_logs": 3,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "class_traffic_cone": {
+        "gt": 1441,
+        "logs": 3,
+        "matched": 1012,
+        "matched_logs": 3,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "turn": {
+        "gt": 71,
+        "logs": 3,
+        "matched": 51,
+        "matched_logs": 2,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "speed": {
+        "gt": 414,
+        "logs": 3,
+        "matched": 270,
+        "matched_logs": 3,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "class_barrier": {
+        "gt": 3440,
+        "logs": 3,
+        "matched": 2038,
+        "matched_logs": 3,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "pedestrian_low": {
+        "gt": 227,
+        "logs": 3,
+        "matched": 85,
+        "matched_logs": 3,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "class_bicycle": {
+        "gt": 117,
+        "logs": 2,
+        "matched": 43,
+        "matched_logs": 2,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "class_motorcycle": {
+        "gt": 2,
+        "logs": 1,
+        "matched": 0,
+        "matched_logs": 0,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": null
+      }
+    },
+    "statistics": null
+  },
+  "I1_S1": {
+    "strata": {
+      "class_trailer": {
+        "gt": 1278,
+        "logs": 3,
+        "matched": 143,
+        "matched_logs": 2,
+        "selected": 143,
+        "evidence": 143,
+        "unselected_gt_fraction": 0.8881064162754304,
+        "evidence_fraction_matched": 1.0
+      },
+      "class_bus": {
+        "gt": 476,
+        "logs": 3,
+        "matched": 205,
+        "matched_logs": 3,
+        "selected": 205,
+        "evidence": 203,
+        "unselected_gt_fraction": 0.569327731092437,
+        "evidence_fraction_matched": 0.9902439024390244
+      },
+      "class_car": {
+        "gt": 7799,
+        "logs": 3,
+        "matched": 4997,
+        "matched_logs": 3,
+        "selected": 4997,
+        "evidence": 4880,
+        "unselected_gt_fraction": 0.35927683036286706,
+        "evidence_fraction_matched": 0.9765859515709425
+      },
+      "car": {
+        "gt": 3398,
+        "logs": 3,
+        "matched": 2222,
+        "matched_logs": 3,
+        "selected": 2222,
+        "evidence": 2145,
+        "unselected_gt_fraction": 0.34608593290170686,
+        "evidence_fraction_matched": 0.9653465346534653
+      },
+      "car_high": {
+        "gt": 2656,
+        "logs": 3,
+        "matched": 1941,
+        "matched_logs": 3,
+        "selected": 1941,
+        "evidence": 1868,
+        "unselected_gt_fraction": 0.2692018072289156,
+        "evidence_fraction_matched": 0.9623905203503349
+      },
+      "class_pedestrian": {
+        "gt": 2379,
+        "logs": 3,
+        "matched": 1175,
+        "matched_logs": 3,
+        "selected": 1175,
+        "evidence": 1149,
+        "unselected_gt_fraction": 0.5060949978982766,
+        "evidence_fraction_matched": 0.977872340425532
+      },
+      "small": {
+        "gt": 6535,
+        "logs": 3,
+        "matched": 3782,
+        "matched_logs": 3,
+        "selected": 3782,
+        "evidence": 3579,
+        "unselected_gt_fraction": 0.4212700841622036,
+        "evidence_fraction_matched": 0.9463246959280803
+      },
+      "pedestrian": {
+        "gt": 952,
+        "logs": 3,
+        "matched": 480,
+        "matched_logs": 3,
+        "selected": 480,
+        "evidence": 460,
+        "unselected_gt_fraction": 0.4957983193277311,
+        "evidence_fraction_matched": 0.9583333333333334
+      },
+      "pedestrian_high": {
+        "gt": 725,
+        "logs": 3,
+        "matched": 398,
+        "matched_logs": 3,
+        "selected": 398,
+        "evidence": 381,
+        "unselected_gt_fraction": 0.4510344827586207,
+        "evidence_fraction_matched": 0.957286432160804
+      },
+      "class_truck": {
+        "gt": 2713,
+        "logs": 3,
+        "matched": 1193,
+        "matched_logs": 3,
+        "selected": 1193,
+        "evidence": 1169,
+        "unselected_gt_fraction": 0.5602653888684114,
+        "evidence_fraction_matched": 0.9798826487845766
+      },
+      "class_construction_vehicle": {
+        "gt": 545,
+        "logs": 3,
+        "matched": 89,
+        "matched_logs": 2,
+        "selected": 89,
+        "evidence": 88,
+        "unselected_gt_fraction": 0.8366972477064221,
+        "evidence_fraction_matched": 0.9887640449438202
+      },
+      "car_low": {
+        "gt": 742,
+        "logs": 3,
+        "matched": 281,
+        "matched_logs": 3,
+        "selected": 281,
+        "evidence": 277,
+        "unselected_gt_fraction": 0.6212938005390836,
+        "evidence_fraction_matched": 0.9857651245551602
+      },
+      "class_traffic_cone": {
+        "gt": 1441,
+        "logs": 3,
+        "matched": 1010,
+        "matched_logs": 3,
+        "selected": 1010,
+        "evidence": 933,
+        "unselected_gt_fraction": 0.2990978487161693,
+        "evidence_fraction_matched": 0.9237623762376238
+      },
+      "turn": {
+        "gt": 71,
+        "logs": 3,
+        "matched": 51,
+        "matched_logs": 2,
+        "selected": 51,
+        "evidence": 48,
+        "unselected_gt_fraction": 0.2816901408450704,
+        "evidence_fraction_matched": 0.9411764705882353
+      },
+      "speed": {
+        "gt": 414,
+        "logs": 3,
+        "matched": 258,
+        "matched_logs": 3,
+        "selected": 258,
+        "evidence": 249,
+        "unselected_gt_fraction": 0.37681159420289856,
+        "evidence_fraction_matched": 0.9651162790697675
+      },
+      "class_barrier": {
+        "gt": 3440,
+        "logs": 3,
+        "matched": 2037,
+        "matched_logs": 3,
+        "selected": 2037,
+        "evidence": 1914,
+        "unselected_gt_fraction": 0.4078488372093023,
+        "evidence_fraction_matched": 0.9396170839469808
+      },
+      "pedestrian_low": {
+        "gt": 227,
+        "logs": 3,
+        "matched": 82,
+        "matched_logs": 3,
+        "selected": 82,
+        "evidence": 79,
+        "unselected_gt_fraction": 0.6387665198237886,
+        "evidence_fraction_matched": 0.9634146341463414
+      },
+      "class_bicycle": {
+        "gt": 117,
+        "logs": 2,
+        "matched": 43,
+        "matched_logs": 2,
+        "selected": 43,
+        "evidence": 43,
+        "unselected_gt_fraction": 0.6324786324786325,
+        "evidence_fraction_matched": 1.0
+      },
+      "class_motorcycle": {
+        "gt": 2,
+        "logs": 1,
+        "matched": 0,
+        "matched_logs": 0,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": null
+      }
+    },
+    "statistics": {
+      "active": 95102,
+      "selected": 97920,
+      "max_residual": 2.384185791015625e-07,
+      "mean": {
+        "mi": 0.000754696608055383,
+        "l1": 0.0220567025244236,
+        "entropy_a": 3.8740732669830322,
+        "entropy_b": 1.7889230251312256,
+        "null": 0.015831520780920982,
+        "support": 48.237660617021724,
+        "mean_std": 1.6153216542136306e-09,
+        "variance_std": 1.791536141659833e-09,
+        "offset_std": 0.011706643737852573,
+        "similarity": 0.9992993474006653,
+        "error": 7.371861698857174e-08,
+        "reorder": 0.02826438981304284,
+        "cost": 11.82100772857666,
+        "yaw": 0.037612367421388626,
+        "coarse": 3.4245967487539692,
+        "final": 3.438381947803411,
+        "class_change": 0.02223927993102143
+      }
+    }
+  },
+  "J1_S1": {
+    "strata": {
+      "class_trailer": {
+        "gt": 1278,
+        "logs": 3,
+        "matched": 148,
+        "matched_logs": 2,
+        "selected": 148,
+        "evidence": 148,
+        "unselected_gt_fraction": 0.8841940532081377,
+        "evidence_fraction_matched": 1.0
+      },
+      "class_bus": {
+        "gt": 476,
+        "logs": 3,
+        "matched": 211,
+        "matched_logs": 3,
+        "selected": 211,
+        "evidence": 208,
+        "unselected_gt_fraction": 0.5567226890756303,
+        "evidence_fraction_matched": 0.985781990521327
+      },
+      "class_car": {
+        "gt": 7799,
+        "logs": 3,
+        "matched": 5016,
+        "matched_logs": 3,
+        "selected": 5016,
+        "evidence": 4898,
+        "unselected_gt_fraction": 0.35684062059238364,
+        "evidence_fraction_matched": 0.976475279106858
+      },
+      "car": {
+        "gt": 3398,
+        "logs": 3,
+        "matched": 2241,
+        "matched_logs": 3,
+        "selected": 2241,
+        "evidence": 2164,
+        "unselected_gt_fraction": 0.3404944084755739,
+        "evidence_fraction_matched": 0.965640339134315
+      },
+      "car_high": {
+        "gt": 2656,
+        "logs": 3,
+        "matched": 1954,
+        "matched_logs": 3,
+        "selected": 1954,
+        "evidence": 1881,
+        "unselected_gt_fraction": 0.2643072289156626,
+        "evidence_fraction_matched": 0.9626407369498464
+      },
+      "class_pedestrian": {
+        "gt": 2379,
+        "logs": 3,
+        "matched": 1182,
+        "matched_logs": 3,
+        "selected": 1182,
+        "evidence": 1156,
+        "unselected_gt_fraction": 0.5031525851197982,
+        "evidence_fraction_matched": 0.9780033840947546
+      },
+      "small": {
+        "gt": 6535,
+        "logs": 3,
+        "matched": 3781,
+        "matched_logs": 3,
+        "selected": 3781,
+        "evidence": 3580,
+        "unselected_gt_fraction": 0.4214231063504208,
+        "evidence_fraction_matched": 0.9468394604601957
+      },
+      "pedestrian": {
+        "gt": 952,
+        "logs": 3,
+        "matched": 487,
+        "matched_logs": 3,
+        "selected": 487,
+        "evidence": 468,
+        "unselected_gt_fraction": 0.48844537815126055,
+        "evidence_fraction_matched": 0.9609856262833676
+      },
+      "pedestrian_high": {
+        "gt": 725,
+        "logs": 3,
+        "matched": 404,
+        "matched_logs": 3,
+        "selected": 404,
+        "evidence": 387,
+        "unselected_gt_fraction": 0.4427586206896552,
+        "evidence_fraction_matched": 0.9579207920792079
+      },
+      "class_truck": {
+        "gt": 2713,
+        "logs": 3,
+        "matched": 1153,
+        "matched_logs": 3,
+        "selected": 1153,
+        "evidence": 1129,
+        "unselected_gt_fraction": 0.5750092148912642,
+        "evidence_fraction_matched": 0.9791847354726799
+      },
+      "class_construction_vehicle": {
+        "gt": 545,
+        "logs": 3,
+        "matched": 86,
+        "matched_logs": 2,
+        "selected": 86,
+        "evidence": 86,
+        "unselected_gt_fraction": 0.8422018348623853,
+        "evidence_fraction_matched": 1.0
+      },
+      "car_low": {
+        "gt": 742,
+        "logs": 3,
+        "matched": 287,
+        "matched_logs": 3,
+        "selected": 287,
+        "evidence": 283,
+        "unselected_gt_fraction": 0.6132075471698113,
+        "evidence_fraction_matched": 0.9860627177700348
+      },
+      "class_traffic_cone": {
+        "gt": 1441,
+        "logs": 3,
+        "matched": 1010,
+        "matched_logs": 3,
+        "selected": 1010,
+        "evidence": 933,
+        "unselected_gt_fraction": 0.2990978487161693,
+        "evidence_fraction_matched": 0.9237623762376238
+      },
+      "turn": {
+        "gt": 71,
+        "logs": 3,
+        "matched": 53,
+        "matched_logs": 2,
+        "selected": 53,
+        "evidence": 50,
+        "unselected_gt_fraction": 0.2535211267605634,
+        "evidence_fraction_matched": 0.9433962264150944
+      },
+      "speed": {
+        "gt": 414,
+        "logs": 3,
+        "matched": 272,
+        "matched_logs": 3,
+        "selected": 272,
+        "evidence": 263,
+        "unselected_gt_fraction": 0.3429951690821256,
+        "evidence_fraction_matched": 0.9669117647058824
+      },
+      "class_barrier": {
+        "gt": 3440,
+        "logs": 3,
+        "matched": 2026,
+        "matched_logs": 3,
+        "selected": 2026,
+        "evidence": 1907,
+        "unselected_gt_fraction": 0.41104651162790695,
+        "evidence_fraction_matched": 0.941263573543929
+      },
+      "pedestrian_low": {
+        "gt": 227,
+        "logs": 3,
+        "matched": 83,
+        "matched_logs": 3,
+        "selected": 83,
+        "evidence": 81,
+        "unselected_gt_fraction": 0.6343612334801763,
+        "evidence_fraction_matched": 0.9759036144578314
+      },
+      "class_bicycle": {
+        "gt": 117,
+        "logs": 2,
+        "matched": 44,
+        "matched_logs": 2,
+        "selected": 44,
+        "evidence": 44,
+        "unselected_gt_fraction": 0.6239316239316239,
+        "evidence_fraction_matched": 1.0
+      },
+      "class_motorcycle": {
+        "gt": 2,
+        "logs": 1,
+        "matched": 0,
+        "matched_logs": 0,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": null
+      }
+    },
+    "statistics": {
+      "active": 95059,
+      "selected": 97920,
+      "max_residual": 2.384185791015625e-07,
+      "mean": {
+        "mi": 0.0006134165450930595,
+        "l1": 0.020878853276371956,
+        "entropy_a": 3.8780946731567383,
+        "entropy_b": 1.7885510921478271,
+        "null": 0.018678879365324974,
+        "support": 48.25930211763221,
+        "mean_std": 0.002937735291197896,
+        "variance_std": 0.0006377495592460036,
+        "offset_std": 0.011315524578094482,
+        "similarity": 0.9990582466125488,
+        "error": 7.388018730125623e-08,
+        "change_mu": 0.0021230075508356094,
+        "change_var": 0.0004604003916028887,
+        "change_offset": 0.00016623981355223805,
+        "change_h": 7.895110320532694e-05,
+        "change_det": 4.543164777714992e-07,
+        "change_motion": 4.002602054242743e-06,
+        "change_visual": 0.0003094532003160566,
+        "reorder": 0.02831925435781988,
+        "cost": 12.336566925048828,
+        "yaw": 0.039671819657087326,
+        "coarse": 3.39215645020461,
+        "final": 3.40409640328638,
+        "class_change": 0.021996865104829632
+      }
+    }
+  },
+  "A0_H1": {
+    "strata": {
+      "class_pedestrian": {
+        "gt": 3584,
+        "logs": 10,
+        "matched": 2002,
+        "matched_logs": 10,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "small": {
+        "gt": 5737,
+        "logs": 10,
+        "matched": 3398,
+        "matched_logs": 10,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "pedestrian": {
+        "gt": 1233,
+        "logs": 10,
+        "matched": 752,
+        "matched_logs": 10,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "pedestrian_high": {
+        "gt": 953,
+        "logs": 10,
+        "matched": 626,
+        "matched_logs": 10,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "class_car": {
+        "gt": 7036,
+        "logs": 10,
+        "matched": 4682,
+        "matched_logs": 10,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "car": {
+        "gt": 2883,
+        "logs": 10,
+        "matched": 2021,
+        "matched_logs": 10,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "car_high": {
+        "gt": 2034,
+        "logs": 10,
+        "matched": 1647,
+        "matched_logs": 10,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "speed": {
+        "gt": 423,
+        "logs": 10,
+        "matched": 313,
+        "matched_logs": 9,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "class_motorcycle": {
+        "gt": 213,
+        "logs": 7,
+        "matched": 97,
+        "matched_logs": 6,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "pedestrian_low": {
+        "gt": 280,
+        "logs": 9,
+        "matched": 126,
+        "matched_logs": 7,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "class_bicycle": {
+        "gt": 333,
+        "logs": 8,
+        "matched": 174,
+        "matched_logs": 6,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "turn": {
+        "gt": 100,
+        "logs": 8,
+        "matched": 80,
+        "matched_logs": 6,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "car_low": {
+        "gt": 849,
+        "logs": 10,
+        "matched": 374,
+        "matched_logs": 9,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "class_traffic_cone": {
+        "gt": 732,
+        "logs": 8,
+        "matched": 601,
+        "matched_logs": 6,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "class_truck": {
+        "gt": 1399,
+        "logs": 10,
+        "matched": 341,
+        "matched_logs": 7,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "class_barrier": {
+        "gt": 1045,
+        "logs": 6,
+        "matched": 585,
+        "matched_logs": 6,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "class_bus": {
+        "gt": 281,
+        "logs": 7,
+        "matched": 152,
+        "matched_logs": 7,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "class_construction_vehicle": {
+        "gt": 110,
+        "logs": 3,
+        "matched": 33,
+        "matched_logs": 3,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "class_trailer": {
+        "gt": 193,
+        "logs": 4,
+        "matched": 30,
+        "matched_logs": 3,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      }
+    },
+    "statistics": null
+  },
+  "I0_H1": {
+    "strata": {
+      "class_pedestrian": {
+        "gt": 3584,
+        "logs": 10,
+        "matched": 2004,
+        "matched_logs": 10,
+        "selected": 2004,
+        "evidence": 1923,
+        "unselected_gt_fraction": 0.4408482142857143,
+        "evidence_fraction_matched": 0.9595808383233533
+      },
+      "small": {
+        "gt": 5737,
+        "logs": 10,
+        "matched": 3400,
+        "matched_logs": 10,
+        "selected": 3400,
+        "evidence": 3158,
+        "unselected_gt_fraction": 0.40735576085061875,
+        "evidence_fraction_matched": 0.9288235294117647
+      },
+      "pedestrian": {
+        "gt": 1233,
+        "logs": 10,
+        "matched": 748,
+        "matched_logs": 10,
+        "selected": 748,
+        "evidence": 714,
+        "unselected_gt_fraction": 0.3933495539334956,
+        "evidence_fraction_matched": 0.9545454545454546
+      },
+      "pedestrian_high": {
+        "gt": 953,
+        "logs": 10,
+        "matched": 624,
+        "matched_logs": 10,
+        "selected": 624,
+        "evidence": 600,
+        "unselected_gt_fraction": 0.3452256033578174,
+        "evidence_fraction_matched": 0.9615384615384616
+      },
+      "class_car": {
+        "gt": 7036,
+        "logs": 10,
+        "matched": 4675,
+        "matched_logs": 10,
+        "selected": 4675,
+        "evidence": 4550,
+        "unselected_gt_fraction": 0.3355599772598067,
+        "evidence_fraction_matched": 0.9732620320855615
+      },
+      "car": {
+        "gt": 2883,
+        "logs": 10,
+        "matched": 2009,
+        "matched_logs": 10,
+        "selected": 2009,
+        "evidence": 1956,
+        "unselected_gt_fraction": 0.30315643426985783,
+        "evidence_fraction_matched": 0.9736187157789945
+      },
+      "car_high": {
+        "gt": 2034,
+        "logs": 10,
+        "matched": 1639,
+        "matched_logs": 10,
+        "selected": 1639,
+        "evidence": 1587,
+        "unselected_gt_fraction": 0.1941986234021632,
+        "evidence_fraction_matched": 0.9682733374008542
+      },
+      "speed": {
+        "gt": 423,
+        "logs": 10,
+        "matched": 313,
+        "matched_logs": 9,
+        "selected": 313,
+        "evidence": 300,
+        "unselected_gt_fraction": 0.2600472813238771,
+        "evidence_fraction_matched": 0.9584664536741214
+      },
+      "class_motorcycle": {
+        "gt": 213,
+        "logs": 7,
+        "matched": 98,
+        "matched_logs": 6,
+        "selected": 98,
+        "evidence": 94,
+        "unselected_gt_fraction": 0.539906103286385,
+        "evidence_fraction_matched": 0.9591836734693877
+      },
+      "pedestrian_low": {
+        "gt": 280,
+        "logs": 9,
+        "matched": 124,
+        "matched_logs": 7,
+        "selected": 124,
+        "evidence": 114,
+        "unselected_gt_fraction": 0.5571428571428572,
+        "evidence_fraction_matched": 0.9193548387096774
+      },
+      "class_bicycle": {
+        "gt": 333,
+        "logs": 8,
+        "matched": 175,
+        "matched_logs": 6,
+        "selected": 175,
+        "evidence": 167,
+        "unselected_gt_fraction": 0.47447447447447444,
+        "evidence_fraction_matched": 0.9542857142857143
+      },
+      "turn": {
+        "gt": 100,
+        "logs": 8,
+        "matched": 80,
+        "matched_logs": 6,
+        "selected": 80,
+        "evidence": 78,
+        "unselected_gt_fraction": 0.19999999999999996,
+        "evidence_fraction_matched": 0.975
+      },
+      "car_low": {
+        "gt": 849,
+        "logs": 10,
+        "matched": 370,
+        "matched_logs": 9,
+        "selected": 370,
+        "evidence": 369,
+        "unselected_gt_fraction": 0.5641931684334511,
+        "evidence_fraction_matched": 0.9972972972972973
+      },
+      "class_traffic_cone": {
+        "gt": 732,
+        "logs": 8,
+        "matched": 599,
+        "matched_logs": 6,
+        "selected": 599,
+        "evidence": 510,
+        "unselected_gt_fraction": 0.1816939890710383,
+        "evidence_fraction_matched": 0.8514190317195326
+      },
+      "class_truck": {
+        "gt": 1399,
+        "logs": 10,
+        "matched": 347,
+        "matched_logs": 7,
+        "selected": 347,
+        "evidence": 341,
+        "unselected_gt_fraction": 0.7519656897784132,
+        "evidence_fraction_matched": 0.9827089337175793
+      },
+      "class_barrier": {
+        "gt": 1045,
+        "logs": 6,
+        "matched": 586,
+        "matched_logs": 6,
+        "selected": 586,
+        "evidence": 525,
+        "unselected_gt_fraction": 0.43923444976076553,
+        "evidence_fraction_matched": 0.8959044368600683
+      },
+      "class_bus": {
+        "gt": 281,
+        "logs": 7,
+        "matched": 155,
+        "matched_logs": 7,
+        "selected": 155,
+        "evidence": 150,
+        "unselected_gt_fraction": 0.4483985765124555,
+        "evidence_fraction_matched": 0.967741935483871
+      },
+      "class_construction_vehicle": {
+        "gt": 110,
+        "logs": 3,
+        "matched": 33,
+        "matched_logs": 3,
+        "selected": 33,
+        "evidence": 33,
+        "unselected_gt_fraction": 0.7,
+        "evidence_fraction_matched": 1.0
+      },
+      "class_trailer": {
+        "gt": 193,
+        "logs": 4,
+        "matched": 33,
+        "matched_logs": 3,
+        "selected": 33,
+        "evidence": 33,
+        "unselected_gt_fraction": 0.8290155440414508,
+        "evidence_fraction_matched": 1.0
+      }
+    },
+    "statistics": {
+      "active": 94255,
+      "selected": 97408,
+      "max_residual": 2.384185791015625e-07,
+      "mean": {
+        "mi": 0.0006433746311813593,
+        "l1": 0.021985767409205437,
+        "entropy_a": 3.861542224884033,
+        "entropy_b": 1.7877423763275146,
+        "null": 0.02509731613099575,
+        "support": 47.93936661185083,
+        "mean_std": 1.9954584651316054e-09,
+        "variance_std": 2.3027013629217663e-09,
+        "offset_std": 0.016665808856487274,
+        "similarity": 0.998885989189148,
+        "error": 7.881513397478557e-08,
+        "reorder": 0.02345764150442947,
+        "cost": 12.985180854797363,
+        "yaw": 0.05345533415675163,
+        "coarse": 4.036952946793273,
+        "final": 4.041493819956501,
+        "class_change": 0.014694180680070022
+      }
+    }
+  },
+  "J0_H1": {
+    "strata": {
+      "class_pedestrian": {
+        "gt": 3584,
+        "logs": 10,
+        "matched": 2015,
+        "matched_logs": 10,
+        "selected": 2015,
+        "evidence": 1931,
+        "unselected_gt_fraction": 0.4377790178571429,
+        "evidence_fraction_matched": 0.9583126550868486
+      },
+      "small": {
+        "gt": 5737,
+        "logs": 10,
+        "matched": 3400,
+        "matched_logs": 10,
+        "selected": 3400,
+        "evidence": 3154,
+        "unselected_gt_fraction": 0.40735576085061875,
+        "evidence_fraction_matched": 0.9276470588235294
+      },
+      "pedestrian": {
+        "gt": 1233,
+        "logs": 10,
+        "matched": 752,
+        "matched_logs": 10,
+        "selected": 752,
+        "evidence": 717,
+        "unselected_gt_fraction": 0.39010543390105434,
+        "evidence_fraction_matched": 0.9534574468085106
+      },
+      "pedestrian_high": {
+        "gt": 953,
+        "logs": 10,
+        "matched": 625,
+        "matched_logs": 10,
+        "selected": 625,
+        "evidence": 598,
+        "unselected_gt_fraction": 0.34417628541448064,
+        "evidence_fraction_matched": 0.9568
+      },
+      "class_car": {
+        "gt": 7036,
+        "logs": 10,
+        "matched": 4664,
+        "matched_logs": 10,
+        "selected": 4664,
+        "evidence": 4539,
+        "unselected_gt_fraction": 0.3371233655486071,
+        "evidence_fraction_matched": 0.9731989708404802
+      },
+      "car": {
+        "gt": 2883,
+        "logs": 10,
+        "matched": 2004,
+        "matched_logs": 10,
+        "selected": 2004,
+        "evidence": 1951,
+        "unselected_gt_fraction": 0.30489073881373574,
+        "evidence_fraction_matched": 0.9735528942115769
+      },
+      "car_high": {
+        "gt": 2034,
+        "logs": 10,
+        "matched": 1638,
+        "matched_logs": 10,
+        "selected": 1638,
+        "evidence": 1586,
+        "unselected_gt_fraction": 0.19469026548672563,
+        "evidence_fraction_matched": 0.9682539682539683
+      },
+      "speed": {
+        "gt": 423,
+        "logs": 10,
+        "matched": 312,
+        "matched_logs": 9,
+        "selected": 312,
+        "evidence": 299,
+        "unselected_gt_fraction": 0.26241134751773054,
+        "evidence_fraction_matched": 0.9583333333333334
+      },
+      "class_motorcycle": {
+        "gt": 213,
+        "logs": 7,
+        "matched": 100,
+        "matched_logs": 6,
+        "selected": 100,
+        "evidence": 96,
+        "unselected_gt_fraction": 0.5305164319248826,
+        "evidence_fraction_matched": 0.96
+      },
+      "pedestrian_low": {
+        "gt": 280,
+        "logs": 9,
+        "matched": 127,
+        "matched_logs": 7,
+        "selected": 127,
+        "evidence": 119,
+        "unselected_gt_fraction": 0.5464285714285715,
+        "evidence_fraction_matched": 0.937007874015748
+      },
+      "class_bicycle": {
+        "gt": 333,
+        "logs": 8,
+        "matched": 173,
+        "matched_logs": 6,
+        "selected": 173,
+        "evidence": 164,
+        "unselected_gt_fraction": 0.48048048048048053,
+        "evidence_fraction_matched": 0.9479768786127167
+      },
+      "turn": {
+        "gt": 100,
+        "logs": 8,
+        "matched": 81,
+        "matched_logs": 6,
+        "selected": 81,
+        "evidence": 79,
+        "unselected_gt_fraction": 0.18999999999999995,
+        "evidence_fraction_matched": 0.9753086419753086
+      },
+      "car_low": {
+        "gt": 849,
+        "logs": 10,
+        "matched": 366,
+        "matched_logs": 9,
+        "selected": 366,
+        "evidence": 365,
+        "unselected_gt_fraction": 0.568904593639576,
+        "evidence_fraction_matched": 0.9972677595628415
+      },
+      "class_traffic_cone": {
+        "gt": 732,
+        "logs": 8,
+        "matched": 599,
+        "matched_logs": 6,
+        "selected": 599,
+        "evidence": 508,
+        "unselected_gt_fraction": 0.1816939890710383,
+        "evidence_fraction_matched": 0.8480801335559266
+      },
+      "class_truck": {
+        "gt": 1399,
+        "logs": 10,
+        "matched": 359,
+        "matched_logs": 7,
+        "selected": 359,
+        "evidence": 353,
+        "unselected_gt_fraction": 0.7433881343817013,
+        "evidence_fraction_matched": 0.9832869080779945
+      },
+      "class_barrier": {
+        "gt": 1045,
+        "logs": 6,
+        "matched": 577,
+        "matched_logs": 6,
+        "selected": 577,
+        "evidence": 518,
+        "unselected_gt_fraction": 0.44784688995215316,
+        "evidence_fraction_matched": 0.8977469670710572
+      },
+      "class_bus": {
+        "gt": 281,
+        "logs": 7,
+        "matched": 152,
+        "matched_logs": 7,
+        "selected": 152,
+        "evidence": 148,
+        "unselected_gt_fraction": 0.4590747330960854,
+        "evidence_fraction_matched": 0.9736842105263158
+      },
+      "class_construction_vehicle": {
+        "gt": 110,
+        "logs": 3,
+        "matched": 33,
+        "matched_logs": 3,
+        "selected": 33,
+        "evidence": 33,
+        "unselected_gt_fraction": 0.7,
+        "evidence_fraction_matched": 1.0
+      },
+      "class_trailer": {
+        "gt": 193,
+        "logs": 4,
+        "matched": 34,
+        "matched_logs": 3,
+        "selected": 34,
+        "evidence": 34,
+        "unselected_gt_fraction": 0.8238341968911918,
+        "evidence_fraction_matched": 1.0
+      }
+    },
+    "statistics": {
+      "active": 94276,
+      "selected": 97408,
+      "max_residual": 2.384185791015625e-07,
+      "mean": {
+        "mi": 0.0014914890052750707,
+        "l1": 0.03148850053548813,
+        "entropy_a": 3.8557746410369873,
+        "entropy_b": 1.7881168127059937,
+        "null": 0.02122391387820244,
+        "support": 47.95898213755357,
+        "mean_std": 0.0041031381115317345,
+        "variance_std": 0.0009861893486231565,
+        "offset_std": 0.012651119381189346,
+        "similarity": 0.999298095703125,
+        "error": 7.624255715654726e-08,
+        "change_mu": 0.0029720279853791,
+        "change_var": 0.0007125880802050233,
+        "change_offset": 0.0002252682752441615,
+        "change_h": 0.0001092271413654089,
+        "change_det": 6.16844999967725e-07,
+        "change_motion": 5.183189841773128e-06,
+        "change_visual": 0.00037388005875982344,
+        "reorder": 0.023919131061988206,
+        "cost": 13.111677169799805,
+        "yaw": 0.05395183712244034,
+        "coarse": 4.029837922695066,
+        "final": 4.030675887818745,
+        "class_change": 0.015348551062836778
+      }
+    }
+  },
+  "J0cf_H1": {
+    "strata": {
+      "class_pedestrian": {
+        "gt": 3584,
+        "logs": 10,
+        "matched": 2024,
+        "matched_logs": 10,
+        "selected": 2024,
+        "evidence": 1941,
+        "unselected_gt_fraction": 0.4352678571428571,
+        "evidence_fraction_matched": 0.95899209486166
+      },
+      "small": {
+        "gt": 5737,
+        "logs": 10,
+        "matched": 3410,
+        "matched_logs": 10,
+        "selected": 3410,
+        "evidence": 3165,
+        "unselected_gt_fraction": 0.405612689559003,
+        "evidence_fraction_matched": 0.9281524926686217
+      },
+      "pedestrian": {
+        "gt": 1233,
+        "logs": 10,
+        "matched": 752,
+        "matched_logs": 10,
+        "selected": 752,
+        "evidence": 717,
+        "unselected_gt_fraction": 0.39010543390105434,
+        "evidence_fraction_matched": 0.9534574468085106
+      },
+      "pedestrian_high": {
+        "gt": 953,
+        "logs": 10,
+        "matched": 625,
+        "matched_logs": 10,
+        "selected": 625,
+        "evidence": 598,
+        "unselected_gt_fraction": 0.34417628541448064,
+        "evidence_fraction_matched": 0.9568
+      },
+      "class_car": {
+        "gt": 7036,
+        "logs": 10,
+        "matched": 4659,
+        "matched_logs": 10,
+        "selected": 4659,
+        "evidence": 4534,
+        "unselected_gt_fraction": 0.33783399658897095,
+        "evidence_fraction_matched": 0.9731702081991844
+      },
+      "car": {
+        "gt": 2883,
+        "logs": 10,
+        "matched": 2003,
+        "matched_logs": 10,
+        "selected": 2003,
+        "evidence": 1950,
+        "unselected_gt_fraction": 0.3052375997225113,
+        "evidence_fraction_matched": 0.9735396904643036
+      },
+      "car_high": {
+        "gt": 2034,
+        "logs": 10,
+        "matched": 1636,
+        "matched_logs": 10,
+        "selected": 1636,
+        "evidence": 1584,
+        "unselected_gt_fraction": 0.1956735496558505,
+        "evidence_fraction_matched": 0.9682151589242054
+      },
+      "speed": {
+        "gt": 423,
+        "logs": 10,
+        "matched": 312,
+        "matched_logs": 9,
+        "selected": 312,
+        "evidence": 299,
+        "unselected_gt_fraction": 0.26241134751773054,
+        "evidence_fraction_matched": 0.9583333333333334
+      },
+      "class_motorcycle": {
+        "gt": 213,
+        "logs": 7,
+        "matched": 101,
+        "matched_logs": 6,
+        "selected": 101,
+        "evidence": 97,
+        "unselected_gt_fraction": 0.5258215962441315,
+        "evidence_fraction_matched": 0.9603960396039604
+      },
+      "pedestrian_low": {
+        "gt": 280,
+        "logs": 9,
+        "matched": 127,
+        "matched_logs": 7,
+        "selected": 127,
+        "evidence": 119,
+        "unselected_gt_fraction": 0.5464285714285715,
+        "evidence_fraction_matched": 0.937007874015748
+      },
+      "class_bicycle": {
+        "gt": 333,
+        "logs": 8,
+        "matched": 173,
+        "matched_logs": 6,
+        "selected": 173,
+        "evidence": 164,
+        "unselected_gt_fraction": 0.48048048048048053,
+        "evidence_fraction_matched": 0.9479768786127167
+      },
+      "turn": {
+        "gt": 100,
+        "logs": 8,
+        "matched": 81,
+        "matched_logs": 6,
+        "selected": 81,
+        "evidence": 79,
+        "unselected_gt_fraction": 0.18999999999999995,
+        "evidence_fraction_matched": 0.9753086419753086
+      },
+      "car_low": {
+        "gt": 849,
+        "logs": 10,
+        "matched": 367,
+        "matched_logs": 9,
+        "selected": 367,
+        "evidence": 366,
+        "unselected_gt_fraction": 0.5677267373380448,
+        "evidence_fraction_matched": 0.997275204359673
+      },
+      "class_traffic_cone": {
+        "gt": 732,
+        "logs": 8,
+        "matched": 599,
+        "matched_logs": 6,
+        "selected": 599,
+        "evidence": 508,
+        "unselected_gt_fraction": 0.1816939890710383,
+        "evidence_fraction_matched": 0.8480801335559266
+      },
+      "class_truck": {
+        "gt": 1399,
+        "logs": 10,
+        "matched": 360,
+        "matched_logs": 7,
+        "selected": 360,
+        "evidence": 354,
+        "unselected_gt_fraction": 0.7426733380986419,
+        "evidence_fraction_matched": 0.9833333333333333
+      },
+      "class_barrier": {
+        "gt": 1045,
+        "logs": 6,
+        "matched": 577,
+        "matched_logs": 6,
+        "selected": 577,
+        "evidence": 518,
+        "unselected_gt_fraction": 0.44784688995215316,
+        "evidence_fraction_matched": 0.8977469670710572
+      },
+      "class_bus": {
+        "gt": 281,
+        "logs": 7,
+        "matched": 152,
+        "matched_logs": 7,
+        "selected": 152,
+        "evidence": 148,
+        "unselected_gt_fraction": 0.4590747330960854,
+        "evidence_fraction_matched": 0.9736842105263158
+      },
+      "class_construction_vehicle": {
+        "gt": 110,
+        "logs": 3,
+        "matched": 32,
+        "matched_logs": 3,
+        "selected": 32,
+        "evidence": 32,
+        "unselected_gt_fraction": 0.7090909090909091,
+        "evidence_fraction_matched": 1.0
+      },
+      "class_trailer": {
+        "gt": 193,
+        "logs": 4,
+        "matched": 33,
+        "matched_logs": 3,
+        "selected": 33,
+        "evidence": 33,
+        "unselected_gt_fraction": 0.8290155440414508,
+        "evidence_fraction_matched": 1.0
+      }
+    },
+    "statistics": {
+      "active": 94280,
+      "selected": 97408,
+      "max_residual": 2.384185791015625e-07,
+      "mean": {
+        "mi": 0.0014951648190617561,
+        "l1": 0.031528446823358536,
+        "entropy_a": 3.856125593185425,
+        "entropy_b": 1.7881239652633667,
+        "null": 0.021210433915257454,
+        "support": 47.970036062791685,
+        "mean_std": 2.8772955129596767e-09,
+        "variance_std": 3.2583442610700786e-09,
+        "offset_std": 0.012642529793083668,
+        "similarity": 0.9992948770523071,
+        "error": 7.667333079552918e-08,
+        "reorder": 0.024437844717861687,
+        "cost": 13.136659622192383,
+        "yaw": 0.05393584817647934,
+        "coarse": 4.031851930420025,
+        "final": 4.032848960543063,
+        "class_change": 0.015803988120492152
+      }
+    }
+  },
+  "A1_H1": {
+    "strata": {
+      "class_pedestrian": {
+        "gt": 3584,
+        "logs": 10,
+        "matched": 2068,
+        "matched_logs": 10,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "small": {
+        "gt": 5737,
+        "logs": 10,
+        "matched": 3462,
+        "matched_logs": 10,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "pedestrian": {
+        "gt": 1233,
+        "logs": 10,
+        "matched": 769,
+        "matched_logs": 10,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "pedestrian_high": {
+        "gt": 953,
+        "logs": 10,
+        "matched": 637,
+        "matched_logs": 10,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "class_car": {
+        "gt": 7036,
+        "logs": 10,
+        "matched": 4679,
+        "matched_logs": 10,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "car": {
+        "gt": 2883,
+        "logs": 10,
+        "matched": 2010,
+        "matched_logs": 10,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "car_high": {
+        "gt": 2034,
+        "logs": 10,
+        "matched": 1644,
+        "matched_logs": 10,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "speed": {
+        "gt": 423,
+        "logs": 10,
+        "matched": 312,
+        "matched_logs": 9,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "class_motorcycle": {
+        "gt": 213,
+        "logs": 7,
+        "matched": 99,
+        "matched_logs": 6,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "pedestrian_low": {
+        "gt": 280,
+        "logs": 9,
+        "matched": 132,
+        "matched_logs": 7,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "class_bicycle": {
+        "gt": 333,
+        "logs": 8,
+        "matched": 180,
+        "matched_logs": 6,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "turn": {
+        "gt": 100,
+        "logs": 8,
+        "matched": 80,
+        "matched_logs": 6,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "car_low": {
+        "gt": 849,
+        "logs": 10,
+        "matched": 366,
+        "matched_logs": 9,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "class_traffic_cone": {
+        "gt": 732,
+        "logs": 8,
+        "matched": 603,
+        "matched_logs": 6,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "class_truck": {
+        "gt": 1399,
+        "logs": 10,
+        "matched": 345,
+        "matched_logs": 7,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "class_barrier": {
+        "gt": 1045,
+        "logs": 6,
+        "matched": 575,
+        "matched_logs": 6,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "class_bus": {
+        "gt": 281,
+        "logs": 7,
+        "matched": 150,
+        "matched_logs": 7,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "class_construction_vehicle": {
+        "gt": 110,
+        "logs": 3,
+        "matched": 32,
+        "matched_logs": 3,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      },
+      "class_trailer": {
+        "gt": 193,
+        "logs": 4,
+        "matched": 32,
+        "matched_logs": 3,
+        "selected": 0,
+        "evidence": 0,
+        "unselected_gt_fraction": 1.0,
+        "evidence_fraction_matched": 0.0
+      }
+    },
+    "statistics": null
+  },
+  "I1_H1": {
+    "strata": {
+      "class_pedestrian": {
+        "gt": 3584,
+        "logs": 10,
+        "matched": 2038,
+        "matched_logs": 10,
+        "selected": 2038,
+        "evidence": 1955,
+        "unselected_gt_fraction": 0.4313616071428571,
+        "evidence_fraction_matched": 0.9592737978410206
+      },
+      "small": {
+        "gt": 5737,
+        "logs": 10,
+        "matched": 3427,
+        "matched_logs": 10,
+        "selected": 3427,
+        "evidence": 3185,
+        "unselected_gt_fraction": 0.4026494683632561,
+        "evidence_fraction_matched": 0.9293843011380216
+      },
+      "pedestrian": {
+        "gt": 1233,
+        "logs": 10,
+        "matched": 761,
+        "matched_logs": 10,
+        "selected": 761,
+        "evidence": 728,
+        "unselected_gt_fraction": 0.38280616382806165,
+        "evidence_fraction_matched": 0.9566360052562418
+      },
+      "pedestrian_high": {
+        "gt": 953,
+        "logs": 10,
+        "matched": 638,
+        "matched_logs": 10,
+        "selected": 638,
+        "evidence": 612,
+        "unselected_gt_fraction": 0.33053515215110174,
+        "evidence_fraction_matched": 0.9592476489028213
+      },
+      "class_car": {
+        "gt": 7036,
+        "logs": 10,
+        "matched": 4683,
+        "matched_logs": 10,
+        "selected": 4683,
+        "evidence": 4558,
+        "unselected_gt_fraction": 0.3344229675952246,
+        "evidence_fraction_matched": 0.9733077087337177
+      },
+      "car": {
+        "gt": 2883,
+        "logs": 10,
+        "matched": 2009,
+        "matched_logs": 10,
+        "selected": 2009,
+        "evidence": 1956,
+        "unselected_gt_fraction": 0.30315643426985783,
+        "evidence_fraction_matched": 0.9736187157789945
+      },
+      "car_high": {
+        "gt": 2034,
+        "logs": 10,
+        "matched": 1640,
+        "matched_logs": 10,
+        "selected": 1640,
+        "evidence": 1588,
+        "unselected_gt_fraction": 0.19370698131760078,
+        "evidence_fraction_matched": 0.9682926829268292
+      },
+      "speed": {
+        "gt": 423,
+        "logs": 10,
+        "matched": 312,
+        "matched_logs": 9,
+        "selected": 312,
+        "evidence": 299,
+        "unselected_gt_fraction": 0.26241134751773054,
+        "evidence_fraction_matched": 0.9583333333333334
+      },
+      "class_motorcycle": {
+        "gt": 213,
+        "logs": 7,
+        "matched": 100,
+        "matched_logs": 6,
+        "selected": 100,
+        "evidence": 96,
+        "unselected_gt_fraction": 0.5305164319248826,
+        "evidence_fraction_matched": 0.96
+      },
+      "pedestrian_low": {
+        "gt": 280,
+        "logs": 9,
+        "matched": 123,
+        "matched_logs": 7,
+        "selected": 123,
+        "evidence": 116,
+        "unselected_gt_fraction": 0.5607142857142857,
+        "evidence_fraction_matched": 0.943089430894309
+      },
+      "class_bicycle": {
+        "gt": 333,
+        "logs": 8,
+        "matched": 175,
+        "matched_logs": 6,
+        "selected": 175,
+        "evidence": 167,
+        "unselected_gt_fraction": 0.47447447447447444,
+        "evidence_fraction_matched": 0.9542857142857143
+      },
+      "turn": {
+        "gt": 100,
+        "logs": 8,
+        "matched": 80,
+        "matched_logs": 6,
+        "selected": 80,
+        "evidence": 78,
+        "unselected_gt_fraction": 0.19999999999999996,
+        "evidence_fraction_matched": 0.975
+      },
+      "car_low": {
+        "gt": 849,
+        "logs": 10,
+        "matched": 369,
+        "matched_logs": 9,
+        "selected": 369,
+        "evidence": 368,
+        "unselected_gt_fraction": 0.5653710247349824,
+        "evidence_fraction_matched": 0.997289972899729
+      },
+      "class_traffic_cone": {
+        "gt": 732,
+        "logs": 8,
+        "matched": 599,
+        "matched_logs": 6,
+        "selected": 599,
+        "evidence": 510,
+        "unselected_gt_fraction": 0.1816939890710383,
+        "evidence_fraction_matched": 0.8514190317195326
+      },
+      "class_truck": {
+        "gt": 1399,
+        "logs": 10,
+        "matched": 347,
+        "matched_logs": 7,
+        "selected": 347,
+        "evidence": 340,
+        "unselected_gt_fraction": 0.7519656897784132,
+        "evidence_fraction_matched": 0.9798270893371758
+      },
+      "class_barrier": {
+        "gt": 1045,
+        "logs": 6,
+        "matched": 580,
+        "matched_logs": 6,
+        "selected": 580,
+        "evidence": 521,
+        "unselected_gt_fraction": 0.4449760765550239,
+        "evidence_fraction_matched": 0.8982758620689655
+      },
+      "class_bus": {
+        "gt": 281,
+        "logs": 7,
+        "matched": 151,
+        "matched_logs": 7,
+        "selected": 151,
+        "evidence": 147,
+        "unselected_gt_fraction": 0.4626334519572953,
+        "evidence_fraction_matched": 0.9735099337748344
+      },
+      "class_construction_vehicle": {
+        "gt": 110,
+        "logs": 3,
+        "matched": 34,
+        "matched_logs": 3,
+        "selected": 34,
+        "evidence": 34,
+        "unselected_gt_fraction": 0.6909090909090909,
+        "evidence_fraction_matched": 1.0
+      },
+      "class_trailer": {
+        "gt": 193,
+        "logs": 4,
+        "matched": 31,
+        "matched_logs": 3,
+        "selected": 31,
+        "evidence": 31,
+        "unselected_gt_fraction": 0.8393782383419689,
+        "evidence_fraction_matched": 1.0
+      }
+    },
+    "statistics": {
+      "active": 94224,
+      "selected": 97408,
+      "max_residual": 2.384185791015625e-07,
+      "mean": {
+        "mi": 0.0007258594851009548,
+        "l1": 0.022249465808272362,
+        "entropy_a": 3.8639936447143555,
+        "entropy_b": 1.7890490293502808,
+        "null": 0.017070677131414413,
+        "support": 47.94504584819154,
+        "mean_std": 1.7217179903994406e-09,
+        "variance_std": 1.926013792896697e-09,
+        "offset_std": 0.011802107095718384,
+        "similarity": 0.9992938041687012,
+        "error": 7.725501660615919e-08,
+        "reorder": 0.023062064866700628,
+        "cost": 12.714350700378418,
+        "yaw": 0.05143046751618385,
+        "coarse": 4.0635506877228735,
+        "final": 4.071563508235694,
+        "class_change": 0.014953727288164374
+      }
+    }
+  },
+  "J1_H1": {
+    "strata": {
+      "class_pedestrian": {
+        "gt": 3584,
+        "logs": 10,
+        "matched": 2050,
+        "matched_logs": 10,
+        "selected": 2050,
+        "evidence": 1970,
+        "unselected_gt_fraction": 0.4280133928571429,
+        "evidence_fraction_matched": 0.9609756097560975
+      },
+      "small": {
+        "gt": 5737,
+        "logs": 10,
+        "matched": 3447,
+        "matched_logs": 10,
+        "selected": 3446,
+        "evidence": 3203,
+        "unselected_gt_fraction": 0.399337632909186,
+        "evidence_fraction_matched": 0.9292138091093705
+      },
+      "pedestrian": {
+        "gt": 1233,
+        "logs": 10,
+        "matched": 763,
+        "matched_logs": 10,
+        "selected": 763,
+        "evidence": 731,
+        "unselected_gt_fraction": 0.3811841038118411,
+        "evidence_fraction_matched": 0.9580602883355177
+      },
+      "pedestrian_high": {
+        "gt": 953,
+        "logs": 10,
+        "matched": 633,
+        "matched_logs": 10,
+        "selected": 633,
+        "evidence": 608,
+        "unselected_gt_fraction": 0.335781741867786,
+        "evidence_fraction_matched": 0.9605055292259084
+      },
+      "class_car": {
+        "gt": 7036,
+        "logs": 10,
+        "matched": 4677,
+        "matched_logs": 10,
+        "selected": 4677,
+        "evidence": 4552,
+        "unselected_gt_fraction": 0.3352757248436612,
+        "evidence_fraction_matched": 0.9732734658969425
+      },
+      "car": {
+        "gt": 2883,
+        "logs": 10,
+        "matched": 2013,
+        "matched_logs": 10,
+        "selected": 2013,
+        "evidence": 1960,
+        "unselected_gt_fraction": 0.3017689906347555,
+        "evidence_fraction_matched": 0.9736711376055638
+      },
+      "car_high": {
+        "gt": 2034,
+        "logs": 10,
+        "matched": 1641,
+        "matched_logs": 10,
+        "selected": 1641,
+        "evidence": 1589,
+        "unselected_gt_fraction": 0.19321533923303835,
+        "evidence_fraction_matched": 0.9683120048750762
+      },
+      "speed": {
+        "gt": 423,
+        "logs": 10,
+        "matched": 312,
+        "matched_logs": 9,
+        "selected": 312,
+        "evidence": 299,
+        "unselected_gt_fraction": 0.26241134751773054,
+        "evidence_fraction_matched": 0.9583333333333334
+      },
+      "class_motorcycle": {
+        "gt": 213,
+        "logs": 7,
+        "matched": 100,
+        "matched_logs": 6,
+        "selected": 100,
+        "evidence": 96,
+        "unselected_gt_fraction": 0.5305164319248826,
+        "evidence_fraction_matched": 0.96
+      },
+      "pedestrian_low": {
+        "gt": 280,
+        "logs": 9,
+        "matched": 130,
+        "matched_logs": 7,
+        "selected": 130,
+        "evidence": 123,
+        "unselected_gt_fraction": 0.5357142857142857,
+        "evidence_fraction_matched": 0.9461538461538461
+      },
+      "class_bicycle": {
+        "gt": 333,
+        "logs": 8,
+        "matched": 177,
+        "matched_logs": 6,
+        "selected": 177,
+        "evidence": 169,
+        "unselected_gt_fraction": 0.46846846846846846,
+        "evidence_fraction_matched": 0.9548022598870056
+      },
+      "turn": {
+        "gt": 100,
+        "logs": 8,
+        "matched": 81,
+        "matched_logs": 6,
+        "selected": 81,
+        "evidence": 79,
+        "unselected_gt_fraction": 0.18999999999999995,
+        "evidence_fraction_matched": 0.9753086419753086
+      },
+      "car_low": {
+        "gt": 849,
+        "logs": 10,
+        "matched": 372,
+        "matched_logs": 9,
+        "selected": 372,
+        "evidence": 371,
+        "unselected_gt_fraction": 0.5618374558303887,
+        "evidence_fraction_matched": 0.9973118279569892
+      },
+      "class_traffic_cone": {
+        "gt": 732,
+        "logs": 8,
+        "matched": 599,
+        "matched_logs": 6,
+        "selected": 599,
+        "evidence": 509,
+        "unselected_gt_fraction": 0.1816939890710383,
+        "evidence_fraction_matched": 0.8497495826377296
+      },
+      "class_truck": {
+        "gt": 1399,
+        "logs": 10,
+        "matched": 353,
+        "matched_logs": 7,
+        "selected": 353,
+        "evidence": 347,
+        "unselected_gt_fraction": 0.7476769120800573,
+        "evidence_fraction_matched": 0.9830028328611898
+      },
+      "class_barrier": {
+        "gt": 1045,
+        "logs": 6,
+        "matched": 585,
+        "matched_logs": 6,
+        "selected": 584,
+        "evidence": 522,
+        "unselected_gt_fraction": 0.4411483253588516,
+        "evidence_fraction_matched": 0.8923076923076924
+      },
+      "class_bus": {
+        "gt": 281,
+        "logs": 7,
+        "matched": 153,
+        "matched_logs": 7,
+        "selected": 153,
+        "evidence": 148,
+        "unselected_gt_fraction": 0.4555160142348754,
+        "evidence_fraction_matched": 0.9673202614379085
+      },
+      "class_construction_vehicle": {
+        "gt": 110,
+        "logs": 3,
+        "matched": 35,
+        "matched_logs": 3,
+        "selected": 35,
+        "evidence": 35,
+        "unselected_gt_fraction": 0.6818181818181819,
+        "evidence_fraction_matched": 1.0
+      },
+      "class_trailer": {
+        "gt": 193,
+        "logs": 4,
+        "matched": 31,
+        "matched_logs": 3,
+        "selected": 31,
+        "evidence": 31,
+        "unselected_gt_fraction": 0.8393782383419689,
+        "evidence_fraction_matched": 1.0
+      }
+    },
+    "statistics": {
+      "active": 94243,
+      "selected": 97408,
+      "max_residual": 2.384185791015625e-07,
+      "mean": {
+        "mi": 0.0005737620522268116,
+        "l1": 0.020650383085012436,
+        "entropy_a": 3.866222858428955,
+        "entropy_b": 1.7886558771133423,
+        "null": 0.019565297290682793,
+        "support": 47.91382914380909,
+        "mean_std": 0.002866965252906084,
+        "variance_std": 0.0006107772933319211,
+        "offset_std": 0.01108926348388195,
+        "similarity": 0.9991011619567871,
+        "error": 7.58681153456564e-08,
+        "change_mu": 0.0020820433273911476,
+        "change_var": 0.0004429565742611885,
+        "change_offset": 0.000162297670613043,
+        "change_h": 7.776074198773131e-05,
+        "change_det": 4.036289169562224e-07,
+        "change_motion": 3.9539881981909275e-06,
+        "change_visual": 0.0002841335954144597,
+        "reorder": 0.024458049934743164,
+        "cost": 13.556392669677734,
+        "yaw": 0.05609923228621483,
+        "coarse": 4.020574472374606,
+        "final": 4.025052258523179,
+        "class_change": 0.015078042931570515
+      }
+    }
+  },
+  "J1cf_H1": {
+    "strata": {
+      "class_pedestrian": {
+        "gt": 3584,
+        "logs": 10,
+        "matched": 2047,
+        "matched_logs": 10,
+        "selected": 2047,
+        "evidence": 1967,
+        "unselected_gt_fraction": 0.4288504464285714,
+        "evidence_fraction_matched": 0.9609184171958964
+      },
+      "small": {
+        "gt": 5737,
+        "logs": 10,
+        "matched": 3444,
+        "matched_logs": 10,
+        "selected": 3444,
+        "evidence": 3202,
+        "unselected_gt_fraction": 0.3996862471675091,
+        "evidence_fraction_matched": 0.929732868757259
+      },
+      "pedestrian": {
+        "gt": 1233,
+        "logs": 10,
+        "matched": 764,
+        "matched_logs": 10,
+        "selected": 764,
+        "evidence": 732,
+        "unselected_gt_fraction": 0.38037307380373075,
+        "evidence_fraction_matched": 0.9581151832460733
+      },
+      "pedestrian_high": {
+        "gt": 953,
+        "logs": 10,
+        "matched": 634,
+        "matched_logs": 10,
+        "selected": 634,
+        "evidence": 609,
+        "unselected_gt_fraction": 0.33473242392444913,
+        "evidence_fraction_matched": 0.9605678233438486
+      },
+      "class_car": {
+        "gt": 7036,
+        "logs": 10,
+        "matched": 4679,
+        "matched_logs": 10,
+        "selected": 4679,
+        "evidence": 4554,
+        "unselected_gt_fraction": 0.3349914724275156,
+        "evidence_fraction_matched": 0.9732848899337465
+      },
+      "car": {
+        "gt": 2883,
+        "logs": 10,
+        "matched": 2015,
+        "matched_logs": 10,
+        "selected": 2015,
+        "evidence": 1962,
+        "unselected_gt_fraction": 0.30107526881720426,
+        "evidence_fraction_matched": 0.973697270471464
+      },
+      "car_high": {
+        "gt": 2034,
+        "logs": 10,
+        "matched": 1642,
+        "matched_logs": 10,
+        "selected": 1642,
+        "evidence": 1590,
+        "unselected_gt_fraction": 0.19272369714847593,
+        "evidence_fraction_matched": 0.9683313032886723
+      },
+      "speed": {
+        "gt": 423,
+        "logs": 10,
+        "matched": 312,
+        "matched_logs": 9,
+        "selected": 312,
+        "evidence": 299,
+        "unselected_gt_fraction": 0.26241134751773054,
+        "evidence_fraction_matched": 0.9583333333333334
+      },
+      "class_motorcycle": {
+        "gt": 213,
+        "logs": 7,
+        "matched": 99,
+        "matched_logs": 6,
+        "selected": 99,
+        "evidence": 95,
+        "unselected_gt_fraction": 0.5352112676056338,
+        "evidence_fraction_matched": 0.9595959595959596
+      },
+      "pedestrian_low": {
+        "gt": 280,
+        "logs": 9,
+        "matched": 130,
+        "matched_logs": 7,
+        "selected": 130,
+        "evidence": 123,
+        "unselected_gt_fraction": 0.5357142857142857,
+        "evidence_fraction_matched": 0.9461538461538461
+      },
+      "class_bicycle": {
+        "gt": 333,
+        "logs": 8,
+        "matched": 176,
+        "matched_logs": 6,
+        "selected": 176,
+        "evidence": 168,
+        "unselected_gt_fraction": 0.4714714714714715,
+        "evidence_fraction_matched": 0.9545454545454546
+      },
+      "turn": {
+        "gt": 100,
+        "logs": 8,
+        "matched": 81,
+        "matched_logs": 6,
+        "selected": 81,
+        "evidence": 79,
+        "unselected_gt_fraction": 0.18999999999999995,
+        "evidence_fraction_matched": 0.9753086419753086
+      },
+      "car_low": {
+        "gt": 849,
+        "logs": 10,
+        "matched": 373,
+        "matched_logs": 9,
+        "selected": 373,
+        "evidence": 372,
+        "unselected_gt_fraction": 0.5606595995288575,
+        "evidence_fraction_matched": 0.9973190348525469
+      },
+      "class_traffic_cone": {
+        "gt": 732,
+        "logs": 8,
+        "matched": 600,
+        "matched_logs": 6,
+        "selected": 600,
+        "evidence": 510,
+        "unselected_gt_fraction": 0.180327868852459,
+        "evidence_fraction_matched": 0.85
+      },
+      "class_truck": {
+        "gt": 1399,
+        "logs": 10,
+        "matched": 351,
+        "matched_logs": 7,
+        "selected": 351,
+        "evidence": 345,
+        "unselected_gt_fraction": 0.7491065046461758,
+        "evidence_fraction_matched": 0.9829059829059829
+      },
+      "class_barrier": {
+        "gt": 1045,
+        "logs": 6,
+        "matched": 584,
+        "matched_logs": 6,
+        "selected": 584,
+        "evidence": 523,
+        "unselected_gt_fraction": 0.4411483253588516,
+        "evidence_fraction_matched": 0.8955479452054794
+      },
+      "class_bus": {
+        "gt": 281,
+        "logs": 7,
+        "matched": 153,
+        "matched_logs": 7,
+        "selected": 153,
+        "evidence": 148,
+        "unselected_gt_fraction": 0.4555160142348754,
+        "evidence_fraction_matched": 0.9673202614379085
+      },
+      "class_construction_vehicle": {
+        "gt": 110,
+        "logs": 3,
+        "matched": 33,
+        "matched_logs": 3,
+        "selected": 33,
+        "evidence": 33,
+        "unselected_gt_fraction": 0.7,
+        "evidence_fraction_matched": 1.0
+      },
+      "class_trailer": {
+        "gt": 193,
+        "logs": 4,
+        "matched": 31,
+        "matched_logs": 3,
+        "selected": 31,
+        "evidence": 31,
+        "unselected_gt_fraction": 0.8393782383419689,
+        "evidence_fraction_matched": 1.0
+      }
+    },
+    "statistics": {
+      "active": 94242,
+      "selected": 97408,
+      "max_residual": 2.384185791015625e-07,
+      "mean": {
+        "mi": 0.0005732179852202535,
+        "l1": 0.020640768110752106,
+        "entropy_a": 3.8662712574005127,
+        "entropy_b": 1.7886526584625244,
+        "null": 0.019565816968679428,
+        "support": 47.91497421531801,
+        "mean_std": 1.1046048520313434e-09,
+        "variance_std": 1.2817326089376024e-09,
+        "offset_std": 0.011085296049714088,
+        "similarity": 0.9991037249565125,
+        "error": 7.585706640611534e-08,
+        "reorder": 0.024224867893295983,
+        "cost": 13.513345718383789,
+        "yaw": 0.056147798895835876,
+        "coarse": 4.019492370705206,
+        "final": 4.024617474162263,
+        "class_change": 0.014611319793722544
+      }
+    }
+  }
+}
