@@ -1,0 +1,12 @@
+{
+  "additive": {
+    "residual": 1.1920928955078125e-07,
+    "max_difference": 5.960464477539063e-08,
+    "independent_conditional_error": 2.9802322387695312e-08
+  },
+  "interaction": {
+    "residual": 3.2782554626464844e-06,
+    "max_difference": 0.1416812539100647,
+    "independent_conditional_error": 2.9802322387695312e-08
+  }
+}

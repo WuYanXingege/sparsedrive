@@ -1,0 +1,50 @@
+[
+  [
+    {
+      "scores_3d": 0.0,
+      "trajs_3d": 0.0,
+      "planning": 0.0,
+      "final_planning": 0.0,
+      "boxes_3d": 0.0
+    },
+    {
+      "scores_3d": 0.0,
+      "trajs_3d": 0.0,
+      "planning": 0.0,
+      "final_planning": 0.0,
+      "boxes_3d": 0.0
+    }
+  ],
+  [
+    {
+      "scores_3d": 0.0,
+      "trajs_3d": 0.0,
+      "planning": 0.0,
+      "final_planning": 0.0,
+      "boxes_3d": 0.0
+    },
+    {
+      "scores_3d": 0.0,
+      "trajs_3d": 0.0,
+      "planning": 0.0,
+      "final_planning": 0.0,
+      "boxes_3d": 0.0
+    }
+  ],
+  [
+    {
+      "scores_3d": 0.0,
+      "trajs_3d": 0.0,
+      "planning": 0.0,
+      "final_planning": 0.0,
+      "boxes_3d": 0.0
+    },
+    {
+      "scores_3d": 0.0,
+      "trajs_3d": 0.0,
+      "planning": 0.0,
+      "final_planning": 0.0,
+      "boxes_3d": 0.0
+    }
+  ]
+]
