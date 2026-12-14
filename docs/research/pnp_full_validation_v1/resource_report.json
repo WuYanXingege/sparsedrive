@@ -1,0 +1,31 @@
+{
+  "initial_and_caps_bytes": {
+    "start_work": 9531826176,
+    "start_home": 158135414784,
+    "start_tmp": 5208600576,
+    "http_cap": 48318382080,
+    "new_disk_cap": 64424509440,
+    "work_floor": 8589934592
+  },
+  "available_bytes": {
+    "work": 9531097088,
+    "home": 144842182656,
+    "tmp": 5207994368
+  },
+  "HTTP_response_body_bytes": 41059988685,
+  "new_sensors_bytes": 6933666761,
+  "new_can_bytes": 48561276,
+  "allocated_home_tree_bytes": 13233344512,
+  "peak_disk_bytes": null,
+  "measurement": "Allocated blocks at archive time. Transient peaks not continuously sampled.",
+  "inference_seconds": 1298.3656042180955,
+  "gpu": "RTX 5070 Ti",
+  "peak_torch_allocated_MiB": 1257.1748046875,
+  "converter_seconds": 1033.692457200028,
+  "prediction_bytes": 3739591247,
+  "native_evaluate_seconds": {
+    "A0": 3327.8522738097236,
+    "R0": 3368.707508847583,
+    "R1": 3359.6178510510363
+  }
+}
