@@ -1,0 +1,9 @@
+cls,lower_m,gt,no_center,with_future_no_center
+car,0,6879,155,152
+car,10,16344,1815,1745
+car,20,19126,4538,4304
+car,30,29937,15975,14953
+pedestrian,0,2907,131,126
+pedestrian,10,8222,915,857
+pedestrian,20,6887,2355,2210
+pedestrian,30,5484,3134,2902

@@ -1,0 +1,15 @@
+cls,group,gt,no_center,previous4,previous1,previous4_valid_future
+car,all,72286,22483,3436,1516,3103
+car,far,29937,15975,2281,969,2036
+car,near,42349,6508,1155,547,1067
+car,visibility_1,14465,9027,1320,566,1119
+car,visibility_2,8219,3479,444,189,411
+car,visibility_3,11746,3655,427,183,400
+car,visibility_4,37856,6322,1245,578,1173
+pedestrian,all,23500,6535,1349,593,1202
+pedestrian,far,5484,3134,480,203,402
+pedestrian,near,18016,3401,869,390,800
+pedestrian,visibility_1,5179,2346,465,198,388
+pedestrian,visibility_2,2893,960,177,81,159
+pedestrian,visibility_3,3019,875,153,75,142
+pedestrian,visibility_4,12409,2354,554,239,513

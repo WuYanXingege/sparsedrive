@@ -1,0 +1,18 @@
+[
+  {
+    "cls": "car",
+    "token": "d6d3eac48860468aa0eba1ae2896b5ea",
+    "row": 25,
+    "angle": 49.85884440379734,
+    "speed": 2.8749725818634033,
+    "eligible": 393
+  },
+  {
+    "cls": "pedestrian",
+    "token": "42bcae21690d4c27b3a0250c65d4dfbf",
+    "row": 17,
+    "angle": 31.098260399493732,
+    "speed": 1.2392014265060425,
+    "eligible": 339
+  }
+]
