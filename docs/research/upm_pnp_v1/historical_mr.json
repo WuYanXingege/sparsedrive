@@ -1,0 +1,22 @@
+{
+  "carR0": {
+    "new_miss": 103,
+    "rescued": 93,
+    "new_miss_with_good_endpoint": 66
+  },
+  "carR1": {
+    "new_miss": 100,
+    "rescued": 98,
+    "new_miss_with_good_endpoint": 65
+  },
+  "pedestrianR0": {
+    "new_miss": 67,
+    "rescued": 104,
+    "new_miss_with_good_endpoint": 30
+  },
+  "pedestrianR1": {
+    "new_miss": 69,
+    "rescued": 107,
+    "new_miss_with_good_endpoint": 31
+  }
+}

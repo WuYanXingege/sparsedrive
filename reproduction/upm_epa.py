@@ -11,9 +11,9 @@ D=Path('docs/research/upm_pnp_v1')
 C=('car','pedestrian')
 
 
-def prepare():
+def prepare(source=stream,cache='filtered.pkl'):
     cfg,ds,m=dataset()
-    boxes={t:dict(img_bbox=b) for t,b,_ in stream()}
+    boxes={t:dict(img_bbox=b) for t,b,_ in source()}
     rows=ds.format_motion_results([boxes[x['token']] for x in ds.data_infos],thresh=cfg.eval_mode.motion_threshhold)
     pointer={}
     for t,vals in rows['results'].items():
@@ -29,7 +29,7 @@ def prepare():
         p.row=pointer[id(p.traj)]
         p.traj=None
     logs={t:r['log_token'] for r in m['splits']['val']['scenes'] for t in r['sample_tokens']}
-    with (W/'filtered.pkl').open('wb') as fd:
+    with (W/cache).open('wb') as fd:
         pickle.dump((ev.gt_boxes,ev.pred_boxes,ev.cfg,logs),fd)
 
 
@@ -91,8 +91,8 @@ def length(g):
     return 'full' if len(g.traj)>=12 else 'partial' if len(g.traj) else 'empty'
 
 
-def evaluate(name,seq,reference=None):
-    with open(W/'filtered.pkl','rb') as fd:
+def evaluate(name,seq,reference=None,cache='filtered.pkl'):
+    with open(W/cache,'rb') as fd:
         gt,pred,cfg,logs=pickle.load(fd)
     ev=NuScenesEval.__new__(NuScenesEval)
     ev.gt_boxes,ev.pred_boxes,ev.cfg,ev.verbose=gt,pred,cfg,False

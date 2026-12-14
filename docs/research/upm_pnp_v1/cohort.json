@@ -1,0 +1,21 @@
+{
+  "eligible": {
+    "car": 26271,
+    "pedestrian": 12535
+  },
+  "common": {
+    "car": 17135,
+    "pedestrian": 6580
+  },
+  "changed_frames_vs_historical": {
+    "A0_trajs_3d": 6019,
+    "A0_final_planning": 6019,
+    "A0_planning_score": 6019,
+    "R0_trajs_3d": 6019,
+    "R0_final_planning": 6019,
+    "R0_planning_score": 6019,
+    "R1_trajs_3d": 6019,
+    "R1_final_planning": 6019,
+    "R1_planning_score": 6019
+  }
+}

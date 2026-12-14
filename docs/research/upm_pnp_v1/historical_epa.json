@@ -1,0 +1,818 @@
+{
+  "A0": {
+    "metrics": {
+      "car_EPA": 0.48198821348532217,
+      "pedestrian_EPA": 0.4014255319148936,
+      "car_min_ade_err": 0.6227589122483868,
+      "car_min_fde_err": 0.9711373753935949,
+      "car_miss_rate_err": 0.1344433709957574,
+      "pedestrian_min_ade_err": 0.7286879857925007,
+      "pedestrian_min_fde_err": 1.0734240991098862,
+      "pedestrian_miss_rate_err": 0.14797632753821022
+    },
+    "car": {
+      "by_log": {
+        "a5bb7f9dd1884f1ea0de299caefe7ef4": {
+          "gt": 3734,
+          "fp": 672,
+          "hit": 2121
+        },
+        "e60234ec7c324789ac7c8441a5e49731": {
+          "gt": 313,
+          "fp": 55,
+          "hit": 162
+        },
+        "d31dc715d1c34b99bd5afb0e3aea26ed": {
+          "gt": 1478,
+          "fp": 195,
+          "hit": 777
+        },
+        "783683d957054175bda1b326453a13f4": {
+          "gt": 1310,
+          "fp": 343,
+          "hit": 729
+        },
+        "53cf9c55dd8644bea67b9f009fc1ee38": {
+          "gt": 11328,
+          "fp": 1841,
+          "hit": 6805
+        },
+        "92af2609d31445e5a71b2d895376fed6": {
+          "gt": 1646,
+          "fp": 441,
+          "hit": 748
+        },
+        "485a0831e0964529b0b45d476139c68b": {
+          "gt": 3955,
+          "fp": 660,
+          "hit": 2346
+        },
+        "881dd2f8aaec49b681eb54be5bf3b3e2": {
+          "gt": 1711,
+          "fp": 301,
+          "hit": 848
+        },
+        "ca6d14b008ed4e0bb6b1eaaedadbd6c1": {
+          "gt": 4290,
+          "fp": 456,
+          "hit": 2656
+        },
+        "bd38be48fba140f1941bf7c84a33255d": {
+          "gt": 6048,
+          "fp": 1619,
+          "hit": 3851
+        },
+        "0d68b81100a640129a185cca5aa1edd7": {
+          "gt": 6141,
+          "fp": 988,
+          "hit": 2992
+        },
+        "01ebe4444f624b4699ec6bf58837b153": {
+          "gt": 7647,
+          "fp": 1485,
+          "hit": 4518
+        },
+        "8c66d9d518c54aed98dce7e3095501bc": {
+          "gt": 6890,
+          "fp": 892,
+          "hit": 4277
+        },
+        "ee155e99938a4c2698fed50fc5b5d16a": {
+          "gt": 4145,
+          "fp": 804,
+          "hit": 2458
+        },
+        "8ff48ad1df8e4966a2151730c92b7f3c": {
+          "gt": 3382,
+          "fp": 403,
+          "hit": 1285
+        },
+        "5bd40b613ac740cd9dbacdfbc3d68201": {
+          "gt": 2304,
+          "fp": 486,
+          "hit": 1469
+        },
+        "f61e86a4241b484484da143725dce8fc": {
+          "gt": 2932,
+          "fp": 389,
+          "hit": 1554
+        },
+        "e55205b1f2894b49957905d7ddfdb96d": {
+          "gt": 3032,
+          "fp": 372,
+          "hit": 1446
+        }
+      },
+      "events": {
+        "gt_full": 33684,
+        "gt_without_center": 22487,
+        "gt_partial": 35142,
+        "candidate_partial": 24735,
+        "candidate_full": 22659,
+        "gt_empty": 3460,
+        "candidate_empty": 2151,
+        "no_center": 11340,
+        "occupied": 887
+      },
+      "totals": {
+        "gt": 72286,
+        "fp": 12402,
+        "hit": 41042
+      },
+      "epa": 0.48198821348532217
+    },
+    "pedestrian": {
+      "by_log": {
+        "a5bb7f9dd1884f1ea0de299caefe7ef4": {
+          "gt": 4810,
+          "fp": 994,
+          "hit": 2530
+        },
+        "e60234ec7c324789ac7c8441a5e49731": {
+          "gt": 85,
+          "fp": 38,
+          "hit": 37
+        },
+        "d31dc715d1c34b99bd5afb0e3aea26ed": {
+          "gt": 2196,
+          "fp": 395,
+          "hit": 1066
+        },
+        "783683d957054175bda1b326453a13f4": {
+          "gt": 391,
+          "fp": 114,
+          "hit": 208
+        },
+        "53cf9c55dd8644bea67b9f009fc1ee38": {
+          "gt": 4374,
+          "fp": 1048,
+          "hit": 2595
+        },
+        "92af2609d31445e5a71b2d895376fed6": {
+          "gt": 1305,
+          "fp": 241,
+          "hit": 556
+        },
+        "485a0831e0964529b0b45d476139c68b": {
+          "gt": 456,
+          "fp": 113,
+          "hit": 211
+        },
+        "881dd2f8aaec49b681eb54be5bf3b3e2": {
+          "gt": 887,
+          "fp": 184,
+          "hit": 436
+        },
+        "ca6d14b008ed4e0bb6b1eaaedadbd6c1": {
+          "gt": 1168,
+          "fp": 244,
+          "hit": 491
+        },
+        "bd38be48fba140f1941bf7c84a33255d": {
+          "gt": 838,
+          "fp": 157,
+          "hit": 392
+        },
+        "0d68b81100a640129a185cca5aa1edd7": {
+          "gt": 1385,
+          "fp": 261,
+          "hit": 582
+        },
+        "01ebe4444f624b4699ec6bf58837b153": {
+          "gt": 381,
+          "fp": 78,
+          "hit": 215
+        },
+        "8c66d9d518c54aed98dce7e3095501bc": {
+          "gt": 622,
+          "fp": 155,
+          "hit": 281
+        },
+        "ee155e99938a4c2698fed50fc5b5d16a": {
+          "gt": 1746,
+          "fp": 343,
+          "hit": 828
+        },
+        "8ff48ad1df8e4966a2151730c92b7f3c": {
+          "gt": 675,
+          "fp": 155,
+          "hit": 246
+        },
+        "5bd40b613ac740cd9dbacdfbc3d68201": {
+          "gt": 978,
+          "fp": 148,
+          "hit": 586
+        },
+        "f61e86a4241b484484da143725dce8fc": {
+          "gt": 1117,
+          "fp": 177,
+          "hit": 595
+        },
+        "e55205b1f2894b49957905d7ddfdb96d": {
+          "gt": 86,
+          "fp": 120,
+          "hit": 61
+        }
+      },
+      "events": {
+        "gt_full": 10038,
+        "gt_without_center": 6529,
+        "gt_partial": 12308,
+        "candidate_partial": 7933,
+        "no_center": 3490,
+        "candidate_full": 6586,
+        "occupied": 1058,
+        "gt_empty": 1154,
+        "candidate_empty": 751
+      },
+      "totals": {
+        "gt": 23500,
+        "fp": 4965,
+        "hit": 11916
+      },
+      "epa": 0.4014255319148936
+    }
+  },
+  "R0": {
+    "metrics": {
+      "car_EPA": 0.48258307279417867,
+      "pedestrian_EPA": 0.40602127659574466,
+      "car_min_ade_err": 0.593985058883246,
+      "car_min_fde_err": 0.9494986457769896,
+      "car_miss_rate_err": 0.13504742391855146,
+      "pedestrian_min_ade_err": 0.6987023376406359,
+      "pedestrian_min_fde_err": 1.0455042127629377,
+      "pedestrian_miss_rate_err": 0.14091356705909266
+    },
+    "car": {
+      "by_log": {
+        "a5bb7f9dd1884f1ea0de299caefe7ef4": {
+          "gt": 3734,
+          "fp": 672,
+          "hit": 2123
+        },
+        "e60234ec7c324789ac7c8441a5e49731": {
+          "gt": 313,
+          "fp": 55,
+          "hit": 160
+        },
+        "d31dc715d1c34b99bd5afb0e3aea26ed": {
+          "gt": 1478,
+          "fp": 195,
+          "hit": 784
+        },
+        "783683d957054175bda1b326453a13f4": {
+          "gt": 1310,
+          "fp": 343,
+          "hit": 729
+        },
+        "53cf9c55dd8644bea67b9f009fc1ee38": {
+          "gt": 11328,
+          "fp": 1841,
+          "hit": 6818
+        },
+        "92af2609d31445e5a71b2d895376fed6": {
+          "gt": 1646,
+          "fp": 441,
+          "hit": 750
+        },
+        "485a0831e0964529b0b45d476139c68b": {
+          "gt": 3955,
+          "fp": 660,
+          "hit": 2347
+        },
+        "881dd2f8aaec49b681eb54be5bf3b3e2": {
+          "gt": 1711,
+          "fp": 301,
+          "hit": 845
+        },
+        "ca6d14b008ed4e0bb6b1eaaedadbd6c1": {
+          "gt": 4290,
+          "fp": 456,
+          "hit": 2661
+        },
+        "bd38be48fba140f1941bf7c84a33255d": {
+          "gt": 6048,
+          "fp": 1619,
+          "hit": 3850
+        },
+        "0d68b81100a640129a185cca5aa1edd7": {
+          "gt": 6141,
+          "fp": 988,
+          "hit": 2991
+        },
+        "01ebe4444f624b4699ec6bf58837b153": {
+          "gt": 7647,
+          "fp": 1485,
+          "hit": 4520
+        },
+        "8c66d9d518c54aed98dce7e3095501bc": {
+          "gt": 6890,
+          "fp": 892,
+          "hit": 4286
+        },
+        "ee155e99938a4c2698fed50fc5b5d16a": {
+          "gt": 4145,
+          "fp": 804,
+          "hit": 2459
+        },
+        "8ff48ad1df8e4966a2151730c92b7f3c": {
+          "gt": 3382,
+          "fp": 403,
+          "hit": 1290
+        },
+        "5bd40b613ac740cd9dbacdfbc3d68201": {
+          "gt": 2304,
+          "fp": 486,
+          "hit": 1468
+        },
+        "f61e86a4241b484484da143725dce8fc": {
+          "gt": 2932,
+          "fp": 389,
+          "hit": 1557
+        },
+        "e55205b1f2894b49957905d7ddfdb96d": {
+          "gt": 3032,
+          "fp": 372,
+          "hit": 1447
+        }
+      },
+      "events": {
+        "gt_full": 33684,
+        "gt_without_center": 22487,
+        "gt_partial": 35142,
+        "candidate_partial": 24728,
+        "11": 40870,
+        "same_11": 40870,
+        "fixed_11": 40875,
+        "cascade_net": -3,
+        "partial_11": 22223,
+        "fixed_improved": 27339,
+        "fixed_sum_delta_m": -2063.0695019514137,
+        "candidate_full": 22662,
+        "00": 20515,
+        "same_00": 20510,
+        "fixed_00": 20517,
+        "full_00": 3846,
+        "fixed_worse": 20055,
+        "gt_empty": 3460,
+        "candidate_empty": 2151,
+        "empty_00": 2151,
+        "no_center": 11340,
+        "full_11": 18647,
+        "01": 215,
+        "same_01": 213,
+        "fixed_01": 213,
+        "full_01": 79,
+        "occupied": 891,
+        "10": 172,
+        "same_10": 167,
+        "fixed_10": 167,
+        "full_10": 87,
+        "partial_00": 2293,
+        "partial_10": 85,
+        "partial_01": 134,
+        "reassigned_00": 5,
+        "reassigned_10": 5,
+        "reassigned_01": 2
+      },
+      "totals": {
+        "gt": 72286,
+        "fp": 12402,
+        "hit": 41085
+      },
+      "epa": 0.48258307279417867
+    },
+    "pedestrian": {
+      "by_log": {
+        "a5bb7f9dd1884f1ea0de299caefe7ef4": {
+          "gt": 4810,
+          "fp": 994,
+          "hit": 2551
+        },
+        "e60234ec7c324789ac7c8441a5e49731": {
+          "gt": 85,
+          "fp": 38,
+          "hit": 46
+        },
+        "d31dc715d1c34b99bd5afb0e3aea26ed": {
+          "gt": 2196,
+          "fp": 395,
+          "hit": 1075
+        },
+        "783683d957054175bda1b326453a13f4": {
+          "gt": 391,
+          "fp": 114,
+          "hit": 210
+        },
+        "53cf9c55dd8644bea67b9f009fc1ee38": {
+          "gt": 4374,
+          "fp": 1048,
+          "hit": 2609
+        },
+        "92af2609d31445e5a71b2d895376fed6": {
+          "gt": 1305,
+          "fp": 241,
+          "hit": 560
+        },
+        "485a0831e0964529b0b45d476139c68b": {
+          "gt": 456,
+          "fp": 113,
+          "hit": 215
+        },
+        "881dd2f8aaec49b681eb54be5bf3b3e2": {
+          "gt": 887,
+          "fp": 184,
+          "hit": 444
+        },
+        "ca6d14b008ed4e0bb6b1eaaedadbd6c1": {
+          "gt": 1168,
+          "fp": 244,
+          "hit": 501
+        },
+        "bd38be48fba140f1941bf7c84a33255d": {
+          "gt": 838,
+          "fp": 157,
+          "hit": 387
+        },
+        "0d68b81100a640129a185cca5aa1edd7": {
+          "gt": 1385,
+          "fp": 261,
+          "hit": 594
+        },
+        "01ebe4444f624b4699ec6bf58837b153": {
+          "gt": 381,
+          "fp": 78,
+          "hit": 218
+        },
+        "8c66d9d518c54aed98dce7e3095501bc": {
+          "gt": 622,
+          "fp": 155,
+          "hit": 276
+        },
+        "ee155e99938a4c2698fed50fc5b5d16a": {
+          "gt": 1746,
+          "fp": 343,
+          "hit": 841
+        },
+        "8ff48ad1df8e4966a2151730c92b7f3c": {
+          "gt": 675,
+          "fp": 155,
+          "hit": 251
+        },
+        "5bd40b613ac740cd9dbacdfbc3d68201": {
+          "gt": 978,
+          "fp": 148,
+          "hit": 589
+        },
+        "f61e86a4241b484484da143725dce8fc": {
+          "gt": 1117,
+          "fp": 177,
+          "hit": 596
+        },
+        "e55205b1f2894b49957905d7ddfdb96d": {
+          "gt": 86,
+          "fp": 120,
+          "hit": 61
+        }
+      },
+      "events": {
+        "gt_full": 10038,
+        "gt_without_center": 6529,
+        "gt_partial": 12308,
+        "candidate_partial": 7929,
+        "11": 11841,
+        "same_11": 11832,
+        "fixed_11": 11856,
+        "cascade_net": -6,
+        "partial_11": 7121,
+        "fixed_worse": 5993,
+        "fixed_sum_delta_m": -472.1295276867792,
+        "fixed_improved": 8526,
+        "no_center": 3490,
+        "00": 7719,
+        "same_00": 7695,
+        "fixed_00": 7728,
+        "candidate_full": 6581,
+        "full_11": 4720,
+        "occupied": 1067,
+        "gt_empty": 1154,
+        "candidate_empty": 751,
+        "empty_00": 751,
+        "full_00": 1702,
+        "partial_00": 723,
+        "01": 183,
+        "same_01": 171,
+        "fixed_01": 174,
+        "full_01": 113,
+        "10": 75,
+        "same_10": 60,
+        "fixed_10": 60,
+        "full_10": 51,
+        "partial_01": 65,
+        "reassigned_10": 15,
+        "partial_10": 24,
+        "reassigned_00": 24,
+        "reassigned_01": 12,
+        "reassigned_11": 9
+      },
+      "totals": {
+        "gt": 23500,
+        "fp": 4965,
+        "hit": 12024
+      },
+      "epa": 0.40602127659574466
+    }
+  },
+  "R1": {
+    "metrics": {
+      "car_EPA": 0.48267991035608554,
+      "pedestrian_EPA": 0.40572340425531916,
+      "car_min_ade_err": 0.593568707599442,
+      "car_min_fde_err": 0.9498493361248002,
+      "car_miss_rate_err": 0.1349403616909999,
+      "pedestrian_min_ade_err": 0.6969765062983265,
+      "pedestrian_min_fde_err": 1.045358342794968,
+      "pedestrian_miss_rate_err": 0.1419158793485869
+    },
+    "car": {
+      "by_log": {
+        "a5bb7f9dd1884f1ea0de299caefe7ef4": {
+          "gt": 3734,
+          "fp": 672,
+          "hit": 2124
+        },
+        "e60234ec7c324789ac7c8441a5e49731": {
+          "gt": 313,
+          "fp": 55,
+          "hit": 159
+        },
+        "d31dc715d1c34b99bd5afb0e3aea26ed": {
+          "gt": 1478,
+          "fp": 195,
+          "hit": 783
+        },
+        "783683d957054175bda1b326453a13f4": {
+          "gt": 1310,
+          "fp": 343,
+          "hit": 729
+        },
+        "53cf9c55dd8644bea67b9f009fc1ee38": {
+          "gt": 11328,
+          "fp": 1841,
+          "hit": 6821
+        },
+        "92af2609d31445e5a71b2d895376fed6": {
+          "gt": 1646,
+          "fp": 441,
+          "hit": 752
+        },
+        "485a0831e0964529b0b45d476139c68b": {
+          "gt": 3955,
+          "fp": 660,
+          "hit": 2347
+        },
+        "881dd2f8aaec49b681eb54be5bf3b3e2": {
+          "gt": 1711,
+          "fp": 301,
+          "hit": 849
+        },
+        "ca6d14b008ed4e0bb6b1eaaedadbd6c1": {
+          "gt": 4290,
+          "fp": 456,
+          "hit": 2660
+        },
+        "bd38be48fba140f1941bf7c84a33255d": {
+          "gt": 6048,
+          "fp": 1619,
+          "hit": 3845
+        },
+        "0d68b81100a640129a185cca5aa1edd7": {
+          "gt": 6141,
+          "fp": 988,
+          "hit": 2993
+        },
+        "01ebe4444f624b4699ec6bf58837b153": {
+          "gt": 7647,
+          "fp": 1485,
+          "hit": 4522
+        },
+        "8c66d9d518c54aed98dce7e3095501bc": {
+          "gt": 6890,
+          "fp": 892,
+          "hit": 4283
+        },
+        "ee155e99938a4c2698fed50fc5b5d16a": {
+          "gt": 4145,
+          "fp": 804,
+          "hit": 2463
+        },
+        "8ff48ad1df8e4966a2151730c92b7f3c": {
+          "gt": 3382,
+          "fp": 403,
+          "hit": 1290
+        },
+        "5bd40b613ac740cd9dbacdfbc3d68201": {
+          "gt": 2304,
+          "fp": 486,
+          "hit": 1469
+        },
+        "f61e86a4241b484484da143725dce8fc": {
+          "gt": 2932,
+          "fp": 389,
+          "hit": 1557
+        },
+        "e55205b1f2894b49957905d7ddfdb96d": {
+          "gt": 3032,
+          "fp": 372,
+          "hit": 1446
+        }
+      },
+      "events": {
+        "gt_full": 33684,
+        "gt_without_center": 22487,
+        "gt_partial": 35142,
+        "candidate_partial": 24728,
+        "11": 40886,
+        "same_11": 40886,
+        "fixed_11": 40892,
+        "cascade_net": -4,
+        "partial_11": 22235,
+        "fixed_improved": 27487,
+        "fixed_sum_delta_m": -2077.2780112820037,
+        "candidate_full": 22661,
+        "00": 20524,
+        "same_00": 20519,
+        "fixed_00": 20526,
+        "full_00": 3844,
+        "fixed_worse": 19907,
+        "gt_empty": 3460,
+        "candidate_empty": 2151,
+        "empty_00": 2151,
+        "no_center": 11340,
+        "full_11": 18651,
+        "01": 206,
+        "same_01": 204,
+        "fixed_01": 204,
+        "full_01": 81,
+        "occupied": 892,
+        "10": 156,
+        "same_10": 150,
+        "fixed_10": 150,
+        "full_10": 83,
+        "partial_00": 2304,
+        "partial_10": 73,
+        "partial_01": 123,
+        "reassigned_00": 5,
+        "reassigned_10": 6,
+        "reassigned_01": 2
+      },
+      "totals": {
+        "gt": 72286,
+        "fp": 12402,
+        "hit": 41092
+      },
+      "epa": 0.48267991035608554
+    },
+    "pedestrian": {
+      "by_log": {
+        "a5bb7f9dd1884f1ea0de299caefe7ef4": {
+          "gt": 4810,
+          "fp": 994,
+          "hit": 2545
+        },
+        "e60234ec7c324789ac7c8441a5e49731": {
+          "gt": 85,
+          "fp": 38,
+          "hit": 44
+        },
+        "d31dc715d1c34b99bd5afb0e3aea26ed": {
+          "gt": 2196,
+          "fp": 395,
+          "hit": 1068
+        },
+        "783683d957054175bda1b326453a13f4": {
+          "gt": 391,
+          "fp": 114,
+          "hit": 210
+        },
+        "53cf9c55dd8644bea67b9f009fc1ee38": {
+          "gt": 4374,
+          "fp": 1048,
+          "hit": 2611
+        },
+        "92af2609d31445e5a71b2d895376fed6": {
+          "gt": 1305,
+          "fp": 241,
+          "hit": 557
+        },
+        "485a0831e0964529b0b45d476139c68b": {
+          "gt": 456,
+          "fp": 113,
+          "hit": 213
+        },
+        "881dd2f8aaec49b681eb54be5bf3b3e2": {
+          "gt": 887,
+          "fp": 184,
+          "hit": 440
+        },
+        "ca6d14b008ed4e0bb6b1eaaedadbd6c1": {
+          "gt": 1168,
+          "fp": 244,
+          "hit": 498
+        },
+        "bd38be48fba140f1941bf7c84a33255d": {
+          "gt": 838,
+          "fp": 157,
+          "hit": 390
+        },
+        "0d68b81100a640129a185cca5aa1edd7": {
+          "gt": 1385,
+          "fp": 261,
+          "hit": 597
+        },
+        "01ebe4444f624b4699ec6bf58837b153": {
+          "gt": 381,
+          "fp": 78,
+          "hit": 220
+        },
+        "8c66d9d518c54aed98dce7e3095501bc": {
+          "gt": 622,
+          "fp": 155,
+          "hit": 278
+        },
+        "ee155e99938a4c2698fed50fc5b5d16a": {
+          "gt": 1746,
+          "fp": 343,
+          "hit": 844
+        },
+        "8ff48ad1df8e4966a2151730c92b7f3c": {
+          "gt": 675,
+          "fp": 155,
+          "hit": 253
+        },
+        "5bd40b613ac740cd9dbacdfbc3d68201": {
+          "gt": 978,
+          "fp": 148,
+          "hit": 591
+        },
+        "f61e86a4241b484484da143725dce8fc": {
+          "gt": 1117,
+          "fp": 177,
+          "hit": 597
+        },
+        "e55205b1f2894b49957905d7ddfdb96d": {
+          "gt": 86,
+          "fp": 120,
+          "hit": 61
+        }
+      },
+      "events": {
+        "gt_full": 10038,
+        "gt_without_center": 6529,
+        "gt_partial": 12308,
+        "candidate_partial": 7928,
+        "11": 11844,
+        "same_11": 11835,
+        "fixed_11": 11860,
+        "cascade_net": -8,
+        "partial_11": 7125,
+        "fixed_worse": 5940,
+        "fixed_sum_delta_m": -486.76174113434587,
+        "fixed_improved": 8579,
+        "no_center": 3490,
+        "00": 7729,
+        "same_00": 7708,
+        "fixed_00": 7737,
+        "candidate_full": 6579,
+        "full_11": 4719,
+        "occupied": 1070,
+        "gt_empty": 1154,
+        "candidate_empty": 751,
+        "empty_00": 751,
+        "full_00": 1710,
+        "partial_00": 725,
+        "01": 173,
+        "same_01": 163,
+        "fixed_01": 165,
+        "full_01": 105,
+        "10": 72,
+        "same_10": 56,
+        "fixed_10": 56,
+        "full_10": 52,
+        "partial_01": 63,
+        "reassigned_10": 16,
+        "partial_10": 20,
+        "reassigned_00": 21,
+        "reassigned_01": 10,
+        "reassigned_11": 9
+      },
+      "totals": {
+        "gt": 23500,
+        "fp": 4965,
+        "hit": 12017
+      },
+      "epa": 0.40572340425531916
+    }
+  }
+}
