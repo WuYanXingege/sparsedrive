@@ -1,0 +1,340 @@
+{
+  "seed": 0,
+  "smoke": true,
+  "microsteps": 96,
+  "attempts": 2,
+  "updates": {
+    "D": 2,
+    "F": 2,
+    "U": 2
+  },
+  "adapter_parameters": 199939,
+  "initial": {
+    "D": "56617ab0ea56e750b41ca50448840af1955a94759510e846daaf41b03f355a4b",
+    "F": "56617ab0ea56e750b41ca50448840af1955a94759510e846daaf41b03f355a4b",
+    "U": "56617ab0ea56e750b41ca50448840af1955a94759510e846daaf41b03f355a4b"
+  },
+  "base_parameters_buffers_before": [
+    "4aaf22f582e9d978d1c53be36ce154991ca76ca0d6d00cfa14dcfc41bfaf99bf",
+    "78614e48d70b19d3c37d63b1359a874f547c327eee18e57cdb47a0ca26a4189c"
+  ],
+  "base_parameters_buffers_after": [
+    "4aaf22f582e9d978d1c53be36ce154991ca76ca0d6d00cfa14dcfc41bfaf99bf",
+    "78614e48d70b19d3c37d63b1359a874f547c327eee18e57cdb47a0ca26a4189c"
+  ],
+  "reset_events": {
+    "resume": 1,
+    "scene": 2
+  },
+  "cache_calls": {
+    "det_get": 48,
+    "det_cache": 48,
+    "map_get": 48,
+    "map_cache": 48,
+    "get": 48,
+    "cache_motion": 48,
+    "cache_planning": 48
+  },
+  "forwards": 48,
+  "gradients": {
+    "D": {
+      "base.object_encoder.0.weight": 0.0009491454111412168,
+      "base.object_encoder.0.bias": 3.9483154978370294e-05,
+      "base.object_encoder.1.weight": 2.9600845664390363e-05,
+      "base.object_encoder.1.bias": 2.1179363102419302e-05,
+      "base.origin.0.0.weight": 0.0003388420445844531,
+      "base.origin.0.0.bias": 4.082894156454131e-05,
+      "base.origin.0.1.weight": 1.8543287296779454e-05,
+      "base.origin.0.1.bias": 1.444871122657787e-05,
+      "base.origin.1.weight": 0.15611743927001953,
+      "base.origin.1.bias": 0.019881611689925194,
+      "base.motion.0.0.weight": 0.0004727340710815042,
+      "base.motion.0.0.bias": 1.9825947674689814e-05,
+      "base.motion.0.1.weight": 1.6587488062214106e-05,
+      "base.motion.0.1.bias": 1.3912430404161569e-05,
+      "base.motion.1.weight": 0.08900316804647446,
+      "base.motion.1.bias": 0.014063606038689613,
+      "encoder.0.weight": 0.04039551690220833,
+      "encoder.0.bias": 0.002621701452881098,
+      "encoder.1.weight": 0.001622392563149333,
+      "encoder.1.bias": 0.0012645079987123609,
+      "mean.weight": 0.06250404566526413,
+      "mean.bias": 0.00973640475422144,
+      "factor.weight": 0.2585851848125458,
+      "factor.bias": 0.0348314605653286,
+      "mode.weight": 5.637429759119961e-11,
+      "mode.bias": 2.5833486825416196e-12,
+      "shift.weight": 0.0,
+      "response.weight": 3.548694449406753e-09,
+      "response.bias": 9.37554589519607e-10,
+      "gain.weight": 0.0,
+      "gain.bias": 0.0
+    },
+    "F": {
+      "base.object_encoder.0.weight": 0.0009506922215223312,
+      "base.object_encoder.0.bias": 4.0242699469672516e-05,
+      "base.object_encoder.1.weight": 2.9565891964011826e-05,
+      "base.object_encoder.1.bias": 2.1543286493397318e-05,
+      "base.origin.0.0.weight": 0.0003397203399799764,
+      "base.origin.0.0.bias": 4.140721648582257e-05,
+      "base.origin.0.1.weight": 1.8654882296686992e-05,
+      "base.origin.0.1.bias": 1.465810873924056e-05,
+      "base.origin.1.weight": 0.15669885277748108,
+      "base.origin.1.bias": 0.020246777683496475,
+      "base.motion.0.0.weight": 0.0004647281893994659,
+      "base.motion.0.0.bias": 1.9599610823206604e-05,
+      "base.motion.0.1.weight": 1.554356094857212e-05,
+      "base.motion.0.1.bias": 1.3776177183899563e-05,
+      "base.motion.1.weight": 0.08821691572666168,
+      "base.motion.1.bias": 0.013840535655617714,
+      "encoder.0.weight": 0.04040665179491043,
+      "encoder.0.bias": 0.002621327992528677,
+      "encoder.1.weight": 0.0016222744015976787,
+      "encoder.1.bias": 0.0012643506051972508,
+      "mean.weight": 0.06241040304303169,
+      "mean.bias": 0.009638692252337933,
+      "factor.weight": 0.25859391689300537,
+      "factor.bias": 0.034831974655389786,
+      "mode.weight": 0.00040203784010373056,
+      "mode.bias": 1.7932210539584048e-05,
+      "shift.weight": 0.0001421525375917554,
+      "response.weight": 0.008732898160815239,
+      "response.bias": 1.0792728932784712e-09,
+      "gain.weight": 0.00012798829993698746,
+      "gain.bias": 3.190950519638136e-05
+    },
+    "U": {
+      "base.object_encoder.0.weight": 0.0009508715593256056,
+      "base.object_encoder.0.bias": 4.0169172280002385e-05,
+      "base.object_encoder.1.weight": 2.9534972782130353e-05,
+      "base.object_encoder.1.bias": 2.1499126887647435e-05,
+      "base.origin.0.0.weight": 0.0003395799139980227,
+      "base.origin.0.0.bias": 4.1214214434148744e-05,
+      "base.origin.0.1.weight": 1.8617989553604275e-05,
+      "base.origin.0.1.bias": 1.4588704289053567e-05,
+      "base.origin.1.weight": 0.1564863920211792,
+      "base.origin.1.bias": 0.020109176635742188,
+      "base.motion.0.0.weight": 0.0004652219358831644,
+      "base.motion.0.0.bias": 1.949170655279886e-05,
+      "base.motion.0.1.weight": 1.5521049135713838e-05,
+      "base.motion.0.1.bias": 1.3684384612133726e-05,
+      "base.motion.1.weight": 0.08808501809835434,
+      "base.motion.1.bias": 0.013789636082947254,
+      "encoder.0.weight": 0.04041988030076027,
+      "encoder.0.bias": 0.0026206958573311567,
+      "encoder.1.weight": 0.0016227386659011245,
+      "encoder.1.bias": 0.0012639734195545316,
+      "mean.weight": 0.06237264722585678,
+      "mean.bias": 0.009631301276385784,
+      "factor.weight": 0.25866907835006714,
+      "factor.bias": 0.03481559082865715,
+      "mode.weight": 0.00035184272564947605,
+      "mode.bias": 1.6007685189833865e-05,
+      "shift.weight": 0.00010947918781312183,
+      "response.weight": 0.0069426982663571835,
+      "response.bias": 6.531322704894649e-10,
+      "gain.weight": 0.0001486761902924627,
+      "gain.bias": 4.1561052057659253e-05
+    }
+  },
+  "active": {
+    "D": {
+      "96": {
+        "base.object_encoder.0.weight": 67072,
+        "base.object_encoder.0.bias": 128,
+        "base.object_encoder.1.weight": 128,
+        "base.object_encoder.1.bias": 128,
+        "base.origin.0.0.weight": 16384,
+        "base.origin.0.0.bias": 128,
+        "base.origin.0.1.weight": 128,
+        "base.origin.0.1.bias": 128,
+        "base.origin.1.weight": 256,
+        "base.origin.1.bias": 2,
+        "base.motion.0.0.weight": 52222,
+        "base.motion.0.0.bias": 128,
+        "base.motion.0.1.weight": 128,
+        "base.motion.0.1.bias": 128,
+        "base.motion.1.weight": 3072,
+        "base.motion.1.bias": 24,
+        "encoder.0.weight": 36224,
+        "encoder.0.bias": 128,
+        "encoder.1.weight": 128,
+        "encoder.1.bias": 128,
+        "mean.weight": 512,
+        "mean.bias": 4,
+        "factor.weight": 1280,
+        "factor.bias": 10,
+        "mode.weight": 19776,
+        "mode.bias": 48,
+        "shift.weight": 0,
+        "response.weight": 1199,
+        "response.bias": 25,
+        "gain.weight": 0,
+        "gain.bias": 0
+      }
+    },
+    "F": {
+      "96": {
+        "base.object_encoder.0.weight": 67072,
+        "base.object_encoder.0.bias": 128,
+        "base.object_encoder.1.weight": 128,
+        "base.object_encoder.1.bias": 128,
+        "base.origin.0.0.weight": 16384,
+        "base.origin.0.0.bias": 128,
+        "base.origin.0.1.weight": 128,
+        "base.origin.0.1.bias": 128,
+        "base.origin.1.weight": 256,
+        "base.origin.1.bias": 2,
+        "base.motion.0.0.weight": 52222,
+        "base.motion.0.0.bias": 128,
+        "base.motion.0.1.weight": 128,
+        "base.motion.0.1.bias": 128,
+        "base.motion.1.weight": 3072,
+        "base.motion.1.bias": 24,
+        "encoder.0.weight": 36224,
+        "encoder.0.bias": 128,
+        "encoder.1.weight": 128,
+        "encoder.1.bias": 128,
+        "mean.weight": 512,
+        "mean.bias": 4,
+        "factor.weight": 1280,
+        "factor.bias": 10,
+        "mode.weight": 19776,
+        "mode.bias": 48,
+        "shift.weight": 192,
+        "response.weight": 1200,
+        "response.bias": 25,
+        "gain.weight": 96,
+        "gain.bias": 2
+      }
+    },
+    "U": {
+      "96": {
+        "base.object_encoder.0.weight": 67072,
+        "base.object_encoder.0.bias": 128,
+        "base.object_encoder.1.weight": 128,
+        "base.object_encoder.1.bias": 128,
+        "base.origin.0.0.weight": 16384,
+        "base.origin.0.0.bias": 128,
+        "base.origin.0.1.weight": 128,
+        "base.origin.0.1.bias": 128,
+        "base.origin.1.weight": 256,
+        "base.origin.1.bias": 2,
+        "base.motion.0.0.weight": 52223,
+        "base.motion.0.0.bias": 128,
+        "base.motion.0.1.weight": 128,
+        "base.motion.0.1.bias": 128,
+        "base.motion.1.weight": 3072,
+        "base.motion.1.bias": 24,
+        "encoder.0.weight": 36224,
+        "encoder.0.bias": 128,
+        "encoder.1.weight": 128,
+        "encoder.1.bias": 128,
+        "mean.weight": 512,
+        "mean.bias": 4,
+        "factor.weight": 1280,
+        "factor.bias": 10,
+        "mode.weight": 19776,
+        "mode.bias": 48,
+        "shift.weight": 192,
+        "response.weight": 1200,
+        "response.bias": 25,
+        "gain.weight": 96,
+        "gain.bias": 2
+      }
+    }
+  },
+  "initial_objectives": {
+    "D": [
+      [
+        0.19308389723300934,
+        0.4729372262954712
+      ],
+      [
+        7.143701553344727,
+        11.955179214477539
+      ],
+      [
+        0.9008261561393738,
+        1.0557867288589478
+      ]
+    ],
+    "F": [
+      [
+        0.19332392513751984,
+        0.47218894958496094
+      ],
+      [
+        7.143679141998291,
+        11.954804420471191
+      ],
+      [
+        0.9014793634414673,
+        1.0575613975524902
+      ]
+    ],
+    "U": [
+      [
+        0.19327028095722198,
+        0.4724939167499542
+      ],
+      [
+        7.14368200302124,
+        11.954898834228516
+      ],
+      [
+        0.9013781547546387,
+        1.0584362745285034
+      ]
+    ]
+  },
+  "seconds": 12.551558368839324,
+  "peak_allocated_mib": 1273.54052734375,
+  "peak_reserved_mib": 1778.0,
+  "checkpoints": {
+    "D": {
+      "path": "/home/ee615/upm_pnp_v1/smoke/D-96.pth",
+      "sha256": "849da9f29830f112c3702df0be8d9038392cec48dc501f46c42d896af6158e9e",
+      "bytes": 2446494
+    },
+    "F": {
+      "path": "/home/ee615/upm_pnp_v1/smoke/F-96.pth",
+      "sha256": "40529b1de296b021f061bbfb7288f68514a86ec11ffdf585a14442adb072e59e",
+      "bytes": 2446494
+    },
+    "U": {
+      "path": "/home/ee615/upm_pnp_v1/smoke/U-96.pth",
+      "sha256": "217a7a625330d8e93933b26734c9005cc44a71af56451bbd6d72799f930f8061",
+      "bytes": 2446494
+    }
+  },
+  "session_start_step": 48,
+  "sampler_skip": 12,
+  "augmentation": {
+    "resize_lim": [
+      0.4,
+      0.47
+    ],
+    "final_dim": [
+      256,
+      704
+    ],
+    "bot_pct_lim": [
+      0.0,
+      0.0
+    ],
+    "rot_lim": [
+      -5.4,
+      5.4
+    ],
+    "H": 900,
+    "W": 1600,
+    "rand_flip": true,
+    "rot3d_range": [
+      0,
+      0
+    ]
+  },
+  "real_augmented_coordinates_checked": 96,
+  "restored_at": 48
+}
