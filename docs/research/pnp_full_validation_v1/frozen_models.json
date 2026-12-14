@@ -1,0 +1,17 @@
+{
+  "A0": {
+    "path": "ckpt/sparsedrive_stage2.pth",
+    "bytes": 1033678905,
+    "sha256": "a9786bd3398907666ef436b287b465d6de8c424467413648e4614e0b884db7ad"
+  },
+  "R0": {
+    "path": "work_dirs/gdc_pnp_v1/seed0/R-20160.pth",
+    "sha256": "e4dbc79c79d14eeb11ab192f60028712d002fff7c23b876958802f333d11b089",
+    "bytes": 1715034
+  },
+  "R1": {
+    "path": "work_dirs/gdc_pnp_v1/seed1/R-20160.pth",
+    "sha256": "dc8d87e8a81ff37d11c19c0f8051b7bbfae092b8602afca7e06d144400dc295a",
+    "bytes": 1715098
+  }
+}
