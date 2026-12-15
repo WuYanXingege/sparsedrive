@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "F-M": false,
+    "F-C_I": true,
+    "absolute": false,
+    "car_EPA": false,
+    "pedestrian_EPA": false,
+    "NDS": false,
+    "mAP": false,
+    "amota": false,
+    "recovered": false,
+    "destruction": false
+  },
+  "supported": false
+}

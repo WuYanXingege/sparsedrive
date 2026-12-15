@@ -1,0 +1,28 @@
+{
+  "hardware": "RTX 5070 Ti 16 GB, i9-10900K, driver 570.133.07",
+  "system_ram": 33541427200,
+  "system_used_peak": 32935718912,
+  "gpu_system_peak_mib": 2994,
+  "torch_train_allocated_mib": 1269.61181640625,
+  "torch_inference_mib": 1274.458984375,
+  "samples": 678,
+  "sample_period_s": 30,
+  "home_start": 110311854080,
+  "work_start": 9523535872,
+  "work_min_sample": 9522831360,
+  "home_min_sample": 90091696128,
+  "work_free": 9522761728,
+  "home_free": 90090725376,
+  "experiment_bytes": 20194562048,
+  "network_data_and_weights": 0,
+  "training_seconds": 6033.943501976784,
+  "evaluation_forward_seconds": 4573.180724969134,
+  "scoring_seconds_by_job": {
+    "det": 3409.7616906226613,
+    "track": 9326.873068879824,
+    "plan": 302.8110768641345,
+    "map": 1486.3133175689727,
+    "motion_including_curve": 1903.9075529426336
+  },
+  "limits": "sampled total machine, not process RSS. Jobs overlap. Shared setup and independent diagnostics excluded."
+}

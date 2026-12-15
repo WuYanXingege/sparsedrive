@@ -69,7 +69,7 @@ class History:
         for j,(s,t0,T0,a,lab,score,ids,y,w) in enumerate(reversed(self.frames),1):
             sec=(t-t0)*1e-6
             assert scene==s and sec>0
-            if sec>6: continue
+            if sec>6 or not len(a): continue
             A=np.linalg.solve(T,T0)
             pos=a[:,:3].copy()
             pos[:,:2]+=sec*a[:,8:10]
