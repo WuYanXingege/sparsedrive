@@ -1,0 +1,12 @@
+{
+ "base":"6b25f9db25dd1cf28abc3e9c6bef5cec0c989cee",
+ "split":"SHA256(log_token).hexdigest ascending, first 9 calibration, other 40 optimization",
+ "pool":300,"threshold":0.2,"challengers":8,"donors":3,"limit_per_merged_class":1,
+ "neighbors":8,"sigma":1,"times":[0.5,1,2,3,6],"widths":[128,64,2],
+ "arms":["D","Q","U","L","J"],"conditional":"M if calibrated mean macro J>U and J>L and J accepts any",
+ "seed":[0,1,2],"updates":420,"batch_frames":48,"optimizer":"AdamW","lr":0.0003,"warmup":20,"cosine_end":0.00003,
+ "weight_decay":0.001,"clip":5,"loss":"mean frame mean action sum unweighted MSE",
+ "lambda":[0,0.5,1],"margin":[0,0.05,0.1,999],"bootstrap":{"unit":"log","draws":5000,"seed":0},
+ "primary":"J-Q","secondary":["J-U","J-L","Q-D","J-M if triggered"],
+ "gates":{"A_macro":0.001,"A_class_floor":-0.001,"B_macro":0.0005}
+}

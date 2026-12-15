@@ -1,0 +1,32 @@
+{
+  "scores": {
+    "car_EPA": 0.6548213599692663,
+    "pedestrian_EPA": 0.6540420577748672,
+    "car_min_ade_err": 0.3774822466508483,
+    "car_min_fde_err": 0.6227834441239096,
+    "car_miss_rate_err": 0.07986317945005425,
+    "pedestrian_min_ade_err": 0.43225957609325033,
+    "pedestrian_min_fde_err": 0.6065886253637957,
+    "pedestrian_miss_rate_err": 0.046548096850298766
+  },
+  "totals": [
+    [
+      44089,
+      38798,
+      6007,
+      929,
+      5078,
+      54663
+    ],
+    [
+      11301,
+      10174,
+      2371,
+      1253,
+      1118,
+      13743
+    ]
+  ],
+  "tests": true,
+  "independent_checks": 324
+}

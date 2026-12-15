@@ -1,0 +1,102 @@
+{
+  "sources": [
+    {
+      "file": "docs/research/forecast_guided_detection_v1/README.md",
+      "sha": "b5bf1b9b08b7154b5d5327964eebd7ce0f8488385434b731bc45b3eeb4e54d2a"
+    },
+    {
+      "file": "docs/research/forecast_guided_detection_v1/protocol.md",
+      "sha": "1c5345478a5b024ec3bcf726d6ed67e4919f1ec8c94784e84ad8e442be4f4c6a"
+    },
+    {
+      "file": "docs/research/forecast_guided_detection_v1/architecture.md",
+      "sha": "761324d17187e19a2ca15d77ed4ee95dc9034deaa237bb4499547c8b62829c2c"
+    },
+    {
+      "file": "docs/research/forecast_guided_detection_v1/reproduction.md",
+      "sha": "ec6b592798c8a2a09d08fe4dd67f99ab8e955db6ffd4f44109521944d1b71b26"
+    },
+    {
+      "file": "docs/research/forecast_guided_detection_v1/metrics.csv",
+      "sha": "1b4603587e62750252ba474e69384ae33ef29a6822e5963e71d7d51ef75c7133"
+    },
+    {
+      "file": "docs/research/forecast_guided_detection_v1/coverage.csv",
+      "sha": "75090b9a344330556f9577b0b5541bbe4778ea435df0f8c1d423845c73112e47"
+    },
+    {
+      "file": "docs/research/forecast_guided_detection_v1/candidate_attrition.csv",
+      "sha": "3f094578a55f772fababfea944ac955c1371e2d5b9c5d2e80a813f41b7891751"
+    },
+    {
+      "file": "docs/research/forecast_guided_detection_v1/threshold_curve.csv",
+      "sha": "ea403984847766a1347835b86c177980161dda7df5e7f7d050b784273cec98b7"
+    },
+    {
+      "file": "docs/research/forecast_guided_detection_v1/experiment_manifest.json",
+      "sha": "a2c6d3790d7e817f01f2dcb93a5a12a4088ccdf680a515399d898ce49c5f34b1"
+    },
+    {
+      "file": "docs/research/oracle_motion_state_v1/epa_bottleneck_decomposition.md",
+      "sha": "13be0d561ce1c632b39a908f36bbe82d63147f0c4f4217924d24c8dd81313da6"
+    },
+    {
+      "file": "docs/research/oracle_motion_state_v1/research_decision.md",
+      "sha": "cabfedcd62c30dd64908040810702f5fe8227b21e8de810312579061bc093769"
+    },
+    {
+      "file": "reproduction/fgd.py",
+      "sha": "2a0dfba1dc2536a2ba40ba058ff0688bceab65f6e1cd555e19b1656b40837e0d"
+    },
+    {
+      "file": "reproduction/fgd_eval.py",
+      "sha": "b8ff683c49b42be135b092216ed2d96126998a73eb962807b28ffcb8a94472d8"
+    },
+    {
+      "file": "reproduction/fgd_results.py",
+      "sha": "52341b9e7c1127e3de889cf7ba71dff4c527f7abf5b0ec058803dfca2c1d6b3e"
+    },
+    {
+      "file": "reproduction/fgd_motion.py",
+      "sha": "9d4234d3a2383e046a87fcdf18b9e02378108a779acb12ff62facf238e29371a"
+    },
+    {
+      "file": "reproduction/fgd_audit.py",
+      "sha": "a168a805276e1eb753f85041265cf023e33aebfc192eead6f019b3a4d81ba631"
+    },
+    {
+      "file": "reproduction/upm_epa.py",
+      "sha": "1d260b60c5fb440e4f7fa8660c47bc2e23515a6582f9e49a478aa131f47bda21"
+    },
+    {
+      "file": "projects/mmdet3d_plugin/datasets/nuscenes_3d_dataset.py",
+      "sha": "e313441f1fd2e79a07ff1efd11dbe2de499338d27695ac796e64aff834b54c9e"
+    },
+    {
+      "file": "projects/mmdet3d_plugin/datasets/evaluation/motion/motion_utils.py",
+      "sha": "4d86bfe2280307d221e36e6c7fd841726b0d818cdf5d220f155ab1b931ba679c"
+    },
+    {
+      "file": "projects/mmdet3d_plugin/datasets/evaluation/motion/motion_eval_uniad.py",
+      "sha": "b95320d6586d4747bb7982606a732a0114dd15f0aa86dd4a07d2bb508fcf71c3"
+    }
+  ],
+  "fields": [
+    "lag",
+    "dt",
+    "source",
+    "sep",
+    "a",
+    "ids",
+    "c",
+    "p",
+    "q",
+    "s",
+    "ix",
+    "pts",
+    "valid",
+    "delta",
+    "stats",
+    "top"
+  ]
+}
