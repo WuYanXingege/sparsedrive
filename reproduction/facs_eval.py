@@ -55,7 +55,7 @@ def report(a,y,b,z,ref,alt=None):
 def run():
     meta,chosen,acts=get(W/'policy.pkl')
     lock=read(D/'lock.json')
-    main=['A0','R0','R1','wide','order']+list(lock['policies'])
+    main=['A0','R0','R1','order']+list(lock['policies'])
     names=main+[k for k in chosen if k not in main and (not k.endswith('_fixed') or k[:-6] in main)]
     for arm in ('Q','J'):
         for i in range(3):names.append(arm+str(i)+'_set')
@@ -75,7 +75,7 @@ def run():
                 cache={}
                 for name in names:
                     key=name[:2] if name.endswith('_set') else name
-                    if key.startswith('JR'):key=key[1:]
+                    if key.startswith('JR'):key='J'+key[-1]
                     ix=chosen[key][j] if key in chosen else -1
                     R=int(name[-1]) if name.startswith(('R','JR')) else -1
                     cid=(ix,name if name in ('wide','order') else ('set' if ix>=0 and name.endswith('_set') else ''),R)
@@ -106,6 +106,7 @@ def run():
                 j+=1
         print(sc['scene'],j)
     assert j==len(meta)
+    for seed in '01':assert edits['JR'+seed]==edits['J'+seed]
     put(W/'stats.pkl',stats);put(W/'examples.pkl',examples)
     put(W/'native.pkl',(pool,trajectories,dict(edits),main,names))
     save(D/'budget.json',dict(frame_class_checks=checks,violations=0))
@@ -119,11 +120,11 @@ def score():
     archive=W/'scores.json'
     done=read(archive) if archive.exists() else {}
     for name in main+[k for k in names if k.endswith('_set') or k.startswith('JR') or k in ('dedup_fixed','raw_fixed','linear_fixed')]:
-        if name in done:continue
         start=time.time()
         changes=edits.get(name,{})
         R=int(name[-1]) if name.startswith(('R','JR')) else -1
         key=hashlib.sha256(pickle.dumps((changes,R))).hexdigest()
+        if name in done and done[name]["key"]==key:continue
         alias=next((k for k,r in done.items() if r['key']==key),None)
         if alias:metrics=done[alias]['metrics']
         else:
@@ -147,5 +148,5 @@ def score():
             assert metrics[c+'_EPA']==(total['H']-.5*total['FP'])/total['GT']
         done[name]=dict(metrics=metrics,key=key,alias=alias,seconds=time.time()-start)
         save(archive,done);print(name,metrics['car_EPA'],metrics['pedestrian_EPA'],done[name]['seconds'])
-    save(D/'native.json',done)
+    save(D/'native.json',{k:v for k,v in done.items() if k in names})
 if __name__=='__main__':(score if 'score' in sys.argv else run)()

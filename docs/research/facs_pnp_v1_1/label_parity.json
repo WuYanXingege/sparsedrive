@@ -1,0 +1,120 @@
+{
+  "train": {
+    "scores": {
+      "car_EPA": 0.6548213599692663,
+      "pedestrian_EPA": 0.6540420577748672,
+      "car_min_ade_err": 0.3774822466508483,
+      "car_min_fde_err": 0.6227834441239096,
+      "car_miss_rate_err": 0.07986317945005425,
+      "pedestrian_min_ade_err": 0.43225957609325033,
+      "pedestrian_min_fde_err": 0.6065886253637957,
+      "pedestrian_miss_rate_err": 0.046548096850298766
+    },
+    "totals": [
+      [
+        44089,
+        38798,
+        6007,
+        929,
+        5078,
+        54663
+      ],
+      [
+        11301,
+        10174,
+        2371,
+        1253,
+        1118,
+        13743
+      ]
+    ],
+    "tests": true,
+    "independent_checks": 324
+  },
+  "val": {
+    "scores": {
+      "car_EPA": 0.48151094264449545,
+      "pedestrian_EPA": 0.40295744680851064,
+      "car_min_ade_err": 0.6230158304836414,
+      "car_min_fde_err": 0.9717371172739903,
+      "car_miss_rate_err": 0.13497179940756424,
+      "pedestrian_min_ade_err": 0.7286645549524712,
+      "pedestrian_min_fde_err": 1.0739768421860196,
+      "pedestrian_miss_rate_err": 0.14905863212048068
+    },
+    "totals": [
+      [
+        49360,
+        41023,
+        12433,
+        1028,
+        11405,
+        72286
+      ],
+      [
+        14859,
+        11926,
+        4913,
+        1439,
+        3474,
+        23500
+      ]
+    ],
+    "tests": true,
+    "independent_checks": 496
+  },
+  "columns": [
+    "TP",
+    "H",
+    "FP",
+    "duplicate",
+    "nonduplicate",
+    "GT"
+  ],
+  "tests": [
+    "empty class",
+    "no future",
+    "tie",
+    "nearest failing endpoint",
+    "duplicate",
+    "nearby distinct targets"
+  ],
+  "formally_scored": [
+    "A0",
+    "R0",
+    "R1",
+    "order",
+    "raw",
+    "linear",
+    "dedup",
+    "D0",
+    "D1",
+    "D2",
+    "Q0",
+    "Q1",
+    "Q2",
+    "U0",
+    "U1",
+    "U2",
+    "L0",
+    "L1",
+    "L2",
+    "J0",
+    "J1",
+    "J2",
+    "raw_fixed",
+    "linear_fixed",
+    "dedup_fixed",
+    "Q0_set",
+    "Q1_set",
+    "Q2_set",
+    "J0_set",
+    "J1_set",
+    "J2_set",
+    "JR0",
+    "JR1",
+    "wide"
+  ],
+  "J_action_equal_JR": true,
+  "max_native_epa_difference": 0.0
+}

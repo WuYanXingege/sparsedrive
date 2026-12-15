@@ -1,0 +1,43 @@
+{
+  "gpu": "RTX 5070 Ti 16303 MiB",
+  "driver": "570.133.07",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "gpu_peak_sampled_mib": 3009,
+  "rss_max_job_tree_sampled": 9459720192,
+  "system_ram_total": 33541427200,
+  "system_min_available": 20265357312,
+  "work_start": 9522429952,
+  "work_end": 9486585856,
+  "work_min_sample": 9486659584,
+  "home_start": 90088964096,
+  "home_min_sample": 82770399232,
+  "home_end": 82921365504,
+  "asset_bytes": 7141429524,
+  "monitor_period_s": 10,
+  "wall_sample_s": 2897.820292711258,
+  "dense_linear_flops_per_action": 651264,
+  "export_seconds": {
+    "train": 688.7526220581494,
+    "val": 1280.933963178657
+  },
+  "training_seconds": 17.435219526290894,
+  "native_seconds": 438.866601228714,
+  "timing_log": [
+    "space val 1797327061",
+    "policy 1797327086",
+    "eval 1797327108",
+    "eval score 1797327172",
+    "stats 1797327596",
+    "figures 1797327596",
+    "momad 1797327598",
+    "end 1797327626",
+    "eval 1797327633",
+    "eval score 1797327697",
+    "wide 1797327737",
+    "stats 1797327815",
+    "figures 1797327815",
+    "end 1797327817"
+  ],
+  "failed_training_starts_before_update": 1
+}

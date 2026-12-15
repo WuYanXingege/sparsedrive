@@ -1,0 +1,14 @@
+{
+  "extra": 38,
+  "metrics": {
+    "car_EPA": 0.4818083722989237,
+    "pedestrian_EPA": 0.4026595744680851,
+    "car_min_ade_err": 0.6367292444268883,
+    "car_min_fde_err": 0.9860951257604932,
+    "car_miss_rate_err": 0.13768383077212157,
+    "pedestrian_min_ade_err": 0.7448530265557091,
+    "pedestrian_min_fde_err": 1.09469200056216,
+    "pedestrian_miss_rate_err": 0.15249566176811746
+  },
+  "seconds": 13.507428884506226
+}

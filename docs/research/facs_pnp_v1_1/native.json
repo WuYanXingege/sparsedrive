@@ -1,0 +1,511 @@
+{
+  "A0": {
+    "metrics": {
+      "car_EPA": 0.48151094264449545,
+      "pedestrian_EPA": 0.40295744680851064,
+      "car_min_ade_err": 0.6230158304836414,
+      "car_min_fde_err": 0.9717371172739903,
+      "car_miss_rate_err": 0.13497179940756424,
+      "pedestrian_min_ade_err": 0.7286645549524712,
+      "pedestrian_min_fde_err": 1.0739768421860196,
+      "pedestrian_miss_rate_err": 0.14905863212048068
+    },
+    "key": "8fc78a07086d7ebfff03f36177b5f135ef09a74a2255fa550b13fa8e7891e416",
+    "alias": null,
+    "seconds": 14.188758134841919
+  },
+  "R0": {
+    "metrics": {
+      "car_EPA": 0.4823409788894115,
+      "pedestrian_EPA": 0.40691489361702127,
+      "car_min_ade_err": 0.5943389306355659,
+      "car_min_fde_err": 0.9503892695549528,
+      "car_miss_rate_err": 0.13501499070576906,
+      "pedestrian_min_ade_err": 0.6995445907432016,
+      "pedestrian_min_fde_err": 1.0467447179923037,
+      "pedestrian_miss_rate_err": 0.14349937941865312
+    },
+    "key": "2056df8741256478fd1f6122e5f83b08d066358e0c46e27760ea45ee4e396fd7",
+    "alias": null,
+    "seconds": 14.338263988494873
+  },
+  "R1": {
+    "metrics": {
+      "car_EPA": 0.4822303073900894,
+      "pedestrian_EPA": 0.40695744680851065,
+      "car_min_ade_err": 0.5939144625302688,
+      "car_min_fde_err": 0.9506938197162743,
+      "car_miss_rate_err": 0.13505992438761516,
+      "pedestrian_min_ade_err": 0.6981113862382866,
+      "pedestrian_min_fde_err": 1.046559964797633,
+      "pedestrian_miss_rate_err": 0.14392518703551468
+    },
+    "key": "d499b917f812a962fbac84b080e113ee850e92bddca9634d1888dc3d4dee86e1",
+    "alias": null,
+    "seconds": 15.029092073440552
+  },
+  "order": {
+    "metrics": {
+      "car_EPA": 0.4814901917383726,
+      "pedestrian_EPA": 0.4026808510638298,
+      "car_min_ade_err": 0.6365871882556882,
+      "car_min_fde_err": 0.985895167334775,
+      "car_miss_rate_err": 0.13766431453864414,
+      "pedestrian_min_ade_err": 0.7448222032956427,
+      "pedestrian_min_fde_err": 1.0946949490142177,
+      "pedestrian_miss_rate_err": 0.15248945010192202
+    },
+    "key": "61696d7bf12305d0fb766b27f6274962c7ec6686b651c7534540ba1440041879",
+    "alias": null,
+    "seconds": 14.25292706489563
+  },
+  "raw": {
+    "metrics": {
+      "car_EPA": 0.48183604017375425,
+      "pedestrian_EPA": 0.4031914893617021,
+      "car_min_ade_err": 0.6231818165591447,
+      "car_min_fde_err": 0.9719919871005445,
+      "car_miss_rate_err": 0.13499314644020285,
+      "pedestrian_min_ade_err": 0.7287395059071308,
+      "pedestrian_min_fde_err": 1.0740511381569862,
+      "pedestrian_miss_rate_err": 0.14907080113767074
+    },
+    "key": "073b35313f70788332d64119aadf7cd53845f388218382c943b44758bf1f0f1e",
+    "alias": null,
+    "seconds": 14.106167554855347
+  },
+  "linear": {
+    "metrics": {
+      "car_EPA": 0.48151094264449545,
+      "pedestrian_EPA": 0.40295744680851064,
+      "car_min_ade_err": 0.6230158304836414,
+      "car_min_fde_err": 0.9717371172739903,
+      "car_miss_rate_err": 0.13497179940756424,
+      "pedestrian_min_ade_err": 0.7286645549524712,
+      "pedestrian_min_fde_err": 1.0739768421860196,
+      "pedestrian_miss_rate_err": 0.14905863212048068
+    },
+    "key": "8fc78a07086d7ebfff03f36177b5f135ef09a74a2255fa550b13fa8e7891e416",
+    "alias": "A0",
+    "seconds": 0.0005738735198974609
+  },
+  "dedup": {
+    "metrics": {
+      "car_EPA": 0.48151094264449545,
+      "pedestrian_EPA": 0.40295744680851064,
+      "car_min_ade_err": 0.6230158304836414,
+      "car_min_fde_err": 0.9717371172739903,
+      "car_miss_rate_err": 0.13497179940756424,
+      "pedestrian_min_ade_err": 0.7286645549524712,
+      "pedestrian_min_fde_err": 1.0739768421860196,
+      "pedestrian_miss_rate_err": 0.14905863212048068
+    },
+    "key": "8fc78a07086d7ebfff03f36177b5f135ef09a74a2255fa550b13fa8e7891e416",
+    "alias": "A0",
+    "seconds": 0.0005340576171875
+  },
+  "D0": {
+    "metrics": {
+      "car_EPA": 0.4824170655451955,
+      "pedestrian_EPA": 0.4022127659574468,
+      "car_min_ade_err": 0.6230595973524016,
+      "car_min_fde_err": 0.9717944163270363,
+      "car_miss_rate_err": 0.13498790607929997,
+      "pedestrian_min_ade_err": 0.7285711760669878,
+      "pedestrian_min_fde_err": 1.073769467886245,
+      "pedestrian_miss_rate_err": 0.14900064597466026
+    },
+    "key": "ae14ef2da7e14a14a70099f55606d2a0e55ab2018207c1b9e772fed7fc3279ed",
+    "alias": null,
+    "seconds": 14.123109817504883
+  },
+  "D1": {
+    "metrics": {
+      "car_EPA": 0.48227180920233514,
+      "pedestrian_EPA": 0.4024893617021277,
+      "car_min_ade_err": 0.6231181637171088,
+      "car_min_fde_err": 0.9719003983551138,
+      "car_miss_rate_err": 0.134993494891651,
+      "pedestrian_min_ade_err": 0.7288338168151244,
+      "pedestrian_min_fde_err": 1.074184044909103,
+      "pedestrian_miss_rate_err": 0.14909098953098768
+    },
+    "key": "4119879ca6405ecf5f6bdd15a358fe836292a5758415aaf81dfcdc91dc63be7c",
+    "alias": null,
+    "seconds": 14.165045976638794
+  },
+  "D2": {
+    "metrics": {
+      "car_EPA": 0.4821680546717207,
+      "pedestrian_EPA": 0.40174468085106385,
+      "car_min_ade_err": 0.6231465517501212,
+      "car_min_fde_err": 0.9719701131807396,
+      "car_miss_rate_err": 0.13500153657510366,
+      "pedestrian_min_ade_err": 0.7287150511225502,
+      "pedestrian_min_fde_err": 1.074021310164703,
+      "pedestrian_miss_rate_err": 0.14905778521976792
+    },
+    "key": "881c71e37f16be6fcd81cf6f38e540efb9473f7cfed049178b8c117b42cebd14",
+    "alias": null,
+    "seconds": 14.154411554336548
+  },
+  "Q0": {
+    "metrics": {
+      "car_EPA": 0.48315718119691226,
+      "pedestrian_EPA": 0.40206382978723404,
+      "car_min_ade_err": 0.6229128311314474,
+      "car_min_fde_err": 0.9714390012784431,
+      "car_miss_rate_err": 0.1349437363147693,
+      "pedestrian_min_ade_err": 0.7266127693386619,
+      "pedestrian_min_fde_err": 1.0720463779657134,
+      "pedestrian_miss_rate_err": 0.1487063334465622
+    },
+    "key": "ecad4800ceef069f58a01f1b8efaac25e582dc707f00a4564c79c64d8a9bb4b8",
+    "alias": null,
+    "seconds": 14.346475601196289
+  },
+  "Q1": {
+    "metrics": {
+      "car_EPA": 0.4828805024486069,
+      "pedestrian_EPA": 0.4022127659574468,
+      "car_min_ade_err": 0.6229196731305592,
+      "car_min_fde_err": 0.971455697048537,
+      "car_miss_rate_err": 0.134932924793038,
+      "pedestrian_min_ade_err": 0.7267047599106574,
+      "pedestrian_min_fde_err": 1.0721898970262598,
+      "pedestrian_miss_rate_err": 0.14873712872781097
+    },
+    "key": "6471962eb2564b6b98d39b6be956fbb3003cd70504b8af9f5e0e3230c2d09766",
+    "alias": null,
+    "seconds": 14.176273584365845
+  },
+  "Q2": {
+    "metrics": {
+      "car_EPA": 0.48290125335472983,
+      "pedestrian_EPA": 0.40127659574468083,
+      "car_min_ade_err": 0.6228999751374332,
+      "car_min_fde_err": 0.9714739143512398,
+      "car_miss_rate_err": 0.1349345190358929,
+      "pedestrian_min_ade_err": 0.7267002185065636,
+      "pedestrian_min_fde_err": 1.0722613274293338,
+      "pedestrian_miss_rate_err": 0.14875397584234443
+    },
+    "key": "35d93dd70f38373a7ffc351b9027d561d7fd02ca978ade3779cddafe124e3d6b",
+    "alias": null,
+    "seconds": 14.288477182388306
+  },
+  "U0": {
+    "metrics": {
+      "car_EPA": 0.4828251666989459,
+      "pedestrian_EPA": 0.4013617021276596,
+      "car_min_ade_err": 0.622384587072482,
+      "car_min_fde_err": 0.9701170901724248,
+      "car_miss_rate_err": 0.13468824004655713,
+      "pedestrian_min_ade_err": 0.7266351518714462,
+      "pedestrian_min_fde_err": 1.072038473671886,
+      "pedestrian_miss_rate_err": 0.1486932103790031
+    },
+    "key": "9d874f819030ca03658173f842dabcdd27fda2783225d57db4476395f260c2c8",
+    "alias": null,
+    "seconds": 14.126553058624268
+  },
+  "U1": {
+    "metrics": {
+      "car_EPA": 0.4827421630744543,
+      "pedestrian_EPA": 0.4016808510638298,
+      "car_min_ade_err": 0.6225524050374069,
+      "car_min_fde_err": 0.9705612253723805,
+      "car_miss_rate_err": 0.13476175988328282,
+      "pedestrian_min_ade_err": 0.7267062090250964,
+      "pedestrian_min_fde_err": 1.07217087374669,
+      "pedestrian_miss_rate_err": 0.14875493874391438
+    },
+    "key": "d84d877ef76992ac1cf16d9c04d52062e8da1772de382d94e5665c7922f3233a",
+    "alias": null,
+    "seconds": 14.119160890579224
+  },
+  "U2": {
+    "metrics": {
+      "car_EPA": 0.48266607641867026,
+      "pedestrian_EPA": 0.40193617021276595,
+      "car_min_ade_err": 0.6227318991194533,
+      "car_min_fde_err": 0.9709863008099624,
+      "car_miss_rate_err": 0.13482355634241655,
+      "pedestrian_min_ade_err": 0.7266712815042263,
+      "pedestrian_min_fde_err": 1.0722035780425598,
+      "pedestrian_miss_rate_err": 0.1487181167203649
+    },
+    "key": "555cb4502c750caf3d2f0d5a005560a81c8c957b8ffa164a2428a0c2fa950b41",
+    "alias": null,
+    "seconds": 14.155513286590576
+  },
+  "L0": {
+    "metrics": {
+      "car_EPA": 0.4849970948731428,
+      "pedestrian_EPA": 0.40193617021276595,
+      "car_min_ade_err": 0.6224789989835078,
+      "car_min_fde_err": 0.9702006095048277,
+      "car_miss_rate_err": 0.134734802988108,
+      "pedestrian_min_ade_err": 0.7270068093126784,
+      "pedestrian_min_fde_err": 1.072715308968935,
+      "pedestrian_miss_rate_err": 0.14889647992111013
+    },
+    "key": "0b1d27a98cfe70245f4fb668f997e7398a43bc6042bb35de5b18b03339cdce3e",
+    "alias": null,
+    "seconds": 14.060633659362793
+  },
+  "L1": {
+    "metrics": {
+      "car_EPA": 0.48505243062280384,
+      "pedestrian_EPA": 0.40180851063829787,
+      "car_min_ade_err": 0.6224461965662568,
+      "car_min_fde_err": 0.9701943458178547,
+      "car_miss_rate_err": 0.13470279408082664,
+      "pedestrian_min_ade_err": 0.7270380320480262,
+      "pedestrian_min_fde_err": 1.0727247057408913,
+      "pedestrian_miss_rate_err": 0.1488768232443187
+    },
+    "key": "5c12a5c811c421f1f2d77548f62de784882e3def3854537fc86649b0ef63332a",
+    "alias": null,
+    "seconds": 14.165590286254883
+  },
+  "L2": {
+    "metrics": {
+      "car_EPA": 0.4849002573112359,
+      "pedestrian_EPA": 0.40182978723404256,
+      "car_min_ade_err": 0.6225761561227473,
+      "car_min_fde_err": 0.9705182684672451,
+      "car_miss_rate_err": 0.13478129766677988,
+      "pedestrian_min_ade_err": 0.7270718962880055,
+      "pedestrian_min_fde_err": 1.0727524732871587,
+      "pedestrian_miss_rate_err": 0.14888972450294602
+    },
+    "key": "288c15777ad768c849c1b3b7ba65df9d951fee741e17a6f3a684091659c0ff1b",
+    "alias": null,
+    "seconds": 14.102878093719482
+  },
+  "J0": {
+    "metrics": {
+      "car_EPA": 0.4851700190908336,
+      "pedestrian_EPA": 0.40202127659574466,
+      "car_min_ade_err": 0.6225798115635361,
+      "car_min_fde_err": 0.9704646247767241,
+      "car_miss_rate_err": 0.13473611044441985,
+      "pedestrian_min_ade_err": 0.7269383142616022,
+      "pedestrian_min_fde_err": 1.0725512106583923,
+      "pedestrian_miss_rate_err": 0.1488264817608132
+    },
+    "key": "1d492e9ed6f096f9f41e9b87ff8417413a1f2f170d1cb042135c9e14ce47caec",
+    "alias": null,
+    "seconds": 14.12602162361145
+  },
+  "J1": {
+    "metrics": {
+      "car_EPA": 0.48550203358880006,
+      "pedestrian_EPA": 0.4013829787234043,
+      "car_min_ade_err": 0.6224646214103298,
+      "car_min_fde_err": 0.9701797077456363,
+      "car_miss_rate_err": 0.1347260620107814,
+      "pedestrian_min_ade_err": 0.7266662427930967,
+      "pedestrian_min_fde_err": 1.0721649363254695,
+      "pedestrian_miss_rate_err": 0.14874827981633873
+    },
+    "key": "48e0aaca869178cbc3b8ee232f9784f1f997ce135af86fbaf14b3e9ef34437ca",
+    "alias": null,
+    "seconds": 14.145423889160156
+  },
+  "J2": {
+    "metrics": {
+      "car_EPA": 0.4847757518744985,
+      "pedestrian_EPA": 0.4012553191489362,
+      "car_min_ade_err": 0.6226776150921336,
+      "car_min_fde_err": 0.9707217103119832,
+      "car_miss_rate_err": 0.13477687716895254,
+      "pedestrian_min_ade_err": 0.7271424917680936,
+      "pedestrian_min_fde_err": 1.0729233787675403,
+      "pedestrian_miss_rate_err": 0.14894259992364767
+    },
+    "key": "d673fb29e7fd253eeca90025e8fd7e5ec5420306e2c8f2ecbad6d8c22f01aa8a",
+    "alias": null,
+    "seconds": 14.109033823013306
+  },
+  "raw_fixed": {
+    "metrics": {
+      "car_EPA": 0.48183604017375425,
+      "pedestrian_EPA": 0.4031914893617021,
+      "car_min_ade_err": 0.6231818165591447,
+      "car_min_fde_err": 0.9719919871005445,
+      "car_miss_rate_err": 0.13499314644020285,
+      "pedestrian_min_ade_err": 0.7287395059071308,
+      "pedestrian_min_fde_err": 1.0740511381569862,
+      "pedestrian_miss_rate_err": 0.14907080113767074
+    },
+    "key": "073b35313f70788332d64119aadf7cd53845f388218382c943b44758bf1f0f1e",
+    "alias": "raw",
+    "seconds": 0.0011191368103027344
+  },
+  "linear_fixed": {
+    "metrics": {
+      "car_EPA": 0.4841463077221039,
+      "pedestrian_EPA": 0.3902127659574468,
+      "car_min_ade_err": 0.623126779534828,
+      "car_min_fde_err": 0.9718776900970003,
+      "car_miss_rate_err": 0.13498201490677672,
+      "pedestrian_min_ade_err": 0.7245722557476916,
+      "pedestrian_min_fde_err": 1.0703518824457323,
+      "pedestrian_miss_rate_err": 0.14810657960715234
+    },
+    "key": "4b771344914caf2284795d1d42c17a575eaa5490eac3431335acb3451c808501",
+    "alias": null,
+    "seconds": 14.084356307983398
+  },
+  "dedup_fixed": {
+    "metrics": {
+      "car_EPA": 0.4830188418227596,
+      "pedestrian_EPA": 0.38874468085106384,
+      "car_min_ade_err": 0.6232420609265543,
+      "car_min_fde_err": 0.9720378066494128,
+      "car_miss_rate_err": 0.13500372265695038,
+      "pedestrian_min_ade_err": 0.7245797533098062,
+      "pedestrian_min_fde_err": 1.0701274419759899,
+      "pedestrian_miss_rate_err": 0.14812234873438962
+    },
+    "key": "1373068e482041d5fab3b3b337da78084bcc1f1f1cdd2f5d48ade57cd023e602",
+    "alias": null,
+    "seconds": 14.056208372116089
+  },
+  "Q0_set": {
+    "metrics": {
+      "car_EPA": 0.48313643029078934,
+      "pedestrian_EPA": 0.40206382978723404,
+      "car_min_ade_err": 0.6229130445250959,
+      "car_min_fde_err": 0.9714341410108306,
+      "car_miss_rate_err": 0.13494626216725836,
+      "pedestrian_min_ade_err": 0.726591414295807,
+      "pedestrian_min_fde_err": 1.072021503080974,
+      "pedestrian_miss_rate_err": 0.14869762343653423
+    },
+    "key": "863b5f135599d80765187c445aed493bb544b321e61e1a64d35272b2476864aa",
+    "alias": null,
+    "seconds": 14.159412145614624
+  },
+  "Q1_set": {
+    "metrics": {
+      "car_EPA": 0.4828805024486069,
+      "pedestrian_EPA": 0.4022127659574468,
+      "car_min_ade_err": 0.6229172343885626,
+      "car_min_fde_err": 0.9714458152138453,
+      "car_miss_rate_err": 0.13493661199909754,
+      "pedestrian_min_ade_err": 0.7266575271743564,
+      "pedestrian_min_fde_err": 1.0721044629834764,
+      "pedestrian_miss_rate_err": 0.1487286051908151
+    },
+    "key": "d595f54b71928c88b4f5f9e642eb07dbfcf30357a583281bb102431302845cde",
+    "alias": null,
+    "seconds": 14.174318313598633
+  },
+  "Q2_set": {
+    "metrics": {
+      "car_EPA": 0.48290125335472983,
+      "pedestrian_EPA": 0.40127659574468083,
+      "car_min_ade_err": 0.6228992289548322,
+      "car_min_fde_err": 0.971458877414613,
+      "car_miss_rate_err": 0.13493878488049635,
+      "pedestrian_min_ade_err": 0.726683096948105,
+      "pedestrian_min_fde_err": 1.0721922871964291,
+      "pedestrian_miss_rate_err": 0.14874269367089246
+    },
+    "key": "e54e880c4a5b5b0536eb696c5b89cf51049613679a7aba0cc2820060c236e46d",
+    "alias": null,
+    "seconds": 14.17078185081482
+  },
+  "J0_set": {
+    "metrics": {
+      "car_EPA": 0.4851492681847107,
+      "pedestrian_EPA": 0.40197872340425533,
+      "car_min_ade_err": 0.6225648961970589,
+      "car_min_fde_err": 0.9705287721001608,
+      "car_miss_rate_err": 0.13475761989424576,
+      "pedestrian_min_ade_err": 0.726788069280845,
+      "pedestrian_min_fde_err": 1.072311917454696,
+      "pedestrian_miss_rate_err": 0.14878690580384105
+    },
+    "key": "906c06a84e64c7b071b17765d9db1ea05c0445fa919b74f789511b5390afe220",
+    "alias": null,
+    "seconds": 14.145588636398315
+  },
+  "J1_set": {
+    "metrics": {
+      "car_EPA": 0.48550203358880006,
+      "pedestrian_EPA": 0.4012978723404255,
+      "car_min_ade_err": 0.6225502757243482,
+      "car_min_fde_err": 0.9704002583286251,
+      "car_miss_rate_err": 0.13477835463174961,
+      "pedestrian_min_ade_err": 0.7267201808266494,
+      "pedestrian_min_fde_err": 1.072191120587271,
+      "pedestrian_miss_rate_err": 0.14879229314095285
+    },
+    "key": "17426138e05a8c6b7f3003fabd481672f848be77b7ad98828a2df1110af8f880",
+    "alias": null,
+    "seconds": 14.218464136123657
+  },
+  "J2_set": {
+    "metrics": {
+      "car_EPA": 0.4847757518744985,
+      "pedestrian_EPA": 0.40117021276595743,
+      "car_min_ade_err": 0.6226611207443646,
+      "car_min_fde_err": 0.9707039192773798,
+      "car_miss_rate_err": 0.13478098988038092,
+      "pedestrian_min_ade_err": 0.726982347247348,
+      "pedestrian_min_fde_err": 1.072716962326246,
+      "pedestrian_miss_rate_err": 0.14891924976103432
+    },
+    "key": "d64fc0638ccc0488877747443cb5681d614998acf1f3e9f8a97ed776856e8063",
+    "alias": null,
+    "seconds": 14.180705547332764
+  },
+  "JR0": {
+    "metrics": {
+      "car_EPA": 0.486069225022826,
+      "pedestrian_EPA": 0.40593617021276596,
+      "car_min_ade_err": 0.5938676975497006,
+      "car_min_fde_err": 0.9490955796173652,
+      "car_miss_rate_err": 0.134780953438923,
+      "pedestrian_min_ade_err": 0.6979403390857026,
+      "pedestrian_min_fde_err": 1.04538628289136,
+      "pedestrian_miss_rate_err": 0.14324237136483842
+    },
+    "key": "99eb1155545ef3d58e1b5d439817c5aa79b79675b3d045ab8a8c44cd383cc6e5",
+    "alias": null,
+    "seconds": 13.7246413230896
+  },
+  "JR1": {
+    "metrics": {
+      "car_EPA": 0.4863597377085466,
+      "pedestrian_EPA": 0.4054255319148936,
+      "car_min_ade_err": 0.5933071168131342,
+      "car_min_fde_err": 0.9490905145719373,
+      "car_miss_rate_err": 0.1347994054539997,
+      "pedestrian_min_ade_err": 0.6962373189872261,
+      "pedestrian_min_fde_err": 1.0448112402050809,
+      "pedestrian_miss_rate_err": 0.14358379262970067
+    },
+    "key": "e67b25305d210ff8619c437dbfd34594dfb1012585de4431f445eb784f851c84",
+    "alias": null,
+    "seconds": 14.162657499313354
+  },
+  "wide": {
+    "extra": 38,
+    "metrics": {
+      "car_EPA": 0.4818083722989237,
+      "pedestrian_EPA": 0.4026595744680851,
+      "car_min_ade_err": 0.6367292444268883,
+      "car_min_fde_err": 0.9860951257604932,
+      "car_miss_rate_err": 0.13768383077212157,
+      "pedestrian_min_ade_err": 0.7448530265557091,
+      "pedestrian_min_fde_err": 1.09469200056216,
+      "pedestrian_miss_rate_err": 0.15249566176811746
+    },
+    "seconds": 13.507428884506226
+  }
+}

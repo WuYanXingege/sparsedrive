@@ -1,0 +1,104 @@
+[
+  {
+    "cls": "car",
+    "outcome": "gain",
+    "token": "fd8420396768425eabec9bdddf7e64b6",
+    "scene": "scene-0003",
+    "model": "J0",
+    "pair": [
+      18,
+      14
+    ],
+    "score": [
+      0.1792474240064621,
+      0.20940963923931122
+    ],
+    "add": 1,
+    "loss": 0
+  },
+  {
+    "cls": "pedestrian",
+    "outcome": "flat",
+    "token": "b10f0cd792b64d16a1a5e8349b20504c",
+    "scene": "scene-0003",
+    "model": "J1",
+    "pair": [
+      27,
+      15
+    ],
+    "score": [
+      0.16010315716266632,
+      0.21926012635231018
+    ],
+    "add": 0,
+    "loss": 0
+  },
+  {
+    "cls": "car",
+    "outcome": "flat",
+    "token": "f286cdaef36648cba3b6a24d2178dc8a",
+    "scene": "scene-0003",
+    "model": "J1",
+    "pair": [
+      21,
+      19
+    ],
+    "score": [
+      0.19308044016361237,
+      0.2053268998861313
+    ],
+    "add": 1,
+    "loss": 1
+  },
+  {
+    "cls": "car",
+    "outcome": "loss",
+    "token": "f286cdaef36648cba3b6a24d2178dc8a",
+    "scene": "scene-0003",
+    "model": "J2",
+    "pair": [
+      24,
+      19
+    ],
+    "score": [
+      0.18414098024368286,
+      0.2053268998861313
+    ],
+    "add": 0,
+    "loss": 1
+  },
+  {
+    "cls": "pedestrian",
+    "outcome": "loss",
+    "token": "5e4e25f87ec84942ac459a55fe064330",
+    "scene": "scene-0003",
+    "model": "J0",
+    "pair": [
+      28,
+      24
+    ],
+    "score": [
+      0.18142685294151306,
+      0.20045627653598785
+    ],
+    "add": 0,
+    "loss": 1
+  },
+  {
+    "cls": "pedestrian",
+    "outcome": "gain",
+    "token": "c1ab33c3994041ceae32b0fe1b51e611",
+    "scene": "scene-0003",
+    "model": "J2",
+    "pair": [
+      42,
+      21
+    ],
+    "score": [
+      0.14080198109149933,
+      0.21015504002571106
+    ],
+    "add": 1,
+    "loss": 0
+  }
+]

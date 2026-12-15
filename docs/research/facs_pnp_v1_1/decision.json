@@ -1,0 +1,33 @@
+{
+  "gates": {
+    "A": {
+      "K": true,
+      "output": true,
+      "FP": true,
+      "macro": true,
+      "floor": false
+    },
+    "B": {
+      "primary": false,
+      "effect": true,
+      "permutation": false
+    },
+    "C": {
+      "U": true,
+      "L": false,
+      "shuffle": false
+    },
+    "D": {
+      "dedup": true,
+      "order": true,
+      "path": true
+    }
+  },
+  "passed": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": true
+  },
+  "M": false
+}
