@@ -1,0 +1,30 @@
+{
+  "errors": {
+    "A0_car": 0.0,
+    "A0_pedestrian": 0.0,
+    "B10_car": 0.0,
+    "B10_pedestrian": 0.0,
+    "B11_car": 0.0,
+    "B11_pedestrian": 0.0,
+    "B12_car": 0.0,
+    "B12_pedestrian": 0.0,
+    "B20_car": 0.0,
+    "B20_pedestrian": 0.0,
+    "B21_car": 0.0,
+    "B21_pedestrian": 0.0,
+    "B22_car": 0.0,
+    "B22_pedestrian": 0.0,
+    "P40_car": 0.0,
+    "P40_pedestrian": 0.0,
+    "P41_car": 0.0,
+    "P41_pedestrian": 0.0,
+    "P42_car": 0.0,
+    "P42_pedestrian": 0.0
+  },
+  "integer_equal": true,
+  "old_anchors": true,
+  "filter_partition": true,
+  "pass_actions": 200949,
+  "strict_checks": 902850,
+  "fast_vs_full_P4": true
+}
