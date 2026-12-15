@@ -1,0 +1,1 @@
+{"base":"be62d35458482406ec08d97b309ceee9546a7a07","arms":["A","N","H","E","G","S0","S1","S2","Norm0","Norm1","Norm2","Rnd0","Rnd1","Rnd2","High","Matched"],"random":[0,1,2],"bootstrap":[5000,20261215],"threshold":0.2,"single_per_log_class":32,"norm_control":"always","split":"facs_pnp_v1_1/split_manifest.json","gates":"protocol.md section 9","training":0}
