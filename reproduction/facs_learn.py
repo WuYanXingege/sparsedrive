@@ -122,7 +122,7 @@ def train():
             k=arm+str(seed)
             torch.manual_seed(seed)
             model=Head().cuda()
-            init=hashlib.sha256(b''.join(t.cpu().numpy().tobytes() for t in model.parameters())).hexdigest()
+            init=hashlib.sha256(b''.join(t.detach().cpu().numpy().tobytes() for t in model.parameters())).hexdigest()
             opt=torch.optim.AdamW(model.parameters(),lr=.0003,weight_decay=.001)
             x,e=view(v,arm)
             target=tensor(y[:,[0 if arm=='D' else 1,2]].astype('f'))
