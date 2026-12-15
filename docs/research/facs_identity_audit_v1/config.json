@@ -1,0 +1,5 @@
+{
+"base":"c75381024532295df3fc1695df111e5fa1f607f2","seeds":[0,1,2],"threshold":0.2,"radius":2,"ambiguous_gap":0.25,"sensitivity_radius":1,
+"primary":"P4-B2 pedestrian EPA","controls":200,"seed":0,"strata":"donor range floor/15, effective retained neighbors <2m capped at 2","rewire_attempts":100,
+"draws":5000,"logs":18,"retain":0.8,"priority":[1,5,2,3,4],"training":0,"backbone":0
+}
