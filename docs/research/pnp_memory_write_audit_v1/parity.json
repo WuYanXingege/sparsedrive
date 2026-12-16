@@ -1,0 +1,418 @@
+{
+  "A_car": {
+    "independent": [
+      35234,
+      5423,
+      49798
+    ],
+    "native": [
+      35234,
+      5423,
+      49798
+    ],
+    "ok": true
+  },
+  "A_pedestrian": {
+    "independent": [
+      8568,
+      2099,
+      11658
+    ],
+    "native": [
+      8568,
+      2099,
+      11658
+    ],
+    "ok": true
+  },
+  "N_car": {
+    "independent": [
+      35234,
+      5423,
+      49798
+    ],
+    "native": [
+      35234,
+      5423,
+      49798
+    ],
+    "ok": true
+  },
+  "N_pedestrian": {
+    "independent": [
+      8568,
+      2099,
+      11658
+    ],
+    "native": [
+      8568,
+      2099,
+      11658
+    ],
+    "ok": true
+  },
+  "H_car": {
+    "independent": [
+      35244,
+      5572,
+      49798
+    ],
+    "native": [
+      35244,
+      5572,
+      49798
+    ],
+    "ok": true
+  },
+  "H_pedestrian": {
+    "independent": [
+      8593,
+      2223,
+      11658
+    ],
+    "native": [
+      8593,
+      2223,
+      11658
+    ],
+    "ok": true
+  },
+  "E_car": {
+    "independent": [
+      35204,
+      5428,
+      49798
+    ],
+    "native": [
+      35204,
+      5428,
+      49798
+    ],
+    "ok": true
+  },
+  "E_pedestrian": {
+    "independent": [
+      8571,
+      2118,
+      11658
+    ],
+    "native": [
+      8571,
+      2118,
+      11658
+    ],
+    "ok": true
+  },
+  "G_car": {
+    "independent": [
+      35240,
+      5431,
+      49798
+    ],
+    "native": [
+      35240,
+      5431,
+      49798
+    ],
+    "ok": true
+  },
+  "G_pedestrian": {
+    "independent": [
+      8570,
+      2119,
+      11658
+    ],
+    "native": [
+      8570,
+      2119,
+      11658
+    ],
+    "ok": true
+  },
+  "S0_car": {
+    "independent": [
+      35094,
+      5323,
+      49798
+    ],
+    "native": [
+      35094,
+      5323,
+      49798
+    ],
+    "ok": true
+  },
+  "S0_pedestrian": {
+    "independent": [
+      8568,
+      2105,
+      11658
+    ],
+    "native": [
+      8568,
+      2105,
+      11658
+    ],
+    "ok": true
+  },
+  "S1_car": {
+    "independent": [
+      35129,
+      5328,
+      49798
+    ],
+    "native": [
+      35129,
+      5328,
+      49798
+    ],
+    "ok": true
+  },
+  "S1_pedestrian": {
+    "independent": [
+      8557,
+      2101,
+      11658
+    ],
+    "native": [
+      8557,
+      2101,
+      11658
+    ],
+    "ok": true
+  },
+  "S2_car": {
+    "independent": [
+      35135,
+      5323,
+      49798
+    ],
+    "native": [
+      35135,
+      5323,
+      49798
+    ],
+    "ok": true
+  },
+  "S2_pedestrian": {
+    "independent": [
+      8576,
+      2114,
+      11658
+    ],
+    "native": [
+      8576,
+      2114,
+      11658
+    ],
+    "ok": true
+  },
+  "Norm0_car": {
+    "independent": [
+      35076,
+      5311,
+      49798
+    ],
+    "native": [
+      35076,
+      5311,
+      49798
+    ],
+    "ok": true
+  },
+  "Norm0_pedestrian": {
+    "independent": [
+      8569,
+      2093,
+      11658
+    ],
+    "native": [
+      8569,
+      2093,
+      11658
+    ],
+    "ok": true
+  },
+  "Norm1_car": {
+    "independent": [
+      35112,
+      5309,
+      49798
+    ],
+    "native": [
+      35112,
+      5309,
+      49798
+    ],
+    "ok": true
+  },
+  "Norm1_pedestrian": {
+    "independent": [
+      8555,
+      2108,
+      11658
+    ],
+    "native": [
+      8555,
+      2108,
+      11658
+    ],
+    "ok": true
+  },
+  "Norm2_car": {
+    "independent": [
+      35122,
+      5340,
+      49798
+    ],
+    "native": [
+      35122,
+      5340,
+      49798
+    ],
+    "ok": true
+  },
+  "Norm2_pedestrian": {
+    "independent": [
+      8574,
+      2113,
+      11658
+    ],
+    "native": [
+      8574,
+      2113,
+      11658
+    ],
+    "ok": true
+  },
+  "Rnd0_car": {
+    "independent": [
+      35239,
+      5412,
+      49798
+    ],
+    "native": [
+      35239,
+      5412,
+      49798
+    ],
+    "ok": true
+  },
+  "Rnd0_pedestrian": {
+    "independent": [
+      8571,
+      2094,
+      11658
+    ],
+    "native": [
+      8571,
+      2094,
+      11658
+    ],
+    "ok": true
+  },
+  "Rnd1_car": {
+    "independent": [
+      35224,
+      5435,
+      49798
+    ],
+    "native": [
+      35224,
+      5435,
+      49798
+    ],
+    "ok": true
+  },
+  "Rnd1_pedestrian": {
+    "independent": [
+      8570,
+      2097,
+      11658
+    ],
+    "native": [
+      8570,
+      2097,
+      11658
+    ],
+    "ok": true
+  },
+  "Rnd2_car": {
+    "independent": [
+      35227,
+      5435,
+      49798
+    ],
+    "native": [
+      35227,
+      5435,
+      49798
+    ],
+    "ok": true
+  },
+  "Rnd2_pedestrian": {
+    "independent": [
+      8573,
+      2104,
+      11658
+    ],
+    "native": [
+      8573,
+      2104,
+      11658
+    ],
+    "ok": true
+  },
+  "High_car": {
+    "independent": [
+      35287,
+      5512,
+      49798
+    ],
+    "native": [
+      35287,
+      5512,
+      49798
+    ],
+    "ok": true
+  },
+  "High_pedestrian": {
+    "independent": [
+      8568,
+      2152,
+      11658
+    ],
+    "native": [
+      8568,
+      2152,
+      11658
+    ],
+    "ok": true
+  },
+  "Matched_car": {
+    "independent": [
+      35233,
+      5436,
+      49798
+    ],
+    "native": [
+      35233,
+      5436,
+      49798
+    ],
+    "ok": true
+  },
+  "Matched_pedestrian": {
+    "independent": [
+      8575,
+      2130,
+      11658
+    ],
+    "native": [
+      8575,
+      2130,
+      11658
+    ],
+    "ok": true
+  }
+}

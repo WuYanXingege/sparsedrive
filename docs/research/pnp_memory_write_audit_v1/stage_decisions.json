@@ -1,0 +1,16 @@
+{
+  "decision": "INSUFFICIENT_IDENTIFIABLE_SUPPORT",
+  "D": {
+    "K1": true,
+    "K2": true,
+    "K3": false,
+    "K4": false,
+    "K5": false,
+    "stable": 21,
+    "on": 6,
+    "off": 15
+  },
+  "C": "NOT_TRIGGERED",
+  "rollout": "NOT_TRIGGERED",
+  "training": 0
+}

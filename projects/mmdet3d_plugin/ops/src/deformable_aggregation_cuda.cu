@@ -146,9 +146,13 @@ __global__ void deformable_aggregation_kernel(
     int num_pts,
     int num_groups
 ) {
-    int64_t idx = static_cast<int64_t>(blockIdx.x) * blockDim.x + threadIdx.x;
-    if (idx >= num_kernels) return;
-
+    // Audit only: one writer per output channel, fixed reduction order.
+    const int64_t out = static_cast<int64_t>(blockIdx.x)*blockDim.x + threadIdx.x;
+    if(out >= (int64_t)batch_size*num_anchors*num_embeds) return;
+    const int n=num_pts*num_cams*num_scale;
+    float sum=0;
+    for(int k=0;k<n;++k){
+    int64_t idx=(out/num_embeds*n+k)*num_embeds+out%num_embeds;
     const float weight = *(weights + idx / (num_embeds / num_groups));
     const int channel_index = idx % num_embeds;
     idx /= num_embeds;
@@ -169,9 +173,9 @@ __global__ void deformable_aggregation_kernel(
     const int loc_offset = ((anchor_index * num_pts + pts_index) * num_cams + cam_index) << 1;
 
     const float loc_w = sample_location[loc_offset];
-    if (loc_w <= 0 || loc_w >= 1) return;
+    if (loc_w <= 0 || loc_w >= 1) continue;
     const float loc_h = sample_location[loc_offset + 1];
-    if (loc_h <= 0 || loc_h >= 1) return;
+    if (loc_h <= 0 || loc_h >= 1) continue;
     
     int cam_scale_index = cam_index * num_scale + scale_index;
     const int value_offset = (batch_index * num_feat + scale_start_index[cam_scale_index]) * num_embeds + channel_index;
@@ -183,10 +187,9 @@ __global__ void deformable_aggregation_kernel(
     const float h_im = loc_h * h - 0.5;
     const float w_im = loc_w * w - 0.5;
 
-    atomicAdd(
-        output + anchor_index * num_embeds + channel_index,
-        bilinear_sampling(mc_ms_feat, h, w, num_embeds, h_im, w_im, value_offset) * weight
-    );
+    sum += __fmul_rn(bilinear_sampling(mc_ms_feat,h,w,num_embeds,h_im,w_im,value_offset),weight);
+    }
+    output[out]=sum;
 }
 
 
@@ -282,7 +285,7 @@ void deformable_aggregation(
     int num_groups
 ) {
     const int64_t num_kernels = static_cast<int64_t>(batch_size) * num_pts * num_embeds * num_anchors * num_cams * num_scale;
-    const int64_t num_blocks = (num_kernels + 127) / 128;
+    const int64_t num_blocks = ((int64_t)batch_size*num_anchors*num_embeds + 127) / 128;
     TORCH_CHECK(
         num_blocks <= static_cast<int64_t>(std::numeric_limits<unsigned int>::max()),
         "deformable aggregation launch grid is too large: ", num_blocks

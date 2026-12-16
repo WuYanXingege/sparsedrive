@@ -1,0 +1,7 @@
+arm,cls,n,unassigned,both_missing,common,missing,det-1_pred-1,det1_pred1,det-1_pred1,dhit,dtp,dfp,dduplicate,dother,dpath,others_plus,others_minus,endpoint_fail,local_0,det1_pred-1
+E,car,1280,1250,10,13,7,10,2,1,2,2,-3,-2,-1,4,0,1,0,23,
+E,pedestrian,1259,1244,7,8,,3,3,1,1,1,2,2,0,-1,0,0,2,15,1
+E,all,2539,2494,17,21,7,13,5,2,3,3,-1,0,-1,3,0,1,2,38,1
+H,car,1280,1250,10,13,7,9,2,2,0,3,-1,-3,2,3,0,1,0,23,
+H,pedestrian,1259,1244,7,8,,3,2,1,2,2,1,-1,2,-1,0,0,2,15,2
+H,all,2539,2494,17,21,7,12,4,3,2,5,0,-4,4,2,0,1,2,38,2
