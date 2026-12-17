@@ -1,0 +1,45 @@
+{
+  "prereg": "8f29b637ce603c46dfb6e34a097dd898671b0b59",
+  "files": {
+    "docs/research/pnp_expanded_training_v1/dataset_manifest.json": [
+      11806559,
+      "f9426964c717975d180ffcfbcf2fb8e8031b23e39fa799b6daca3c7cbc6be41e"
+    ],
+    "docs/research/facs_pnp_v1_1/split_manifest.json": [
+      62681,
+      "b020d22675ff856ec3a06d2e8e37c0b911c6c64d2a5bee5e632fd8486e1a2ce0"
+    ],
+    "docs/research/pnp_dynamic_motion_v1/protocol.md": [
+      43859,
+      "1bc9c8cd79ccdf1ebb13cbf6a9a2e7c400cb41092c73fcfa2e1a977f0671b888"
+    ],
+    "docs/research/pnp_dynamic_motion_v1/folds_D.csv": [
+      1550,
+      "cdd0bd00c22026f34ed65c45dcea3ea31e22c86daa4a662db935e4d7483c94b7"
+    ],
+    "docs/research/pnp_dynamic_motion_v1/config.json": [
+      535,
+      "4b80d1cc4d553aa51d98f8e97e86a51d01599c1273a6e4cc77033421e0e5ddd3"
+    ],
+    "../reproduction_assets/pnp_expanded_training_v1/infos/nuscenes_infos_train.pkl": [
+      112915364,
+      "c869c82ac45a1d18d9be0fccba97ea4250b758be38c4a684e167b37e90a4bf1f"
+    ],
+    "docs/research/pnp_full_validation_v1/resolved_config.py": [
+      29334,
+      "cb9772bb133246dbb2b1479dfce398b654960091e2cd4e9d343572b6abb3ab75"
+    ],
+    "docs/research/pnp_full_validation_v1/frozen_models.json": [
+      511,
+      "5a79d80a304d3142261d26c88a117f14083ad9738f23397eca49094d2522e567"
+    ],
+    "ckpt/sparsedrive_stage2.pth": [
+      1033678905,
+      "a9786bd3398907666ef436b287b465d6de8c424467413648e4614e0b884db7ad"
+    ],
+    "/home/ee615/pnp_dynamic_motion_v1/lib/deformable_aggregation_ext.cpython-310-x86_64-linux-gnu.so": [
+      466488,
+      "f8c47f5f047e132b2428d59d142d2a89d90b49f762defb284197e23503450981"
+    ]
+  }
+}

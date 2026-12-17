@@ -1,0 +1,7 @@
+{
+  "label_erasure": "scene-0002",
+  "heads": 6,
+  "rows": 12000,
+  "reference_R_max_error": 1.9073486328125e-06,
+  "loss_empty": true
+}

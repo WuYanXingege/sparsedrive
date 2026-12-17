@@ -1,0 +1,18 @@
+{
+  "recovery": {
+    "scene": "scene-0392",
+    "selected_hash": "195bd98ca9d0cd025d550a98830dd6aefc521b241619fb264bc5d347db4e643f"
+  },
+  "loss": {
+    "scene": "scene-0654",
+    "selected_hash": "033efc35a2d0954ca9aec84075fd33f803834ba1e301ba072207ece4f1ec24ac"
+  },
+  "geometry tie": {
+    "scene": "scene-1106",
+    "selected_hash": "03a28bb424c8a3b51431a64f3ff3386f3ece8877e7c9467ff7a7818c6fe7a1cc"
+  },
+  "short history": {
+    "scene": "scene-0403",
+    "selected_hash": "00a48ded1c4cf6db07967cdac8d1abf6df797b28b6133454b0c152f53af20485"
+  }
+}

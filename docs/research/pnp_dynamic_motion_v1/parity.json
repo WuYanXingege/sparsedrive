@@ -1,0 +1,17 @@
+{
+  "initial_state": [
+    "4aaf22f582e9d978d1c53be36ce154991ca76ca0d6d00cfa14dcfc41bfaf99bf",
+    "78614e48d70b19d3c37d63b1359a874f547c327eee18e57cdb47a0ca26a4189c"
+  ],
+  "A0_checks": 79,
+  "failed_check_frames": 1,
+  "export_frames": 3594,
+  "identical_FM_I0": 89,
+  "I0_max_error": 0,
+  "I0_flips": 0,
+  "native_integer_checks": 30,
+  "seed0_heads": 30,
+  "other_seeds": "NOT_TRIGGERED",
+  "C": "NOT_TRIGGERED",
+  "planning": "PLANNING_NOT_EVALUATED"
+}

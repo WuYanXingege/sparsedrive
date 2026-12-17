@@ -1,0 +1,63 @@
+{
+  "sample_interval": 10,
+  "device_MiB": 3000,
+  "RSS": 7822692352,
+  "home_min": 58878763008,
+  "work_min": 9364385792,
+  "ram_min": 21091901440,
+  "work_end": 9364381696,
+  "home_end": 58882793472,
+  "directory_bytes": 15739827802,
+  "allocated": 1371826688,
+  "reserved": 1897922560,
+  "elapsed": {
+    "smoke.log": [
+      "0:06.29"
+    ],
+    "replicate.log": [
+      "0:00.16"
+    ],
+    "decide.log": [
+      "0:05.80"
+    ],
+    "support.log": [
+      "0:39.12"
+    ],
+    "checks.log": [
+      "0:03.25"
+    ],
+    "report.log": [
+      "0:02.00",
+      "0:07.55"
+    ],
+    "internal.log": [
+      "0:00.18"
+    ],
+    "export.log": [
+      "14:33.09"
+    ],
+    "monitor.log": [],
+    "historical.log": [
+      "0:08.86"
+    ],
+    "fit.log": [
+      "1:39.49"
+    ],
+    "baseline.log": [
+      "1:13.75"
+    ],
+    "verify.log": [
+      "0:28.66"
+    ],
+    "oof.log": [
+      "1:14.46"
+    ],
+    "score.log": [
+      "3:08.51"
+    ],
+    "check.log": [
+      "0:48.25",
+      "0:35.53"
+    ]
+  }
+}
