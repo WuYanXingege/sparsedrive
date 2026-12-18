@@ -1,0 +1,9 @@
+{
+  "status": "COMPLETE",
+  "n": 1193,
+  "logs": 40,
+  "bootstrap": 5000,
+  "training": 0,
+  "scope": "D strict dynamic vehicles only",
+  "model_evaluation": "no new model, no native scores"
+}
