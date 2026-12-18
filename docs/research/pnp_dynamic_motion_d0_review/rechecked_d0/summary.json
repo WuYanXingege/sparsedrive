@@ -1,0 +1,54 @@
+{
+  "commit": "d77c26def76280d2f3aea060241245de40aa4c33",
+  "source_sha256": {
+    "protocol.md": "1bc9c8cd79ccdf1ebb13cbf6a9a2e7c400cb41092c73fcfa2e1a977f0671b888",
+    "strict.csv": "ec65e89e22dad07e5ac18fee9a761ac9b49c7714870f4dec2fdb6dfbdf1b1882",
+    "paired_ci.csv": "c70d743a3408c245417b6331753bf0d65fba0ae990bf30b1346094bd79a2c60c",
+    "per_log.csv": "01d2018b37063398a8f76b12e261f165c1978f9bf516fff33ea1297154f00e6f",
+    "native_metrics.csv": "59b8a906c1da0e949baaf9aaff58bdfb6fce5befacba5ccbb8a59e3e3ddd19af",
+    "support.csv": "0aa03a9c9d9d94b2983a51cac6aadac5029a19c91fbae218770fe504e02a3cc8",
+    "export.json": "175a86168040899590caad50890916f2f145b70c1f1d10b69878d73fce659a06"
+  },
+  "bootstrap_comparisons_reproduced": 18,
+  "n": 1193,
+  "logs_nonempty": 33,
+  "FM_less_misses_than_GM_logs": 4,
+  "FM_more_misses_than_GM_logs": 6,
+  "equal_net_logs": 23,
+  "GM_to_FM_restored": 10,
+  "GM_to_FM_lost": 10,
+  "oracle_fixed_GM_FM_whole_paths_miss": 747,
+  "oracle_MR": 0.6261525565800503,
+  "oracle_gain_over_GM_pp": 0.8382229673093042,
+  "net_required_for_one_pp": 12,
+  "A0_miss": 743,
+  "macro_epa_change_FM_minus_A0": 0.0005565631488492631,
+  "native": {
+    "car": {
+      "hit_change": -30,
+      "gt": 49798
+    },
+    "pedestrian": {
+      "hit_change": 20,
+      "gt": 11658
+    }
+  },
+  "by_model_miss_change_bin_1_5_to_2": {
+    "A0": 0,
+    "R": 20,
+    "R-Free": 25,
+    "GS": 26,
+    "GM": 25,
+    "FS": 22,
+    "FM": 22
+  },
+  "restored_from_A0_ge2_5": {
+    "A0": 0,
+    "R": 0,
+    "R-Free": 0,
+    "GS": 0,
+    "GM": 0,
+    "FS": 0,
+    "FM": 0
+  }
+}
