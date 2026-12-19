@@ -1,0 +1,281 @@
+{
+  "reported_summary_only": {
+    "source": "user report only, rounded; ex post illustration; no confidence intervals",
+    "arms": {
+      "B": {
+        "recovered": 33,
+        "lost": 43,
+        "MR": 0.6311818943839062,
+        "flip_count": 76,
+        "recovery_fraction_of_flips": 0.4342105263157895
+      },
+      "C": {
+        "recovered": 40,
+        "lost": 64,
+        "MR": 0.6429170159262364,
+        "flip_count": 104,
+        "recovery_fraction_of_flips": 0.38461538461538464
+      },
+      "D": {
+        "recovered": 19,
+        "lost": 28,
+        "MR": 0.6303436714165969,
+        "flip_count": 47,
+        "recovery_fraction_of_flips": 0.40425531914893614
+      },
+      "F": {
+        "recovered": 24,
+        "lost": 37,
+        "MR": 0.633696563285834,
+        "flip_count": 61,
+        "recovery_fraction_of_flips": 0.39344262295081966
+      }
+    },
+    "mix": {
+      "risk": {
+        "q": 0.5165644171779141,
+        "expected_recovery": 20.662576687116566,
+        "expected_loss": 33.060122699386504,
+        "expected_risk_m": 0.05473,
+        "expected_MR": 0.6331915725165715,
+        "benefit_F_pp": -0.050499076926241566
+      },
+      "flips": {
+        "q": 0.5865384615384616,
+        "expected_recovery": 23.461538461538463,
+        "expected_loss": 37.53846153846154,
+        "expected_risk_m": 0.062143750000000005,
+        "expected_MR": 0.6345992649429364,
+        "benefit_F_pp": 0.09027016571023275
+      },
+      "recovered": {
+        "q": 0.6,
+        "expected_recovery": 24.0,
+        "expected_loss": 38.4,
+        "expected_risk_m": 0.06357,
+        "expected_MR": 0.634870075440067,
+        "benefit_F_pp": 0.11735121542330249
+      },
+      "lost": {
+        "q": 0.578125,
+        "expected_recovery": 23.125,
+        "expected_loss": 37.0,
+        "expected_risk_m": 0.06125234375,
+        "expected_MR": 0.6344300083822296,
+        "benefit_F_pp": 0.07334450963956413
+      }
+    }
+  },
+  "historical": {
+    "pin": "acd78a57898bd015c994b99d23c92de6d2450dc0",
+    "cohort": "Dynamic Motion V1 A0, historic D only, not Scene Coverage V1",
+    "slots_01": {
+      "n": 223,
+      "miss": 183,
+      "MR": 0.820627802690583,
+      "nonempty_logs": 30,
+      "share_of_all_misses": 0.24629878869448182
+    },
+    "slots_23": {
+      "n": 970,
+      "miss": 560,
+      "MR": 0.5773195876288659,
+      "nonempty_logs": 29,
+      "share_of_all_misses": 0.7537012113055181
+    },
+    "gap_pp_observation_weighted": {
+      "point": 24.330821506171706,
+      "bootstrap_valid": 5000,
+      "bootstrap_total": 5000,
+      "percentile95": [
+        14.518793756507343,
+        33.27928921684075
+      ],
+      "loo_valid": 40,
+      "loo_range": [
+        21.617445054945062,
+        27.069845330239062
+      ]
+    },
+    "logs_with_both_groups": 26,
+    "median_within_log_gap_pp": 9.289321789321791,
+    "previous_GM_minus_FM_ratio_check": {
+      "point": 0.0,
+      "bootstrap_valid": 5000,
+      "bootstrap_total": 5000,
+      "percentile95": [
+        -0.008553408064151797,
+        0.008665579551305425
+      ],
+      "loo_valid": 40,
+      "loo_range": [
+        -0.002577319587628866,
+        0.001710863986313088
+      ]
+    },
+    "caution": "Queue length does not identify occlusion or an effect of missing history."
+  },
+  "paired_scene_d0": {
+    "source": "provided per-log counts, descriptive only",
+    "total_counts": {
+      "n": 1193.0,
+      "miss_a0": 743.0,
+      "recover_c": 40.0,
+      "lost_c": 64.0,
+      "recover_f": 24.0,
+      "lost_f": 37.0,
+      "sum_risk_c": 126.39293799422437,
+      "sum_risk_f": 65.2889261030131
+    },
+    "matched_reference": {
+      "risk": {
+        "q": {
+          "point": 0.5165551741980753,
+          "bootstrap_valid": 5000,
+          "bootstrap_total": 5000,
+          "percentile95": [
+            0.39647471215572894,
+            0.6260689498488455
+          ],
+          "loo_valid": 40,
+          "loo_range": [
+            0.4711496179401216,
+            0.5418354816451655
+          ]
+        },
+        "benefit_F_pp": {
+          "point": -0.050517671353411064,
+          "bootstrap_valid": 5000,
+          "bootstrap_total": 5000,
+          "percentile95": [
+            -1.338143744864349,
+            0.985534486984158
+          ],
+          "loo_valid": 40,
+          "loo_range": [
+            -0.29648357158555155,
+            0.45428947962009214
+          ]
+        }
+      },
+      "flips": {
+        "q": {
+          "point": 0.5865384615384616,
+          "bootstrap_valid": 5000,
+          "bootstrap_total": 5000,
+          "percentile95": [
+            0.4563064213932891,
+            0.723687343358396
+          ],
+          "loo_valid": 40,
+          "loo_range": [
+            0.5517241379310345,
+            0.6304347826086957
+          ]
+        },
+        "benefit_F_pp": {
+          "point": 0.09027016571023275,
+          "bootstrap_valid": 5000,
+          "bootstrap_total": 5000,
+          "percentile95": [
+            -1.1254171881012063,
+            1.112639213847755
+          ],
+          "loo_valid": 40,
+          "loo_range": [
+            -0.17828923376149744,
+            0.527277629647383
+          ]
+        }
+      },
+      "recovered": {
+        "q": {
+          "point": 0.6,
+          "bootstrap_valid": 4999,
+          "bootstrap_total": 5000,
+          "percentile95": [
+            0.42857142857142855,
+            0.8064516129032258
+          ],
+          "loo_valid": 40,
+          "loo_range": [
+            0.5588235294117647,
+            0.6666666666666666
+          ]
+        },
+        "benefit_F_pp": {
+          "point": 0.11735121542330249,
+          "bootstrap_valid": 4999,
+          "bootstrap_total": 5000,
+          "percentile95": [
+            -1.7420106507762492,
+            1.392329988698704
+          ],
+          "loo_valid": 40,
+          "loo_range": [
+            -0.2412148456773203,
+            0.6035941286752938
+          ]
+        }
+      },
+      "lost": {
+        "q": {
+          "point": 0.578125,
+          "bootstrap_valid": 5000,
+          "bootstrap_total": 5000,
+          "percentile95": [
+            0.38461538461538464,
+            0.7592651195499296
+          ],
+          "loo_valid": 40,
+          "loo_range": [
+            0.4897959183673469,
+            0.6181818181818182
+          ]
+        },
+        "benefit_F_pp": {
+          "point": 0.07334450963956413,
+          "bootstrap_valid": 5000,
+          "bootstrap_total": 5000,
+          "percentile95": [
+            -0.8618877289616016,
+            0.9649036582845406
+          ],
+          "loo_valid": 40,
+          "loo_range": [
+            -0.14140180608670505,
+            0.4680934059114523
+          ]
+        }
+      }
+    },
+    "risk_reduction_m": {
+      "point": 0.051218786161954126,
+      "bootstrap_valid": 5000,
+      "bootstrap_total": 5000,
+      "percentile95": [
+        0.03934234189646709,
+        0.06437643680699594
+      ],
+      "loo_valid": 40,
+      "loo_range": [
+        0.04736583863175093,
+        0.053644876186786976
+      ]
+    },
+    "raw_C_minus_F_pp": {
+      "point": 0.9220452640402346,
+      "bootstrap_valid": 5000,
+      "bootstrap_total": 5000,
+      "percentile95": [
+        -0.28978594479636455,
+        2.0526136721160335
+      ],
+      "loo_valid": 40,
+      "loo_range": [
+        0.5888125613346418,
+        1.1393514460999123
+      ]
+    }
+  }
+}

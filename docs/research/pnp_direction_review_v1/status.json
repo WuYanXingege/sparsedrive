@@ -1,0 +1,65 @@
+{
+  "decision": "HOLD_FOR_ONE_CHECK",
+  "SparseDrive_role": "OBSERVATION_SOURCE",
+  "prior": "SYSTEM_GUARD_FAILED",
+  "review": "2026-12-18/19",
+  "scope": "D_dev historical tables + signed lightweight cohort, dev, E and ordered oof0. cal membership only. S1/H1/val historical summaries. Web and static repo files.",
+  "verified": {
+    "fixed_history_tables": 3,
+    "streams": 2,
+    "scenes_each": 89,
+    "frames_each": 3594,
+    "paired_D0": 19107,
+    "fast": 1193,
+    "folds": 5,
+    "heads": 20,
+    "seed_count": 1,
+    "bootstrap": 5000,
+    "worktrees_unchanged": 7,
+    "papers_and_background_rows": 24,
+    "baseline_rows": 12
+  },
+  "training": 0,
+  "inference": 0,
+  "probe_fit": 0,
+  "checkpoint_load": 0,
+  "git_writes": 0,
+  "uploads": 0,
+  "one_check": "not executed",
+  "exceptions": [
+    "parallel review quota interrupted; continued serially",
+    "E index vs instance token and old decimal count parsing resolved, see reproduce.md",
+    "2612.02303 direct access failed; search abstract only"
+  ],
+  "unknown": [
+    "true occlusion, per-slot poses, clean replacement effect",
+    "joint k",
+    "new independent logs",
+    "external weights and runtime",
+    "EBJD JMDNet RSJG primary sources"
+  ],
+  "resources": {
+    "cpu_threads_limit": 4,
+    "analysis_observed_rss_kib_max": 319416,
+    "gpu_free_start_MiB": 15011,
+    "ram_available_start_bytes": 27401342976,
+    "disk_free_end_bytes": {
+      ".": 9277009920,
+      "/home": 37279940608
+    },
+    "output_under_MiB": 2
+  },
+  "commands": [
+    "export GIT_OPTIONAL_LOCKS=0 PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1",
+    "py=../SceneCoverage/.venv/bin/python",
+    "sha256sum -c SHA256SUMS",
+    "bash scripts/archive.sh >check_inputs.log",
+    "\"$py\" -B scripts/review_checks.py --archive historical --self-test >historical_check.json",
+    "\"$py\" -B scripts/ledger.py >/dev/null",
+    "\"$py\" -B scripts/review.py >analysis.log",
+    "\"$py\" -B scripts/review_checks.py --archive historical --per-log scene_d0.csv >paired.json",
+    "bash scripts/state.sh >after.txt",
+    "cmp before.txt after.txt",
+    "\"$py\" -B scripts/verify.py"
+  ]
+}

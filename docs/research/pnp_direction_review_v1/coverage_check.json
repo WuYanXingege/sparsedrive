@@ -1,0 +1,440 @@
+{
+  "source": "provided per-log counts, descriptive only",
+  "total_counts": {
+    "n": 1193.0,
+    "miss_a0": 743.0,
+    "recover_c": 40.0,
+    "lost_c": 64.0,
+    "recover_f": 24.0,
+    "lost_f": 37.0,
+    "sum_risk_c": 126.39293799422437,
+    "sum_risk_f": 65.2889261030131
+  },
+  "matched_reference": {
+    "risk": {
+      "q": {
+        "point": 0.5165551741980753,
+        "bootstrap_valid": 5000,
+        "bootstrap_total": 5000,
+        "percentile95": [
+          0.39647471215572894,
+          0.6260689498488455
+        ],
+        "loo_valid": 40,
+        "loo_range": [
+          0.4711496179401216,
+          0.5418354816451655
+        ]
+      },
+      "benefit_F_pp": {
+        "point": -0.050517671353411064,
+        "bootstrap_valid": 5000,
+        "bootstrap_total": 5000,
+        "percentile95": [
+          -1.338143744864349,
+          0.985534486984158
+        ],
+        "loo_valid": 40,
+        "loo_range": [
+          -0.29648357158555155,
+          0.45428947962009214
+        ]
+      },
+      "expected_miss": 755.3973241807538,
+      "expected_MR_pct": 63.31913865722999,
+      "expected_Risk": 0.05472667737050553,
+      "stable": true
+    },
+    "flips": {
+      "q": {
+        "point": 0.5865384615384616,
+        "bootstrap_valid": 5000,
+        "bootstrap_total": 5000,
+        "percentile95": [
+          0.4563064213932891,
+          0.723687343358396
+        ],
+        "loo_valid": 40,
+        "loo_range": [
+          0.5517241379310345,
+          0.6304347826086957
+        ]
+      },
+      "benefit_F_pp": {
+        "point": 0.09027016571023275,
+        "bootstrap_valid": 5000,
+        "bootstrap_total": 5000,
+        "percentile95": [
+          -1.1254171881012063,
+          1.112639213847755
+        ],
+        "loo_valid": 40,
+        "loo_range": [
+          -0.17828923376149744,
+          0.527277629647383
+        ]
+      },
+      "expected_miss": 757.0769230769231,
+      "expected_MR_pct": 63.45992649429364,
+      "expected_Risk": 0.062141089187308075,
+      "stable": true
+    },
+    "recovered": {
+      "q": {
+        "point": 0.6,
+        "bootstrap_valid": 4999,
+        "bootstrap_total": 5000,
+        "percentile95": [
+          0.42857142857142855,
+          0.8064516129032258
+        ],
+        "loo_valid": 40,
+        "loo_range": [
+          0.5588235294117647,
+          0.6666666666666666
+        ]
+      },
+      "benefit_F_pp": {
+        "point": 0.11735121542330249,
+        "bootstrap_valid": 4999,
+        "bootstrap_total": 5000,
+        "percentile95": [
+          -1.7420106507762492,
+          1.392329988698704
+        ],
+        "loo_valid": 40,
+        "loo_range": [
+          -0.2412148456773203,
+          0.6035941286752938
+        ]
+      },
+      "expected_miss": 757.4,
+      "expected_MR_pct": 63.48700754400671,
+      "expected_Risk": 0.0635672781194758,
+      "stable": true
+    },
+    "lost": {
+      "q": {
+        "point": 0.578125,
+        "bootstrap_valid": 5000,
+        "bootstrap_total": 5000,
+        "percentile95": [
+          0.38461538461538464,
+          0.7592651195499296
+        ],
+        "loo_valid": 40,
+        "loo_range": [
+          0.4897959183673469,
+          0.6181818181818182
+        ]
+      },
+      "benefit_F_pp": {
+        "point": 0.07334450963956413,
+        "bootstrap_valid": 5000,
+        "bootstrap_total": 5000,
+        "percentile95": [
+          -0.8618877289616016,
+          0.9649036582845406
+        ],
+        "loo_valid": 40,
+        "loo_range": [
+          -0.14140180608670505,
+          0.4680934059114523
+        ]
+      },
+      "expected_miss": 756.875,
+      "expected_MR_pct": 63.443000838222964,
+      "expected_Risk": 0.061249721104703246,
+      "stable": true
+    }
+  },
+  "risk_reduction_m": {
+    "point": 0.051218786161954126,
+    "bootstrap_valid": 5000,
+    "bootstrap_total": 5000,
+    "percentile95": [
+      0.03934234189646709,
+      0.06437643680699594
+    ],
+    "loo_valid": 40,
+    "loo_range": [
+      0.04736583863175093,
+      0.053644876186786976
+    ]
+  },
+  "raw_C_minus_F_pp": {
+    "point": 0.9220452640402346,
+    "bootstrap_valid": 5000,
+    "bootstrap_total": 5000,
+    "percentile95": [
+      -0.28978594479636455,
+      2.0526136721160335
+    ],
+    "loo_valid": 40,
+    "loo_range": [
+      0.5888125613346418,
+      1.1393514460999123
+    ]
+  },
+  "original_ratio_or_m": {
+    "Delta": {
+      "point": -0.003352891869237151,
+      "bootstrap_valid": 5000,
+      "bootstrap_total": 5000,
+      "percentile95": [
+        -0.011849429998719055,
+        0.004285867565910532
+      ],
+      "loo_valid": 40,
+      "loo_range": [
+        -0.005459508644221955,
+        -0.0017108639863130382
+      ]
+    },
+    "A": {
+      "point": -0.010896898575020963,
+      "bootstrap_valid": 5000,
+      "bootstrap_total": 5000,
+      "percentile95": [
+        -0.041348061844862165,
+        0.008503582283977481
+      ],
+      "loo_valid": 40,
+      "loo_range": [
+        -0.01491146318732528,
+        0.0
+      ]
+    },
+    "G": {
+      "point": 0.009220452640402388,
+      "bootstrap_valid": 5000,
+      "bootstrap_total": 5000,
+      "percentile95": [
+        -0.002897859447963607,
+        0.020526136721160375
+      ],
+      "loo_valid": 40,
+      "loo_range": [
+        0.0058881256133463955,
+        0.011393514460999121
+      ]
+    },
+    "Pg": {
+      "point": 0.05121878616195414,
+      "bootstrap_valid": 5000,
+      "bootstrap_total": 5000,
+      "percentile95": [
+        0.0393423418964671,
+        0.06437643680699595
+      ],
+      "loo_valid": 40,
+      "loo_range": [
+        0.04736583863175094,
+        0.05364487618678698
+      ]
+    },
+    "M": {
+      "point": -0.002347024308466006,
+      "bootstrap_valid": 5000,
+      "bootstrap_total": 5000,
+      "percentile95": [
+        -0.011943677878556828,
+        0.004162311489426051
+      ],
+      "loo_valid": 40,
+      "loo_range": [
+        -0.003925417075564264,
+        0.00017376194613383245
+      ]
+    },
+    "V": {
+      "point": 0.00419111483654655,
+      "bootstrap_valid": 5000,
+      "bootstrap_total": 5000,
+      "percentile95": [
+        -0.00684931506849307,
+        0.011801336846536921
+      ],
+      "loo_valid": 40,
+      "loo_range": [
+        0.002795899347623476,
+        0.007819287576020906
+      ]
+    },
+    "ade_A0": {
+      "point": 0.02930523432976931,
+      "bootstrap_valid": 5000,
+      "bootstrap_total": 5000,
+      "percentile95": [
+        0.0013585669257058816,
+        0.07174716662914628
+      ],
+      "loo_valid": 40,
+      "loo_range": [
+        0.015300126586173447,
+        0.03545669236510486
+      ]
+    },
+    "fde_A0": {
+      "point": 0.021842678701867683,
+      "bootstrap_valid": 5000,
+      "bootstrap_total": 5000,
+      "percentile95": [
+        -0.014748793680188728,
+        0.07438328051728918
+      ],
+      "loo_valid": 40,
+      "loo_range": [
+        0.007478889745087975,
+        0.027748561503073733
+      ]
+    },
+    "MR_pedestrian": {
+      "point": 0.0025096965548710927,
+      "bootstrap_valid": 5000,
+      "bootstrap_total": 5000,
+      "percentile95": [
+        -0.0019170010453574264,
+        0.006161806658221124
+      ],
+      "loo_valid": 40,
+      "loo_range": [
+        0.0002882675122513693,
+        0.003009956008335263
+      ]
+    },
+    "J": {
+      "point": 0.0083822296730931,
+      "bootstrap_valid": 5000,
+      "bootstrap_total": 5000,
+      "percentile95": [
+        -0.004314437360166515,
+        0.020778285907858914
+      ],
+      "loo_valid": 40,
+      "loo_range": [
+        0.004906771344455274,
+        0.010496183206106902
+      ]
+    }
+  },
+  "arms": {
+    "B": {
+      "both_miss": 710,
+      "keep": 407,
+      "lost": 43,
+      "recover": 33,
+      "miss": 753,
+      "MR": 0.6311818943839062,
+      "risk": 0.08766983274297228
+    },
+    "C": {
+      "both_miss": 703,
+      "keep": 386,
+      "recover": 40,
+      "lost": 64,
+      "miss": 767,
+      "MR": 0.6429170159262364,
+      "risk": 0.10594546353245966
+    },
+    "D": {
+      "both_miss": 724,
+      "keep": 422,
+      "lost": 28,
+      "recover": 19,
+      "miss": 752,
+      "MR": 0.6303436714165969,
+      "risk": 0.044004280667883554
+    },
+    "F": {
+      "both_miss": 719,
+      "keep": 413,
+      "lost": 37,
+      "recover": 24,
+      "miss": 756,
+      "MR": 0.633696563285834,
+      "risk": 0.05472667737050553
+    }
+  },
+  "C_rows_F_cols": {
+    "keep": {
+      "keep": 385,
+      "lost": 1
+    },
+    "lost": {
+      "keep": 28,
+      "lost": 36
+    },
+    "both_miss": {
+      "both_miss": 700,
+      "recover": 3
+    },
+    "recover": {
+      "both_miss": 19,
+      "recover": 21
+    }
+  },
+  "scope": "D0 only, 19107 full paired forecasts, 1193 fast cars. Post hoc fleet-level expectations. No perturbation equivalence or deployment interpretation.",
+  "roles": {
+    "train": [
+      40,
+      89,
+      3594
+    ],
+    "cal": [
+      9,
+      11,
+      440
+    ],
+    "val": [
+      18,
+      150,
+      6019
+    ]
+  },
+  "largest_A": "89a56a5dc3aa4e56a2e57b52de738da5",
+  "native": {
+    "car": {
+      "gt": 49798,
+      "tp": 40038,
+      "hit": 35234,
+      "fp": 5423,
+      "duplicate": 794,
+      "other": 4629,
+      "output": 45461,
+      "full": 23403,
+      "path": 16668,
+      "gt_unmatched": 9760
+    },
+    "pedestrian": {
+      "gt": 11658,
+      "tp": 9566,
+      "hit": 8568,
+      "fp": 2099,
+      "duplicate": 1102,
+      "other": 997,
+      "output": 11665,
+      "full": 5004,
+      "path": 3818,
+      "gt_unmatched": 2092
+    },
+    "A0": 0.6490052097314806,
+    "B": 0.6496923002107446,
+    "C": 0.6491711847826103,
+    "D": 0.649696020852017,
+    "F": 0.6497389098552766
+  },
+  "limitations": [
+    "post hoc uniform whole-set adoption, not coordinate mixing",
+    "not equal perturbation",
+    "fixed stream only; no retraining uncertainty",
+    "invalid numerator ratio or zero denominator excluded, not clipped"
+  ],
+  "bootstrap": {
+    "unit": "log_token",
+    "draws": 5000,
+    "seed": 20261217,
+    "logs": 40,
+    "empty": 7
+  }
+}
