@@ -1,0 +1,39 @@
+{
+  "status": "HEADROOM_ONLY",
+  "n_train": 0,
+  "model_load": 0,
+  "forward": 0,
+  "downloads": 0,
+  "git_writes": 0,
+  "pushes": 0,
+  "other_splits": 0,
+  "cohort": "D_dev",
+  "logs": 40,
+  "scenes": 89,
+  "frames": 3594,
+  "pairs": 829,
+  "main_logs": 30,
+  "unique_GT_pairs": 351,
+  "gap_pp": 2.6537997587454787,
+  "joint_pp": [
+    1.2959154506520922,
+    5.104852424840898
+  ],
+  "scope": "development only",
+  "prior": "e7f9a4001d15da455cd74ed94a0fdc653e1df450",
+  "checks": {
+    "count": {
+      "policies": 16510,
+      "evaluated": 4511
+    },
+    "legacy": {
+      "all": 9001,
+      "post": 8443,
+      "short": 4617,
+      "kept": 1878
+    },
+    "max_distance_error": 0,
+    "permutations": 720,
+    "passed": true
+  }
+}

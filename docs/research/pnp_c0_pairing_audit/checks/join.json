@@ -1,0 +1,13 @@
+{
+  "unique_ids": 1846,
+  "nodes": {
+    "nodes": 50032,
+    "unmatched": 7978,
+    "paired": 19107,
+    "first": 267,
+    "zero": 27
+  },
+  "kept": 4511,
+  "excluded": 11999,
+  "pairs_sha": "ae89180a068e17d48c23bf03da6ba5466a66a04379b969df7b03c7df659d03dd"
+}

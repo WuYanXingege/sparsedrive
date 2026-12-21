@@ -1,0 +1,15 @@
+{
+  "count": {
+    "policies": 16510,
+    "evaluated": 4511
+  },
+  "legacy": {
+    "all": 9001,
+    "post": 8443,
+    "short": 4617,
+    "kept": 1878
+  },
+  "max_distance_error": 0,
+  "permutations": 720,
+  "passed": true
+}

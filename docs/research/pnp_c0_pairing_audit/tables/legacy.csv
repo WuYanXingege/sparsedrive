@@ -1,0 +1,5 @@
+stage,count,logs,windows,members,unpaired,partial_or_zero,full,marginal_miss,eligible_groups,missing_proxy
+all,9001,39,3126,41026,6617,18863,15546,1281,3621,4617
+after_boundary,8443,39,2908,38639,6249,18347,14043,1105,3269,4617
+incomplete,4617,39,2263,25059,4748,11231,9080,660,1878,4617
+incomplete_evaluable,1878,34,1129,12454,1776,2213,8465,582,1878,1878

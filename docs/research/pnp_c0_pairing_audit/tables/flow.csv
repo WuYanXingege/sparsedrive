@@ -1,0 +1,10 @@
+stage,unit,n,logs,frames,GT_pairs,runs
+all_ids,threshold_detection,81327,40,3593,,
+nodes,car_ped,50032,40,3567,,
+edges,direct_edge,61420,39,2908,,
+chosen,pair_frame,16510,39,2908,,
+all,pair_frame,4511,36,1455,977,1411
+short,pair_frame,1682,34,877,705,920
+main,pair_frame,829,30,449,351,487
+continuous,pair_frame,2555,34,1183,477,575
+unseen,pair_frame,372,33,329,359,372
