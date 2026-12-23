@@ -1,0 +1,10 @@
+rule,group,frames,third,logs
+narrow,SAME,872,1205,35
+narrow,DISTINCT,105,128,9
+narrow,UNKNOWN,2429,2483,37
+relation,SAME,998,1374,36
+relation,DISTINCT,100,108,9
+relation,UNKNOWN,2308,2334,37
+wide,SAME,1107,1455,37
+wide,DISTINCT,93,99,9
+wide,UNKNOWN,2206,2262,37
