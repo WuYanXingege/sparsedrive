@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1580" height="992" viewBox="0 0 1580 992"><rect width="100%" height="100%" fill="#ffffff"/>
+<text x="50" y="55" font-family="Noto Sans CJK SC" font-size="35" fill="#172e43" font-weight="700" text-anchor="start">新图像如何改变一条六秒路线</text>
+<text x="1530" y="52" font-family="Noto Sans CJK SC" font-size="20" fill="#496174" font-weight="400" text-anchor="end">六相机  /  2 Hz  /  6 个运动模式</text>
+<path d="M 50,80 L 1530,80" stroke="#d0dce4" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<text x="50" y="121" font-family="Noto Sans CJK SC" font-size="23" fill="#172e43" font-weight="700" text-anchor="start">A   保留时序感知，用同一份观测更新排序与整条路线</text>
+<rect x="50" y="150" width="344" height="110" fill="#eff5fa" stroke="none" stroke-width="1.6" rx="10"/>
+<text x="70" y="189" font-family="Noto Sans CJK SC" font-size="24" fill="#275b93" font-weight="700" text-anchor="start">原生时序感知</text>
+<text x="70" y="229" font-family="Noto Sans CJK SC" font-size="19" fill="#172e43" font-weight="400" text-anchor="start">900 个目标查询、地图与身份</text>
+<rect x="455" y="150" width="321" height="110" fill="#eff5fa" stroke="none" stroke-width="1.6" rx="10"/>
+<text x="475" y="189" font-family="Noto Sans CJK SC" font-size="24" fill="#275b93" font-weight="700" text-anchor="start">当前运动提议</text>
+<text x="475" y="229" font-family="Noto Sans CJK SC" font-size="19" fill="#172e43" font-weight="400" text-anchor="start">每条含 12 个未来位置</text>
+<rect x="50" y="348" width="344" height="110" fill="#eff5fa" stroke="none" stroke-width="1.6" rx="10"/>
+<text x="70" y="387" font-family="Noto Sans CJK SC" font-size="24" fill="#275b93" font-weight="700" text-anchor="start">上帧的六种解释</text>
+<text x="70" y="427" font-family="Noto Sans CJK SC" font-size="19" fill="#172e43" font-weight="400" text-anchor="start">按经过时间推进到当前帧</text>
+<rect x="455" y="348" width="321" height="110" fill="#e4f4f1" stroke="none" stroke-width="1.6" rx="10"/>
+<text x="475" y="387" font-family="Noto Sans CJK SC" font-size="24" fill="#006f68" font-weight="700" text-anchor="start">分支获得的相对支持</text>
+<text x="475" y="427" font-family="Noto Sans CJK SC" font-size="19" fill="#172e43" font-weight="400" text-anchor="start">到达点图像与位置更新权重</text>
+<path d="M 394,205 L 455,205" stroke="#496174" stroke-width="2.5" fill="none" stroke-dasharray="none"/>
+<path d="M 455,205 L 445.2430558494279,199.92042906904368" stroke="#496174" stroke-width="2.5" fill="none" stroke-dasharray="none"/>
+<path d="M 455,205 L 445.2430558494279,210.07957093095632" stroke="#496174" stroke-width="2.5" fill="none" stroke-dasharray="none"/>
+<path d="M 394,403 L 455,403" stroke="#496174" stroke-width="2.5" fill="none" stroke-dasharray="none"/>
+<path d="M 455,403 L 445.2430558494279,397.9204290690437" stroke="#496174" stroke-width="2.5" fill="none" stroke-dasharray="none"/>
+<path d="M 455,403 L 445.2430558494279,408.0795709309563" stroke="#496174" stroke-width="2.5" fill="none" stroke-dasharray="none"/>
+<path d="M 222,260 L 222,306" stroke="#d0dce4" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M 222,306 L 600,306" stroke="#d0dce4" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M 600,306 L 600,348" stroke="#496174" stroke-width="2.5" fill="none" stroke-dasharray="none"/>
+<path d="M 600,348 L 605.0795709309563,338.2430558494279" stroke="#496174" stroke-width="2.5" fill="none" stroke-dasharray="none"/>
+<path d="M 600,348 L 594.9204290690437,338.2430558494279" stroke="#496174" stroke-width="2.5" fill="none" stroke-dasharray="none"/>
+<text x="320" y="294" font-family="Noto Sans CJK SC" font-size="17" fill="#496174" font-weight="400" text-anchor="start">沿同一身份读取相机特征</text>
+<rect x="835" y="201" width="298" height="213" fill="#e4f4f1" stroke="none" stroke-width="1.6" rx="10"/>
+<text x="855" y="247" font-family="Noto Sans CJK SC" font-size="24" fill="#006f68" font-weight="700" text-anchor="start">路线支持函数</text>
+<text x="855" y="303" font-family="DejaVu Sans" font-size="21" fill="#172e43" font-weight="400" text-anchor="start">J(y) = Σ (qₖ − πₖ) cₖ(y)</text>
+<text x="855" y="348" font-family="Noto Sans CJK SC" font-size="19" fill="#172e43" font-weight="400" text-anchor="start">只在重叠时段计算</text>
+<text x="855" y="380" font-family="Noto Sans CJK SC" font-size="19" fill="#172e43" font-weight="400" text-anchor="start">各候选的相容度变化</text>
+<path d="M 776,205 L 804,205" stroke="#496174" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M 804,205 L 804,248" stroke="#496174" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M 804,248 L 835,248" stroke="#496174" stroke-width="2.5" fill="none" stroke-dasharray="none"/>
+<path d="M 835,248 L 825.2430558494278,242.92042906904368" stroke="#496174" stroke-width="2.5" fill="none" stroke-dasharray="none"/>
+<path d="M 835,248 L 825.2430558494278,253.07957093095632" stroke="#496174" stroke-width="2.5" fill="none" stroke-dasharray="none"/>
+<path d="M 776,403 L 804,403" stroke="#496174" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M 804,403 L 804,370" stroke="#496174" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M 804,370 L 835,370" stroke="#496174" stroke-width="2.5" fill="none" stroke-dasharray="none"/>
+<path d="M 835,370 L 825.2430558494278,364.9204290690437" stroke="#496174" stroke-width="2.5" fill="none" stroke-dasharray="none"/>
+<path d="M 835,370 L 825.2430558494278,375.0795709309563" stroke="#496174" stroke-width="2.5" fill="none" stroke-dasharray="none"/>
+<rect x="1195" y="150" width="335" height="110" fill="#e4f4f1" stroke="none" stroke-width="1.6" rx="10"/>
+<text x="1215" y="189" font-family="Noto Sans CJK SC" font-size="24" fill="#006f68" font-weight="700" text-anchor="start">函数值更新模式分数</text>
+<text x="1215" y="229" font-family="Noto Sans CJK SC" font-size="19" fill="#172e43" font-weight="400" text-anchor="start">按新分数选择首选路线</text>
+<rect x="1195" y="348" width="335" height="110" fill="#e4f4f1" stroke="none" stroke-width="1.6" rx="10"/>
+<text x="1215" y="387" font-family="Noto Sans CJK SC" font-size="24" fill="#006f68" font-weight="700" text-anchor="start">梯度更新运动系数</text>
+<text x="1215" y="427" font-family="Noto Sans CJK SC" font-size="19" fill="#172e43" font-weight="400" text-anchor="start">四维子空间投影到全程</text>
+<path d="M 1133,248 L 1164,248" stroke="#006f68" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M 1164,248 L 1164,205" stroke="#006f68" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M 1164,205 L 1195,205" stroke="#006f68" stroke-width="2.5" fill="none" stroke-dasharray="none"/>
+<path d="M 1195,205 L 1185.243055849428,199.92042906904368" stroke="#006f68" stroke-width="2.5" fill="none" stroke-dasharray="none"/>
+<path d="M 1195,205 L 1185.243055849428,210.07957093095632" stroke="#006f68" stroke-width="2.5" fill="none" stroke-dasharray="none"/>
+<path d="M 1133,370 L 1164,370" stroke="#006f68" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M 1164,370 L 1164,403" stroke="#006f68" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M 1164,403 L 1195,403" stroke="#006f68" stroke-width="2.5" fill="none" stroke-dasharray="none"/>
+<path d="M 1195,403 L 1185.243055849428,397.9204290690437" stroke="#006f68" stroke-width="2.5" fill="none" stroke-dasharray="none"/>
+<path d="M 1195,403 L 1185.243055849428,408.0795709309563" stroke="#006f68" stroke-width="2.5" fill="none" stroke-dasharray="none"/>
+<text x="50" y="505" font-family="Noto Sans CJK SC" font-size="19" fill="#496174" font-weight="400" text-anchor="start">框、分数、身份和提交顺序沿用当前原生前向。更新后的路线与权重进入下一帧，场景切换时清空。</text>
+<path d="M 50,535 L 1530,535" stroke="#d0dce4" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<text x="50" y="580" font-family="Noto Sans CJK SC" font-size="23" fill="#172e43" font-weight="700" text-anchor="start">B   逐时刻测量同槽轨迹的坐标变化</text>
+<text x="1530" y="579" font-family="Noto Sans CJK SC" font-size="18" fill="#496174" font-weight="400" text-anchor="end">每个模式等权，单位为厘米</text>
+<text x="114" y="631" font-family="Noto Sans CJK SC" font-size="21" fill="#b54c26" font-weight="700" text-anchor="start">旧版   固定检测与状态，替换分支权重</text>
+<path d="M 114,855.0 L 734,855.0" stroke="#d0dce4" stroke-width="1.4" fill="none" stroke-dasharray="none"/>
+<text x="100" y="861.0" font-family="Noto Sans CJK SC" font-size="17" fill="#496174" font-weight="400" text-anchor="end">0</text>
+<path d="M 114,793.3333333333334 L 734,793.3333333333334" stroke="#d0dce4" stroke-width="1.4" fill="none" stroke-dasharray="none"/>
+<text x="100" y="799.3333333333334" font-family="Noto Sans CJK SC" font-size="17" fill="#496174" font-weight="400" text-anchor="end">3</text>
+<path d="M 114,731.6666666666666 L 734,731.6666666666666" stroke="#d0dce4" stroke-width="1.4" fill="none" stroke-dasharray="none"/>
+<text x="100" y="737.6666666666666" font-family="Noto Sans CJK SC" font-size="17" fill="#496174" font-weight="400" text-anchor="end">6</text>
+<path d="M 114,670.0 L 734,670.0" stroke="#d0dce4" stroke-width="1.4" fill="none" stroke-dasharray="none"/>
+<text x="100" y="676.0" font-family="Noto Sans CJK SC" font-size="17" fill="#496174" font-weight="400" text-anchor="end">9</text>
+<circle cx="130.0" cy="831.9859317549428" r="5" fill="#b54c26"/>
+<text x="130.0" y="886" font-family="Noto Sans CJK SC" font-size="17" fill="#496174" font-weight="400" text-anchor="middle">0.5</text>
+<path d="M 130.0,831.9859317549428 L 183.45454545454544,818.5643619589155" stroke="#b54c26" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<circle cx="183.45454545454544" cy="818.5643619589155" r="5" fill="#b54c26"/>
+<text x="183.45454545454544" y="886" font-family="Noto Sans CJK SC" font-size="17" fill="#496174" font-weight="400" text-anchor="middle">1</text>
+<path d="M 183.45454545454544,818.5643619589155 L 236.9090909090909,805.6700698995124" stroke="#b54c26" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<circle cx="236.9090909090909" cy="805.6700698995124" r="5" fill="#b54c26"/>
+<path d="M 236.9090909090909,805.6700698995124 L 290.3636363636364,788.7416721908191" stroke="#b54c26" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<circle cx="290.3636363636364" cy="788.7416721908191" r="5" fill="#b54c26"/>
+<text x="290.3636363636364" y="886" font-family="Noto Sans CJK SC" font-size="17" fill="#496174" font-weight="400" text-anchor="middle">2</text>
+<path d="M 290.3636363636364,788.7416721908191 L 343.8181818181818,774.4802115155235" stroke="#b54c26" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<circle cx="343.8181818181818" cy="774.4802115155235" r="5" fill="#b54c26"/>
+<path d="M 343.8181818181818,774.4802115155235 L 397.27272727272725,759.6873361432703" stroke="#b54c26" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<circle cx="397.27272727272725" cy="759.6873361432703" r="5" fill="#b54c26"/>
+<text x="397.27272727272725" y="886" font-family="Noto Sans CJK SC" font-size="17" fill="#496174" font-weight="400" text-anchor="middle">3</text>
+<path d="M 397.27272727272725,759.6873361432703 L 450.72727272727275,749.26963298493" stroke="#b54c26" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<circle cx="450.72727272727275" cy="749.26963298493" r="5" fill="#b54c26"/>
+<path d="M 450.72727272727275,749.26963298493 L 504.1818181818182,735.4736878739124" stroke="#b54c26" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<circle cx="504.1818181818182" cy="735.4736878739124" r="5" fill="#b54c26"/>
+<text x="504.1818181818182" y="886" font-family="Noto Sans CJK SC" font-size="17" fill="#496174" font-weight="400" text-anchor="middle">4</text>
+<path d="M 504.1818181818182,735.4736878739124 L 557.6363636363636,725.4996609459074" stroke="#b54c26" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<circle cx="557.6363636363636" cy="725.4996609459074" r="5" fill="#b54c26"/>
+<path d="M 557.6363636363636,725.4996609459074 L 611.090909090909,711.642836170608" stroke="#b54c26" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<circle cx="611.090909090909" cy="711.642836170608" r="5" fill="#b54c26"/>
+<text x="611.090909090909" y="886" font-family="Noto Sans CJK SC" font-size="17" fill="#496174" font-weight="400" text-anchor="middle">5</text>
+<path d="M 611.090909090909,711.642836170608 L 664.5454545454545,763.4386991690135" stroke="#b54c26" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<circle cx="664.5454545454545" cy="763.4386991690135" r="5" fill="#b54c26"/>
+<path d="M 664.5454545454545,763.4386991690135 L 718.0,855.0" stroke="#b54c26" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<circle cx="718.0" cy="855.0" r="5" fill="#b54c26"/>
+<text x="718.0" y="886" font-family="Noto Sans CJK SC" font-size="17" fill="#496174" font-weight="400" text-anchor="middle">6</text>
+<text x="672.0" y="838.0" font-family="Noto Sans CJK SC" font-size="19" fill="#b54c26" font-weight="700" text-anchor="end">0.000 cm</text>
+<text x="114" y="921" font-family="Noto Sans CJK SC" font-size="17" fill="#496174" font-weight="400" text-anchor="start">190,049 个框 × 6 个模式</text>
+<text x="734" y="921" font-family="Noto Sans CJK SC" font-size="17" fill="#496174" font-weight="400" text-anchor="end">未来时间（秒）</text>
+<text x="870" y="631" font-family="Noto Sans CJK SC" font-size="21" fill="#006f68" font-weight="700" text-anchor="start">修订版   曲线更新与共享原生提议</text>
+<path d="M 870,855.0 L 1490,855.0" stroke="#d0dce4" stroke-width="1.4" fill="none" stroke-dasharray="none"/>
+<text x="856" y="861.0" font-family="Noto Sans CJK SC" font-size="17" fill="#496174" font-weight="400" text-anchor="end">0</text>
+<path d="M 870,793.3333333333334 L 1490,793.3333333333334" stroke="#d0dce4" stroke-width="1.4" fill="none" stroke-dasharray="none"/>
+<text x="856" y="799.3333333333334" font-family="Noto Sans CJK SC" font-size="17" fill="#496174" font-weight="400" text-anchor="end">3</text>
+<path d="M 870,731.6666666666666 L 1490,731.6666666666666" stroke="#d0dce4" stroke-width="1.4" fill="none" stroke-dasharray="none"/>
+<text x="856" y="737.6666666666666" font-family="Noto Sans CJK SC" font-size="17" fill="#496174" font-weight="400" text-anchor="end">6</text>
+<path d="M 870,670.0 L 1490,670.0" stroke="#d0dce4" stroke-width="1.4" fill="none" stroke-dasharray="none"/>
+<text x="856" y="676.0" font-family="Noto Sans CJK SC" font-size="17" fill="#496174" font-weight="400" text-anchor="end">9</text>
+<circle cx="886.0" cy="824.8812434027227" r="5" fill="#006f68"/>
+<text x="886.0" y="886" font-family="Noto Sans CJK SC" font-size="17" fill="#496174" font-weight="400" text-anchor="middle">0.5</text>
+<path d="M 886.0,824.8812434027227 L 939.4545454545455,826.0189193931774" stroke="#006f68" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<circle cx="939.4545454545455" cy="826.0189193931774" r="5" fill="#006f68"/>
+<text x="939.4545454545455" y="886" font-family="Noto Sans CJK SC" font-size="17" fill="#496174" font-weight="400" text-anchor="middle">1</text>
+<path d="M 939.4545454545455,826.0189193931774 L 992.9090909090909,818.3674302834487" stroke="#006f68" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<circle cx="992.9090909090909" cy="818.3674302834487" r="5" fill="#006f68"/>
+<path d="M 992.9090909090909,818.3674302834487 L 1046.3636363636365,810.1459907311192" stroke="#006f68" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<circle cx="1046.3636363636365" cy="810.1459907311192" r="5" fill="#006f68"/>
+<text x="1046.3636363636365" y="886" font-family="Noto Sans CJK SC" font-size="17" fill="#496174" font-weight="400" text-anchor="middle">2</text>
+<path d="M 1046.3636363636365,810.1459907311192 L 1099.8181818181818,801.3005478926996" stroke="#006f68" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<circle cx="1099.8181818181818" cy="801.3005478926996" r="5" fill="#006f68"/>
+<path d="M 1099.8181818181818,801.3005478926996 L 1153.2727272727273,795.5552959327542" stroke="#006f68" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<circle cx="1153.2727272727273" cy="795.5552959327542" r="5" fill="#006f68"/>
+<text x="1153.2727272727273" y="886" font-family="Noto Sans CJK SC" font-size="17" fill="#496174" font-weight="400" text-anchor="middle">3</text>
+<path d="M 1153.2727272727273,795.5552959327542 L 1206.7272727272727,789.4898671109568" stroke="#006f68" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<circle cx="1206.7272727272727" cy="789.4898671109568" r="5" fill="#006f68"/>
+<path d="M 1206.7272727272727,789.4898671109568 L 1260.1818181818182,786.5701934243863" stroke="#006f68" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<circle cx="1260.1818181818182" cy="786.5701934243863" r="5" fill="#006f68"/>
+<text x="1260.1818181818182" y="886" font-family="Noto Sans CJK SC" font-size="17" fill="#496174" font-weight="400" text-anchor="middle">4</text>
+<path d="M 1260.1818181818182,786.5701934243863 L 1313.6363636363635,780.4586165851406" stroke="#006f68" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<circle cx="1313.6363636363635" cy="780.4586165851406" r="5" fill="#006f68"/>
+<path d="M 1313.6363636363635,780.4586165851406 L 1367.090909090909,773.660578118887" stroke="#006f68" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<circle cx="1367.090909090909" cy="773.660578118887" r="5" fill="#006f68"/>
+<text x="1367.090909090909" y="886" font-family="Noto Sans CJK SC" font-size="17" fill="#496174" font-weight="400" text-anchor="middle">5</text>
+<path d="M 1367.090909090909,773.660578118887 L 1420.5454545454545,758.4319345851793" stroke="#006f68" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<circle cx="1420.5454545454545" cy="758.4319345851793" r="5" fill="#006f68"/>
+<path d="M 1420.5454545454545,758.4319345851793 L 1474.0,749.9362643783029" stroke="#006f68" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<circle cx="1474.0" cy="749.9362643783029" r="5" fill="#006f68"/>
+<text x="1474.0" y="886" font-family="Noto Sans CJK SC" font-size="17" fill="#496174" font-weight="400" text-anchor="middle">6</text>
+<text x="1481.0" y="732.9362643783029" font-family="Noto Sans CJK SC" font-size="19" fill="#006f68" font-weight="700" text-anchor="end">5.111 cm</text>
+<text x="870" y="921" font-family="Noto Sans CJK SC" font-size="17" fill="#496174" font-weight="400" text-anchor="start">119,068 个框 × 6 个模式</text>
+<text x="1490" y="921" font-family="Noto Sans CJK SC" font-size="17" fill="#496174" font-weight="400" text-anchor="end">未来时间（秒）</text>
+<text x="50" y="964" font-family="Noto Sans CJK SC" font-size="18" fill="#496174" font-weight="400" text-anchor="start">两图使用相同刻度，但检测集合和比较对象各异。曲线反映输出能改变多少，预测准确性由真值误差与 EPA 另行评价。</text>
+</svg>

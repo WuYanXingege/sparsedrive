@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1470" height="1030"><rect width="100%" height="100%" fill="#fff"/>
+<text x="45" y="54" font-family="Noto Sans CJK SC" font-size="34" fill="#142f46" font-weight="700" text-anchor="start">原生权重见过的数据，决定了我们能回答什么</text>
+<text x="1425" y="52" font-family="Noto Sans CJK SC" font-size="19" fill="#4e6577" font-weight="400" text-anchor="end">六相机感知与预测    /    nuScenes</text>
+<path d="M45 79 L1425 79" stroke="#c3d3db" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<text x="45" y="120" font-family="Noto Sans CJK SC" font-size="23" fill="#142f46" font-weight="700" text-anchor="start">01   预训练相同，新增训练只覆盖 14.34% 的训练帧</text>
+<text x="50" y="169" font-family="Noto Sans CJK SC" font-size="19" fill="#4e6577" font-weight="400" text-anchor="start">官方预训练</text>
+<rect x="210" y="149" width="818" height="21" fill="#f1f4f6" rx="8"/>
+<rect x="210" y="149" width="818.0" height="21" fill="#205895" rx="8"/>
+<text x="1072" y="169" font-family="Noto Sans CJK SC" font-size="21" fill="#205895" font-weight="700" text-anchor="start">700 个场景    28,130 帧</text>
+<text x="50" y="218" font-family="Noto Sans CJK SC" font-size="19" fill="#4e6577" font-weight="400" text-anchor="start">追加训练</text>
+<rect x="210" y="198" width="818" height="21" fill="#f1f4f6" rx="8"/>
+<rect x="210" y="198" width="117.3012" height="21" fill="#00695c" rx="8"/>
+<text x="1072" y="218" font-family="Noto Sans CJK SC" font-size="21" fill="#00695c" font-weight="700" text-anchor="start">100 个场景      4,034 帧</text>
+<text x="47" y="264" font-family="Noto Sans CJK SC" font-size="19" fill="#4e6577" font-weight="400" text-anchor="start">所有组共享官方 Stage 2。验证使用另外 150 个场景的 6,019 帧，未纳入本次参数更新。</text>
+<path d="M45 295 L1425 295" stroke="#c3d3db" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<text x="45" y="337" font-family="Noto Sans CJK SC" font-size="23" fill="#142f46" font-weight="700" text-anchor="start">02   在相同速度与距离构成下，验证中的感知误差仍然更大</text>
+<text x="50" y="384" font-family="Noto Sans CJK SC" font-size="20" fill="#142f46" font-weight="700" text-anchor="start">速度误差  m/s</text>
+<circle cx="260" cy="378" r="6" fill="#20664d"/>
+<text x="273" y="384" font-family="Noto Sans CJK SC" font-size="17" fill="#4e6577" font-weight="400" text-anchor="start">训练</text>
+<circle cx="405" cy="378" r="6" fill="#ad6c1b"/>
+<text x="418" y="384" font-family="Noto Sans CJK SC" font-size="17" fill="#4e6577" font-weight="400" text-anchor="start">训练含扰动</text>
+<circle cx="550" cy="378" r="6" fill="#205895"/>
+<text x="563" y="384" font-family="Noto Sans CJK SC" font-size="17" fill="#4e6577" font-weight="400" text-anchor="start">验证</text>
+<text x="50" y="453" font-family="Noto Sans CJK SC" font-size="20" fill="#142f46" font-weight="700" text-anchor="start">汽车</text>
+<rect x="135" y="419" width="138.11391000887772" height="12" fill="#20664d" rx="8"/>
+<text x="283.1139100088777" y="431" font-family="Noto Sans CJK SC" font-size="17" fill="#20664d" font-weight="700" text-anchor="start">0.140</text>
+<rect x="135" y="441" width="142.6813632183322" height="12" fill="#ad6c1b" rx="8"/>
+<text x="287.6813632183322" y="453" font-family="Noto Sans CJK SC" font-size="17" fill="#ad6c1b" font-weight="700" text-anchor="start">0.145</text>
+<rect x="135" y="463" width="222.08519760808994" height="12" fill="#205895" rx="8"/>
+<text x="367.08519760808997" y="475" font-family="Noto Sans CJK SC" font-size="17" fill="#205895" font-weight="700" text-anchor="start">0.226</text>
+<text x="50" y="542" font-family="Noto Sans CJK SC" font-size="20" fill="#142f46" font-weight="700" text-anchor="start">行人</text>
+<rect x="135" y="508" width="219.56144976085028" height="12" fill="#20664d" rx="8"/>
+<text x="364.5614497608503" y="520" font-family="Noto Sans CJK SC" font-size="17" fill="#20664d" font-weight="700" text-anchor="start">0.223</text>
+<rect x="135" y="530" width="229.62631519458338" height="12" fill="#ad6c1b" rx="8"/>
+<text x="374.6263151945834" y="542" font-family="Noto Sans CJK SC" font-size="17" fill="#ad6c1b" font-weight="700" text-anchor="start">0.233</text>
+<rect x="135" y="552" width="412.88420678974614" height="12" fill="#205895" rx="8"/>
+<text x="557.8842067897461" y="564" font-family="Noto Sans CJK SC" font-size="17" fill="#205895" font-weight="700" text-anchor="start">0.420</text>
+<text x="755" y="384" font-family="Noto Sans CJK SC" font-size="20" fill="#142f46" font-weight="700" text-anchor="start">中心误差  m</text>
+<circle cx="965" cy="378" r="6" fill="#20664d"/>
+<text x="978" y="384" font-family="Noto Sans CJK SC" font-size="17" fill="#4e6577" font-weight="400" text-anchor="start">训练</text>
+<circle cx="1110" cy="378" r="6" fill="#ad6c1b"/>
+<text x="1123" y="384" font-family="Noto Sans CJK SC" font-size="17" fill="#4e6577" font-weight="400" text-anchor="start">训练含扰动</text>
+<circle cx="1255" cy="378" r="6" fill="#205895"/>
+<text x="1268" y="384" font-family="Noto Sans CJK SC" font-size="17" fill="#4e6577" font-weight="400" text-anchor="start">验证</text>
+<text x="755" y="453" font-family="Noto Sans CJK SC" font-size="20" fill="#142f46" font-weight="700" text-anchor="start">汽车</text>
+<rect x="840" y="419" width="185.64656553872786" height="12" fill="#20664d" rx="8"/>
+<text x="1035.6465655387278" y="431" font-family="Noto Sans CJK SC" font-size="17" fill="#20664d" font-weight="700" text-anchor="start">0.302</text>
+<rect x="840" y="441" width="186.377221540265" height="12" fill="#ad6c1b" rx="8"/>
+<text x="1036.377221540265" y="453" font-family="Noto Sans CJK SC" font-size="17" fill="#ad6c1b" font-weight="700" text-anchor="start">0.303</text>
+<rect x="840" y="463" width="311.9554832994347" height="12" fill="#205895" rx="8"/>
+<text x="1161.9554832994347" y="475" font-family="Noto Sans CJK SC" font-size="17" fill="#205895" font-weight="700" text-anchor="start">0.507</text>
+<text x="755" y="542" font-family="Noto Sans CJK SC" font-size="20" fill="#142f46" font-weight="700" text-anchor="start">行人</text>
+<rect x="840" y="508" width="281.30050099640005" height="12" fill="#20664d" rx="8"/>
+<text x="1131.3005009964" y="520" font-family="Noto Sans CJK SC" font-size="17" fill="#20664d" font-weight="700" text-anchor="start">0.457</text>
+<rect x="840" y="530" width="282.11249754473147" height="12" fill="#ad6c1b" rx="8"/>
+<text x="1132.1124975447315" y="542" font-family="Noto Sans CJK SC" font-size="17" fill="#ad6c1b" font-weight="700" text-anchor="start">0.459</text>
+<rect x="840" y="552" width="432.44139930720047" height="12" fill="#205895" rx="8"/>
+<text x="1282.4413993072005" y="564" font-family="Noto Sans CJK SC" font-size="17" fill="#205895" font-weight="700" text-anchor="start">0.703</text>
+<text x="47" y="606" font-family="Noto Sans CJK SC" font-size="18" fill="#4e6577" font-weight="400" text-anchor="start">配平使用真实速度与距离的交叉分组，权重为两组较小样本数。这里只描述差距，没有分离预训练、地点和遮挡的作用。</text>
+<path d="M45 635 L1425 635" stroke="#c3d3db" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<text x="45" y="677" font-family="Noto Sans CJK SC" font-size="23" fill="#142f46" font-weight="700" text-anchor="start">03   相对原生网络的宏 EPA 变化</text>
+<text x="1420" y="677" font-family="Noto Sans CJK SC" font-size="18" fill="#4e6577" font-weight="400" text-anchor="end">三个种子取均值   ·   18 份录制配对重抽   ·   95% 区间</text>
+<path d="M467.1428571428571 718 L467.1428571428571 958" stroke="#c3d3db" stroke-width="1" fill="none" stroke-dasharray="none"/>
+<text x="467.1428571428571" y="707" font-family="Noto Sans CJK SC" font-size="15" fill="#4e6577" font-weight="400" text-anchor="middle">-0.005</text>
+<path d="M581.4285714285713 718 L581.4285714285713 958" stroke="#c3d3db" stroke-width="1" fill="none" stroke-dasharray="none"/>
+<text x="581.4285714285713" y="707" font-family="Noto Sans CJK SC" font-size="15" fill="#4e6577" font-weight="400" text-anchor="middle">-0.004</text>
+<path d="M695.7142857142857 718 L695.7142857142857 958" stroke="#c3d3db" stroke-width="1" fill="none" stroke-dasharray="none"/>
+<text x="695.7142857142857" y="707" font-family="Noto Sans CJK SC" font-size="15" fill="#4e6577" font-weight="400" text-anchor="middle">-0.003</text>
+<path d="M810.0 718 L810.0 958" stroke="#c3d3db" stroke-width="1" fill="none" stroke-dasharray="none"/>
+<text x="810.0" y="707" font-family="Noto Sans CJK SC" font-size="15" fill="#4e6577" font-weight="400" text-anchor="middle">-0.002</text>
+<path d="M924.2857142857142 718 L924.2857142857142 958" stroke="#c3d3db" stroke-width="1" fill="none" stroke-dasharray="none"/>
+<text x="924.2857142857142" y="707" font-family="Noto Sans CJK SC" font-size="15" fill="#4e6577" font-weight="400" text-anchor="middle">-0.001</text>
+<path d="M1038.5714285714284 718 L1038.5714285714284 958" stroke="#4e6577" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<text x="1038.5714285714284" y="707" font-family="Noto Sans CJK SC" font-size="15" fill="#4e6577" font-weight="400" text-anchor="middle">0</text>
+<path d="M1152.8571428571427 718 L1152.8571428571427 958" stroke="#c3d3db" stroke-width="1" fill="none" stroke-dasharray="none"/>
+<text x="1152.8571428571427" y="707" font-family="Noto Sans CJK SC" font-size="15" fill="#4e6577" font-weight="400" text-anchor="middle">0.001</text>
+<text x="50" y="744" font-family="Noto Sans CJK SC" font-size="18" fill="#142f46" font-weight="400" text-anchor="start">仅微调官方运动回归层</text>
+<path d="M470.11941289137013 738 L807.0738418589517 738" stroke="#974628" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M470.11941289137013 733 L470.11941289137013 743" stroke="#974628" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M807.0738418589517 733 L807.0738418589517 743" stroke="#974628" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<circle cx="627.9074391010314" cy="738" r="6" fill="#974628"/>
+<text x="1396" y="745" font-family="Noto Sans CJK SC" font-size="19" fill="#974628" font-weight="700" text-anchor="end">-0.003593</text>
+<text x="50" y="784" font-family="Noto Sans CJK SC" font-size="18" fill="#142f46" font-weight="400" text-anchor="start">等容量原生特征对照</text>
+<path d="M607.99798085725 778 L1050.644293372298 778" stroke="#205895" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M607.99798085725 773 L607.99798085725 783" stroke="#205895" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M1050.644293372298 773 L1050.644293372298 783" stroke="#205895" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<circle cx="795.6179751595155" cy="778" r="6" fill="#205895"/>
+<text x="1396" y="785" font-family="Noto Sans CJK SC" font-size="19" fill="#205895" font-weight="700" text-anchor="end">-0.002126</text>
+<text x="50" y="824" font-family="Noto Sans CJK SC" font-size="18" fill="#142f46" font-weight="400" text-anchor="start">视觉与多帧运动估计</text>
+<path d="M474.2655306851325 818 L811.8806116273722 818" stroke="#974628" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M474.2655306851325 813 L474.2655306851325 823" stroke="#974628" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M811.8806116273722 813 L811.8806116273722 823" stroke="#974628" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<circle cx="656.2772874415493" cy="818" r="6" fill="#974628"/>
+<text x="1396" y="825" font-family="Noto Sans CJK SC" font-size="19" fill="#974628" font-weight="700" text-anchor="end">-0.003345</text>
+<text x="50" y="864" font-family="Noto Sans CJK SC" font-size="18" fill="#142f46" font-weight="400" text-anchor="start">运动估计与车人交互</text>
+<path d="M564.6751931415781 858 L877.9461716281686 858" stroke="#974628" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M564.6751931415781 853 L564.6751931415781 863" stroke="#974628" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M877.9461716281686 853 L877.9461716281686 863" stroke="#974628" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<circle cx="734.0087325083026" cy="858" r="6" fill="#974628"/>
+<text x="1396" y="865" font-family="Noto Sans CJK SC" font-size="19" fill="#974628" font-weight="700" text-anchor="end">-0.002665</text>
+<text x="50" y="904" font-family="Noto Sans CJK SC" font-size="18" fill="#142f46" font-weight="400" text-anchor="start">仅状态与轨迹几何</text>
+<path d="M944.7598792147086 898 L1171.36111638973 898" stroke="#205895" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M944.7598792147086 893 L944.7598792147086 903" stroke="#205895" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M1171.36111638973 893 L1171.36111638973 903" stroke="#205895" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<circle cx="1050.4923300698392" cy="898" r="6" fill="#205895"/>
+<text x="1396" y="905" font-family="Noto Sans CJK SC" font-size="19" fill="#205895" font-weight="700" text-anchor="end">+0.000104</text>
+<text x="50" y="944" font-family="Noto Sans CJK SC" font-size="18" fill="#142f46" font-weight="400" text-anchor="start">原生特征与共同平移（探索）</text>
+<path d="M838.2078528789747 938 L1131.7320124517823 938" stroke="#205895" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<path d="M838.2078528789747 933 L838.2078528789747 943" stroke="#205895" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M1131.7320124517823 933 L1131.7320124517823 943" stroke="#205895" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<circle cx="952.1812562005689" cy="938" r="6" fill="#205895"/>
+<text x="1396" y="945" font-family="Noto Sans CJK SC" font-size="19" fill="#205895" font-weight="700" text-anchor="end">-0.000756</text>
+<text x="50" y="995" font-family="Noto Sans CJK SC" font-size="18" fill="#4e6577" font-weight="400" text-anchor="start">零线右侧表示改善。所有新增结构均未取得有区间支持的宏 EPA 提升。原生宏 EPA 为 0.441929。</text>
+</svg>

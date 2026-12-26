@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="965" viewBox="0 0 1560 965">
+<title>联合感知与运动预测网络</title>
+<desc>上帧轨迹到达现在的部分参与视觉取证，未来段只参与未来生成。一个带约束的分配同时决定存在、身份和未来模式质量。</desc>
+<defs>
+ <style>
+ text{font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif;fill:#152f42}
+ .h{font-size:33px;font-weight:700}.t{font-size:23px;font-weight:700}.b{font-size:18px}.s{font-size:16px;fill:#465f72}.muted{fill:#53677a;font-size:18px}.teal{fill:#006b61}.blue{fill:#23538c}.orange{fill:#9c441d}.white{fill:white}.eq{font-size:21px;font-weight:600;font-family:"DejaVu Sans","Noto Sans CJK SC",sans-serif}
+ .box{fill:white;stroke:#b5c9d5;stroke-width:1.7}.e{fill:none;stroke:#456071;stroke-width:2.6;marker-end:url(#arr);stroke-linejoin:round}
+ .f{fill:none;stroke:#008170;stroke-width:3;marker-end:url(#green);stroke-linejoin:round}
+ .hist{fill:none;stroke:#b85224;stroke-width:2.7;stroke-dasharray:9 6;marker-end:url(#orange);stroke-linejoin:round}
+ </style>
+ <marker id="arr" orient="auto" markerWidth="8" markerHeight="8" refX="7" refY="4"><path fill="#456071" d="M0 0L8 4L0 8Z"/></marker>
+ <marker id="green" orient="auto" markerWidth="8" markerHeight="8" refX="7" refY="4"><path fill="#008170" d="M0 0L8 4L0 8Z"/></marker>
+ <marker id="orange" orient="auto" markerWidth="8" markerHeight="8" refX="7" refY="4"><path fill="#b85224" d="M0 0L8 4L0 8Z"/></marker>
+</defs>
+<rect width="1560" height="965" fill="#f8fafb"/>
+<text x="50" y="58" class="h">联合感知与运动预测</text>
+<text x="50" y="95" class="muted">用当下观测更新目标和身份，再把尚未发生的多种可能传给下一次预测</text>
+<text x="1508" y="57" text-anchor="end" class="b blue" font-weight="bold">PnP　 /　六相机　 /　单场景因果递推</text>
+<path d="M50 118H1510" stroke="#c4d2d9"/>
+<!-- Upper path sets the temporal boundary -->
+<rect x="50" y="150" width="350" height="155" rx="14" fill="#fff4ed" stroke="#dda581" stroke-width="1.7"/>
+<text x="73" y="187" class="t orange">上帧保存的场景状态</text>
+<text x="73" y="221" class="b">最多 128 个目标，每个 6 种运动</text>
+<text x="73" y="252" class="s">身份、特征、存在分数、预测与概率</text>
+<text x="73" y="279" class="s">上帧视觉特征另存，用于发现新目标</text>
+<path d="M400 225H454" class="e"/>
+<rect x="460" y="150" width="594" height="155" rx="14" class="box"/>
+<text x="483" y="184" class="t">按实际时间差与自车位姿对齐</text>
+<path d="M488 249H646" stroke="#284f84" stroke-width="5" fill="none"/>
+<path d="M646 249Q755 249 831 206M646 249Q755 249 838 249M646 249Q755 249 831 289" stroke="#b85224" stroke-width="3" fill="none" stroke-linecap="round"/>
+<circle cx="493" cy="249" r="6" fill="#284f84"/><circle cx="646" cy="249" r="7" fill="#008170"/>
+<path d="M646 201V294" stroke="#008170" stroke-dasharray="4 4" stroke-width="2"/>
+<text x="488" y="233" class="s blue">已经到达</text><text x="652" y="216" class="s teal">现在</text>
+<text x="855" y="240" class="b orange">尚未到达</text><text x="855" y="268" class="s">只供生成未来</text>
+<path d="M1054 226H1276V338" class="hist"/>
+<text x="1132" y="212" class="s orange">剩余轨迹与时间掩码</text>
+<path d="M644 305V339" class="e"/>
+<path d="M171 305V339" class="e"/>
+<!-- Observations -->
+<rect x="50" y="345" width="350" height="364" rx="14" fill="#eef4fd" stroke="#9fbbd9" stroke-width="1.7"/>
+<text x="74" y="385" class="t blue">01　当前视觉观测</text>
+<text x="74" y="420" class="b">六路图像 → 主干与四层特征金字塔</text>
+<rect x="74" y="440" width="302" height="96" rx="8" class="box"/>
+<text x="93" y="474" class="b" font-weight="bold">单帧提议与在线地图</text>
+<text x="93" y="506" class="b">900 个候选　＋　100 条线查询</text>
+<path d="M225 536V565" class="e"/>
+<rect x="74" y="570" width="302" height="110" rx="8" class="box"/>
+<text x="93" y="603" class="b" font-weight="bold">按估计速度向前一帧回查</text>
+<text x="93" y="633" class="s">没有已确认身份也可检索过去图像</text>
+<text x="93" y="658" class="s">保留低分候选，暂不做输出筛选</text>
+<path d="M400 422H454" class="e"/>
+<path d="M400 615H454" class="e"/>
+<!-- Core -->
+<rect x="460" y="345" width="494" height="364" rx="14" fill="#e5f4f0" stroke="#54a494" stroke-width="2"/>
+<text x="484" y="385" class="t teal">02　目标和分支共享观测</text>
+<text x="484" y="420" class="b">在上帧预测的到达位置采样当前图像</text>
+<text x="484" y="454" class="s">按旧分支概率合并匹配证据，每个目标占一行</text>
+<rect x="484" y="479" width="446" height="113" rx="9" fill="white" stroke="#94c7ba"/>
+<text x="503" y="511" class="b teal" font-weight="bold">约束分配　A　与分支责任　W</text>
+<text x="503" y="543" class="b">一个旧目标　→　关联或暂时未匹配</text>
+<text x="503" y="572" class="b">一个新候选　→　延续、新出现或背景</text>
+<text x="484" y="632" class="b">同一份分配更新目标状态与未来分支</text>
+<text x="484" y="670" class="eq teal">Σₖ Wᵢₖⱼ = Aᵢⱼ</text>
+<path d="M954 430H1009" class="f"/><path d="M954 606H1009" class="f"/>
+<rect x="1015" y="345" width="495" height="364" rx="14" fill="#fff" stroke="#9db4c3" stroke-width="1.7"/>
+<text x="1039" y="385" class="t">03　场景交互与轨迹生成</text>
+<text x="1039" y="423" class="b">更新三维框和类别，联合邻车与地图推理</text>
+<text x="1039" y="456" class="s">硬身份用于输出，连续分配用于信息传递</text>
+<path d="M1039 480H1483" stroke="#c4d2d9"/>
+<text x="1039" y="520" class="b teal" font-weight="bold">旧的 6 个分支 → 新的 6 个分支</text>
+<text x="1039" y="556" class="b">允许合并与分裂，不依赖固定槽位</text>
+<text x="1039" y="590" class="b">按时间重叠和空间差异更新未来位置</text>
+<text x="1039" y="630" class="s">新出现的目标直接生成自己的未来</text>
+<text x="1039" y="666" class="s">无重叠的时刻只用当前提出的轨迹</text>
+<path d="M1260 709V746" class="f"/>
+<rect x="460" y="751" width="1050" height="88" rx="12" fill="#153445"/>
+<text x="487" y="788" class="t white">统一输出</text>
+<text x="487" y="819" class="b white">目标存在与类别　 ·　 三维框和身份　 ·　 6 条未来轨迹及其概率　 ·　 未来 6 秒，每条 12 步</text>
+<path d="M460 793H27V191H49" class="hist"/>
+<text x="75" y="783" class="b orange" font-weight="bold">写回下一帧</text>
+<text x="75" y="814" class="s">短时未匹配可在内部保留两帧</text>
+<path d="M50 869H1510" stroke="#c4d2d9"/>
+<text x="50" y="909" class="b" font-weight="bold">训练监督</text>
+<text x="171" y="909" class="b">一份目标匹配同时监督存在、分类、三维框、跨帧身份与未来轨迹。真值只用于损失。</text>
+<text x="50" y="941" class="s">橙色虚线表示预测状态的传递。主模型使用图像在线地图，不读取外部高清地图、自车规划指令或未来图像。</text>
+</svg>

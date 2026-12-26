@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1470" height="972"><rect width="100%" height="100%" fill="white"/>
+<text x="48" y="55" font-family="Noto Sans CJK SC" font-size="34" fill="#172f46" font-weight="700" text-anchor="start">历史中心与视觉采样如何共同影响运动预测</text>
+<text x="1420" y="55" font-family="Noto Sans CJK SC" font-size="20" fill="#536979" font-weight="400" text-anchor="end">SparseDrive    /    冻结模型的同帧重放</text>
+<path d="M48 81 L1420 81" stroke="#ccdae1" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<text x="48" y="122" font-family="Noto Sans CJK SC" font-size="24" fill="#172f46" font-weight="700" text-anchor="start">01   同一帧只交叉替换两项信息</text>
+<text x="1420" y="122" font-family="Noto Sans CJK SC" font-size="20" fill="#536979" font-weight="400" text-anchor="end">移动汽车   267 个完整观测  ·  133 辆车  ·  32 份训练录制</text>
+<text x="68" y="167" font-family="Noto Sans CJK SC" font-size="18" fill="#536979" font-weight="700" text-anchor="start">分支</text>
+<text x="243" y="167" font-family="Noto Sans CJK SC" font-size="18" fill="#536979" font-weight="700" text-anchor="start">外推中心</text>
+<text x="486" y="167" font-family="Noto Sans CJK SC" font-size="18" fill="#536979" font-weight="700" text-anchor="start">五轮采样点</text>
+<text x="727" y="167" font-family="Noto Sans CJK SC" font-size="18" fill="#536979" font-weight="700" text-anchor="start">中心误差 m</text>
+<text x="913" y="167" font-family="Noto Sans CJK SC" font-size="18" fill="#536979" font-weight="700" text-anchor="start">速度误差 m/s</text>
+<text x="1084" y="167" font-family="Noto Sans CJK SC" font-size="18" fill="#536979" font-weight="700" text-anchor="start">绝对 ADE m</text>
+<text x="1270" y="167" font-family="Noto Sans CJK SC" font-size="18" fill="#536979" font-weight="700" text-anchor="start">相对 ADE m</text>
+<rect x="48" y="179" width="1372" height="43" fill="#edf4fa" rx="9"/>
+<text x="68" y="210" font-family="Noto Sans CJK SC" font-size="19" fill="#23538b" font-weight="700" text-anchor="start">A   原生</text>
+<text x="243" y="210" font-family="Noto Sans CJK SC" font-size="19" fill="#172f46" font-weight="400" text-anchor="start">原生</text>
+<text x="486" y="210" font-family="Noto Sans CJK SC" font-size="19" fill="#172f46" font-weight="400" text-anchor="start">A 产生</text>
+<text x="727" y="210" font-family="Noto Sans CJK SC" font-size="20" fill="#172f46" font-weight="700" text-anchor="start">0.284</text>
+<text x="913" y="210" font-family="Noto Sans CJK SC" font-size="20" fill="#172f46" font-weight="700" text-anchor="start">0.362</text>
+<text x="1084" y="210" font-family="Noto Sans CJK SC" font-size="20" fill="#172f46" font-weight="700" text-anchor="start">1.526</text>
+<text x="1270" y="210" font-family="Noto Sans CJK SC" font-size="20" fill="#172f46" font-weight="700" text-anchor="start">1.486</text>
+<rect x="48" y="226" width="1372" height="43" fill="#f4f6f6" rx="9"/>
+<text x="68" y="257" font-family="Noto Sans CJK SC" font-size="19" fill="#23538b" font-weight="700" text-anchor="start">B   校正中心</text>
+<text x="243" y="257" font-family="Noto Sans CJK SC" font-size="19" fill="#172f46" font-weight="400" text-anchor="start">换成当前真值</text>
+<text x="486" y="257" font-family="Noto Sans CJK SC" font-size="19" fill="#172f46" font-weight="400" text-anchor="start">B 产生</text>
+<text x="727" y="257" font-family="Noto Sans CJK SC" font-size="20" fill="#172f46" font-weight="700" text-anchor="start">0.206</text>
+<text x="913" y="257" font-family="Noto Sans CJK SC" font-size="20" fill="#172f46" font-weight="700" text-anchor="start">0.632</text>
+<text x="1084" y="257" font-family="Noto Sans CJK SC" font-size="20" fill="#172f46" font-weight="700" text-anchor="start">1.699</text>
+<text x="1270" y="257" font-family="Noto Sans CJK SC" font-size="20" fill="#172f46" font-weight="700" text-anchor="start">1.676</text>
+<rect x="48" y="273" width="1372" height="43" fill="#edf4fa" rx="9"/>
+<text x="68" y="304" font-family="Noto Sans CJK SC" font-size="19" fill="#23538b" font-weight="700" text-anchor="start">C   只换点</text>
+<text x="243" y="304" font-family="Noto Sans CJK SC" font-size="19" fill="#172f46" font-weight="400" text-anchor="start">原生</text>
+<text x="486" y="304" font-family="Noto Sans CJK SC" font-size="19" fill="#172f46" font-weight="400" text-anchor="start">使用 B 的点</text>
+<text x="727" y="304" font-family="Noto Sans CJK SC" font-size="20" fill="#172f46" font-weight="700" text-anchor="start">0.458</text>
+<text x="913" y="304" font-family="Noto Sans CJK SC" font-size="20" fill="#172f46" font-weight="700" text-anchor="start">0.580</text>
+<text x="1084" y="304" font-family="Noto Sans CJK SC" font-size="20" fill="#172f46" font-weight="700" text-anchor="start">1.800</text>
+<text x="1270" y="304" font-family="Noto Sans CJK SC" font-size="20" fill="#172f46" font-weight="700" text-anchor="start">1.645</text>
+<rect x="48" y="320" width="1372" height="43" fill="#f4f6f6" rx="9"/>
+<text x="68" y="351" font-family="Noto Sans CJK SC" font-size="19" fill="#23538b" font-weight="700" text-anchor="start">D   保留旧点</text>
+<text x="243" y="351" font-family="Noto Sans CJK SC" font-size="19" fill="#172f46" font-weight="400" text-anchor="start">换成当前真值</text>
+<text x="486" y="351" font-family="Noto Sans CJK SC" font-size="19" fill="#172f46" font-weight="400" text-anchor="start">使用 A 的点</text>
+<text x="727" y="351" font-family="Noto Sans CJK SC" font-size="20" fill="#172f46" font-weight="700" text-anchor="start">0.269</text>
+<text x="913" y="351" font-family="Noto Sans CJK SC" font-size="20" fill="#172f46" font-weight="700" text-anchor="start">0.394</text>
+<text x="1084" y="351" font-family="Noto Sans CJK SC" font-size="20" fill="#172f46" font-weight="700" text-anchor="start">1.500</text>
+<text x="1270" y="351" font-family="Noto Sans CJK SC" font-size="20" fill="#172f46" font-weight="700" text-anchor="start">1.485</text>
+<text x="48" y="400" font-family="Noto Sans CJK SC" font-size="18" fill="#536979" font-weight="400" text-anchor="start">表中 ADE 为六条轨迹中最小的平均位移误差。相对值对预测和真值分别扣除各自的起点。</text>
+<path d="M48 425 L1420 425" stroke="#ccdae1" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<text x="48" y="468" font-family="Noto Sans CJK SC" font-size="23" fill="#172f46" font-weight="700" text-anchor="start">02   五轮细化中，位置与速度分别发生了什么</text>
+<path d="M1060 459 L1092 459" stroke="#23538b" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<circle cx="1076" cy="459" r="4" fill="#23538b"/>
+<text x="1104" y="466" font-family="Noto Sans CJK SC" font-size="19" fill="#23538b" font-weight="700" text-anchor="start">原生</text>
+<path d="M1210 459 L1242 459" stroke="#ac4528" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<circle cx="1226" cy="459" r="4" fill="#ac4528"/>
+<text x="1254" y="466" font-family="Noto Sans CJK SC" font-size="19" fill="#ac4528" font-weight="700" text-anchor="start">校正中心</text>
+<text x="105" y="517" font-family="Noto Sans CJK SC" font-size="20" fill="#172f46" font-weight="700" text-anchor="start">中心误差（米）</text>
+<path d="M105 764.0 L637 764.0" stroke="#ccdae1" stroke-width="1.3" fill="none" stroke-dasharray="none"/>
+<text x="93" y="770.0" font-family="Noto Sans CJK SC" font-size="16" fill="#536979" font-weight="400" text-anchor="end">0.00</text>
+<path d="M105 711.5 L637 711.5" stroke="#ccdae1" stroke-width="1.3" fill="none" stroke-dasharray="none"/>
+<text x="93" y="717.5" font-family="Noto Sans CJK SC" font-size="16" fill="#536979" font-weight="400" text-anchor="end">0.12</text>
+<path d="M105 659.0 L637 659.0" stroke="#ccdae1" stroke-width="1.3" fill="none" stroke-dasharray="none"/>
+<text x="93" y="665.0" font-family="Noto Sans CJK SC" font-size="16" fill="#536979" font-weight="400" text-anchor="end">0.25</text>
+<path d="M105 606.5 L637 606.5" stroke="#ccdae1" stroke-width="1.3" fill="none" stroke-dasharray="none"/>
+<text x="93" y="612.5" font-family="Noto Sans CJK SC" font-size="16" fill="#536979" font-weight="400" text-anchor="end">0.38</text>
+<path d="M105 554.0 L637 554.0" stroke="#ccdae1" stroke-width="1.3" fill="none" stroke-dasharray="none"/>
+<text x="93" y="560.0" font-family="Noto Sans CJK SC" font-size="16" fill="#536979" font-weight="400" text-anchor="end">0.50</text>
+<text x="105.0" y="799" font-family="Noto Sans CJK SC" font-size="16" fill="#536979" font-weight="400" text-anchor="middle">输入</text>
+<text x="211.4" y="799" font-family="Noto Sans CJK SC" font-size="16" fill="#536979" font-weight="400" text-anchor="middle">第1轮</text>
+<text x="317.8" y="799" font-family="Noto Sans CJK SC" font-size="16" fill="#536979" font-weight="400" text-anchor="middle">第2轮</text>
+<text x="424.20000000000005" y="799" font-family="Noto Sans CJK SC" font-size="16" fill="#536979" font-weight="400" text-anchor="middle">第3轮</text>
+<text x="530.6" y="799" font-family="Noto Sans CJK SC" font-size="16" fill="#536979" font-weight="400" text-anchor="middle">第4轮</text>
+<text x="637.0" y="799" font-family="Noto Sans CJK SC" font-size="16" fill="#536979" font-weight="400" text-anchor="middle">第5轮</text>
+<circle cx="105.0" cy="587.3587749344541" r="5" fill="#23538b"/>
+<path d="M105.0 587.3587749344541 L211.4 617.4012637388375" stroke="#23538b" stroke-width="3.3" fill="none" stroke-dasharray="none"/>
+<circle cx="211.4" cy="617.4012637388375" r="5" fill="#23538b"/>
+<path d="M211.4 617.4012637388375 L317.8 643.6091078309113" stroke="#23538b" stroke-width="3.3" fill="none" stroke-dasharray="none"/>
+<circle cx="317.8" cy="643.6091078309113" r="5" fill="#23538b"/>
+<path d="M317.80000000000007 643.6091078309113 L424.20000000000005 645.7696975555707" stroke="#23538b" stroke-width="3.3" fill="none" stroke-dasharray="none"/>
+<circle cx="424.20000000000005" cy="645.7696975555707" r="5" fill="#23538b"/>
+<path d="M424.20000000000005 645.7696975555707 L530.6 644.6737158168521" stroke="#23538b" stroke-width="3.3" fill="none" stroke-dasharray="none"/>
+<circle cx="530.6" cy="644.6737158168521" r="5" fill="#23538b"/>
+<path d="M530.6 644.6737158168521 L637.0 644.7164010679106" stroke="#23538b" stroke-width="3.3" fill="none" stroke-dasharray="none"/>
+<circle cx="637.0" cy="644.7164010679106" r="5" fill="#23538b"/>
+<text x="649" y="651.7164010679106" font-family="Noto Sans CJK SC" font-size="19" fill="#23538b" font-weight="700" text-anchor="start">0.284</text>
+<circle cx="105.0" cy="764.0" r="5" fill="#ac4528"/>
+<path d="M105.0 764.0 L211.4 703.5370971442276" stroke="#ac4528" stroke-width="3.3" fill="none" stroke-dasharray="none"/>
+<circle cx="211.4" cy="703.5370971442276" r="5" fill="#ac4528"/>
+<path d="M211.4 703.5370971442276 L317.8 688.1028866799635" stroke="#ac4528" stroke-width="3.3" fill="none" stroke-dasharray="none"/>
+<circle cx="317.8" cy="688.1028866799635" r="5" fill="#ac4528"/>
+<path d="M317.80000000000007 688.1028866799635 L424.20000000000005 682.0471329022271" stroke="#ac4528" stroke-width="3.3" fill="none" stroke-dasharray="none"/>
+<circle cx="424.20000000000005" cy="682.0471329022271" r="5" fill="#ac4528"/>
+<path d="M424.20000000000005 682.0471329022271 L530.6 677.1215394339534" stroke="#ac4528" stroke-width="3.3" fill="none" stroke-dasharray="none"/>
+<circle cx="530.6" cy="677.1215394339534" r="5" fill="#ac4528"/>
+<path d="M530.6 677.1215394339534 L637.0 677.6222897501325" stroke="#ac4528" stroke-width="3.3" fill="none" stroke-dasharray="none"/>
+<circle cx="637.0" cy="677.6222897501325" r="5" fill="#ac4528"/>
+<text x="649" y="684.6222897501325" font-family="Noto Sans CJK SC" font-size="19" fill="#ac4528" font-weight="700" text-anchor="start">0.206</text>
+<text x="815" y="517" font-family="Noto Sans CJK SC" font-size="20" fill="#172f46" font-weight="700" text-anchor="start">速度误差（米/秒）</text>
+<path d="M815 764.0 L1347 764.0" stroke="#ccdae1" stroke-width="1.3" fill="none" stroke-dasharray="none"/>
+<text x="803" y="770.0" font-family="Noto Sans CJK SC" font-size="16" fill="#536979" font-weight="400" text-anchor="end">0.00</text>
+<path d="M815 711.5 L1347 711.5" stroke="#ccdae1" stroke-width="1.3" fill="none" stroke-dasharray="none"/>
+<text x="803" y="717.5" font-family="Noto Sans CJK SC" font-size="16" fill="#536979" font-weight="400" text-anchor="end">0.17</text>
+<path d="M815 659.0 L1347 659.0" stroke="#ccdae1" stroke-width="1.3" fill="none" stroke-dasharray="none"/>
+<text x="803" y="665.0" font-family="Noto Sans CJK SC" font-size="16" fill="#536979" font-weight="400" text-anchor="end">0.35</text>
+<path d="M815 606.5 L1347 606.5" stroke="#ccdae1" stroke-width="1.3" fill="none" stroke-dasharray="none"/>
+<text x="803" y="612.5" font-family="Noto Sans CJK SC" font-size="16" fill="#536979" font-weight="400" text-anchor="end">0.52</text>
+<path d="M815 554.0 L1347 554.0" stroke="#ccdae1" stroke-width="1.3" fill="none" stroke-dasharray="none"/>
+<text x="803" y="560.0" font-family="Noto Sans CJK SC" font-size="16" fill="#536979" font-weight="400" text-anchor="end">0.70</text>
+<text x="815.0" y="799" font-family="Noto Sans CJK SC" font-size="16" fill="#536979" font-weight="400" text-anchor="middle">输入</text>
+<text x="921.4" y="799" font-family="Noto Sans CJK SC" font-size="16" fill="#536979" font-weight="400" text-anchor="middle">第1轮</text>
+<text x="1027.8" y="799" font-family="Noto Sans CJK SC" font-size="16" fill="#536979" font-weight="400" text-anchor="middle">第2轮</text>
+<text x="1134.2" y="799" font-family="Noto Sans CJK SC" font-size="16" fill="#536979" font-weight="400" text-anchor="middle">第3轮</text>
+<text x="1240.6" y="799" font-family="Noto Sans CJK SC" font-size="16" fill="#536979" font-weight="400" text-anchor="middle">第4轮</text>
+<text x="1347.0" y="799" font-family="Noto Sans CJK SC" font-size="16" fill="#536979" font-weight="400" text-anchor="middle">第5轮</text>
+<circle cx="815.0" cy="574.2926486438794" r="5" fill="#23538b"/>
+<path d="M815.0 574.2926486438794 L921.4 615.7878572099218" stroke="#23538b" stroke-width="3.3" fill="none" stroke-dasharray="none"/>
+<circle cx="921.4" cy="615.7878572099218" r="5" fill="#23538b"/>
+<path d="M921.4 615.7878572099218 L1027.8 649.9004145393484" stroke="#23538b" stroke-width="3.3" fill="none" stroke-dasharray="none"/>
+<circle cx="1027.8" cy="649.9004145393484" r="5" fill="#23538b"/>
+<path d="M1027.8 649.9004145393484 L1134.2 653.3436886723182" stroke="#23538b" stroke-width="3.3" fill="none" stroke-dasharray="none"/>
+<circle cx="1134.2" cy="653.3436886723182" r="5" fill="#23538b"/>
+<path d="M1134.1999999999998 653.3436886723182 L1240.6 656.1686265560527" stroke="#23538b" stroke-width="3.3" fill="none" stroke-dasharray="none"/>
+<circle cx="1240.6" cy="656.1686265560527" r="5" fill="#23538b"/>
+<path d="M1240.6 656.1686265560527 L1347.0 655.2906007470945" stroke="#23538b" stroke-width="3.3" fill="none" stroke-dasharray="none"/>
+<circle cx="1347.0" cy="655.2906007470945" r="5" fill="#23538b"/>
+<text x="1359" y="662.2906007470945" font-family="Noto Sans CJK SC" font-size="19" fill="#23538b" font-weight="700" text-anchor="start">0.362</text>
+<circle cx="815.0" cy="574.2926486438794" r="5" fill="#ac4528"/>
+<path d="M815.0 574.2926486438794 L921.4 577.371001052605" stroke="#ac4528" stroke-width="3.3" fill="none" stroke-dasharray="none"/>
+<circle cx="921.4" cy="577.371001052605" r="5" fill="#ac4528"/>
+<path d="M921.4 577.371001052605 L1027.8 577.2916441857938" stroke="#ac4528" stroke-width="3.3" fill="none" stroke-dasharray="none"/>
+<circle cx="1027.8" cy="577.2916441857938" r="5" fill="#ac4528"/>
+<path d="M1027.8 577.2916441857938 L1134.2 577.6439438168084" stroke="#ac4528" stroke-width="3.3" fill="none" stroke-dasharray="none"/>
+<circle cx="1134.2" cy="577.6439438168084" r="5" fill="#ac4528"/>
+<path d="M1134.1999999999998 577.6439438168084 L1240.6 574.073846959466" stroke="#ac4528" stroke-width="3.3" fill="none" stroke-dasharray="none"/>
+<circle cx="1240.6" cy="574.073846959466" r="5" fill="#ac4528"/>
+<path d="M1240.6 574.073846959466 L1347.0 574.2573087434359" stroke="#ac4528" stroke-width="3.3" fill="none" stroke-dasharray="none"/>
+<circle cx="1347.0" cy="574.2573087434359" r="5" fill="#ac4528"/>
+<text x="1359" y="581.2573087434359" font-family="Noto Sans CJK SC" font-size="19" fill="#ac4528" font-weight="700" text-anchor="start">0.632</text>
+<path d="M48 834 L1420 834" stroke="#ccdae1" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<text x="48" y="873" font-family="Noto Sans CJK SC" font-size="20" fill="#172f46" font-weight="700" text-anchor="start">解读边界</text>
+<text x="185" y="873" font-family="Noto Sans CJK SC" font-size="19" fill="#172f46" font-weight="400" text-anchor="start">B 和 D 在外推后仅替换一次当前中心，原速度保留。C 和 D 的采样点与状态可能不匹配。</text>
+<text x="185" y="910" font-family="Noto Sans CJK SC" font-size="19" fill="#536979" font-weight="400" text-anchor="start">图中用当前标注做诊断，干预结果不写入下一帧。未验证替代算子的整系统精度。</text>
+</svg>

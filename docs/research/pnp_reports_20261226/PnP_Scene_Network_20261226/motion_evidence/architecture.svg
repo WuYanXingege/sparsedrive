@@ -1,0 +1,269 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="942"><rect width="100%" height="100%" fill="#fff"/>
+<text x="45" y="56" font-family="Noto Sans CJK SC" font-size="36" fill="#142f46" font-weight="700" text-anchor="start">从五帧相机观测到车人运动预测</text>
+<text x="1434" y="54" font-family="Noto Sans CJK SC" font-size="20" fill="#4e6577" font-weight="400" text-anchor="end">SparseDrive-S   /   运动读出与六模态预测</text>
+<path d="M46 80 L1434 80" stroke="#c3d3db" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<text x="45" y="122" font-family="Noto Sans CJK SC" font-size="24" fill="#142f46" font-weight="700" text-anchor="start">01    同一套预训练网络生成时序观测与轨迹提议</text>
+<text x="1434" y="122" font-family="Noto Sans CJK SC" font-size="18" fill="#4e6577" font-weight="400" text-anchor="end">各组共享相同的检测、身份、原生缓存和模式评分</text>
+<rect x="46" y="148" width="250" height="94" fill="#f1f4f6" rx="8"/>
+<text x="65" y="184" font-family="Noto Sans CJK SC" font-size="22" fill="#142f46" font-weight="700" text-anchor="start">六相机图像</text>
+<text x="65" y="217" font-family="Noto Sans CJK SC" font-size="18" fill="#4e6577" font-weight="400" text-anchor="start">多尺度图像特征</text>
+<rect x="345" y="148" width="303" height="94" fill="#f1f4f6" rx="8"/>
+<text x="364" y="184" font-family="Noto Sans CJK SC" font-size="22" fill="#142f46" font-weight="700" text-anchor="start">原生感知与跟踪</text>
+<text x="364" y="217" font-family="Noto Sans CJK SC" font-size="18" fill="#4e6577" font-weight="400" text-anchor="start">当前框、速度、查询、ID</text>
+<rect x="698" y="148" width="332" height="94" fill="#f1f4f6" rx="8"/>
+<text x="717" y="184" font-family="Noto Sans CJK SC" font-size="22" fill="#142f46" font-weight="700" text-anchor="start">按身份回读最近五次观测</text>
+<text x="717" y="217" font-family="Noto Sans CJK SC" font-size="18" fill="#4e6577" font-weight="400" text-anchor="start">自车位姿补偿与实际时间差</text>
+<rect x="1080" y="148" width="354" height="94" fill="#f1f4f6" rx="8"/>
+<text x="1099" y="184" font-family="Noto Sans CJK SC" font-size="22" fill="#142f46" font-weight="700" text-anchor="start">原生预测保留六条轨迹</text>
+<text x="1099" y="217" font-family="Noto Sans CJK SC" font-size="18" fill="#4e6577" font-weight="400" text-anchor="start">每条 12 步，覆盖未来 6 秒</text>
+<path d="M300 195 L340 195" stroke="#4e6577" stroke-width="2.4" fill="none" stroke-dasharray="none"/>
+<path d="M340 195 L330.45398902354583 200.4656815162811" stroke="#4e6577" stroke-width="2.4" fill="none" stroke-dasharray="none"/>
+<path d="M340 195 L330.45398902354583 189.5343184837189" stroke="#4e6577" stroke-width="2.4" fill="none" stroke-dasharray="none"/>
+<path d="M652 195 L693 195" stroke="#4e6577" stroke-width="2.4" fill="none" stroke-dasharray="none"/>
+<path d="M693 195 L683.4539890235459 200.4656815162811" stroke="#4e6577" stroke-width="2.4" fill="none" stroke-dasharray="none"/>
+<path d="M693 195 L683.4539890235459 189.5343184837189" stroke="#4e6577" stroke-width="2.4" fill="none" stroke-dasharray="none"/>
+<path d="M489 244 L489 260" stroke="#c3d3db" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M489 260 L1257 260" stroke="#c3d3db" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M1257 260 L1257 244" stroke="#4e6577" stroke-width="2.4" fill="none" stroke-dasharray="none"/>
+<path d="M1257 244 L1262.4656815162812 253.54601097645414" stroke="#4e6577" stroke-width="2.4" fill="none" stroke-dasharray="none"/>
+<path d="M1257 244 L1251.5343184837188 253.54601097645414" stroke="#4e6577" stroke-width="2.4" fill="none" stroke-dasharray="none"/>
+<path d="M45 287 L1434 287" stroke="#c3d3db" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<text x="45" y="330" font-family="Noto Sans CJK SC" font-size="24" fill="#00695c" font-weight="700" text-anchor="start">02    用运动方程区分定位偏差和速度变化</text>
+<text x="1434" y="330" font-family="Noto Sans CJK SC" font-size="18" fill="#4e6577" font-weight="400" text-anchor="end">对每个目标单独求解，证据不足时由原生速度提供参考</text>
+<rect x="46" y="352" width="353" height="196" fill="#e6f4ee" rx="8"/>
+<text x="65" y="389" font-family="Noto Sans CJK SC" font-size="21" fill="#00695c" font-weight="700" text-anchor="start">五帧局部视觉证据</text>
+<rect x="452" y="352" width="473" height="196" fill="#e6f4ee" rx="8"/>
+<text x="471" y="389" font-family="Noto Sans CJK SC" font-size="21" fill="#00695c" font-weight="700" text-anchor="start">把共同位置项从时间序列中消去</text>
+<rect x="980" y="352" width="454" height="196" fill="#e6f4ee" rx="8"/>
+<text x="999" y="389" font-family="Noto Sans CJK SC" font-size="21" fill="#00695c" font-weight="700" text-anchor="start">生成连续的运动状态</text>
+<circle cx="81" cy="422" r="3.3" fill="#00695c"/>
+<circle cx="81" cy="431" r="3.3" fill="#8db9b2"/>
+<circle cx="81" cy="440" r="3.3" fill="#8db9b2"/>
+<circle cx="89" cy="422" r="3.3" fill="#8db9b2"/>
+<circle cx="89" cy="431" r="3.3" fill="#8db9b2"/>
+<circle cx="89" cy="440" r="3.3" fill="#00695c"/>
+<circle cx="97" cy="422" r="3.3" fill="#8db9b2"/>
+<circle cx="97" cy="431" r="3.3" fill="#00695c"/>
+<circle cx="97" cy="440" r="3.3" fill="#8db9b2"/>
+<circle cx="105" cy="422" r="3.3" fill="#00695c"/>
+<circle cx="105" cy="431" r="3.3" fill="#8db9b2"/>
+<circle cx="105" cy="440" r="3.3" fill="#8db9b2"/>
+<circle cx="113" cy="422" r="3.3" fill="#8db9b2"/>
+<circle cx="113" cy="431" r="3.3" fill="#8db9b2"/>
+<circle cx="113" cy="440" r="3.3" fill="#00695c"/>
+<text x="97" y="471" font-family="Noto Sans CJK SC" font-size="15" fill="#4e6577" font-weight="400" text-anchor="middle">−2</text>
+<circle cx="146" cy="422" r="3.3" fill="#8db9b2"/>
+<circle cx="146" cy="431" r="3.3" fill="#8db9b2"/>
+<circle cx="146" cy="440" r="3.3" fill="#00695c"/>
+<circle cx="154" cy="422" r="3.3" fill="#8db9b2"/>
+<circle cx="154" cy="431" r="3.3" fill="#00695c"/>
+<circle cx="154" cy="440" r="3.3" fill="#8db9b2"/>
+<circle cx="162" cy="422" r="3.3" fill="#00695c"/>
+<circle cx="162" cy="431" r="3.3" fill="#8db9b2"/>
+<circle cx="162" cy="440" r="3.3" fill="#8db9b2"/>
+<circle cx="170" cy="422" r="3.3" fill="#8db9b2"/>
+<circle cx="170" cy="431" r="3.3" fill="#8db9b2"/>
+<circle cx="170" cy="440" r="3.3" fill="#00695c"/>
+<circle cx="178" cy="422" r="3.3" fill="#8db9b2"/>
+<circle cx="178" cy="431" r="3.3" fill="#00695c"/>
+<circle cx="178" cy="440" r="3.3" fill="#8db9b2"/>
+<text x="162" y="471" font-family="Noto Sans CJK SC" font-size="15" fill="#4e6577" font-weight="400" text-anchor="middle">−1.5</text>
+<circle cx="211" cy="422" r="3.3" fill="#8db9b2"/>
+<circle cx="211" cy="431" r="3.3" fill="#00695c"/>
+<circle cx="211" cy="440" r="3.3" fill="#8db9b2"/>
+<circle cx="219" cy="422" r="3.3" fill="#00695c"/>
+<circle cx="219" cy="431" r="3.3" fill="#8db9b2"/>
+<circle cx="219" cy="440" r="3.3" fill="#8db9b2"/>
+<circle cx="227" cy="422" r="3.3" fill="#8db9b2"/>
+<circle cx="227" cy="431" r="3.3" fill="#8db9b2"/>
+<circle cx="227" cy="440" r="3.3" fill="#00695c"/>
+<circle cx="235" cy="422" r="3.3" fill="#8db9b2"/>
+<circle cx="235" cy="431" r="3.3" fill="#00695c"/>
+<circle cx="235" cy="440" r="3.3" fill="#8db9b2"/>
+<circle cx="243" cy="422" r="3.3" fill="#00695c"/>
+<circle cx="243" cy="431" r="3.3" fill="#8db9b2"/>
+<circle cx="243" cy="440" r="3.3" fill="#8db9b2"/>
+<text x="227" y="471" font-family="Noto Sans CJK SC" font-size="15" fill="#4e6577" font-weight="400" text-anchor="middle">−1</text>
+<circle cx="276" cy="422" r="3.3" fill="#00695c"/>
+<circle cx="276" cy="431" r="3.3" fill="#8db9b2"/>
+<circle cx="276" cy="440" r="3.3" fill="#8db9b2"/>
+<circle cx="284" cy="422" r="3.3" fill="#8db9b2"/>
+<circle cx="284" cy="431" r="3.3" fill="#8db9b2"/>
+<circle cx="284" cy="440" r="3.3" fill="#00695c"/>
+<circle cx="292" cy="422" r="3.3" fill="#8db9b2"/>
+<circle cx="292" cy="431" r="3.3" fill="#00695c"/>
+<circle cx="292" cy="440" r="3.3" fill="#8db9b2"/>
+<circle cx="300" cy="422" r="3.3" fill="#00695c"/>
+<circle cx="300" cy="431" r="3.3" fill="#8db9b2"/>
+<circle cx="300" cy="440" r="3.3" fill="#8db9b2"/>
+<circle cx="308" cy="422" r="3.3" fill="#8db9b2"/>
+<circle cx="308" cy="431" r="3.3" fill="#8db9b2"/>
+<circle cx="308" cy="440" r="3.3" fill="#00695c"/>
+<text x="292" y="471" font-family="Noto Sans CJK SC" font-size="15" fill="#4e6577" font-weight="400" text-anchor="middle">−0.5</text>
+<circle cx="341" cy="422" r="3.3" fill="#8db9b2"/>
+<circle cx="341" cy="431" r="3.3" fill="#8db9b2"/>
+<circle cx="341" cy="440" r="3.3" fill="#00695c"/>
+<circle cx="349" cy="422" r="3.3" fill="#8db9b2"/>
+<circle cx="349" cy="431" r="3.3" fill="#00695c"/>
+<circle cx="349" cy="440" r="3.3" fill="#8db9b2"/>
+<circle cx="357" cy="422" r="3.3" fill="#00695c"/>
+<circle cx="357" cy="431" r="3.3" fill="#8db9b2"/>
+<circle cx="357" cy="440" r="3.3" fill="#8db9b2"/>
+<circle cx="365" cy="422" r="3.3" fill="#8db9b2"/>
+<circle cx="365" cy="431" r="3.3" fill="#8db9b2"/>
+<circle cx="365" cy="440" r="3.3" fill="#00695c"/>
+<circle cx="373" cy="422" r="3.3" fill="#8db9b2"/>
+<circle cx="373" cy="431" r="3.3" fill="#00695c"/>
+<circle cx="373" cy="440" r="3.3" fill="#8db9b2"/>
+<text x="357" y="471" font-family="Noto Sans CJK SC" font-size="15" fill="#4e6577" font-weight="400" text-anchor="middle">0</text>
+<text x="65" y="504" font-family="Noto Sans CJK SC" font-size="18" fill="#142f46" font-weight="400" text-anchor="start">物理网格 5×3 → 每帧读 8 点</text>
+<text x="65" y="531" font-family="Noto Sans CJK SC" font-size="17" fill="#4e6577" font-weight="400" text-anchor="start">跨帧相关与时间注意力估计权重</text>
+<circle cx="493" cy="494" r="4.7" fill="#00695c"/>
+<path d="M493 494 L547 485" stroke="#00695c" stroke-width="2.5" fill="none" stroke-dasharray="none"/>
+<circle cx="547" cy="485" r="4.7" fill="#00695c"/>
+<path d="M547 485 L601 476" stroke="#00695c" stroke-width="2.5" fill="none" stroke-dasharray="none"/>
+<circle cx="601" cy="476" r="4.7" fill="#00695c"/>
+<path d="M601 476 L655 467" stroke="#00695c" stroke-width="2.5" fill="none" stroke-dasharray="none"/>
+<circle cx="655" cy="467" r="4.7" fill="#00695c"/>
+<path d="M655 467 L709 458" stroke="#00695c" stroke-width="2.5" fill="none" stroke-dasharray="none"/>
+<circle cx="709" cy="458" r="4.7" fill="#00695c"/>
+<text x="745" y="464" font-family="Noto Sans CJK SC" font-size="17" fill="#00695c" font-weight="700" text-anchor="start">原有测量</text>
+<circle cx="493" cy="467" r="4.7" fill="#205895"/>
+<path d="M493 467 L547 458" stroke="#205895" stroke-width="2.5" fill="none" stroke-dasharray="none"/>
+<circle cx="547" cy="458" r="4.7" fill="#205895"/>
+<path d="M547 458 L601 449" stroke="#205895" stroke-width="2.5" fill="none" stroke-dasharray="none"/>
+<circle cx="601" cy="449" r="4.7" fill="#205895"/>
+<path d="M601 449 L655 440" stroke="#205895" stroke-width="2.5" fill="none" stroke-dasharray="none"/>
+<circle cx="655" cy="440" r="4.7" fill="#205895"/>
+<path d="M655 440 L709 431" stroke="#205895" stroke-width="2.5" fill="none" stroke-dasharray="none"/>
+<circle cx="709" cy="431" r="4.7" fill="#205895"/>
+<text x="745" y="437" font-family="Noto Sans CJK SC" font-size="17" fill="#205895" font-weight="700" text-anchor="start">共同偏移</text>
+<text x="471" y="528" font-family="Noto Sans CJK SC" font-size="17" fill="#4e6577" font-weight="400" text-anchor="start">共同平移不改斜率，随时间漂移仍会污染速度</text>
+<text x="998" y="430" font-family="Noto Sans CJK SC" font-size="19" fill="#142f46" font-weight="400" text-anchor="start">位置与速度按时间联合拟合</text>
+<text x="998" y="464" font-family="Noto Sans CJK SC" font-size="19" fill="#142f46" font-weight="400" text-anchor="start">每轴求一次 2×2 线性方程</text>
+<text x="998" y="505" font-family="Noto Sans CJK SC" font-size="20" fill="#00695c" font-weight="700" text-anchor="start">得到速度修正、加速度及尺度</text>
+<text x="998" y="531" font-family="Noto Sans CJK SC" font-size="17" fill="#4e6577" font-weight="400" text-anchor="start">尺度用于建模，未假定已经校准</text>
+<path d="M403 450 L447 450" stroke="#00695c" stroke-width="2.4" fill="none" stroke-dasharray="none"/>
+<path d="M447 450 L437.45398902354583 455.4656815162811" stroke="#00695c" stroke-width="2.4" fill="none" stroke-dasharray="none"/>
+<path d="M447 450 L437.45398902354583 444.5343184837189" stroke="#00695c" stroke-width="2.4" fill="none" stroke-dasharray="none"/>
+<path d="M929 450 L975 450" stroke="#00695c" stroke-width="2.4" fill="none" stroke-dasharray="none"/>
+<path d="M975 450 L965.4539890235459 455.4656815162811" stroke="#00695c" stroke-width="2.4" fill="none" stroke-dasharray="none"/>
+<path d="M975 450 L965.4539890235459 444.5343184837189" stroke="#00695c" stroke-width="2.4" fill="none" stroke-dasharray="none"/>
+<path d="M45 578 L1434 578" stroke="#c3d3db" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<text x="45" y="620" font-family="Noto Sans CJK SC" font-size="24" fill="#205895" font-weight="700" text-anchor="start">03    预测时保留六个模式，单独检验异类信息是否有用</text>
+<rect x="46" y="645" width="353" height="185" fill="#fcf1e9" rx="8"/>
+<text x="65" y="681" font-family="Noto Sans CJK SC" font-size="21" fill="#974628" font-weight="700" text-anchor="start">汽车与行人分别作为接收者</text>
+<rect x="452" y="645" width="473" height="185" fill="#fcf1e9" rx="8"/>
+<text x="471" y="681" font-family="Noto Sans CJK SC" font-size="21" fill="#974628" font-weight="700" text-anchor="start">比较到达同一位置的先后</text>
+<rect x="980" y="645" width="454" height="185" fill="#ecf3fb" rx="8"/>
+<text x="999" y="681" font-family="Noto Sans CJK SC" font-size="21" fill="#205895" font-weight="700" text-anchor="start">同一中心发出六条修正轨迹</text>
+<rect x="82" y="717" width="65" height="26" fill="#205895" rx="8"/>
+<rect x="99" y="711" width="33" height="20" fill="#205895" rx="8"/>
+<circle cx="302" cy="711" r="7" fill="#974628"/>
+<path d="M302 719 L302 739" stroke="#974628" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<path d="M292 737 L302 723" stroke="#974628" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<path d="M302 723 L313 731" stroke="#974628" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<path d="M294 751 L302 739" stroke="#974628" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<path d="M302 739 L313 750" stroke="#974628" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<path d="M170 721 L267 721" stroke="#205895" stroke-width="2.4" fill="none" stroke-dasharray="none"/>
+<path d="M267 721 L257.45398902354583 726.465681516281" stroke="#205895" stroke-width="2.4" fill="none" stroke-dasharray="none"/>
+<path d="M267 721 L257.45398902354583 715.534318483719" stroke="#205895" stroke-width="2.4" fill="none" stroke-dasharray="none"/>
+<path d="M267 741 L170 741" stroke="#974628" stroke-width="2.4" fill="none" stroke-dasharray="none"/>
+<path d="M170 741 L179.54601097645414 735.534318483719" stroke="#974628" stroke-width="2.4" fill="none" stroke-dasharray="none"/>
+<path d="M170 741 L179.54601097645414 746.465681516281" stroke="#974628" stroke-width="2.4" fill="none" stroke-dasharray="none"/>
+<text x="65" y="784" font-family="Noto Sans CJK SC" font-size="18" fill="#142f46" font-weight="400" text-anchor="start">15 米内最多三个异类邻居</text>
+<text x="65" y="812" font-family="Noto Sans CJK SC" font-size="17" fill="#4e6577" font-weight="400" text-anchor="start">允许没有邻居或不接收消息</text>
+<rect x="468" y="700" width="135" height="42" fill="#ffffff" rx="8"/>
+<text x="535" y="728" font-family="Noto Sans CJK SC" font-size="17" fill="#974628" font-weight="700" text-anchor="middle">邻居早 1 秒</text>
+<rect x="616" y="700" width="135" height="42" fill="#ffffff" rx="8"/>
+<text x="683" y="728" font-family="Noto Sans CJK SC" font-size="17" fill="#974628" font-weight="700" text-anchor="middle">同时</text>
+<rect x="764" y="700" width="135" height="42" fill="#ffffff" rx="8"/>
+<text x="831" y="728" font-family="Noto Sans CJK SC" font-size="17" fill="#974628" font-weight="700" text-anchor="middle">邻居晚 1 秒</text>
+<text x="471" y="779" font-family="Noto Sans CJK SC" font-size="18" fill="#142f46" font-weight="400" text-anchor="start">6×6 对模式，在第 2 至 5 秒分别比较</text>
+<text x="471" y="811" font-family="Noto Sans CJK SC" font-size="17" fill="#4e6577" font-weight="400" text-anchor="start">用速度尺度平滑接近度，保留时差顺序</text>
+<path d="M1012 742.0 L1025 741.3785843138954" stroke="#789fc4" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1025 741.3785843138954 L1038 740.049788537995" stroke="#789fc4" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1038 740.049788537995 L1051 738.1925668920801" stroke="#789fc4" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1051 738.1925668920801 L1064 735.8795803974997" stroke="#789fc4" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1064 735.8795803974997 L1077 733.1553079003179" stroke="#789fc4" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1077 733.1553079003179 L1090 730.0509941188819" stroke="#789fc4" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1090 730.0509941188819 L1103 726.5903073118561" stroke="#789fc4" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1103 726.5903073118561 L1116 722.7920644296909" stroke="#789fc4" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1116 722.7920644296909 L1129 718.671739713946" stroke="#789fc4" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1129 718.671739713946 L1142 714.2423809111856" stroke="#789fc4" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1142 714.2423809111856 L1155 709.515204115251" stroke="#789fc4" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1155 709.515204115251 L1168 704.5" stroke="#789fc4" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1012 742.0 L1025 741.6271505883373" stroke="#789fc4" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1025 741.6271505883373 L1038 740.829873122797" stroke="#789fc4" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1038 740.829873122797 L1051 739.715540135248" stroke="#789fc4" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1051 739.715540135248 L1064 738.3277482384998" stroke="#789fc4" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1064 738.3277482384998 L1077 736.6931847401908" stroke="#789fc4" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1077 736.6931847401908 L1090 734.8305964713292" stroke="#789fc4" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1090 734.8305964713292 L1103 732.7541843871137" stroke="#789fc4" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1103 732.7541843871137 L1116 730.4752386578145" stroke="#789fc4" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1116 730.4752386578145 L1129 728.0030438283676" stroke="#789fc4" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1129 728.0030438283676 L1142 725.3454285467113" stroke="#789fc4" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1142 725.3454285467113 L1155 722.5091224691506" stroke="#789fc4" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1155 722.5091224691506 L1168 719.5" stroke="#789fc4" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1012 742.0 L1025 741.8757168627791" stroke="#205895" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1025 741.8757168627791 L1038 741.609957707599" stroke="#205895" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1038 741.609957707599 L1051 741.238513378416" stroke="#205895" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1051 741.238513378416 L1064 740.7759160794999" stroke="#205895" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1064 740.7759160794999 L1077 740.2310615800636" stroke="#205895" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1077 740.2310615800636 L1090 739.6101988237764" stroke="#205895" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1090 739.6101988237764 L1103 738.9180614623713" stroke="#205895" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1103 738.9180614623713 L1116 738.1584128859382" stroke="#205895" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1116 738.1584128859382 L1129 737.3343479427892" stroke="#205895" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1129 737.3343479427892 L1142 736.4484761822371" stroke="#205895" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1142 736.4484761822371 L1155 735.5030408230502" stroke="#205895" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1155 735.5030408230502 L1168 734.5" stroke="#205895" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1012 742.0 L1025 742.1242831372209" stroke="#205895" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1025 742.1242831372209 L1038 742.390042292401" stroke="#205895" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1038 742.390042292401 L1051 742.761486621584" stroke="#205895" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1051 742.761486621584 L1064 743.2240839205001" stroke="#205895" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1064 743.2240839205001 L1077 743.7689384199364" stroke="#205895" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1077 743.7689384199364 L1090 744.3898011762236" stroke="#205895" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1090 744.3898011762236 L1103 745.0819385376287" stroke="#205895" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1103 745.0819385376287 L1116 745.8415871140618" stroke="#205895" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1116 745.8415871140618 L1129 746.6656520572108" stroke="#205895" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1129 746.6656520572108 L1142 747.5515238177629" stroke="#205895" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1142 747.5515238177629 L1155 748.4969591769498" stroke="#205895" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1155 748.4969591769498 L1168 749.5" stroke="#205895" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1012 742.0 L1025 742.3728494116627" stroke="#789fc4" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1025 742.3728494116627 L1038 743.170126877203" stroke="#789fc4" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1038 743.170126877203 L1051 744.284459864752" stroke="#789fc4" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1051 744.284459864752 L1064 745.6722517615002" stroke="#789fc4" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1064 745.6722517615002 L1077 747.3068152598092" stroke="#789fc4" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1077 747.3068152598092 L1090 749.1694035286708" stroke="#789fc4" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1090 749.1694035286708 L1103 751.2458156128863" stroke="#789fc4" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1103 751.2458156128863 L1116 753.5247613421855" stroke="#789fc4" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1116 753.5247613421855 L1129 755.9969561716324" stroke="#789fc4" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1129 755.9969561716324 L1142 758.6545714532887" stroke="#789fc4" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1142 758.6545714532887 L1155 761.4908775308494" stroke="#789fc4" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1155 761.4908775308494 L1168 764.5" stroke="#789fc4" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1012 742.0 L1025 742.6214156861046" stroke="#789fc4" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1025 742.6214156861046 L1038 743.950211462005" stroke="#789fc4" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1038 743.950211462005 L1051 745.8074331079199" stroke="#789fc4" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1051 745.8074331079199 L1064 748.1204196025003" stroke="#789fc4" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1064 748.1204196025003 L1077 750.8446920996821" stroke="#789fc4" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1077 750.8446920996821 L1090 753.9490058811181" stroke="#789fc4" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1090 753.9490058811181 L1103 757.4096926881439" stroke="#789fc4" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1103 757.4096926881439 L1116 761.2079355703091" stroke="#789fc4" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1116 761.2079355703091 L1129 765.328260286054" stroke="#789fc4" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1129 765.328260286054 L1142 769.7576190888144" stroke="#789fc4" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1142 769.7576190888144 L1155 774.484795884749" stroke="#789fc4" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<path d="M1155 774.484795884749 L1168 779.5" stroke="#789fc4" stroke-width="2.6" fill="none" stroke-dasharray="none"/>
+<circle cx="1012" cy="742" r="5" fill="#205895"/>
+<text x="1206" y="731" font-family="Noto Sans CJK SC" font-size="18" fill="#142f46" font-weight="400" text-anchor="start">变形初始斜率由</text>
+<text x="1206" y="762" font-family="Noto Sans CJK SC" font-size="18" fill="#142f46" font-weight="400" text-anchor="start">速度修正控制</text>
+<text x="998" y="810" font-family="Noto Sans CJK SC" font-size="17" fill="#4e6577" font-weight="400" text-anchor="start">用模式查询和消息生成平滑轨迹变形</text>
+<path d="M403 740 L447 740" stroke="#974628" stroke-width="2.4" fill="none" stroke-dasharray="none"/>
+<path d="M447 740 L437.45398902354583 745.465681516281" stroke="#974628" stroke-width="2.4" fill="none" stroke-dasharray="none"/>
+<path d="M447 740 L437.45398902354583 734.534318483719" stroke="#974628" stroke-width="2.4" fill="none" stroke-dasharray="none"/>
+<path d="M929 740 L975 740" stroke="#974628" stroke-width="2.4" fill="none" stroke-dasharray="none"/>
+<path d="M975 740 L965.4539890235459 745.465681516281" stroke="#974628" stroke-width="2.4" fill="none" stroke-dasharray="none"/>
+<path d="M975 740 L965.4539890235459 734.534318483719" stroke="#974628" stroke-width="2.4" fill="none" stroke-dasharray="none"/>
+<path d="M45 859 L1434 859" stroke="#c3d3db" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<text x="45" y="902" font-family="Noto Sans CJK SC" font-size="20" fill="#142f46" font-weight="700" text-anchor="start">误差传播检验</text>
+<text x="222" y="902" font-family="Noto Sans CJK SC" font-size="19" fill="#4e6577" font-weight="400" text-anchor="start">先改某一类的历史速度并重算感知，再固定接收者全部输入和邻居名单，只切换来源消息。两次结果分别报告。</text>
+</svg>
