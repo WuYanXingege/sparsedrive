@@ -1,0 +1,9 @@
+scope,metric,better_arms,better_runs
+full,MR,0,0
+full,Top1_ADE,6,14
+full,minADE,0,0
+full,minFDE,0,0
+native,EPA,1,1
+native,min_ade_err,0,1
+native,min_fde_err,0,0
+native,miss_rate_err,1,2
