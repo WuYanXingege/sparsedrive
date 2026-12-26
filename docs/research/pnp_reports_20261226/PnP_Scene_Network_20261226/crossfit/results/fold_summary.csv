@@ -1,0 +1,6 @@
+model,train_scenes,held_scenes,train_frames,held_frames,actual_frames,held_visits,updates,microsteps
+M0,80,20,3227,807,3227,0,269,12912
+M1,80,20,3227,807,3227,0,269,12912
+M2,80,20,3227,807,3227,0,269,12912
+M3,80,20,3227,807,3227,0,269,12912
+M4,80,20,3228,806,3228,0,269,12912

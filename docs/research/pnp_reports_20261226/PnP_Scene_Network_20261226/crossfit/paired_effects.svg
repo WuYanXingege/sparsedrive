@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="1175"><rect width="100%" height="100%" fill="#fff"/>
+<rect x="40" y="30" width="8" height="78" fill="#00695c" rx="8"/>
+<text x="72" y="64" font-family="Noto Sans CJK SC" font-size="35" fill="#142f46" font-weight="700" text-anchor="start">场景是否参与过上游训练，如何影响六秒预测？</text>
+<text x="72" y="102" font-family="Noto Sans CJK SC" font-size="21" fill="#4e6577" font-weight="400" text-anchor="start">SparseDrive-S   /   五折配对   /   固定训练预算   /   汽车与行人等权</text>
+<text x="1472" y="68" font-family="Noto Sans CJK SC" font-size="21" fill="#4e6577" font-weight="400" text-anchor="end">2026.12.27</text>
+<text x="48" y="162" font-family="Noto Sans CJK SC" font-size="25" fill="#142f46" font-weight="700" text-anchor="start">01    同一帧、同一真实目标，折外误差更大</text>
+<text x="1472" y="162" font-family="Noto Sans CJK SC" font-size="19" fill="#4e6577" font-weight="400" text-anchor="end">20,559 个完整目标帧   ·   49 份录制</text>
+<rect x="48" y="186" width="338" height="150" fill="#ecf3fb" rx="8"/>
+<text x="67" y="220" font-family="Noto Sans CJK SC" font-size="19" fill="#4e6577" font-weight="700" text-anchor="start">当前中心误差</text>
+<text x="65" y="272" font-family="Noto Sans CJK SC" font-size="34" fill="#205895" font-weight="700" text-anchor="start">+2.03 cm</text>
+<text x="67" y="311" font-family="Noto Sans CJK SC" font-size="18" fill="#4e6577" font-weight="400" text-anchor="start">95% 区间   [+0.92, +3.02]</text>
+<rect x="410" y="186" width="338" height="150" fill="#ecf3fb" rx="8"/>
+<text x="429" y="220" font-family="Noto Sans CJK SC" font-size="19" fill="#4e6577" font-weight="700" text-anchor="start">速度误差</text>
+<text x="427" y="272" font-family="Noto Sans CJK SC" font-size="34" fill="#205895" font-weight="700" text-anchor="start">+1.50 cm/s</text>
+<text x="429" y="311" font-family="Noto Sans CJK SC" font-size="18" fill="#4e6577" font-weight="400" text-anchor="start">95% 区间   [+0.54, +2.38]</text>
+<rect x="772" y="186" width="338" height="150" fill="#ecf3fb" rx="8"/>
+<text x="791" y="220" font-family="Noto Sans CJK SC" font-size="19" fill="#4e6577" font-weight="700" text-anchor="start">绝对 minADE</text>
+<text x="789" y="272" font-family="Noto Sans CJK SC" font-size="34" fill="#205895" font-weight="700" text-anchor="start">+5.90 cm</text>
+<text x="791" y="311" font-family="Noto Sans CJK SC" font-size="18" fill="#4e6577" font-weight="400" text-anchor="start">95% 区间   [+2.89, +9.85]</text>
+<rect x="1134" y="186" width="338" height="150" fill="#ecf3fb" rx="8"/>
+<text x="1153" y="220" font-family="Noto Sans CJK SC" font-size="19" fill="#4e6577" font-weight="700" text-anchor="start">相对 minADE</text>
+<text x="1151" y="272" font-family="Noto Sans CJK SC" font-size="34" fill="#205895" font-weight="700" text-anchor="start">+5.16 cm</text>
+<text x="1153" y="311" font-family="Noto Sans CJK SC" font-size="18" fill="#4e6577" font-weight="400" text-anchor="start">95% 区间   [+2.31, +9.22]</text>
+<text x="48" y="378" font-family="Noto Sans CJK SC" font-size="25" fill="#142f46" font-weight="700" text-anchor="start">02    绝对 minADE 的同一差值，两种分解</text>
+<text x="1472" y="378" font-family="Noto Sans CJK SC" font-size="18" fill="#4e6577" font-weight="400" text-anchor="end">两行分别加总，不能跨行相加</text>
+<rect x="48" y="402" width="261" height="56" fill="#f1f4f6" rx="8"/>
+<text x="66" y="438" font-family="Noto Sans CJK SC" font-size="20" fill="#142f46" font-weight="700" text-anchor="start">按输出坐标分解</text>
+<rect x="328" y="402" width="460" height="56" fill="#e6f4ee" rx="8"/>
+<text x="343" y="437" font-family="Noto Sans CJK SC" font-size="20" fill="#00695c" font-weight="700" text-anchor="start">直接中心平移  +1.01</text>
+<text x="772" y="437" font-family="Noto Sans CJK SC" font-size="18" fill="#4e6577" font-weight="400" text-anchor="end">[+0.31, +1.77]</text>
+<rect x="821" y="402" width="460" height="56" fill="#ecf3fb" rx="8"/>
+<text x="836" y="437" font-family="Noto Sans CJK SC" font-size="20" fill="#205895" font-weight="700" text-anchor="start">相对运动  +4.88</text>
+<text x="1265" y="437" font-family="Noto Sans CJK SC" font-size="18" fill="#4e6577" font-weight="400" text-anchor="end">[+2.10, +8.73]</text>
+<text x="804" y="438" font-family="Noto Sans CJK SC" font-size="21" fill="#4e6577" font-weight="700" text-anchor="middle">+</text>
+<text x="1307" y="438" font-family="Noto Sans CJK SC" font-size="21" fill="#142f46" font-weight="700" text-anchor="start">≈  +5.90 cm</text>
+<rect x="48" y="475" width="261" height="56" fill="#f1f4f6" rx="8"/>
+<text x="66" y="511" font-family="Noto Sans CJK SC" font-size="20" fill="#142f46" font-weight="700" text-anchor="start">按更换的模块分解</text>
+<rect x="328" y="475" width="460" height="56" fill="#e6f4ee" rx="8"/>
+<text x="343" y="510" font-family="Noto Sans CJK SC" font-size="20" fill="#00695c" font-weight="700" text-anchor="start">感知与地图侧  +4.37</text>
+<text x="772" y="510" font-family="Noto Sans CJK SC" font-size="18" fill="#4e6577" font-weight="400" text-anchor="end">[+2.58, +6.26]</text>
+<rect x="821" y="475" width="460" height="56" fill="#ecf3fb" rx="8"/>
+<text x="836" y="510" font-family="Noto Sans CJK SC" font-size="20" fill="#205895" font-weight="700" text-anchor="start">原生运动头  +1.53</text>
+<text x="1265" y="510" font-family="Noto Sans CJK SC" font-size="18" fill="#4e6577" font-weight="400" text-anchor="end">[−0.64, +4.75]</text>
+<text x="804" y="511" font-family="Noto Sans CJK SC" font-size="21" fill="#4e6577" font-weight="700" text-anchor="middle">+</text>
+<text x="1307" y="511" font-family="Noto Sans CJK SC" font-size="21" fill="#142f46" font-weight="700" text-anchor="start">≈  +5.90 cm</text>
+<text x="48" y="582" font-family="Noto Sans CJK SC" font-size="25" fill="#142f46" font-weight="700" text-anchor="start">03    只换训练观测，固定验证输入</text>
+<text x="1472" y="582" font-family="Noto Sans CJK SC" font-size="18" fill="#4e6577" font-weight="400" text-anchor="end">点为三种子均值，横线为按录制重抽的 95% 区间</text>
+<rect x="48" y="606" width="1424" height="57" fill="#f1f4f6" rx="8"/>
+<text x="63" y="642" font-family="Noto Sans CJK SC" font-size="19" fill="#4e6577" font-weight="700" text-anchor="start">预测头 / 上游</text>
+<text x="65" y="717" font-family="Noto Sans CJK SC" font-size="21" fill="#142f46" font-weight="700" text-anchor="start">track</text>
+<text x="197" y="717" font-family="Noto Sans CJK SC" font-size="20" fill="#4e6577" font-weight="400" text-anchor="start">M0</text>
+<text x="65" y="784" font-family="Noto Sans CJK SC" font-size="21" fill="#142f46" font-weight="700" text-anchor="start">track</text>
+<text x="197" y="784" font-family="Noto Sans CJK SC" font-size="20" fill="#4e6577" font-weight="400" text-anchor="start">M2</text>
+<text x="65" y="866" font-family="Noto Sans CJK SC" font-size="21" fill="#142f46" font-weight="700" text-anchor="start">readout</text>
+<text x="197" y="866" font-family="Noto Sans CJK SC" font-size="20" fill="#4e6577" font-weight="400" text-anchor="start">M0</text>
+<text x="65" y="933" font-family="Noto Sans CJK SC" font-size="21" fill="#142f46" font-weight="700" text-anchor="start">readout</text>
+<text x="197" y="933" font-family="Noto Sans CJK SC" font-size="20" fill="#4e6577" font-weight="400" text-anchor="start">M2</text>
+<path d="M48 817 L1472 817" stroke="#c3d3db" stroke-width="1" fill="none" stroke-dasharray="none"/>
+<text x="411.0" y="642" font-family="Noto Sans CJK SC" font-size="19" fill="#142f46" font-weight="700" text-anchor="middle">宏 EPA 增加（百分点）</text>
+<path d="M265.0 678 L265.0 957" stroke="#dae3e9" stroke-width="1" fill="none" stroke-dasharray="none"/>
+<text x="265.0" y="984" font-family="Noto Sans CJK SC" font-size="16" fill="#4e6577" font-weight="400" text-anchor="middle">−0.5</text>
+<path d="M411.0 678 L411.0 957" stroke="#98aab5" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<text x="411.0" y="984" font-family="Noto Sans CJK SC" font-size="16" fill="#4e6577" font-weight="400" text-anchor="middle">0</text>
+<path d="M557.0 678 L557.0 957" stroke="#dae3e9" stroke-width="1" fill="none" stroke-dasharray="none"/>
+<text x="557.0" y="984" font-family="Noto Sans CJK SC" font-size="16" fill="#4e6577" font-weight="400" text-anchor="middle">0.5</text>
+<path d="M387.8863885972797 710 L530.7194688857933 710" stroke="#4e6577" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<path d="M387.8863885972797 704 L387.8863885972797 716" stroke="#4e6577" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M530.7194688857933 704 L530.7194688857933 716" stroke="#4e6577" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<circle cx="445.2194947846053" cy="710" r="7" fill="#4e6577"/>
+<text x="640" y="717" font-family="Noto Sans CJK SC" font-size="19" fill="#4e6577" font-weight="700" text-anchor="end">+0.12</text>
+<path d="M425.48587241427776 777 L476.5766435446506 777" stroke="#00695c" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<path d="M425.48587241427776 771 L425.48587241427776 783" stroke="#00695c" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M476.5766435446506 771 L476.5766435446506 783" stroke="#00695c" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<circle cx="448.69643545545813" cy="777" r="7" fill="#00695c"/>
+<text x="640" y="784" font-family="Noto Sans CJK SC" font-size="19" fill="#00695c" font-weight="700" text-anchor="end">+0.13</text>
+<path d="M424.55018938592355 859 L519.6192460293412 859" stroke="#00695c" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<path d="M424.55018938592355 853 L424.55018938592355 865" stroke="#00695c" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M519.6192460293412 853 L519.6192460293412 865" stroke="#00695c" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<circle cx="473.926674598125" cy="859" r="7" fill="#00695c"/>
+<text x="640" y="866" font-family="Noto Sans CJK SC" font-size="19" fill="#00695c" font-weight="700" text-anchor="end">+0.22</text>
+<path d="M355.3586907297375 926 L492.6344658416556 926" stroke="#4e6577" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<path d="M355.3586907297375 920 L355.3586907297375 932" stroke="#4e6577" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M492.6344658416556 920 L492.6344658416556 932" stroke="#4e6577" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<circle cx="426.6075883758038" cy="926" r="7" fill="#4e6577"/>
+<text x="640" y="933" font-family="Noto Sans CJK SC" font-size="19" fill="#4e6577" font-weight="700" text-anchor="end">+0.05</text>
+<text x="816.0" y="642" font-family="Noto Sans CJK SC" font-size="19" fill="#142f46" font-weight="700" text-anchor="middle">宏 minADE 降低（cm）</text>
+<path d="M670.0 678 L670.0 957" stroke="#dae3e9" stroke-width="1" fill="none" stroke-dasharray="none"/>
+<text x="670.0" y="984" font-family="Noto Sans CJK SC" font-size="16" fill="#4e6577" font-weight="400" text-anchor="middle">−2</text>
+<path d="M816.0 678 L816.0 957" stroke="#98aab5" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<text x="816.0" y="984" font-family="Noto Sans CJK SC" font-size="16" fill="#4e6577" font-weight="400" text-anchor="middle">0</text>
+<path d="M962.0 678 L962.0 957" stroke="#dae3e9" stroke-width="1" fill="none" stroke-dasharray="none"/>
+<text x="962.0" y="984" font-family="Noto Sans CJK SC" font-size="16" fill="#4e6577" font-weight="400" text-anchor="middle">2</text>
+<path d="M793.4220668564797 710 L883.505815017008 710" stroke="#4e6577" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<path d="M793.4220668564797 704 L793.4220668564797 716" stroke="#4e6577" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M883.505815017008 704 L883.505815017008 716" stroke="#4e6577" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<circle cx="830.2976402642222" cy="710" r="7" fill="#4e6577"/>
+<text x="1045" y="717" font-family="Noto Sans CJK SC" font-size="19" fill="#4e6577" font-weight="700" text-anchor="end">+0.20</text>
+<path d="M812.6966101350481 777 L853.7362645601304 777" stroke="#4e6577" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<path d="M812.6966101350481 771 L812.6966101350481 783" stroke="#4e6577" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M853.7362645601304 771 L853.7362645601304 783" stroke="#4e6577" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<circle cx="830.5144236045288" cy="777" r="7" fill="#4e6577"/>
+<text x="1045" y="784" font-family="Noto Sans CJK SC" font-size="19" fill="#4e6577" font-weight="700" text-anchor="end">+0.20</text>
+<path d="M876.8235439019791 859 L945.6086524892605 859" stroke="#00695c" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<path d="M876.8235439019791 853 L876.8235439019791 865" stroke="#00695c" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M945.6086524892605 853 L945.6086524892605 865" stroke="#00695c" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<circle cx="915.1825638925699" cy="859" r="7" fill="#00695c"/>
+<text x="1045" y="866" font-family="Noto Sans CJK SC" font-size="19" fill="#00695c" font-weight="700" text-anchor="end">+1.36</text>
+<path d="M787.4365688539949 926 L872.0573396432426 926" stroke="#4e6577" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<path d="M787.4365688539949 920 L787.4365688539949 932" stroke="#4e6577" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M872.0573396432426 920 L872.0573396432426 932" stroke="#4e6577" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<circle cx="832.0171565268906" cy="926" r="7" fill="#4e6577"/>
+<text x="1045" y="933" font-family="Noto Sans CJK SC" font-size="19" fill="#4e6577" font-weight="700" text-anchor="end">+0.22</text>
+<text x="1221.0" y="642" font-family="Noto Sans CJK SC" font-size="19" fill="#142f46" font-weight="700" text-anchor="middle">首选 ADE 降低（cm）</text>
+<path d="M1075.0 678 L1075.0 957" stroke="#dae3e9" stroke-width="1" fill="none" stroke-dasharray="none"/>
+<text x="1075.0" y="984" font-family="Noto Sans CJK SC" font-size="16" fill="#4e6577" font-weight="400" text-anchor="middle">−7</text>
+<path d="M1221.0 678 L1221.0 957" stroke="#98aab5" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<text x="1221.0" y="984" font-family="Noto Sans CJK SC" font-size="16" fill="#4e6577" font-weight="400" text-anchor="middle">0</text>
+<path d="M1367.0 678 L1367.0 957" stroke="#dae3e9" stroke-width="1" fill="none" stroke-dasharray="none"/>
+<text x="1367.0" y="984" font-family="Noto Sans CJK SC" font-size="16" fill="#4e6577" font-weight="400" text-anchor="middle">7</text>
+<path d="M1103.0863863015184 710 L1195.5681269323802 710" stroke="#974628" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<path d="M1103.0863863015184 704 L1103.0863863015184 716" stroke="#974628" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M1195.5681269323802 704 L1195.5681269323802 716" stroke="#974628" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<circle cx="1153.0708411436992" cy="710" r="7" fill="#974628"/>
+<text x="1450" y="717" font-family="Noto Sans CJK SC" font-size="19" fill="#974628" font-weight="700" text-anchor="end">−3.26</text>
+<path d="M1189.9353636831477 777 L1227.0614919310242 777" stroke="#4e6577" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<path d="M1189.9353636831477 771 L1189.9353636831477 783" stroke="#4e6577" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M1227.0614919310242 771 L1227.0614919310242 783" stroke="#4e6577" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<circle cx="1211.5462296967214" cy="777" r="7" fill="#4e6577"/>
+<text x="1450" y="784" font-family="Noto Sans CJK SC" font-size="19" fill="#4e6577" font-weight="700" text-anchor="end">−0.45</text>
+<path d="M1105.7293566364706 859 L1201.7181833432628 859" stroke="#974628" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<path d="M1105.7293566364706 853 L1105.7293566364706 865" stroke="#974628" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M1201.7181833432628 853 L1201.7181833432628 865" stroke="#974628" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<circle cx="1152.5176953541293" cy="859" r="7" fill="#974628"/>
+<text x="1450" y="866" font-family="Noto Sans CJK SC" font-size="19" fill="#974628" font-weight="700" text-anchor="end">−3.28</text>
+<path d="M1232.3798096609098 926 L1325.6389797773143 926" stroke="#00695c" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<path d="M1232.3798096609098 920 L1232.3798096609098 932" stroke="#00695c" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M1325.6389797773143 920 L1325.6389797773143 932" stroke="#00695c" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<circle cx="1285.7874039137284" cy="926" r="7" fill="#00695c"/>
+<text x="1450" y="933" font-family="Noto Sans CJK SC" font-size="19" fill="#00695c" font-weight="700" text-anchor="end">+3.11</text>
+<text x="48" y="1035" font-family="Noto Sans CJK SC" font-size="19" fill="#4e6577" font-weight="400" text-anchor="start">图 03 的零线右侧表示折外训练更好。前两列采用原生系统口径，首选 ADE 使用完整六秒匹配目标。</text>
+<text x="48" y="1071" font-family="Noto Sans CJK SC" font-size="19" fill="#4e6577" font-weight="400" text-anchor="start">M0 为预先指定的主验证流。M2 复用同一批验证录制，只检查换一套上游权重后的表现。两列误差的横轴尺度不同。</text>
+<text x="48" y="1107" font-family="Noto Sans CJK SC" font-size="19" fill="#4e6577" font-weight="400" text-anchor="start">各折共享 Stage 1 与固定轨迹锚点。模块交换可能打破特征间的配合关系，不能解释为单个检测误差的因果效应。</text>
+<path d="M48 1135 L1472 1135" stroke="#c3d3db" stroke-width="1" fill="none" stroke-dasharray="none"/>
+</svg>
