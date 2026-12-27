@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1070"><rect width="100%" height="100%" fill="#fff"/>
+<rect x="44" y="32" width="9" height="76" fill="#00695c" rx="8"/>
+<text x="78" y="64" font-family="Noto Sans CJK SC" font-size="35" fill="#142f46" font-weight="700" text-anchor="start">有向道路表征的增量与传播代价</text>
+<text x="78" y="103" font-family="Noto Sans CJK SC" font-size="20" fill="#4e6577" font-weight="400" text-anchor="start">150 场    /    18 份验证录制    /    3 个训练种子    /    按录制配对重抽 5,000 次</text>
+<text x="1491" y="66" font-family="Noto Sans CJK SC" font-size="19" fill="#4e6577" font-weight="400" text-anchor="end">开发验证    02</text>
+<path d="M44 132 L1491 132" stroke="#c3d3db" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<text x="45" y="178" font-family="Noto Sans CJK SC" font-size="24" fill="#142f46" font-weight="700" text-anchor="start">各列已统一为向右改善，线段为配对 95% 区间</text>
+<rect x="44" y="209" width="1448" height="86" fill="#f1f4f6" rx="8"/>
+<text x="66" y="244" font-family="Noto Sans CJK SC" font-size="21" fill="#142f46" font-weight="700" text-anchor="start">方法比较</text>
+<text x="66" y="276" font-family="Noto Sans CJK SC" font-size="17" fill="#4e6577" font-weight="400" text-anchor="start">前者相对后者</text>
+<text x="358" y="244" font-family="Noto Sans CJK SC" font-size="21" fill="#142f46" font-weight="700" text-anchor="start">原生宏 EPA 提高</text>
+<text x="358" y="276" font-family="Noto Sans CJK SC" font-size="17" fill="#4e6577" font-weight="400" text-anchor="start">百分点</text>
+<text x="786" y="244" font-family="Noto Sans CJK SC" font-size="21" fill="#142f46" font-weight="700" text-anchor="start">宏 minFDE 降低</text>
+<text x="786" y="276" font-family="Noto Sans CJK SC" font-size="17" fill="#4e6577" font-weight="400" text-anchor="start">完整六秒，厘米</text>
+<text x="1223" y="244" font-family="Noto Sans CJK SC" font-size="21" fill="#142f46" font-weight="700" text-anchor="start">首选 ADE 降低</text>
+<text x="1223" y="276" font-family="Noto Sans CJK SC" font-size="17" fill="#4e6577" font-weight="400" text-anchor="start">完整六秒，厘米</text>
+<text x="62" y="351" font-family="Noto Sans CJK SC" font-size="20" fill="#142f46" font-weight="700" text-anchor="start">D / A</text>
+<text x="145" y="351" font-family="Noto Sans CJK SC" font-size="18" fill="#4e6577" font-weight="400" text-anchor="start">有向对原生</text>
+<text x="62" y="426" font-family="Noto Sans CJK SC" font-size="20" fill="#142f46" font-weight="700" text-anchor="start">D / B</text>
+<text x="145" y="426" font-family="Noto Sans CJK SC" font-size="18" fill="#4e6577" font-weight="400" text-anchor="start">有向对隐特征</text>
+<text x="62" y="501" font-family="Noto Sans CJK SC" font-size="20" fill="#142f46" font-weight="700" text-anchor="start">D / C</text>
+<text x="145" y="501" font-family="Noto Sans CJK SC" font-size="18" fill="#4e6577" font-weight="400" text-anchor="start">有向对强度</text>
+<path d="M44 536 L1492 536" stroke="#c3d3db" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<text x="62" y="576" font-family="Noto Sans CJK SC" font-size="20" fill="#142f46" font-weight="700" text-anchor="start">R / D</text>
+<text x="145" y="576" font-family="Noto Sans CJK SC" font-size="18" fill="#4e6577" font-weight="400" text-anchor="start">反向对原方向</text>
+<path d="M440 317 L440 605" stroke="#4e6577" stroke-width="1.5" fill="none" stroke-dasharray="none"/>
+<path d="M327.27272727272725 344 L446.92944078504354 344" stroke="#4e6577" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<circle cx="389.0597869202448" cy="344" r="6" fill="#4e6577"/>
+<path d="M327.27272727272725 338 L327.27272727272725 350" stroke="#4e6577" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M446.92944078504354 338 L446.92944078504354 350" stroke="#4e6577" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<text x="663" y="350" font-family="Noto Sans CJK SC" font-size="18" fill="#4e6577" font-weight="700" text-anchor="end">−0.0512</text>
+<path d="M407.45340440354136 419 L486.64923715009644 419" stroke="#4e6577" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<circle cx="451.0141001253486" cy="419" r="6" fill="#4e6577"/>
+<path d="M407.45340440354136 413 L407.45340440354136 425" stroke="#4e6577" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M486.64923715009644 413 L486.64923715009644 425" stroke="#4e6577" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<text x="663" y="425" font-family="Noto Sans CJK SC" font-size="18" fill="#4e6577" font-weight="700" text-anchor="end">+0.0111</text>
+<path d="M383.82668164505645 494 L432.3706019114649 494" stroke="#974628" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<circle cx="409.2523038167209" cy="494" r="6" fill="#974628"/>
+<path d="M383.82668164505645 488 L383.82668164505645 500" stroke="#974628" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M432.3706019114649 488 L432.3706019114649 500" stroke="#974628" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<text x="663" y="500" font-family="Noto Sans CJK SC" font-size="18" fill="#974628" font-weight="700" text-anchor="end">−0.0309</text>
+<path d="M409.25827147321974 569 L474.0545021495333 569" stroke="#4e6577" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<circle cx="437.9348562265006" cy="569" r="6" fill="#4e6577"/>
+<path d="M409.25827147321974 563 L409.25827147321974 575" stroke="#4e6577" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M474.0545021495333 563 L474.0545021495333 575" stroke="#4e6577" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<text x="663" y="575" font-family="Noto Sans CJK SC" font-size="18" fill="#4e6577" font-weight="700" text-anchor="end">−0.0021</text>
+<text x="316" y="628" font-family="Noto Sans CJK SC" font-size="16" fill="#4e6577" font-weight="400" text-anchor="middle">−0.1246</text>
+<text x="440" y="628" font-family="Noto Sans CJK SC" font-size="16" fill="#4e6577" font-weight="400" text-anchor="middle">0</text>
+<text x="564" y="628" font-family="Noto Sans CJK SC" font-size="16" fill="#4e6577" font-weight="400" text-anchor="middle">+0.1246</text>
+<path d="M844 317 L844 605" stroke="#4e6577" stroke-width="1.5" fill="none" stroke-dasharray="none"/>
+<path d="M731.2727272727273 344 L820.6918936172921 344" stroke="#974628" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<circle cx="779.5390639623595" cy="344" r="6" fill="#974628"/>
+<path d="M731.2727272727273 338 L731.2727272727273 350" stroke="#974628" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M820.6918936172921 338 L820.6918936172921 350" stroke="#974628" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<text x="1067" y="350" font-family="Noto Sans CJK SC" font-size="18" fill="#974628" font-weight="700" text-anchor="end">−1.110</text>
+<path d="M820.0211870166265 419 L872.7971242012047 419" stroke="#4e6577" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<circle cx="850.7611990404016" cy="419" r="6" fill="#4e6577"/>
+<path d="M820.0211870166265 413 L820.0211870166265 425" stroke="#4e6577" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M872.7971242012047 413 L872.7971242012047 425" stroke="#4e6577" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<text x="1067" y="425" font-family="Noto Sans CJK SC" font-size="18" fill="#4e6577" font-weight="700" text-anchor="end">+0.116</text>
+<path d="M776.1846381578015 494 L819.8832469068387 494" stroke="#974628" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<circle cx="800.0759428320769" cy="494" r="6" fill="#974628"/>
+<path d="M776.1846381578015 488 L776.1846381578015 500" stroke="#974628" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M819.8832469068387 488 L819.8832469068387 500" stroke="#974628" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<text x="1067" y="500" font-family="Noto Sans CJK SC" font-size="18" fill="#974628" font-weight="700" text-anchor="end">−0.756</text>
+<path d="M829.8270465126583 569 L870.2832209364232 569" stroke="#4e6577" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<circle cx="850.0606488961125" cy="569" r="6" fill="#4e6577"/>
+<path d="M829.8270465126583 563 L829.8270465126583 575" stroke="#4e6577" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M870.2832209364232 563 L870.2832209364232 575" stroke="#4e6577" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<text x="1067" y="575" font-family="Noto Sans CJK SC" font-size="18" fill="#4e6577" font-weight="700" text-anchor="end">+0.104</text>
+<text x="720" y="628" font-family="Noto Sans CJK SC" font-size="16" fill="#4e6577" font-weight="400" text-anchor="middle">−2.135</text>
+<text x="844" y="628" font-family="Noto Sans CJK SC" font-size="16" fill="#4e6577" font-weight="400" text-anchor="middle">0</text>
+<text x="968" y="628" font-family="Noto Sans CJK SC" font-size="16" fill="#4e6577" font-weight="400" text-anchor="middle">+2.135</text>
+<path d="M1248 317 L1248 605" stroke="#4e6577" stroke-width="1.5" fill="none" stroke-dasharray="none"/>
+<path d="M1135.2727272727273 344 L1251.33312985119 344" stroke="#4e6577" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<circle cx="1192.8413322184615" cy="344" r="6" fill="#4e6577"/>
+<path d="M1135.2727272727273 338 L1135.2727272727273 350" stroke="#4e6577" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M1251.33312985119 338 L1251.33312985119 350" stroke="#4e6577" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<text x="1471" y="350" font-family="Noto Sans CJK SC" font-size="18" fill="#4e6577" font-weight="700" text-anchor="end">−0.645</text>
+<path d="M1150.3622162449483 419 L1261.4986810545663 419" stroke="#4e6577" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<circle cx="1208.2978657381614" cy="419" r="6" fill="#4e6577"/>
+<path d="M1150.3622162449483 413 L1150.3622162449483 425" stroke="#4e6577" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M1261.4986810545663 413 L1261.4986810545663 425" stroke="#4e6577" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<text x="1471" y="425" font-family="Noto Sans CJK SC" font-size="18" fill="#4e6577" font-weight="700" text-anchor="end">−0.464</text>
+<path d="M1176.296260804867 494 L1253.0418741185292 494" stroke="#4e6577" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<circle cx="1215.1656401425375" cy="494" r="6" fill="#4e6577"/>
+<path d="M1176.296260804867 488 L1176.296260804867 500" stroke="#4e6577" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M1253.0418741185292 488 L1253.0418741185292 500" stroke="#4e6577" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<text x="1471" y="500" font-family="Noto Sans CJK SC" font-size="18" fill="#4e6577" font-weight="700" text-anchor="end">−0.384</text>
+<path d="M1225.094191206129 569 L1314.2188346273263 569" stroke="#4e6577" stroke-width="3" fill="none" stroke-dasharray="none"/>
+<circle cx="1262.001715038094" cy="569" r="6" fill="#4e6577"/>
+<path d="M1225.094191206129 563 L1225.094191206129 575" stroke="#4e6577" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M1314.2188346273263 563 L1314.2188346273263 575" stroke="#4e6577" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<text x="1471" y="575" font-family="Noto Sans CJK SC" font-size="18" fill="#4e6577" font-weight="700" text-anchor="end">+0.164</text>
+<text x="1124" y="628" font-family="Noto Sans CJK SC" font-size="16" fill="#4e6577" font-weight="400" text-anchor="middle">−1.449</text>
+<text x="1248" y="628" font-family="Noto Sans CJK SC" font-size="16" fill="#4e6577" font-weight="400" text-anchor="middle">0</text>
+<text x="1372" y="628" font-family="Noto Sans CJK SC" font-size="16" fill="#4e6577" font-weight="400" text-anchor="middle">+1.449</text>
+<path d="M45 662 L1491 662" stroke="#c3d3db" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<text x="45" y="708" font-family="Noto Sans CJK SC" font-size="24" fill="#142f46" font-weight="700" text-anchor="start">单步干预后，有向组与对照组的额外误差相差多少？</text>
+<text x="1490" y="708" font-family="Noto Sans CJK SC" font-size="18" fill="#4e6577" font-weight="400" text-anchor="end">相对 minADE，毫米，负值有利于 D</text>
+<rect x="44" y="740" width="468" height="154" fill="#f1f4f6" rx="8"/>
+<text x="63" y="778" font-family="Noto Sans CJK SC" font-size="20" fill="#142f46" font-weight="700" text-anchor="start">D 相对 A  原生</text>
+<text x="63" y="830" font-family="Noto Sans CJK SC" font-size="32" fill="#142f46" font-weight="700" text-anchor="start">−0.175 mm</text>
+<text x="63" y="870" font-family="Noto Sans CJK SC" font-size="18" fill="#4e6577" font-weight="400" text-anchor="start">95% 区间  [−1.480, +1.025]</text>
+<rect x="531" y="740" width="468" height="154" fill="#f1f4f6" rx="8"/>
+<text x="550" y="778" font-family="Noto Sans CJK SC" font-size="20" fill="#142f46" font-weight="700" text-anchor="start">D 相对 B  隐特征</text>
+<text x="550" y="830" font-family="Noto Sans CJK SC" font-size="32" fill="#142f46" font-weight="700" text-anchor="start">−0.634 mm</text>
+<text x="550" y="870" font-family="Noto Sans CJK SC" font-size="18" fill="#4e6577" font-weight="400" text-anchor="start">95% 区间  [−2.379, +0.805]</text>
+<rect x="1018" y="740" width="468" height="154" fill="#f1f4f6" rx="8"/>
+<text x="1037" y="778" font-family="Noto Sans CJK SC" font-size="20" fill="#142f46" font-weight="700" text-anchor="start">D 相对 C  强度</text>
+<text x="1037" y="830" font-family="Noto Sans CJK SC" font-size="32" fill="#142f46" font-weight="700" text-anchor="start">−0.625 mm</text>
+<text x="1037" y="870" font-family="Noto Sans CJK SC" font-size="18" fill="#4e6577" font-weight="400" text-anchor="start">95% 区间  [−1.774, +0.489]</text>
+<text x="45" y="940" font-family="Noto Sans CJK SC" font-size="19" fill="#4e6577" font-weight="400" text-anchor="start">上图用原生车辆合并规则与行人等权。下图只用三路均命中同一真值且未来完整的移动汽车。</text>
+<text x="45" y="976" font-family="Noto Sans CJK SC" font-size="19" fill="#4e6577" font-weight="400" text-anchor="start">R 复用 D 的参数，仅在推理时交换相反方向通道。三列横轴各自缩放。区间以当前权重为条件。</text>
+<text x="45" y="1012" font-family="Noto Sans CJK SC" font-size="19" fill="#4e6577" font-weight="400" text-anchor="start">自然验证和干预验证均复用已有开发录制，独立数据上的泛化能力尚待确认。</text>
+</svg>

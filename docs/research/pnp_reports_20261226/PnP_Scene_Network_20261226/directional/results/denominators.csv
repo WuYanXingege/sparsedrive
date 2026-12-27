@@ -1,0 +1,13 @@
+split,step,change,candidates,matched,valid,full,valid_delta,full_delta,valid_common_previous,full_common_previous,valid_common_historical,full_common_historical
+train,0,historical_consecutive,6400,5912,5708,2881,0,0,5708,2881,5708,2881
+train,1,native_future_mask,6400,5912,5710,2803,2,-78,5708,2803,5708,2803
+train,2,require_current_lidar_points,6400,5723,5525,2722,-185,-81,5525,2722,5523,2722
+train,3,require_center_within_55m,6400,5719,5521,2721,-4,-1,5521,2721,5519,2721
+train,4,greedy_strict_2m,6400,5718,5520,2720,-1,-1,5519,2719,5517,2719
+train,5,fp32_reference_stream,6396,5711,5515,2716,-5,-4,5502,2710,5500,2710
+val,0,historical_consecutive,12911,10680,10316,5128,0,0,10316,5128,10316,5128
+val,1,native_future_mask,12911,10680,10318,4882,2,-246,10316,4882,10316,4882
+val,2,require_current_lidar_points,12911,10361,10010,4741,-308,-141,10010,4741,10008,4741
+val,3,require_center_within_55m,12911,10360,10009,4741,-1,0,10009,4741,10007,4741
+val,4,greedy_strict_2m,12911,10359,10008,4740,-1,-1,10008,4740,10006,4740
+val,5,fp32_reference_stream,12884,10343,9992,4737,-16,-3,9932,4702,9930,4702

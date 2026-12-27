@@ -1,0 +1,4 @@
+condition,eligible,matched,full,full_injected,common,common_same_track,direct,full_outside_common,full_common_fraction,logs
+native,12884,10343,4737,3950,4710,4692,3916,27,0.9943001899936669,18
+plus,12871,10338,4735,3946,4710,4692,3916,25,0.9947201689545935,18
+minus,12867,10333,4731,3943,4710,4692,3916,21,0.9955611921369689,18

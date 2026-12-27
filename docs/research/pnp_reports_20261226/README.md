@@ -2,15 +2,15 @@
 
 **研究问题**　检测和跟踪出现误差时，哪些误差会传给未来六秒的轨迹，哪些能够被新观测纠正？
 
-[最新五折对照](PnP_Scene_Network_20261226/crossfit/README.md)　·　[研究决策与停止条件](PnP_Scene_Network_20261226/crossfit/decision_rules.md)　·　[按问题阅读 12 项判断](GUIDE.md)　·　[全部报告和附表](CONTENTS.md)
+[有向道路四组实验](PnP_Scene_Network_20261226/directional/README.md)　·　[五折对照](PnP_Scene_Network_20261226/crossfit/README.md)　·　[研究决策与停止条件](PnP_Scene_Network_20261226/crossfit/decision_rules.md)　·　[按问题阅读 12 项判断](GUIDE.md)　·　[全部报告和附表](CONTENTS.md)
 
-**12 月 27 日，五折对照已完成。** 在 Stage 2 训练时没见过该场景的模型上，同一批目标的六秒 minADE 增加 **5.90 厘米**。保持原生运动头不变，只切换感知和地图，两种固定头下分别增加 5.30 和 3.44 厘米。误差差距延伸到了相对轨迹。
+**12 月 27 日，四组道路实验已完成。** 在完全相同的采样位置与方向辅助监督下，有向道路组的宏 EPA 和完整窗宏 minFDE 均落后于只读道路强度的对照。与原生相比，有向组的完整窗宏 minFDE 增加 1.11 厘米，直接读取该表征的移动汽车增加 10.52 厘米。交换相反方向后，12.29% 的首选模式改变，预测精度没有稳定下降。相同网络对方向信号的响应和这一信号的实际预测收益应分开报告。
 
-**研究决定**　保留这项误差传播发现，停止扩展折外训练和追加预测模块。预设主头未显示稳定收益。对照头在 M0 的原生宏 minADE 降低 1.36 厘米，首选 ADE 却增加 3.28 厘米。替换为 M2 后，宏 minADE 差值的区间跨零。M2 复用了相同验证录制，仅用于检查结果对权重的敏感性。后续只保留同等视觉信息与监督下的有向道路表征假设，需有独立验证数据才能确认。
+**研究决定**　结束当前冻结主干、追加道路读出器的结构路线。单步先验干预对原生相对 minADE 的平均影响未能排除零，不能据此宣称降低误差传播。全部结果为开发验证，复用了此前的 150 场。新增[配对表与传播检验](PnP_Scene_Network_20261226/directional/README.md)、[结构图](PnP_Scene_Network_20261226/directional/road_design.pdf)和[单页结果](PnP_Scene_Network_20261226/directional/road_effects.pdf)。
 
-[五折结论与两种误差分解](PnP_Scene_Network_20261226/crossfit/README.md) · [单页图 PDF](PnP_Scene_Network_20261226/crossfit/paired_effects.pdf) · [固定运动头交叉结果](PnP_Scene_Network_20261226/crossfit/results/sensitivity/head_cross.csv)
+![有向道路实验与配对差值](PnP_Scene_Network_20261226/directional/road_effects.png)
 
-![误差差值与两套上游权重下的配对实验](PnP_Scene_Network_20261226/crossfit/paired_effects.png)
+[五折训练暴露对照](PnP_Scene_Network_20261226/crossfit/README.md)中，同一批目标在 Stage 2 未参与该场景训练的模型上，六秒 minADE 增加 5.90 厘米。固定原生运动头时，换用折外感知和地图的差值仍有 5.30 和 3.44 厘米。改用折外观测训练下游预测器，主试验没有稳定收益。[五折配对图](PnP_Scene_Network_20261226/crossfit/paired_effects.pdf) · [固定运动头结果](PnP_Scene_Network_20261226/crossfit/results/sensitivity/head_cross.csv)
 
 ## 建议的阅读顺序
 
@@ -25,6 +25,7 @@
 
 ### 12 月 26 至 27 日 · 场景网络与误差传播
 
+- [相同图像信息下，显式道路方向能否减少轨迹预测误差？](PnP_Scene_Network_20261226/directional/README.md)
 - [训练时见过的场景，会让运动预测低估感知误差吗？](PnP_Scene_Network_20261226/crossfit/README.md)
 - [感知误差如何传给轨迹预测，先解决训练和评价的可比性](PnP_Scene_Network_20261226/motion_evidence/README.md)
 - [目标定位更准，为什么运动反而估错了？](PnP_Scene_Network_20261226/propagation/README.md)
@@ -99,6 +100,6 @@
 
 ## 阅读范围
 
-本版汇集 405 份报告、研究约定和说明文档，以及 113 张汇总表、9 份 PDF。按课题合并来自不同工作目录的同版材料。历史方案保留当时的判断，后续判断见日期较晚的报告。
+本版汇集 408 份报告、研究约定和说明文档，以及 126 张汇总表、11 份 PDF。按课题合并来自不同工作目录的同版材料。历史方案保留当时的判断，后续判断见日期较晚的报告。
 
 这是公开阅读版。逐帧回放、个体案例、样本和录制标识、运行日志、机器信息、数据缓存及模型权重已排除。含实测坐标的图不在公开版中。仅供本地复核的脚本、附件名称可能作为普通文字出现。实验数据口径随阶段变化，跨报告比较请先核对原始类别、匹配范围、预测时长和训练预算。
